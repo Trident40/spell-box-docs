@@ -28,6 +28,7 @@ Every config file in Spell-Box, and every field in them.
 | [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
 | [`hud.json`](#hud-json) | sb-ui | What the HUD shows, and the breath rules |
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
+| [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 
 ### Writing money
 
@@ -476,3 +477,30 @@ No config files. The login screen's settings are in [`core.json` under `accounts
 | `celebration.glow` | `true` | The gold camera glow on a level-up. |
 | `bar` | `true` | The thin XP bar along the bottom of the screen. |
 | `rewards` | `{}` | Rewards by level: `{ "10": { "purse": "5g", "gringotts": "10g", "items": { "chocolate_frog": 3 }, "message": "..." } }`. |
+
+## sb-3rdeye
+
+### 3rdeye.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `key` | `"lalt"` | The default eye key: `lalt`, `g`, `mouse4` and so on. Players can move it in Controls. |
+| `mode` | `"hold"` | `"hold"` the key, or `"toggle"` it with a press. |
+| `selectKey` | `"mouse1"` | Opens the menu on what you're looking at. |
+| `rayLength` | `1500` | How far the eye sees, in cm. |
+| `defaultDistance` | `300` | How close you have to be for an option that doesn't set its own, in cm. |
+| `traceIntervalMs` | `50` | How often the eye looks again (16 at the least). |
+| `traceCharacters` | `true` | Also trace character bodies. Leave it on, or players are only seen while duelling you. |
+| `freezeMovement` | `false` | Stop the player walking while the eye is open. Casting is always held off. |
+| `zoneGridCm` | `25` | How far the aim has to move before zones are checked again. |
+| `resolvePerSecond` | `20` | How many "what's here?" questions a player can ask a second. |
+| `distanceToleranceCm` | `150` | Slack on the server's distance check. |
+| `canInteractTimeoutMs` | `250` | A `canInteract` slower than this counts as no. |
+| `debug` | `false` | Log looks and picks to the server console. |
+| `interactions.enabled` | `true` | Every built-in player option, on or off. |
+| `interactions.reach` | `250` | How close you have to be for them, in cm. |
+| `interactions.introduce`, `papers`, `coin`, `items`, `jobs`, `housePoints`, `staffLookup` | `true` | Each built-in option on its own. |
+| `interactions.maxCoin` | `"100g"` | Most coin in one hand-over. `0` for no limit. |
+| `interactions.prefectMaxPoints` | `5` | Most house points a prefect gives or takes at once. |
+| `interactions.staffMaxPoints` | `50` | Same, for staff with `school.points`. |
+| `interactions.cooldownSeconds` | `20` | Before someone can introduce themselves or show papers to the same player again. |

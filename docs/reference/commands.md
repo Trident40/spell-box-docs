@@ -133,6 +133,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/givexp <id> <amount> [reason]` | `admin.leveling` | sb-leveling |
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
+| `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |
@@ -154,6 +155,8 @@ Typed into the server's own console, no slash.
 | `sbaccount unlink <who>` | Forget every PC linked to the account. | sb-core |
 | `sbcheck [session]` | Ask players' games what has their mouse and keyboard. | sb-core |
 | `sberrors [ref]` | The last errors, or one in full by its reference. | sb-core |
+| `3rdeye list` | Everything on the 3rd eye: id, kind, resource, options. | sb-3rdeye |
+| `3rdeye debug` | Log what people look at and pick (and level object keys). Again to stop. | sb-3rdeye |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
 
@@ -163,6 +166,7 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 
 | Key | Does | Change it |
 | --- | --- | --- |
+| **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
 | **I** | Open the satchel. | Controls |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F8** | Toggle noclip, once you've used `/noclip`. | Controls |
