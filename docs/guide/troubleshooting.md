@@ -70,4 +70,4 @@ Most commands need a character in play. The ones that work on the character scre
 
 ## Still stuck?
 
-Type `sberrors` in the console for the latest errors. Then set `"logLevel": "debug"` in `core.json`, restart, and read what `sb-core` prints while the problem happens. Then open an issue with that log, your ArcaneMP version, and what you were doing.
+Type `sberrors` in the console for the latest errors. Then set `"logLevel": "debug"` in `core.json`, restart, and read what `sb-core` prints while the problem happens. Then open an issue with that log, your ArcaneMP version, and what you were doing, or bring it to the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6).
