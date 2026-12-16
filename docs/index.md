@@ -54,6 +54,10 @@ features:
     linkText: The API
 ---
 
+<div class="home-count">
+  <a href="./core/server-count" title="How the server count works"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fspellbox-stats.spellbox.workers.dev%2Fbadge&style=for-the-badge" alt="Servers running Spell-Box"></a>
+</div>
+
 <div class="home-section">
 <div class="eyebrow">A character's life</div>
 

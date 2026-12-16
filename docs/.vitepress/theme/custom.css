@@ -375,3 +375,9 @@ body::after { /* a scatter of stars */
 @media (min-width: 900px) { .split { grid-template-columns: 5fr 6fr; gap: 44px; } }
 .split h3 { margin-top: 0; font-size: 22px; color: var(--sb-gold-hi); }
 .split div[class*='language-'] { margin: 0 !important; }
+
+/* the live server count under the features */
+.home-count { display: flex; justify-content: center; margin: 8px auto 0; }
+.home-count a { display: inline-flex; border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease; }
+.home-count a:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+.home-count img { height: 28px; display: block; }
