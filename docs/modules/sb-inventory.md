@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Your satchel, your wardrobe and every trunk and chest in the world, all on one screen. Press **I** (rebind it under Controls, in the Spell-Box section) or type `/inventory`. Since the game's own inventory is blocked, I opens ours instead.
+Your satchel, your wardrobe and every trunk and chest in the world, all on one screen. Press **I** (rebind it under Controls, in the section with your server's name) or type `/inventory`. Since the game's own inventory is blocked, I opens ours instead.
 
 <figure>
   <img src="/img/satchel.jpg" alt="The satchel, the Looking Glass and a school trunk" loading="lazy">

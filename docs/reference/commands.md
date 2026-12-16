@@ -159,11 +159,13 @@ Typed into the server's own console, no slash.
 
 ## Keys
 
+Spell-Box keys sit in the game's Controls menu under your server's name, not under "Spell-Box". Players can move them there.
+
 | Key | Does | Change it |
 | --- | --- | --- |
-| **I** | Open the satchel. | Controls → Spell-Box |
-| **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls → Spell-Box |
-| **F8** | Toggle noclip, once you've used `/noclip`. | Controls → Spell-Box |
-| **F10** | Open the [error log](/core/error-box). | Controls → Spell-Box |
+| **I** | Open the satchel. | Controls |
+| **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
+| **F8** | Toggle noclip, once you've used `/noclip`. | Controls |
+| **F10** | Open the [error log](/core/error-box). | Controls |
 | **F7** | In the character creator: the camera tuning panel. | |
 | `Q` / `E` | In the looking glass: turn your character round. | |
