@@ -25,7 +25,7 @@ Under the mirror is the **hotbar**: the first five satchel slots, bound to **Z X
 | Shift + drag | Move half the stack. |
 | Ctrl + click | Quick move to the other side (satchel ↔ stash, or put it on). |
 | Double-click | Use it, wear it, take it off, or pick it up. |
-| Right-click | Everything else: use, wear, split, give, drop, destroy. |
+| Right-click | Everything else: use, wear, split, give, drop, or vanish it for good (*Evanesco*). |
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Right-click on a cloak in the satchel" loading="lazy">
@@ -94,6 +94,7 @@ The pictures come from **[hogwarts-icons](https://github.com/denizwp/hogwarts-ic
 | `hotbar` | `5` | How many of the first satchel slots are the hotbar (0 to 10). |
 | `gearStats` | `false` | `false`: clothes are looks only. `true`: they keep the game's stats and traits. |
 | `blockGameMenus` | `true` | Grey out the game's own Inventory and Gear pages. |
+| `mirrorLight` | `1.8` | How brightly your character is lit in the Looking Glass. `1` is the game's own studio light. |
 | `takeWornClothes` | `true` | On a character's first load, turn what they're wearing into items. |
 | `giveReach` | `400` | How close you have to be to hand something over, in cm. |
 | `stashReach` | `250` | Default reach for stashes placed with `/stash`, in cm. |

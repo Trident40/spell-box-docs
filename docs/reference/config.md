@@ -394,6 +394,7 @@ Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
 | `hotbar` | `5` | How many of the first satchel slots are the hotbar (0 to 10). |
 | `gearStats` | `false` | `false`: clothes are looks only. `true`: they keep the game's stats and traits. |
 | `blockGameMenus` | `true` | Grey out the game's own Inventory and Gear pages. |
+| `mirrorLight` | `1.8` | How brightly your character is lit in the Looking Glass. `1` is the game's own studio light. |
 | `takeWornClothes` | `true` | On a character's first load, turn what they're wearing into items. |
 | `giveReach` | `400` | How close you have to be to hand something over, in cm. |
 | `stashReach` | `250` | Default reach for stashes placed with `/stash`, in cm. |
