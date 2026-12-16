@@ -15,7 +15,7 @@ The screen has three parts:
 - **The Looking Glass** in the middle. A live mirror of your character with a socket for each thing you can wear: hat, face, neck, gloves, robes, attire and wand. Drag the glass to turn round, and switch between full length, waist and face.
 - **The side panel** on the right. Whatever's near you: a trunk, a shared chest, or the stuff someone left lying on the ground. Drop things on the empty space to leave them there.
 
-Under the mirror is the **hotbar**: the first five satchel slots, bound to **Z X C V B** by default. Tap a key to use whatever's in that slot without opening anything.
+Under the mirror is the **hotbar**: the first five satchel slots, bound to **5 6 7 8 9** by default (1 to 4 already cast your spells). Tap a key to use whatever's in that slot without opening anything.
 
 ## Moving things around
 
@@ -25,7 +25,7 @@ Under the mirror is the **hotbar**: the first five satchel slots, bound to **Z X
 | Shift + drag | Move half the stack. |
 | Ctrl + click | Quick move to the other side (satchel ↔ stash, or put it on). |
 | Double-click | Use it, wear it, take it off, or pick it up. |
-| Right-click | Everything else: use, wear, split, give, drop, destroy. |
+| Right-click | Everything else: use, wear, split, give, drop, or vanish it for good (*Evanesco*). |
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Right-click on a cloak in the satchel" loading="lazy">
@@ -56,6 +56,8 @@ Worn clothes are **looks only** by default (`gearStats: false`): no extra defenc
 Slots are `head`, `face`, `neck`, `hands`, `back` (robes and cloaks), `outfit` (the uniform or attire underneath) and `wand` (a wand *style*).
 
 Don't know the id? Put it on in game and type `/wardrobe worn`, or search with `/gearids scarf`. Then `/wardrobe add neck Neck_014 Woollen Scarf` adds it to the file for you.
+
+The game sometimes adds a bit to the end of an id (`/wardrobe worn` might say `Outfit_002_Basic`). That's the same piece as `Outfit_002`, and either spelling works everywhere. Anything someone wears that isn't in the file yet gets added on its own, with its proper name from the game ("Common Victorian Garb"), so you'll rarely need to name things yourself.
 
 You can also give any item in sb-core's `items.json` a `gear` field (`{ "slot": "head", "id": "Head_015" }`) and it becomes wearable. Wearables can't stack.
 
@@ -94,6 +96,7 @@ The pictures come from **[hogwarts-icons](https://github.com/denizwp/hogwarts-ic
 | `hotbar` | `5` | How many of the first satchel slots are the hotbar (0 to 10). |
 | `gearStats` | `false` | `false`: clothes are looks only. `true`: they keep the game's stats and traits. |
 | `blockGameMenus` | `true` | Grey out the game's own Inventory and Gear pages. |
+| `mirrorLight` | `1.8` | How brightly your character is lit in the Looking Glass. `1` is the game's own studio light. |
 | `takeWornClothes` | `true` | On a character's first load, turn what they're wearing into items. |
 | `giveReach` | `400` | How close you have to be to hand something over, in cm. |
 | `stashReach` | `250` | Default reach for stashes placed with `/stash`, in cm. |
@@ -113,6 +116,7 @@ The pictures come from **[hogwarts-icons](https://github.com/denizwp/hogwarts-ic
 | `/gearids [filter]` | `admin.items` | The game's clothing ids. |
 | `/wardrobe add <slot> <GearID> <label>` | `admin.items` | Make something wearable. |
 | `/wardrobe worn` | `admin.items` | What you've got on right now, as GearIDs. |
+| `/wardrobe check` | `admin.items` | Put your satchel clothes on you again and say in chat exactly what the game refused. |
 
 ## For developers
 
