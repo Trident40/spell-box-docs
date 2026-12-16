@@ -20,6 +20,9 @@ hero:
     - theme: alt
       text: Browse the API
       link: /api/
+    - theme: alt
+      text: Join the Discord
+      link: https://discord.gg/tkCjNeGZY6
 
 features:
   - icon: 🏰

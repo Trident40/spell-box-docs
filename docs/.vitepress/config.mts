@@ -141,6 +141,9 @@ export default defineConfig({
     ],
 
     docFooter: { prev: 'Before this', next: 'Up next' },
+    socialLinks: [
+      { icon: 'discord', link: 'https://discord.gg/tkCjNeGZY6', ariaLabel: 'Spell-Box Discord' },
+    ],
     footer: {
       message: 'MIT licensed. Not affiliated with Warner Bros., Avalanche Software or Portkey Games.',
       copyright: 'Spell-Box, a roleplay framework for ArcaneMP',
