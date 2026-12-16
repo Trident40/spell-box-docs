@@ -1,0 +1,65 @@
+# sb-core
+
+<div class="api-meta"><span class="tag">Required</span><span class="tag server">Server</span><span class="tag client">Client</span></div>
+
+The heart of Spell-Box. It holds accounts, characters, money, items, the lists of jobs and gangs, permissions and the database, and it hands out the API every other `sb-*` resource (and yours) is built on.
+
+On its own it doesn't draw anything or add much gameplay. That's on purpose: the screens, the school, wages and staff tools each live in their own resource so you can swap any of them out.
+
+Each piece has its own page in [How the core works](/core/overview). This page is the quick reference.
+
+## What it does
+
+- Gives every player a [Spell-Box account](/core/accounts), a session number, and checks their login.
+- Loads, saves and creates [characters](/core/characters), and enforces the rules about them.
+- Moves [money](/core/money) and logs every coin.
+- Owns the [item list](/core/items) and each character's slots.
+- Owns the [jobs and gangs](/core/jobs-and-gangs) lists and checks requirements.
+- Checks [permissions](/core/permissions).
+- Runs the [event bus, callbacks and commands](/core/events-and-callbacks).
+- Decides [who has the mouse and keyboard](/core/focus-manager).
+- Connects to [the database](/core/database) and runs migrations.
+
+## Config
+
+Four files in `sb-core/config/`. Full details on the [config reference](/reference/config#sb-core).
+
+| File | What's in it |
+| --- | --- |
+| `core.json` | Database, the login screen, character limits, starting money and stage, money accounts, the default job, roles and owners. |
+| `items.json` | Every item: label, weight, whether it stacks or can be used. |
+| `jobs.json` | Jobs, their grades and pay, and what you need to get them. |
+| `gangs.json` | Same idea as jobs, for gangs. |
+
+`sb-core` never overwrites these once they exist. Break one and it tells you exactly which field is wrong when the server starts.
+
+## Commands
+
+| Command | Who | Does |
+| --- | --- | --- |
+| `/help` | Anyone | Every command you're allowed to use, from every resource. |
+| `/id` | Anyone | Your session number and Spell-Box id. |
+| `/me` | Anyone with a character | Your character at a glance. |
+| `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | [Account tools](/core/accounts#staff-tools). |
+
+### Server console
+
+| Command | Does |
+| --- | --- |
+| `spellbox save` | Saves every character in play, right now. |
+| `spellbox players` | Lists who's in play, with session numbers. |
+| `sbaccount info\|unlock\|reset\|unlink <who>` | The same account tools as in game. |
+| `sbcheck [session]` | Asks players' games [what has their mouse and keyboard](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
+
+## What it exports
+
+Two things, which is what the SDK helpers fetch for you:
+
+| Export | Where | Get it with |
+| --- | --- | --- |
+| `core` | Server | [`waitForSpellBox()` / `getSpellBox()`](/api/server) |
+| `client` | Client | [`getSpellBoxClient()`](/api/client) |
+
+## Events it fires
+
+`account:connected`, `account:disconnected`, `character:created`, `player:loaded`, `player:unloaded`, `player:moneyChanged`, `player:jobChanged`, `player:gangChanged`, `player:dutyChanged`, `player:stageChanged`, `player:itemUsed` and `player:appearanceChanged`. Arguments for each are on the [events reference](/reference/events).

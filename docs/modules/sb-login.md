@@ -1,0 +1,67 @@
+# sb-login
+
+<div class="api-meta"><span class="tag client">Client</span></div>
+
+The castle gate. A full-screen sign-in page that sits over the game until the player is into their Spell-Box account, then hands over to character select. It's completely opaque on purpose: no world, no HUD, no nametags and no voice chat until you're in.
+
+<figure>
+  <img src="/img/login-welcome.jpg" alt="The Spell-Box welcome screen" loading="lazy">
+  <figcaption>The first thing a new player sees.</figcaption>
+</figure>
+
+## What players see
+
+- **First visit:** "The Book of Admittance". Pick an account name and a password, then a PIN (typed twice).
+- **Coming back on the same PC:** their name and a PIN pad. Mouse or number keys, both work.
+- **On a new PC:** sign in with name and password. That PC gets remembered.
+- **Forgot the PIN:** password, then a new PIN.
+- **Staff reset their account, or you've just switched the login on:** they keep their account and characters and just choose a password and PIN.
+
+Wrong answers shake the card and say how many tries are left before the account locks. Their session number and Spell-Box id sit in the bottom corner, and there's a *Leave the server* link.
+
+<figure>
+  <img src="/img/login-register.jpg" alt="The Book of Admittance" loading="lazy">
+  <figcaption>The Book of Admittance.</figcaption>
+</figure>
+
+## Config
+
+There's no config in this module. The rules (PIN length, lockouts, whether new players can register at all) live in `sb-core`'s [`core.json` under `accounts`](/reference/config#accounts), and so does the switch to turn the whole thing off.
+
+With `accounts.login` off, players see the gate for a moment while they join and then go straight in.
+
+How accounts work, and how they're kept safe, is on the [accounts page](/core/accounts).
+
+## Building on it
+
+`sb-login` is only the page. All the checking happens in `sb-core`, so you can swap this resource for your own look without touching anything that matters for security.
+
+`sb-core` pushes `login` to the client:
+
+```ts
+{
+  screen: 'welcome' | 'pin' | 'setup' | 'done',
+  username, spellboxId, sessionId,
+  pin: { min, max }, passwordMin, allowRegistration,
+}
+```
+
+Your page answers by sending `spellbox:auth` to the server:
+
+```ts
+{ id, action: 'register' | 'signin' | 'pin' | 'forgot' | 'setup', username?, password?, pin? }
+```
+
+And `sb-core` replies on `spellbox:authr`:
+
+```ts
+{ id, ok, error?, field? }
+```
+
+`error` is already written for the player, and `field` says which box it's about.
+
+::: tip Look at a screen without starting the game
+Open `dist/ui/index.html?screen=pin` in a normal browser. The screens are `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` and `opening`.
+:::
+
+If you write your own, make its view a `'gate'` with [`createManagedView`](/build/client-and-ui), so it loses input the moment a character loads.

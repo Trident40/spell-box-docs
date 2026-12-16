@@ -1,0 +1,48 @@
+# What is Spell-Box?
+
+Spell-Box is a roleplay framework for [ArcaneMP](https://github.com/arcane-mp), the Hogwarts Legacy multiplayer mod. You drop it into your server's `resources` folder and you've got the base for a proper RP server: accounts, characters, money, items, jobs, a school, a bank, and an API to build the rest of your server on.
+
+I wanted something that actually *feels* like Hogwarts. So in Spell-Box every character starts out as a student. You get sorted, go to class, pick up spells as you pass lessons, win (or lose...) points for your house, and sit your O.W.L.s and N.E.W.T.s. Once you graduate you leave Hogwarts behind and grown-up life opens up: a job, wages, a Gringotts vault.
+
+And your exam results follow you. Want to be an Auror? Better have decent N.E.W.T.s in Defence, Charms, Potions and Transfiguration.
+
+## What's in the box
+
+- **Accounts of its own.** Every player gets a permanent Spell-Box id (like `SB-7KQ2MX`) and, if you want it, a full-screen login with a password and PIN before character select. Lose your PC and you still have your characters.
+- **Characters.** Several per account, each with their own look, made in a live character creator.
+- **School life.** Sorting, years 1 to 7, classes, lessons that teach spells, house points, the House Cup, exams and graduation.
+- **Adult life.** Jobs with grades, wages and duty, a job board, bosses who run their workplace, gangs, a Gringotts vault, and items in a satchel.
+- **Proper wizarding money.** Galleons, Sickles and Knuts (17 Sickles to a Galleon, 29 Knuts to a Sickle). Everything's stored in Knuts so nothing ever rounds weirdly, and every coin movement is logged.
+- **A dev API you'll actually enjoy.** Grab a player, give them money, set their job, listen for events. Everything's typed.
+- **Built for big servers.** MySQL / MariaDB with a connection pool, batched saves and proper migrations. 300 characters save in well under a tenth of a second on a stock MariaDB.
+
+## It's a bunch of resources, not one big blob
+
+There's a core that holds the important stuff, and everything else is its own resource sitting on top of it. Don't like how the character screen looks? Swap out `sb-characters`. Running an adults-only server? Just leave `sb-school` out. Want your own job system? Bin `sb-jobs` and write yours against the same API.
+
+| Resource | What it does |
+| --- | --- |
+| [`sb-core`](/modules/sb-core) | The heart of it: accounts, characters, money, items, jobs data, permissions, the database and the API. Everything else needs this one. |
+| [`sb-ui`](/modules/sb-ui) | The HUD, notifications, menus, text input and progress bar. |
+| [`sb-login`](/modules/sb-login) | The full-screen sign-in, registration and PIN screen. |
+| [`sb-characters`](/modules/sb-characters) | Character select and the looking-glass creator. |
+| [`sb-school`](/modules/sb-school) | Hogwarts: the Sorting, classes, exams, house points and graduation. |
+| [`sb-spells`](/modules/sb-spells) | Which spells each character knows, and locking the ones they don't. |
+| [`sb-jobs`](/modules/sb-jobs) | Duty and wages, the Ministry job board, and bosses running their workplace. |
+| [`sb-gringotts`](/modules/sb-gringotts) | The bank: deposits, withdrawals, transfers between vaults, statements. |
+| [`sb-inventory`](/modules/sb-inventory) | The satchel screen: use, give and destroy items. |
+| [`sb-admin`](/modules/sb-admin) | Staff tools: money, items, roles, `/getloc` and `/noclip`. |
+
+None of them reach into each other's code. They only talk to `sb-core` through its public API and events, which is exactly the same API your own resources get.
+
+## How to read these docs
+
+Depends who you are:
+
+- **You run a server.** Start with [Installing](/guide/installation), then [First hour on your server](/guide/first-hour). The [config reference](/reference/config) and [commands](/reference/commands) are the two pages you'll keep coming back to.
+- **You want to know how it works.** [The big picture](/core/overview) and the rest of that section walk through the core one piece at a time.
+- **You're building a resource.** Go straight to [Your first resource](/build/your-first-resource). The [API section](/api/) is the full list of everything you can call.
+
+::: tip What you'll need
+An ArcaneMP server on the 1.18 line, Node 22.5 or newer for the server's scripts, and MySQL 8+ or MariaDB 10.6+. That's it.
+:::

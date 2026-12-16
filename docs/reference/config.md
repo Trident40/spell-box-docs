@@ -1,0 +1,347 @@
+# Config files
+
+Every config file in Spell-Box, and every field in them.
+
+## How config works
+
+- Each resource keeps its settings in a `config/` folder **inside its own resource folder**.
+- The files are written with defaults the **first time the resource runs**.
+- After that they're yours. **Spell-Box never overwrites a config file.**
+- A field you leave out uses its default, so your files only need the lines you've changed.
+- Every file is checked at start-up. A mistake stops the boot with a message naming the file and the field.
+- Changes take effect when the resource restarts.
+
+| File | In | For |
+| --- | --- | --- |
+| [`core.json`](#core-json) | sb-core | Database, login, characters, roles |
+| [`items.json`](#items-json) | sb-core | The item list |
+| [`jobs.json`](#jobs-json) | sb-core | The job list |
+| [`gangs.json`](#gangs-json) | sb-core | The gang list |
+| [`creator.json`](#creator-json) | sb-characters | The character screen's camera and scene |
+| [`school.json`](#school-json) | sb-school | Sorting, timetable, points, graduation |
+| [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
+| [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
+| [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
+| [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
+| [`inventory.json`](#inventory-json) | sb-inventory | Carry weight |
+
+### Writing money
+
+Anywhere a setting wants an amount of money:
+
+| You write | It means |
+| --- | --- |
+| `25` | 25 Galleons |
+| `"25g"` | 25 Galleons |
+| `"5s"` | 5 Sickles |
+| `"2g 8s 14k"` | 2 Galleons, 8 Sickles, 14 Knuts |
+
+## sb-core
+
+### core.json
+
+The file a fresh install writes:
+
+```json
+{
+  "logLevel": "info",
+  "database": {
+    "driver": "mysql",
+    "mysql": { "host": "127.0.0.1", "port": 3306, "user": "spellbox", "password": "change-me", "database": "spellbox", "connectionLimit": 20 },
+    "sqlite": { "file": "spellbox.db" }
+  },
+  "characters": { "maxCharacters": 3, "startingMoney": { "purse": "20g", "gringotts": 0 } },
+  "accounts": { "login": true, "pinLength": { "min": 4, "max": 6 }, "maxAttempts": 5, "lockMinutes": 15 },
+  "permissions": { "owners": [] }
+}
+```
+
+That's only the settings you're most likely to touch. Everything below works too; add the line to change it.
+
+#### General
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `logLevel` | `"info"` | How chatty the console is: `debug`, `info`, `warn` or `error`. |
+
+#### database
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `database.driver` | `"mysql"` | `mysql` for live servers (MySQL 8+ or MariaDB 10.6+). `sqlite` for local tinkering only. |
+| `database.mysql.host` | `"127.0.0.1"` | Where MySQL is. |
+| `database.mysql.port` | `3306` | |
+| `database.mysql.user` | `"spellbox"` | |
+| `database.mysql.password` | `""` | |
+| `database.mysql.database` | `"spellbox"` | The database name. |
+| `database.mysql.connectionLimit` | `20` | Connections kept in the pool, 1 to 200. Twenty comfortably covers a few hundred players. |
+| `database.sqlite.file` | `"spellbox.db"` | The SQLite file, inside the `sb-core` folder. |
+
+#### characters
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `characters.maxCharacters` | `3` | Characters per account, 1 to 10. |
+| `characters.nameMinLength` | `2` | Shortest first or last name. |
+| `characters.nameMaxLength` | `20` | Longest. |
+| `characters.startingMoney.purse` | `"20g"` | What a new character carries. |
+| `characters.startingMoney.gringotts` | `0` | What's in their vault. Students carry it all in their purse. |
+| `characters.startingStage` | `"student"` | `student` or `graduate`. Set `graduate` for a server with no school. |
+| `characters.keepGameLookChanges` | `false` | Save face and hair changes the game itself reports. Off, so a tampered client can't rewrite its own face for good. |
+
+#### accounts
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `accounts.login` | `true` | The login screen before character select. Off: players go straight in, and still get a Spell-Box id. |
+| `accounts.pinLength.min` | `4` | Fewest digits in a PIN (4 to 12). |
+| `accounts.pinLength.max` | `6` | Most digits in a PIN (4 to 12). |
+| `accounts.rejectSimplePins` | `true` | Refuse PINs like `0000`, `1111` and `1234`. |
+| `accounts.passwordMinLength` | `8` | Shortest password (6 to 64). |
+| `accounts.maxAttempts` | `5` | Wrong PINs or passwords before the account locks (3 to 20). |
+| `accounts.lockMinutes` | `15` | The first lockout. Each one after that doubles, up to a day, until there's a good login. |
+| `accounts.kickAfter` | `8` | Wrong guesses in one visit before the player is kicked (3 to 50). |
+| `accounts.loginTimeoutSeconds` | `300` | Kick anyone still on the login screen after this long. `0` never kicks. |
+| `accounts.allowRegistration` | `true` | New players can make an account. Turn it off to close the doors to newcomers. |
+
+#### economy and jobs
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `economy.accounts` | `["purse", "gringotts"]` | The money accounts every character has. Add your own. |
+| `jobs.default` | `"unemployed"` | The job everyone starts with, and goes back to when they quit. Must exist in `jobs.json`. |
+| `jobs.defaultGang` | `"none"` | Same, for gangs. |
+
+#### permissions
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `permissions.roles` | See [the defaults](/reference/permissions#the-default-roles) | Role name to a list of permission patterns. `"*"` grants everything. |
+| `permissions.owners` | `[]` | Spell-Box ids (or ArcaneMP account ids) that always hold the `owner` role. |
+
+### items.json
+
+One entry per item, keyed by its name. Names are what code and commands use, so keep them lowercase with underscores.
+
+```json
+{
+  "chocolate_frog": {
+    "label": "Chocolate Frog",
+    "weight": 50,
+    "stack": true,
+    "usable": true,
+    "consume": true,
+    "description": "Comes with a collectable card."
+  }
+}
+```
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `label` | required | The name players see. |
+| `weight` | `0` | In grams. |
+| `stack` | `true` | Several fit in one slot. |
+| `usable` | `false` | It can be used. Something still has to say what using it does. |
+| `consume` | `false` | One is used up after a successful use. |
+| `description` | none | Shown in the satchel. |
+| `image` | none | A picture for the satchel, in place of the wax-seal medallion. |
+
+An item here beats one with the same name defined by a resource. More in [Items](/core/items).
+
+### jobs.json
+
+One entry per job. More in [Jobs & gangs](/core/jobs-and-gangs).
+
+```json
+{
+  "three_broomsticks": {
+    "label": "The Three Broomsticks",
+    "open": true,
+    "requires": { "stage": "graduate" },
+    "grades": {
+      "0": { "label": "Barmaid / Barman", "pay": "10g" },
+      "1": { "label": "Cook", "pay": "14g" },
+      "2": { "label": "Landlord", "pay": "28g", "isBoss": true }
+    }
+  }
+}
+```
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `label` | required | The name players see. |
+| `grades` | required | Ranks keyed `"0"`, `"1"`, `"2"`... Each has a `label`, `pay` per paycheck, and optionally `isBoss`. |
+| `requires` | none | What a character needs. See below. |
+| `dutyRequired` | `false` | Only paid while on duty. |
+| `open` | `false` | Listed on the Ministry job board. |
+
+#### requires
+
+| Field | Example | Means |
+| --- | --- | --- |
+| `stage` | `"graduate"` | `student` or `graduate`. |
+| `newts` | `{ "defence": "E" }` | Minimum N.E.W.T. grade per subject id. |
+| `owls` | `{ "potions": "A" }` | Minimum O.W.L. grade per subject id. |
+| `minYear` | `5` | Minimum school year, for student roles. |
+| `house` | `["Slytherin"]` | Only these houses. |
+
+Grades are `O`, `E`, `A`, `P`, `D`, `T`, best to worst. Subject ids come from [`subjects.json`](#subjects-json).
+
+### gangs.json
+
+The same shape as jobs, without `pay`, `dutyRequired` or `open`.
+
+```json
+{
+  "none": { "label": "None", "grades": { "0": { "label": "None" } } }
+}
+```
+
+## sb-characters
+
+### creator.json
+
+```json
+{
+  "camera": {
+    "body": { "dist": 340, "height": 30, "pitch": -5, "fov": 70, "shift": 0 },
+    "face": { "dist": 200, "height": 70, "pitch": -3, "fov": 36, "shift": 0 }
+  },
+  "scene": {
+    "enabled": true,
+    "position": null,
+    "yaw": 0,
+    "floo": ["Falbarton Castle", "Hogwarts Valley", "Lower Hogsfield", "Keenbridge", "Brocburrow"],
+    "hour": 17,
+    "minute": 30
+  }
+}
+```
+
+#### camera
+
+Two framings: `body` is full length and `face` is the close-up. The easy way to set these is to press `F7` in the creator and [copy the result](/modules/sb-characters#lining-up-the-camera).
+
+| Field | Range | Means |
+| --- | --- | --- |
+| `dist` | 10 to 3000 | How far in front of the character the camera stands, in cm. |
+| `height` | -300 to 400 | How high the camera sits, in cm above the player's origin. |
+| `pitch` | -89 to 89 | Tilt in degrees. Negative looks down. |
+| `fov` | 5 to 120 | Horizontal field of view in degrees. Lower is more zoomed in. |
+| `shift` | -500 to 500 | Moves the character left (negative) or right on screen, in cm. |
+
+#### scene
+
+Where players stand while they choose or make a character.
+
+| Field | Default | Means |
+| --- | --- | --- |
+| `enabled` | `true` | Off: they stay wherever they are. |
+| `position` | `null` | An exact spot, `{ "x": .., "y": .., "z": .. }`. Set it by standing there and typing `/creatorspot`. |
+| `yaw` | `0` | Which way they face, in degrees. |
+| `floo` | five Floo Flames | With no `position`, the first of these the game knows is used. |
+| `hour`, `minute` | `17`, `30` | The time of day players see on the screen. |
+
+## sb-school
+
+### school.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `sorting` | `"random"` | `random`: the Hat decides on creation. `choice`: players pick in the creator. `staff`: a professor sorts them with `/sortplayer`. |
+| `allowMatureStudents` | `false` | Lets new characters skip school and start as graduates. |
+| `studentAllowance` | `"5s"` | Pocket money for students, into their purse. |
+| `allowanceMinutes` | `15` | How often it's paid. |
+| `graduation.minYear` | `7` | The year a student has to reach to graduate. |
+| `graduation.minNewtPasses` | `0` | How many N.E.W.T. passes they need. |
+| `maxPointsPerAward` | `50` | Most points one `/points` can give or take. |
+| `timetable` | a week of evening classes | See below. |
+| `classes.attendancePoints` | `5` | House points for each student who stays to the end of a class. |
+| `classes.reminderMinutes` | `5` | Minutes before a timetabled class that students are reminded. `0` turns it off. |
+| `prefects.roles` | `["prefect", "head_student"]` | School roles that count as prefects. |
+| `prefects.maxPoints` | `5` | Most points a prefect can give or take at once. |
+
+#### timetable
+
+A list of entries, in the server's local time:
+
+```json
+"timetable": [
+  { "day": "monday", "time": "19:00", "subject": "charms", "room": "Charms Classroom" },
+  { "day": "saturday", "time": "18:00", "subject": "flying", "room": "the Quidditch pitch", "years": [1] }
+]
+```
+
+| Field | Means |
+| --- | --- |
+| `day` | `monday` to `sunday`. |
+| `time` | 24 hour, like `"19:30"`. |
+| `subject` | A subject id from `subjects.json`. |
+| `room` | Where it's held. Shown to students. |
+| `years` | Optional. Only these years take the class. |
+
+### subjects.json
+
+```json
+{
+  "charms": {
+    "label": "Charms",
+    "years": [1, 2, 3, 4, 5, 6, 7],
+    "core": true,
+    "lessons": [
+      { "id": "lumos", "label": "Wand-Lighting Charm", "year": 1, "grantsSpell": "Lumos" }
+    ]
+  }
+}
+```
+
+| Field | Default | Means |
+| --- | --- | --- |
+| `label` | required | The name players see. |
+| `years` | required | Which years are taught it. |
+| `core` | `false` | Everyone in those years is enrolled automatically. Otherwise students `/enroll`. |
+| `lessons` | required | The lessons, each with an `id`, a `label`, the `year` it's taught in, and optionally `grantsSpell`. |
+
+`grantsSpell` is the game's own name for the spell.
+
+The subject's key (`charms`) is its id. That's what goes in timetables, in job requirements and in commands.
+
+## sb-spells
+
+### spells.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `lockSpells` | `true` | Characters can only cast what they've learned. Off: everyone can cast everything. |
+| `starterSpells` | `[]` | Spells every new character already knows, like `["Lumos"]`. |
+
+## sb-jobs
+
+### sb-jobs/jobs.json
+
+Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `paycheckMinutes` | `15` | How often wages are paid. |
+
+## sb-gringotts
+
+### gringotts.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `transferFee` | `0.01` | The goblins' cut on transfers, from `0` to `0.2`. `0.01` is 1%, and it's always at least one Knut. `0` makes transfers free. |
+| `maxTransfer` | `0` | Most that can be sent at once, like `"5000g"`. `0` means no limit. |
+
+## sb-inventory
+
+### inventory.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `maxWeight` | `25000` | How much a character can carry, in grams. `0` means no limit. |
+
+## sb-ui, sb-login and sb-admin
+
+No config files. The login screen's settings are in [`core.json` under `accounts`](#accounts).

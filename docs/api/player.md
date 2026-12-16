@@ -1,0 +1,285 @@
+# The player
+
+<div class="api-meta"><span class="tag server">Server</span><span class="tag">SpellBoxPlayer</span></div>
+
+A live character, as returned by `sb.getPlayer(source)`. Every change you make through it is saved and synced to the owning client.
+
+```ts
+const player = sb.getPlayer(source);
+```
+
+What a character *is* (stages, ids, looks) is explained on the [characters page](/core/characters).
+
+## Reading
+
+### `player.data`
+
+```ts
+readonly data: Readonly<PlayerData>
+```
+
+Everything about the character. Read-only: change things with the methods below. The full shape is on the [types page](/api/types#playerdata).
+
+```ts
+const { charinfo, stage, school, job, money } = player.data;
+```
+
+### `player.source` / `player.citizenId`
+
+```ts
+readonly source: number
+readonly citizenId: string
+```
+
+Their connection right now, and their permanent character id.
+
+## Money
+
+Amounts are in Knuts. Build them with [`coins()`](/api/money#coins). More in [Money](/core/money).
+
+### `player.money.get`
+
+```ts
+money.get(account: string): number
+```
+
+### `player.money.add`
+
+```ts
+money.add(account: string, amount: number, reason: string): boolean
+```
+
+`false` for an unknown account or a zero amount. Paying into `gringotts` for a student lands in their purse.
+
+### `player.money.remove`
+
+```ts
+money.remove(account: string, amount: number, reason: string): boolean
+```
+
+`false`, and nothing is taken, if they haven't got enough.
+
+### `player.money.set`
+
+```ts
+money.set(account: string, amount: number, reason: string): boolean
+```
+
+Sets a balance outright. The difference is logged like any other movement.
+
+```ts
+if (player.money.remove('purse', coins(0, 3), 'Honeydukes: sugar quill')) {
+  player.items.add('sugar_quill', 1);
+}
+```
+
+All three fire `player:moneyChanged`.
+
+## Items
+
+More in [Items](/core/items).
+
+### `player.items.add`
+
+```ts
+items.add(name: string, count: number, metadata?: Record<string, unknown>): boolean
+```
+
+`false` if the item doesn't exist or there's no room.
+
+### `player.items.remove`
+
+```ts
+items.remove(name: string, count: number): boolean
+```
+
+`false` if they don't have that many.
+
+### `player.items.count`
+
+```ts
+items.count(name: string): number
+```
+
+### `player.items.list`
+
+```ts
+items.list(): ItemSlot[]
+```
+
+Every occupied slot: `{ slot, name, count, metadata }`.
+
+## Job and gang
+
+More in [Jobs & gangs](/core/jobs-and-gangs).
+
+### `player.setJob`
+
+```ts
+setJob(name: string, grade: number): Result
+```
+
+Refused if the job or grade doesn't exist, or the character doesn't meet the job's requirements. Fires `player:jobChanged`.
+
+```ts
+const r = player.setJob('auror', 0);
+if (!r.ok) player.notify(r.reason, 'error');
+```
+
+### `player.setDuty`
+
+```ts
+setDuty(onDuty: boolean): void
+```
+
+Fires `player:dutyChanged`.
+
+### `player.setGang`
+
+```ts
+setGang(name: string, grade: number): Result
+```
+
+Fires `player:gangChanged`.
+
+## Metadata
+
+### `player.metadata.get` / `set`
+
+```ts
+metadata.get<T = unknown>(key: string): T | undefined
+metadata.set(key: string, value: unknown): void
+```
+
+A bag for your resource's own facts about the character. Saved with them. Prefix your keys.
+
+```ts
+player.metadata.set('quidditch:position', 'seeker');
+const position = player.metadata.get<string>('quidditch:position');
+```
+
+Values need to survive being turned into JSON, so stick to plain data.
+
+## School and stage
+
+The rules for these live in [`sb-school`](/api/school). Use that API if the server runs it; these are the raw setters underneath, for when you're writing your own school.
+
+### `player.setStage`
+
+```ts
+setStage(stage: 'student' | 'graduate'): void
+```
+
+Fires `player:stageChanged`.
+
+### `player.setHouse`
+
+```ts
+setHouse(house: House): void
+```
+
+Sets the house on the character and on the game's own player. Fires nothing: `sb-school` is what fires `player:sorted`.
+
+### `player.updateSchool`
+
+```ts
+updateSchool(change: (school: SchoolRecord) => SchoolRecord): void
+```
+
+Changes the school record. Saved and synced afterwards.
+
+```ts
+player.updateSchool((school) => {
+  school.roles.push('quidditch_captain');
+  return school;
+});
+```
+
+::: warning Return the record
+From another resource you're handed a copy, so changing it in place does nothing.
+:::
+
+## Looks
+
+### `player.appearance.get`
+
+```ts
+appearance.get(): CharacterLook | null
+```
+
+### `player.appearance.set`
+
+```ts
+appearance.set(look: CharacterLook): Result
+```
+
+Cleans the look, puts it on the player and saves it. Their clothes are left alone. Fires `player:appearanceChanged`.
+
+```ts
+const look = player.appearance.get();
+if (look) player.appearance.set({ ...look, presets: { ...look.presets, hairColour: '#8e6a4e' } });
+```
+
+## Talking to the player
+
+### `player.notify`
+
+```ts
+notify(message: string, kind?: 'info' | 'success' | 'error'): void
+```
+
+A toast on their screen, drawn by `sb-ui`.
+
+### `player.ui.menu`
+
+```ts
+ui.menu(title: string, items: MenuItem[], subtitle?: string): Promise<string | null>
+```
+
+```ts
+interface MenuItem { label: string; description?: string; value: string }
+```
+
+Resolves with the picked item's `value`, or `null` if they closed it, left, or two minutes passed.
+
+### `player.ui.input`
+
+```ts
+ui.input(title: string, label: string, placeholder?: string): Promise<string | null>
+```
+
+One line of text, or `null` if cancelled.
+
+### `player.ui.progress`
+
+```ts
+ui.progress(label: string, ms: number): Promise<boolean>
+```
+
+`true` when the bar fills, `false` if they cancelled or left.
+
+```ts
+const pick = await player.ui.menu('The Leaky Cauldron', [
+  { label: 'A room for the night', description: '1 Galleon', value: 'room' },
+  { label: 'Butterbeer', description: '2 Sickles', value: 'butterbeer' },
+]);
+if (!pick) return;
+```
+
+### `player.push`
+
+```ts
+push(event: string, payload?: unknown): void
+```
+
+Sends something to this player's client. Read it there with [`getSpellBoxClient().on(event, ...)`](/api/client#on).
+
+## Saving
+
+### `player.save`
+
+```ts
+save(): Promise<void>
+```
+
+Saves this character now. You rarely need it: characters are saved every minute and when they leave play.

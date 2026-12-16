@@ -1,0 +1,124 @@
+# Getting the API
+
+Everything you can call lives in one package, `@spellbox/sdk`. It's types and a handful of small helpers; the real work happens in `sb-core` and the modules.
+
+```sh
+npm i -D @spellbox/sdk
+```
+
+It's a dev dependency on purpose. Your bundler pulls what it needs into your resource's own file, so there's nothing to install on the server.
+
+## The entry points
+
+| Import | Where | Gives you |
+| --- | --- | --- |
+| [`waitForSpellBox()`](#waitforspellbox) | Server | `sb`, once the core is ready |
+| [`getSpellBox()`](#getspellbox) | Server | `sb`, right now |
+| [`getSpellBoxClient()`](/api/client) | Client | The core's client side |
+| [`getSpellBoxUi()`](/api/ui) | Client | `sb-ui`, or `undefined` |
+| [`getSchool()`](/api/school) | Server | `sb-school`, or `undefined` |
+| [`getSpells()`](/api/spells) | Server | `sb-spells`, or `undefined` |
+| [`getJobs()`](/api/jobs) | Server | `sb-jobs`, or `undefined` |
+| [`getGringotts()`](/api/gringotts) | Server | `sb-gringotts`, or `undefined` |
+| [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
+| [`createManagedView()`](/api/views-and-focus) | Client | A web view that plays by the rules |
+| [`loadConfig()`](/build/config) | Server | A config file for your resource, from `@spellbox/sdk/config` |
+
+## `waitForSpellBox`
+
+<div class="api-meta"><span class="tag server">Server</span></div>
+
+```ts
+function waitForSpellBox(timeoutMs?: number): Promise<SpellBoxServerApi>
+```
+
+Waits for `sb-core` to finish starting (it connects to the database first), then hands you the API. This is the one to use in your resource's entry point.
+
+```ts
+import { waitForSpellBox } from '@spellbox/sdk';
+
+waitForSpellBox()
+  .then((sb) => {
+    // your whole resource goes here
+  })
+  .catch((e: Error) => console.error(`[honeydukes] ${e.message}`));
+```
+
+It gives up after `timeoutMs` (a minute by default) and rejects with a message pointing you at the core's log.
+
+## `getSpellBox`
+
+<div class="api-meta"><span class="tag server">Server</span></div>
+
+```ts
+function getSpellBox(): SpellBoxServerApi
+```
+
+The same API, straight away. It throws if `sb-core` isn't running yet, so only use it where you know it is, like inside an event handler or a command.
+
+## The optional modules
+
+```ts
+function getSchool(): SpellBoxSchoolApi | undefined
+function getSpells(): SpellBoxSpellsApi | undefined
+function getJobs(): SpellBoxJobsApi | undefined
+function getGringotts(): SpellBoxGringottsApi | undefined
+function getSpellBoxUi(): SpellBoxUiApi | undefined   // client
+```
+
+Each returns `undefined` when the server doesn't run that module, so use `?.`:
+
+```ts
+getSchool()?.awardPoints(player, 5, 'helped a lost first year');
+```
+
+Call them when you need them, not once at the top of your file. Modules start after the core, so a module that's `undefined` at load may well be there a second later.
+
+## `RESOURCES`
+
+The resource names, so you never typo one:
+
+```ts
+import { RESOURCES } from '@spellbox/sdk';
+
+RESOURCES.core        // 'sb-core'
+RESOURCES.ui          // 'sb-ui'
+RESOURCES.characters  // 'sb-characters'
+RESOURCES.school      // 'sb-school'
+RESOURCES.spells      // 'sb-spells'
+RESOURCES.jobs        // 'sb-jobs'
+RESOURCES.admin       // 'sb-admin'
+RESOURCES.gringotts   // 'sb-gringotts'
+RESOURCES.inventory   // 'sb-inventory'
+```
+
+## Reading these pages
+
+Signatures are TypeScript. A few shapes turn up everywhere:
+
+```ts
+type Result = { ok: true } | { ok: false; reason: string };
+type Unsubscribe = () => void;
+```
+
+- A **`Result`** comes back from anything that can be refused for a reason. `reason` is written for the player, so you can show it as is.
+- An **`Unsubscribe`** comes back from anything you subscribe to. Call it to stop.
+- Money is **always whole Knuts**. Build amounts with [`coins()`](/api/money#coins).
+
+Every other type is on the [types page](/api/types).
+
+## The whole thing at a glance
+
+<div class="cards">
+  <a class="card" href="./server"><b>sb</b><span>Players, accounts, events, callbacks, characters, money, items, jobs, permissions, commands, database.</span></a>
+  <a class="card" href="./player"><b>The player</b><span>Money, items, job, metadata, school record, look, notify, menus, push.</span></a>
+  <a class="card" href="./client"><b>Client</b><span>Player data, pushes, callbacks, focus.</span></a>
+  <a class="card" href="./ui"><b>UI</b><span>Notify, menu, input, progress.</span></a>
+  <a class="card" href="./school"><b>School</b><span>Sorting, lessons, exams, points, classes, the House Cup.</span></a>
+  <a class="card" href="./spells"><b>Spells</b><span>List, has, grant, revoke.</span></a>
+  <a class="card" href="./jobs"><b>Jobs</b><span>Apply, quit, hire, promote, fire, payday.</span></a>
+  <a class="card" href="./gringotts"><b>Gringotts</b><span>Deposit, withdraw, transfer, fee.</span></a>
+  <a class="card" href="./money"><b>Money helpers</b><span>coins, formatCoins, parseCoins, splitCoins.</span></a>
+  <a class="card" href="./views-and-focus"><b>Views & focus</b><span>createManagedView and the focus manager.</span></a>
+  <a class="card" href="./types"><b>Types</b><span>PlayerData, SchoolRecord, CharacterLook and friends.</span></a>
+</div>

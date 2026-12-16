@@ -1,0 +1,64 @@
+# sb-spells
+
+<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
+
+Keeps track of which spells each character knows. Passing a lesson in [`sb-school`](/modules/sb-school) teaches its spell, and when that happens the game's own spell lesson plays on the player's screen, for the spells ArcaneMP has one for.
+
+Anything else can teach spells too: a book, a quest, a shady tutor in Hogsmeade.
+
+```ts
+import { getSpells } from '@spellbox/sdk';
+
+getSpells()?.grant(player, 'Accio');
+```
+
+## Spell locking
+
+By default, characters can only cast what they've actually learned. `sb-spells` uses the game's own spell locks for this, so a spell you don't know simply isn't there, the same as early in the single-player game.
+
+Revoke a spell and it's locked again and taken off the character's spell sets.
+
+This is what makes school *matter*. A first year really can't cast Stupefy until someone teaches them.
+
+## Spell names
+
+Spells are named the way the game names them: `Lumos`, `Accio`, `Levioso`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, and so on. Use the same names in `subjects.json`, in `starterSpells` and in code.
+
+## Config
+
+`config/spells.json`:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `lockSpells` | `true` | Turn it off to let everyone cast everything. Spells are still tracked. |
+| `starterSpells` | `[]` | Spells every new character already knows, like `["Lumos"]`. |
+
+## Commands
+
+| Command | Who |
+| --- | --- |
+| `/spells` | Anyone: the spells you know. |
+| `/teachspell <id> <spell>` | `school.teach` |
+| `/forgetspell <id> <spell>` | `school.teach` |
+
+## For developers
+
+```ts
+const spells = getSpells();
+
+spells?.list(player);               // ['Lumos', 'Levioso']
+spells?.has(player, 'Accio');       // false
+spells?.grant(player, 'Accio');     // true (false if they already knew it)
+spells?.grant(player, 'Accio', { lesson: false });  // skip the game's lesson
+spells?.revoke(player, 'Accio');
+```
+
+It fires `player:spellLearned` and `player:spellForgotten`:
+
+```ts
+sb.on('player:spellLearned', (player, spell) => {
+  if (spell === 'Expelliarmus') player.notify('The duelling club would like a word.');
+});
+```
+
+More on the [spells API page](/api/spells).

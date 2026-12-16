@@ -1,0 +1,67 @@
+# Something broke
+
+The usual suspects, and what to do about each.
+
+## sb-core says it can't log in to MySQL
+
+On a brand new install that's normal, see [step 3 of installing](/guide/installation#_3-start-once-it-s-meant-to-complain). Otherwise check the `database.mysql` block in `sb-core/config/core.json`:
+
+- Is the password right? The default `change-me` is a placeholder.
+- Is MySQL on another machine? Then the user has to be allowed from the game server's address, not just `localhost`.
+- Can you connect with the same details from the command line? `mysql -u spellbox -p spellbox`
+
+## "config/whatever.json is invalid"
+
+Spell-Box checks every config file when it starts and refuses to boot on a bad one. That's deliberate: better a clear message at start-up than a strange bug three hours later. The message names the file and the exact field:
+
+```
+config/core.json is invalid:
+  - characters.maxCharacters: Too big: expected number to be <=10
+```
+
+Fix that field and start again. If it says the file "is not valid JSON", you've probably got a trailing comma or a missing quote.
+
+## Another resource says sb-core isn't running
+
+Three things to check:
+
+1. The folder is called exactly `sb-core`.
+2. `sb-core` itself started. Scroll up in the console, its own error will be above this one.
+3. If it's *your* resource, `sb-core` is in its `resourceDependencies`. See [Your first resource](/build/your-first-resource#_1-set-up).
+
+## A player's cursor is stuck on screen
+
+Type this in the **server console**:
+
+```
+sbcheck
+```
+
+Or `sbcheck 3` for just the player with session number 3. It asks their game what has the mouse and keyboard and prints the answer in plain words: which screen is open, whether a closed page still has a text box focused, and whether some resource holds a control lock. Players can type `/sbcheck` in chat for the same report.
+
+Spell-Box's own screens all go through [the focus manager](/core/focus-manager), which always takes input back. If the report says a control lock is held, that's another resource on your server, because Spell-Box never takes one.
+
+## A player forgot their PIN or password
+
+Forgot the PIN: they can fix that themselves. On the PIN screen there's a *Forgot your PIN?* link, and their password sets a new one.
+
+Forgot both, or got locked out:
+
+```
+sbaccount unlock <who>
+sbaccount reset <who>
+```
+
+`unlock` clears a lockout. `reset` wipes the password and PIN, and the next time they join from a PC that's already linked to the account they choose new ones. More on the [accounts page](/core/accounts#staff-tools).
+
+## A staff command says I'm not allowed
+
+Type `/id` and check the Spell-Box id matches what's in `permissions.owners`, or that the role you were given actually includes the permission the command wants. The [permissions reference](/reference/permissions) lists which command needs what.
+
+## A command says "Pick a character first"
+
+Most commands need a character in play. The ones that work on the character screen are marked on the [commands page](/reference/commands).
+
+## Still stuck?
+
+Set `"logLevel": "debug"` in `core.json`, restart, and read what `sb-core` prints while the problem happens. Then open an issue with that log, your ArcaneMP version, and what you were doing.

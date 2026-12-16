@@ -1,0 +1,76 @@
+# Events
+
+Every event the core and the built-in modules fire on the shared bus. Listen with `sb.on(name, handler)`.
+
+```ts
+sb.on('player:graduated', (player) => { /* ... */ });
+```
+
+How events work, and how to fire your own: [Events, callbacks & pushes](/core/events-and-callbacks#events).
+
+## Accounts and characters
+
+Fired by `sb-core`.
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `account:connected` | `source, accountId` | Signed in, past the login screen. No character yet. |
+| `account:disconnected` | `source, accountId` | They've left the server. |
+| `character:created` | `source, citizenId` | A new character was just saved. |
+| `player:loaded` | `player` | A character came into play. |
+| `player:unloaded` | `citizenId, source` | A character left play: disconnect or `/logout`. |
+
+`accountId` is the Spell-Box id.
+
+## Changes to a character
+
+Fired by `sb-core`.
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `player:moneyChanged` | `player, account, balance, delta, reason` | Any money moved. `balance` is the new total and `delta` what changed, both in Knuts. |
+| `player:jobChanged` | `player, job, previous` | A new job or a new grade. Both are `JobState`. |
+| `player:gangChanged` | `player, gang, previous` | Same, for gangs. |
+| `player:dutyChanged` | `player, onDuty` | On or off duty. |
+| `player:stageChanged` | `player, stage, previous` | Student to graduate, or back. |
+| `player:itemUsed` | `player, item` | An item was used and the use wasn't cancelled. |
+| `player:appearanceChanged` | `player, look` | The saved look changed. |
+
+## School
+
+Fired by [`sb-school`](/modules/sb-school).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `player:sorted` | `player, house` | The Sorting, or a staff re-sort. |
+| `player:lessonPassed` | `player, subject, lessonId` | A lesson went on their record. |
+| `player:examRecorded` | `player, kind, subject, grade` | `kind` is `'owl'` or `'newt'`. |
+| `player:yearAdvanced` | `player, year` | Moved up a year. |
+| `player:graduated` | `player` | They've left Hogwarts. |
+| `school:classStarted` | `subject, lesson, teacherSource` | A live class opened. `lesson` may be `null`. |
+| `school:classEnded` | `subject, lesson, attendees` | `attendees` are citizen ids. |
+| `school:houseCupWon` | `winners, standings` | End of term. More than one winner means a tie. |
+
+## Spells
+
+Fired by [`sb-spells`](/modules/sb-spells).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `player:spellLearned` | `player, spell` | A spell was granted. |
+| `player:spellForgotten` | `player, spell` | A spell was revoked. |
+
+## A few things worth knowing
+
+- **Handlers are isolated.** One that throws is logged, and the others still run.
+- **`player` is live.** You can call methods on it straight away.
+- **Don't do slow work in the busy ones.** `player:moneyChanged` fires a lot. If you need to write to a database, do it without holding things up.
+- **Events tell you what happened; they don't let you stop it.** To refuse a new character, use a [creation hook](/core/characters#the-lifecycle-and-where-you-can-hook-in). To cancel an item use, return `false` from its `useable` handler.
+
+## Your own
+
+```ts
+sb.emit('honeydukes:sold', player, 'sugar_quill', price);
+```
+
+Prefix them with your resource's name, and write down their arguments in your readme so others can build on you.

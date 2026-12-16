@@ -1,0 +1,145 @@
+# Commands
+
+Every command in Spell-Box, on one page. Players only ever see the ones they're allowed to use: `/help` in game is always the true list for *your* server.
+
+**How to read this page**
+
+- `<this>` is required and `[this]` is optional.
+- `<id>` is a player: their **session number** (they can see it with `/id`) or their **Spell-Box id**.
+- `<who>` on console commands is a Spell-Box id, an account name, or a session number.
+- Amounts are written like `5g`, `12s`, `40k` or `5g 3s 2k`. A bare number is Galleons.
+
+## For everyone
+
+| Command | Does | From |
+| --- | --- | --- |
+| `/help` | Every command you can use. | sb-core |
+| `/id` | Your session number and Spell-Box id. | sb-core |
+| `/me` | Your character at a glance, including your citizen id. | sb-core |
+| `/characters` | List your characters and open the character screen. | sb-characters |
+| `/logout` | Back to character select. | sb-characters |
+| `/inventory` | Open your satchel. **F6** does the same. | sb-inventory |
+| `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
+| `/spells` | The spells you know. | sb-spells |
+| `/job` | Your job and wages. | sb-jobs |
+| `/jobs` | The Ministry job board. | sb-jobs |
+| `/quitjob` | Hand in your notice. | sb-jobs |
+| `/timetable` | When classes are, and what's on right now. | sb-school |
+| `/housepoints` | The House Cup standings. | sb-school |
+| `/housecup` | This term's standings and past winners. | sb-school |
+| `/sbcheck` | What has your mouse and keyboard. Handy for bug reports. | sb-characters |
+
+### From the character screen
+
+These work before you've picked a character. So do `/help`, `/id`, `/characters`, `/housepoints` and `/housecup`.
+
+| Command | Does |
+| --- | --- |
+| `/newchar <first> <last> [male\|female] [mature] [house]` | Make a character from chat. |
+| `/play <slot>` | Play a character. |
+| `/deletechar <slot> confirm` | Delete one, for good. |
+
+## Students
+
+| Command | Does |
+| --- | --- |
+| `/school` | Your school record. |
+| `/subjects` | Classes you can take this year. |
+| `/enroll <subject>` | Join an elective. |
+| `/attend [subject]` | Take your seat in a class that's started. |
+| `/sort <house>` | Choose your house, on servers with `"sorting": "choice"`. |
+
+### Prefects
+
+Students with a prefect school role.
+
+| Command | Does |
+| --- | --- |
+| `/prefect <id> <+/-n> <reason>` | Give or take a few house points. |
+| `/detention <id> <reason>` | Hand out detention. |
+
+## Graduates
+
+| Command | Does | From |
+| --- | --- | --- |
+| `/duty` | Go on or off duty. | sb-jobs |
+| `/applyjob <job>` | Sign up for a job on the board. | sb-jobs |
+| `/gringotts` | The bank counter. | sb-gringotts |
+| `/deposit <amount>` | Purse to vault. | sb-gringotts |
+| `/withdraw <amount>` | Vault to purse. | sb-gringotts |
+| `/transfer <citizen id> <amount>` | Send money to someone's vault. | sb-gringotts |
+| `/statement` | Your last few vault transactions. | sb-gringotts |
+
+### Bosses
+
+The top grade of a job.
+
+| Command | Does |
+| --- | --- |
+| `/boss` | A menu to manage your staff. |
+| `/hire <id>` | Offer someone a job. |
+| `/promote <id> <grade>` | Move someone to another grade below your own. |
+| `/fire <id>` | Let someone go. |
+
+## Staff
+
+Each needs a permission. Which roles have which is on the [permissions reference](/reference/permissions).
+
+### School staff
+
+| Command | Permission |
+| --- | --- |
+| `/class start <subject> [lesson]` | `school.teach` |
+| `/class end <subject> [pass]` | `school.teach` |
+| `/class list` | `school.teach` |
+| `/points <id> <+/-n> <reason>` | `school.points` |
+| `/passlesson <id> <subject> <lesson>` | `school.teach` |
+| `/exam <id> owl\|newt <subject> <O\|E\|A\|P\|D\|T>` | `school.exam` |
+| `/advanceyear <id>` | `school.teach` |
+| `/graduate <id>` | `school.teach` |
+| `/sortplayer <id> <house>` | `school.teach` |
+| `/schoolrole <id> add\|remove <role>` | `school.teach` |
+| `/detention <id> <reason>` | `school.teach` |
+| `/detention clear <id>` | `school.teach` |
+| `/teachspell <id> <spell>` | `school.teach` |
+| `/forgetspell <id> <spell>` | `school.teach` |
+| `/housecup end` | `school.housecup` |
+
+### Admins
+
+| Command | Permission | From |
+| --- | --- | --- |
+| `/givemoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
+| `/takemoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
+| `/giveitem <id> <item> [count]` | `admin.items` | sb-admin |
+| `/setjob <id> <job> <grade>` | `admin.jobs` | sb-jobs |
+| `/setgang <id> <gang> <grade>` | `admin.jobs` | sb-jobs |
+| `/getloc [note]` | `admin.getloc` | sb-admin |
+| `/noclip` | `admin.noclip` | sb-admin |
+| `/creatorspot` | `admin.creator` | sb-characters |
+| `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
+
+## Server console
+
+Typed into the server's own console, no slash.
+
+| Command | Does | From |
+| --- | --- | --- |
+| `spellbox save` | Save every character in play, right now. | sb-core |
+| `spellbox players` | List who's in play. | sb-core |
+| `sbaccount info <who>` | Online or not, locked or not, linked PCs. | sb-core |
+| `sbaccount unlock <who>` | Clear a lockout. | sb-core |
+| `sbaccount reset <who>` | Wipe the password and PIN so they can set new ones. | sb-core |
+| `sbaccount unlink <who>` | Forget every PC linked to the account. | sb-core |
+| `sbcheck [session]` | Ask players' games what has their mouse and keyboard. | sb-core |
+| `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
+| `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
+
+## Keys
+
+| Key | Does | Change it |
+| --- | --- | --- |
+| **F6** | Open the satchel. | Controls → Spell-Box |
+| **F8** | Toggle noclip, once you've used `/noclip`. | Controls → Spell-Box |
+| **F7** | In the character creator: the camera tuning panel. | |
+| `Q` / `E` | In the looking glass: turn your character round. | |

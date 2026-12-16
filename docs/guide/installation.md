@@ -1,0 +1,118 @@
+# Installing
+
+This takes about ten minutes, and most of that is making a database. There's nothing to compile on the server and no `npm install` to run: every resource comes already built, with the MySQL driver baked into `sb-core`.
+
+## What you need
+
+- **An ArcaneMP server** on the 1.18 line.
+- **Node 22.5 or newer** on whatever runs the server's scripts. (Node 22 is the minimum; 22.5+ if you want the SQLite option, which uses Node's built-in `node:sqlite`.)
+- **MySQL 8+ or MariaDB 10.6+.**
+
+## 1. Drop the resources in
+
+Grab the latest Spell-Box release and copy every `sb-*` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
+
+```
+resources/
+  sb-core/          required, everything else needs it
+  sb-ui/
+  sb-login/
+  sb-characters/
+  sb-school/
+  sb-spells/
+  sb-jobs/
+  sb-gringotts/
+  sb-inventory/
+  sb-admin/
+```
+
+::: warning Don't rename the folders
+The modules find `sb-core` by name, and it's set to start before everything else. Rename it and nothing can find it.
+:::
+
+You don't have to run all ten. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
+
+If you're already running something else that draws a character screen or a HUD, take it out first so the two don't fight over the screen.
+
+## 2. Make a database
+
+Log in to MySQL as root and run:
+
+```sql
+CREATE DATABASE spellbox CHARACTER SET utf8mb4;
+CREATE USER 'spellbox'@'localhost' IDENTIFIED BY 'something-long-and-random';
+GRANT ALL ON spellbox.* TO 'spellbox'@'localhost';
+```
+
+If MySQL lives on another machine, swap `localhost` for the game server's IP (or `%`) in both lines.
+
+That's all. You don't make any tables: `sb-core` creates them and keeps them up to date on its own.
+
+## 3. Start once (it's meant to complain)
+
+Start the server. The first time each resource runs it writes its own `config/` folder full of defaults. `sb-core` will then tell you it can't log in to MySQL, because the password in the fresh config is still `change-me`. That's expected. Stop the server.
+
+## 4. Fill in the database details
+
+Open `resources/sb-core/config/core.json` and put your details in the `database.mysql` block:
+
+```json
+{
+  "database": {
+    "driver": "mysql",
+    "mysql": {
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "spellbox",
+      "password": "something-long-and-random",
+      "database": "spellbox",
+      "connectionLimit": 20
+    }
+  }
+}
+```
+
+Leave everything else alone for now. There's a full tour of this file in the [config reference](/reference/config#core-json).
+
+## 5. Start for real
+
+Start the server again. In the console you'll see `sb-core` connect, run its migrations, and the other `sb-*` resources come up after it. Try these two in the server console to check it's alive:
+
+```
+spellbox players
+spellbox save
+```
+
+## 6. Make yourself the owner
+
+Join the server and make your account on the login screen. Then type this in chat:
+
+```
+/id
+```
+
+It shows your session number and your Spell-Box id (it looks like `SB-7KQ2MX`). Now, in the **server console**:
+
+```
+sbadmin role add SB-7KQ2MX owner
+```
+
+You can use your account name there instead of the id if that's easier. Or, if you'd rather it lived in config, put the id in `core.json` and restart:
+
+```json
+"permissions": { "owners": ["SB-7KQ2MX"] }
+```
+
+Type `/help` in chat and you'll see every command you now have.
+
+That's you installed. Head to [First hour on your server](/guide/first-hour) for what to set up next.
+
+## Just having a look? Use SQLite
+
+If you only want to click around on your own machine, you can skip MySQL completely. After the first start, set this in `core.json`:
+
+```json
+"database": { "driver": "sqlite" }
+```
+
+The data goes in `resources/sb-core/spellbox.db`. It's great for poking at things and for developing resources. Don't put players on it though, MySQL is what handles a few hundred people at once.

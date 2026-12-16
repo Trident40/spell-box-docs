@@ -1,0 +1,46 @@
+# The modules
+
+Spell-Box is ten resources. One is the core, and the other nine sit on top of it. Run all of them for the full experience, or pick and choose.
+
+<div class="cards">
+  <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
+  <a class="card" href="./sb-ui"><b>sb-ui</b><span>The HUD, notifications, menus, text input and progress bar.</span></a>
+  <a class="card" href="./sb-login"><b>sb-login</b><span>The castle gate: sign-in, registration and the PIN pad.</span></a>
+  <a class="card" href="./sb-characters"><b>sb-characters</b><span>Character select and the looking-glass creator.</span></a>
+  <a class="card" href="./sb-school"><b>sb-school</b><span>The Sorting, classes, house points, exams and graduation.</span></a>
+  <a class="card" href="./sb-spells"><b>sb-spells</b><span>Which spells each character knows, and locking the rest.</span></a>
+  <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Duty, wages, the Ministry job board and bosses.</span></a>
+  <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>The bank: deposits, withdrawals, transfers, statements.</span></a>
+  <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>The satchel: use, give and destroy items.</span></a>
+  <a class="card" href="./sb-admin"><b>sb-admin</b><span>Staff tools: money, items, roles, /getloc and /noclip.</span></a>
+</div>
+
+## What happens if I leave one out?
+
+Everything except `sb-core` is optional, and the others are written to cope when a neighbour isn't there.
+
+| Without | You lose | Worth knowing |
+| --- | --- | --- |
+| `sb-ui` | The HUD, toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. Replace it with your own UI and keep the same export. |
+| `sb-login` | The sign-in page. | Set `accounts.login` to `false` in `core.json` too, or players will have nothing to sign in with. |
+| `sb-characters` | Character select and the creator. | You need *something* to pick a character. Write your own against `sb.characters`. |
+| `sb-school` | Everything Hogwarts. | Set `characters.startingStage` to `"graduate"` for an adults-only server. |
+| `sb-spells` | Spell tracking and locks. | Everyone can cast everything, and lessons stop teaching spells. |
+| `sb-jobs` | Duty, wages, the job board, boss tools. | Jobs still exist as data in the core, so `player.setJob` still works. |
+| `sb-gringotts` | The bank commands and menu. | Vault balances still exist, there's just no counter to visit. |
+| `sb-inventory` | The satchel screen and `/give`. | Items still exist and can be used through the API. |
+| `sb-admin` | The staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand. |
+
+## Who needs who
+
+Every module depends on `sb-core`. Beyond that:
+
+- Anything that opens a menu or a progress bar wants `sb-ui` to draw it.
+- `sb-school` teaches spells through `sb-spells` when it's there.
+- `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.
+
+None of them import each other's code. Where one uses another, it goes through the public API and checks it's there first, the same way [your resources should](/build/your-first-resource#using-the-other-modules).
+
+## Each module has its own config
+
+Modules that have settings write a `config/` folder inside their own resource folder the first time they run. Every file and every field is on the [config reference](/reference/config).

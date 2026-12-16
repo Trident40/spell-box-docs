@@ -1,0 +1,522 @@
+# sb (server)
+
+<div class="api-meta"><span class="tag server">Server</span><span class="tag">SpellBoxServerApi</span></div>
+
+What [`waitForSpellBox()`](/api/#waitforspellbox) and `getSpellBox()` give you. By convention it's called `sb`.
+
+```ts
+import { waitForSpellBox } from '@spellbox/sdk';
+
+waitForSpellBox().then((sb) => { /* ... */ });
+```
+
+## Players
+
+### `sb.getPlayer`
+
+```ts
+getPlayer(source: number): SpellBoxPlayer | undefined
+```
+
+The character a connected player is playing, or `undefined` if they haven't picked one. See [the player](/api/player).
+
+```ts
+const player = sb.getPlayer(source);
+if (!player) return;
+```
+
+### `sb.getPlayerByCitizenId`
+
+```ts
+getPlayerByCitizenId(citizenId: string): SpellBoxPlayer | undefined
+```
+
+The same, found by character. `undefined` if that character isn't in play right now.
+
+### `sb.getPlayers`
+
+```ts
+getPlayers(): SpellBoxPlayer[]
+```
+
+Every character in play.
+
+### `sb.getConnected`
+
+```ts
+getConnected(): number[]
+```
+
+The `source` of everyone signed in, whether or not they've picked a character yet.
+
+### `sb.version`
+
+```ts
+readonly version: string
+```
+
+The Spell-Box version, like `"0.2.0"`.
+
+## Accounts
+
+How accounts work: [Accounts & Spell-Box ids](/core/accounts).
+
+### `sb.accounts.get`
+
+```ts
+accounts.get(source: number): SpellBoxAccount | undefined
+```
+
+The account of a connected player, including one still on the login screen.
+
+```ts
+const account = sb.accounts.get(source);
+// { spellboxId: 'SB-7KQ2MX', username: 'nimbus2000', sessionId: 3, signedIn: true }
+```
+
+### `sb.accounts.resolve`
+
+```ts
+accounts.resolve(target: string | number): number | undefined
+```
+
+Turns what staff type into a `source`. Takes a session number (`"3"`) or a Spell-Box id (`"SB-7KQ2MX"`). Only finds players who are online.
+
+```ts
+const source = sb.accounts.resolve(args[0]);
+```
+
+### `sb.accounts.find`
+
+```ts
+accounts.find(query: string): Promise<string | undefined>
+```
+
+Finds a Spell-Box id from a session number, a Spell-Box id, an account name or an ArcaneMP account id. Works for players who are offline.
+
+```ts
+const id = await sb.accounts.find('nimbus2000');   // 'SB-7KQ2MX'
+```
+
+### `sb.accounts.loginEnabled`
+
+```ts
+readonly accounts.loginEnabled: boolean
+```
+
+Whether the login screen is switched on for this server.
+
+## Events
+
+How they fit in: [Events, callbacks & pushes](/core/events-and-callbacks). Every built-in event: [events reference](/reference/events).
+
+### `sb.on`
+
+```ts
+on<K extends keyof SpellBoxEvents>(event: K, handler: (...args: SpellBoxEvents[K]) => void): Unsubscribe
+on(event: string, handler: (...args: any[]) => void): Unsubscribe
+```
+
+Listens on the shared bus. Built-in events are fully typed; any other name works too, for events from other people's resources.
+
+```ts
+const stop = sb.on('player:jobChanged', (player, job, previous) => { /* ... */ });
+```
+
+### `sb.emit`
+
+```ts
+emit(event: string, ...args: unknown[]): void
+```
+
+Fires an event on the shared bus. Name your own `yourresource:thing`.
+
+```ts
+sb.emit('honeydukes:sold', player, 'sugar_quill');
+```
+
+## Talking to clients
+
+### `sb.push`
+
+```ts
+push(source: number, event: string, payload?: unknown): void
+```
+
+Sends something to a player's client, with or without a character loaded. With a character, `player.push(...)` is the same thing and reads better.
+
+### `sb.sendChat`
+
+```ts
+sendChat(source: number, message: string): void
+```
+
+A line in one player's chat.
+
+### `sb.callbacks.register`
+
+```ts
+callbacks.register<I, O>(
+  name: string,
+  handler: (player: SpellBoxPlayer, input: I) => O | Promise<O>,
+  options?: { validate?: (input: unknown) => I; perSecond?: number },
+): void
+```
+
+Registers a handler that clients call with [`callbacks.trigger`](/api/client#callbacks-trigger). Needs a character in play.
+
+| Option | Default | Does |
+| --- | --- | --- |
+| `validate` | none | Runs on the raw input first. Throw to reject. What it returns is what your handler gets. |
+| `perSecond` | `5` | How many times one player can call this per second. |
+
+```ts
+sb.callbacks.register('honeydukes:buy', (player, item) => buy(player, item), {
+  perSecond: 2,
+  validate: (i) => { if (typeof i !== 'string' || i.length > 40) throw new Error('bad item'); return i; },
+});
+```
+
+### `sb.callbacks.registerPreLogin`
+
+```ts
+callbacks.registerPreLogin<O>(
+  name: string,
+  handler: (source: number, input: unknown) => O | Promise<O>,
+  options?: { perSecond?: number },
+): void
+```
+
+The same, but usable before a character is loaded. The handler gets the `source`. For character select screens and the like. Defaults to 2 a second.
+
+## Characters
+
+The character lifecycle. [`sb-characters`](/modules/sb-characters) draws the screens; this is the logic underneath.
+
+### `sb.characters.list`
+
+```ts
+characters.list(source: number): Promise<CharacterSummary[]>
+```
+
+That account's characters, as lines for a select screen.
+
+### `sb.characters.create`
+
+```ts
+characters.create(source: number, input: NewCharacterInput):
+  Promise<{ ok: true; citizenId: string } | { ok: false; reason: string }>
+```
+
+Makes a character. Checks the slot limit and the name, runs every creation hook, then saves.
+
+```ts
+const result = await sb.characters.create(source, { firstName: 'Luna', lastName: 'Lovegood', gender: 'female' });
+if (result.ok) await sb.characters.select(source, result.citizenId);
+```
+
+### `sb.characters.select`
+
+```ts
+characters.select(source: number, citizenId: string): Promise<Result>
+```
+
+Puts a character into play. Fires `player:loaded`.
+
+### `sb.characters.remove`
+
+```ts
+characters.remove(source: number, citizenId: string): Promise<boolean>
+```
+
+Deletes one of that account's characters.
+
+### `sb.characters.logout`
+
+```ts
+characters.logout(source: number): Promise<void>
+```
+
+Saves and unloads their character. They're back where character select would be.
+
+### `sb.characters.onCreate`
+
+```ts
+characters.onCreate(hook: (draft: PlayerData, input: NewCharacterInput) =>
+  string | PlayerData | void | Promise<string | PlayerData | void>): void
+```
+
+Adds a hook that runs before a new character is saved. Return a string to refuse the character with that message, or return the (changed) draft.
+
+```ts
+sb.characters.onCreate((draft) => {
+  draft.metadata['welcome:pending'] = true;
+  return draft;
+});
+```
+
+::: warning Return the draft
+Your resource gets a copy, so changes only count if you hand it back.
+:::
+
+### `sb.characters.lookup`
+
+```ts
+characters.lookup(citizenId: string): Promise<{ citizenId: string; name: string; stage: LifeStage } | undefined>
+```
+
+Who a citizen id belongs to, in play or not.
+
+### `sb.characters.max`
+
+```ts
+readonly characters.max: number
+```
+
+How many characters an account may have.
+
+### `sb.characters.setOption` / `options`
+
+```ts
+characters.setOption(key: string, value: unknown): void
+characters.options(): Record<string, unknown>
+```
+
+Settings the character creator should know about. `sb-school` sets `sorting` and `allowMatureStudents`.
+
+## Money
+
+### `sb.money.history`
+
+```ts
+money.history(citizenId: string, limit?: number):
+  Promise<{ account: string; delta: number; balance: number; reason: string; at: string }[]>
+```
+
+Recent entries from the money log, newest first. `limit` is 10 by default and 100 at most.
+
+### `sb.money.addOffline`
+
+```ts
+money.addOffline(citizenId: string, account: string, amount: number, reason: string): Promise<boolean>
+```
+
+Adds money (or with a negative amount, takes it) whether or not the character is in play. `false` if it can't: unknown character or account, or not enough money.
+
+```ts
+await sb.money.addOffline('AB12CD34', 'gringotts', coins(5), 'rent');
+```
+
+For a character you already have in hand, use [`player.money`](/api/player#money).
+
+## Items
+
+### `sb.items.define`
+
+```ts
+items.define(name: string, item: Omit<ItemDefinition, 'name'>): boolean
+```
+
+Adds an item from your resource. Items already in `items.json` win; returns `false` if the name was taken.
+
+```ts
+sb.items.define('sugar_quill', { label: 'Sugar Quill', weight: 10, stack: true, usable: true, consume: true });
+```
+
+### `sb.items.useable`
+
+```ts
+items.useable(name: string,
+  handler: (player: SpellBoxPlayer, slot: ItemSlot) => boolean | void | Promise<boolean | void>): void
+```
+
+What happens when the item is used. Return `false` to cancel, so the item isn't used up.
+
+### `sb.items.use`
+
+```ts
+items.use(player: SpellBoxPlayer, slot: number): Promise<boolean>
+```
+
+Uses the item in one of the player's slots, as if they'd used it themselves.
+
+### `sb.items.get` / `all`
+
+```ts
+items.get(name: string): ItemDefinition | undefined
+items.all(): Record<string, ItemDefinition>
+```
+
+## Jobs, gangs and subjects
+
+### `sb.jobs`
+
+```ts
+jobs.get(name: string): JobDefinition | undefined
+jobs.all(): Record<string, JobDefinition>
+readonly jobs.default: string
+```
+
+The job list from `jobs.json`. `default` is the job everyone starts with and goes back to when they quit or are fired.
+
+### `sb.gangs`
+
+```ts
+gangs.get(name: string): GangDefinition | undefined
+gangs.all(): Record<string, GangDefinition>
+```
+
+### `sb.subjects`
+
+```ts
+subjects.get(id: string): SubjectDefinition | undefined
+subjects.all(): Record<string, SubjectDefinition>
+subjects.register(id: string, subject: SubjectDefinition): void
+```
+
+School subjects. `sb-school` fills this from `subjects.json`. Jobs use it to name subjects in their exam requirements. If you write your own school, register your subjects here.
+
+## Permissions
+
+### `sb.permissions.has`
+
+```ts
+permissions.has(source: number, permission: string): boolean
+```
+
+```ts
+if (!sb.permissions.has(source, 'creatures.feed')) return;
+```
+
+### `sb.permissions.grant`
+
+```ts
+permissions.grant(accountId: string, role: string, grantedBy: string): Promise<boolean>
+```
+
+Grants a role from `core.json` to an account. `false` if the role doesn't exist.
+
+### `sb.permissions.revoke`
+
+```ts
+permissions.revoke(accountId: string, role: string): Promise<void>
+```
+
+## Commands
+
+### `sb.commands.register`
+
+```ts
+commands.register(
+  name: string,
+  options: CommandOptions,
+  handler: (player: SpellBoxPlayer | undefined, args: string[], source: number) => void | Promise<void>,
+): void
+```
+
+```ts
+interface CommandOptions {
+  help: string;
+  permission?: string;
+  studentsOnly?: boolean;
+  graduatesOnly?: boolean;
+  preLogin?: boolean;
+}
+```
+
+| Option | Does |
+| --- | --- |
+| `help` | Shown in `/help`. |
+| `permission` | Only accounts holding it can run the command. These don't need a loaded character. |
+| `studentsOnly` / `graduatesOnly` | Checks the character's stage. |
+| `preLogin` | Usable before a character is picked. |
+
+`player` is `undefined` when the command ran without a character (`preLogin` or `permission` commands). `source` is always there.
+
+```ts
+sb.commands.register('owl', { help: '/owl <message>', graduatesOnly: true }, (player, args) => {
+  player!.notify(`Your owl flies off with: ${args.join(' ')}`);
+});
+```
+
+### `sb.commands.list`
+
+```ts
+commands.list(source: number): { name: string; help: string }[]
+```
+
+The commands this player can use. Handy for building your own help screen.
+
+### `sb.console.register`
+
+```ts
+console.register(command: string, handler: (args: string[]) => void | Promise<void>): void
+```
+
+A server console command: `<command> args...`.
+
+## Database
+
+More in [Your own tables](/build/database).
+
+### `sb.database.db`
+
+```ts
+readonly database.db: Kysely<any>
+```
+
+A [Kysely](https://kysely.dev) instance that belongs to your resource and talks to the Spell-Box database.
+
+### `sb.database.migrate`
+
+```ts
+database.migrate(owner: string, migrations: Record<string, Migration>): Promise<void>
+```
+
+```ts
+interface Migration {
+  up(db: Kysely<any>): Promise<void>;
+  down?(db: Kysely<any>): Promise<void>;
+}
+```
+
+Runs your migrations once each, in name order, tracked per owner.
+
+### `sb.database.dialect`
+
+```ts
+readonly database.dialect: 'mysql' | 'sqlite'
+```
+
+### `sb.database.execute` / `reserve` / `release`
+
+```ts
+database.execute(sql: string, parameters?: readonly unknown[], connection?: number):
+  Promise<{ rows: Record<string, unknown>[]; numAffectedRows?: number; insertId?: number }>
+database.reserve(): Promise<number>
+database.release(connection: number): void
+```
+
+The raw calls underneath `db`. You shouldn't need them: `reserve` holds one connection until `release`, which is how transactions work.
+
+## Utilities
+
+### `sb.logger`
+
+```ts
+logger(name: string): { debug(msg): void; info(msg): void; warn(msg): void; error(msg, err?): void }
+```
+
+A logger that prints `[name]` and respects the core's `logLevel`.
+
+### `sb.every`
+
+```ts
+every(ms: number, fn: () => void): Unsubscribe
+```
+
+A repeating timer that stops when `sb-core` stops.
+
+```ts
+const stop = sb.every(60_000, () => tick());
+```
