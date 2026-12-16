@@ -105,6 +105,20 @@ That's only the settings you're most likely to touch. Everything below works too
 | `accounts.loginTimeoutSeconds` | `300` | Kick anyone still on the login screen after this long. `0` never kicks. |
 | `accounts.allowRegistration` | `true` | New players can make an account. Turn it off to close the doors to newcomers. |
 
+#### errors
+
+The [error box](/core/error-box).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `errors.enabled` | `true` | The whole thing on or off. |
+| `errors.show` | `"everyone"` | Who sees the red boxes and the log: `everyone`, `staff` (`admin.errors`) or `off`. The console gets every error either way. |
+| `errors.serverDetail` | `"staff"` | Who sees the real text of server errors. Everyone else gets a plain message and the reference. `everyone` shows it, scrubbed, to all. |
+| `errors.serverErrorsToStaff` | `true` | Server errors that aren't one player's go to staff who are online. |
+| `errors.logClientErrors` | `true` | Print players' client and page errors in the console. |
+| `errors.fadeSeconds` | `12` | How long a box stays (0 to 600). `0` keeps it until the log is opened. |
+| `errors.maxOnScreen` | `3` | Boxes on screen at once (1 to 8). |
+
 #### economy and jobs
 
 | Setting | Default | What it does |

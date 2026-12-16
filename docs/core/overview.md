@@ -17,7 +17,7 @@ Before the details, here's the whole thing on one page. If you only read one pag
                                                                               your resources
 ```
 
-`sb-core` owns the data and the rules. It doesn't draw anything and it barely adds gameplay on its own. The screens, the school, wages, the bank and the staff tools each live in their own resource, and each of those is built on the same API that's handed to you.
+`sb-core` owns the data and the rules. Apart from the [error box](/core/error-box) it doesn't draw anything, and it barely adds gameplay on its own. The screens, the school, wages, the bank and the staff tools each live in their own resource, and each of those is built on the same API that's handed to you.
 
 That's not a slogan, it's enforced: there's a test in the repo that fails if any module imports another module's code. The only way they can talk is the way you can.
 

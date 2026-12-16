@@ -124,6 +124,7 @@ Gone for good: no view, no input, nothing left behind.
 | Sends `ready` once loaded | Until then, everything you `emit` is held back. |
 | Sends `sb:input` with `{ t: 'a key' }` or `{ t: 'a click' }` when it gets input | So a page that still gets input after closing is caught. |
 | Blurs its focused element on the `sb:blur` event | So a text box in a closed page can't keep the keyboard. |
+| Sends `sb:error` with `{ message, stack }` when the page has a script error | So it shows up in the player's [error box](/core/error-box), labelled with your resource and view name. |
 
 There's copy-and-paste code for all three in [Client scripts & web views](/build/client-and-ui#be-a-good-citizen-two-more-lines).
 

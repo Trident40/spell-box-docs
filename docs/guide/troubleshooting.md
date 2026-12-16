@@ -29,6 +29,12 @@ Three things to check:
 2. `sb-core` itself started. Scroll up in the console, its own error will be above this one.
 3. If it's *your* resource, `sb-core` is in its `resourceDependencies`. See [Your first resource](/build/your-first-resource#_1-set-up).
 
+## A player got a red box in the corner
+
+That's the [error box](/core/error-box): a script broke and Spell-Box is telling them. Ask them to press **F10**, click the error and paste it to you. The report has a reference like `S-Q4XH2P` or `C-7K2M9Q`; type `sberrors S-Q4XH2P` in the server console for the full error and stack.
+
+Want to see one without anything being broken? `/testerror`.
+
 ## A player's cursor is stuck on screen
 
 Type this in the **server console**:
@@ -64,4 +70,4 @@ Most commands need a character in play. The ones that work on the character scre
 
 ## Still stuck?
 
-Set `"logLevel": "debug"` in `core.json`, restart, and read what `sb-core` prints while the problem happens. Then open an issue with that log, your ArcaneMP version, and what you were doing.
+Type `sberrors` in the console for the latest errors. Then set `"logLevel": "debug"` in `core.json`, restart, and read what `sb-core` prints while the problem happens. Then open an issue with that log, your ArcaneMP version, and what you were doing.

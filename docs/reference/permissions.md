@@ -7,6 +7,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | Permission | Unlocks | Module |
 | --- | --- | --- |
 | `admin.accounts` | `/sbaccount info`, `unlock`, `reset`, `unlink` | sb-core |
+| `admin.errors` | `/testerror`, the full text of server errors in the [error box](/core/error-box), and the boxes themselves when `errors.show` is `staff` | sb-core |
 | `admin.creator` | `/creatorspot` | sb-characters |
 | `admin.money` | `/givemoney`, `/takemoney` | sb-admin |
 | `admin.items` | `/giveitem` | sb-admin |

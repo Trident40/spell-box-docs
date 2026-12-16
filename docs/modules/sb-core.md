@@ -4,7 +4,7 @@
 
 The heart of Spell-Box. It holds accounts, characters, money, items, the lists of jobs and gangs, permissions and the database, and it hands out the API every other `sb-*` resource (and yours) is built on.
 
-On its own it doesn't draw anything or add much gameplay. That's on purpose: the screens, the school, wages and staff tools each live in their own resource so you can swap any of them out.
+On its own it draws only one thing, the [error box](/core/error-box), and adds little gameplay. That's on purpose: the screens, the school, wages and staff tools each live in their own resource so you can swap any of them out.
 
 Each piece has its own page in [How the core works](/core/overview). This page is the quick reference.
 
@@ -18,6 +18,7 @@ Each piece has its own page in [How the core works](/core/overview). This page i
 - Checks [permissions](/core/permissions).
 - Runs the [event bus, callbacks and commands](/core/events-and-callbacks).
 - Decides [who has the mouse and keyboard](/core/focus-manager).
+- Shows script errors from every resource in a [red box with a copyable report](/core/error-box).
 - Connects to [the database](/core/database) and runs migrations.
 
 ## Config
@@ -26,7 +27,7 @@ Four files in `sb-core/config/`. Full details on the [config reference](/referen
 
 | File | What's in it |
 | --- | --- |
-| `core.json` | Database, the login screen, character limits, starting money and stage, money accounts, the default job, roles and owners. |
+| `core.json` | Database, the login screen, the error box, character limits, starting money and stage, money accounts, the default job, roles and owners. |
 | `items.json` | Every item: label, weight, whether it stacks or can be used. |
 | `jobs.json` | Jobs, their grades and pay, and what you need to get them. |
 | `gangs.json` | Same idea as jobs, for gangs. |
@@ -41,6 +42,8 @@ Four files in `sb-core/config/`. Full details on the [config reference](/referen
 | `/id` | Anyone | Your session number and Spell-Box id. |
 | `/me` | Anyone with a character | Your character at a glance. |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | [Account tools](/core/accounts#staff-tools). |
+| `/errors` | Anyone | Opens the [error log](/core/error-box). **F10** does the same. |
+| `/testerror [server\|client\|page\|all]` | `admin.errors` | A harmless test error, to see the [error box](/core/error-box) working. |
 
 ### Server console
 
@@ -50,6 +53,7 @@ Four files in `sb-core/config/`. Full details on the [config reference](/referen
 | `spellbox players` | Lists who's in play, with session numbers. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | The same account tools as in game. |
 | `sbcheck [session]` | Asks players' games [what has their mouse and keyboard](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
+| `sberrors [ref]` | The last [errors](/core/error-box), or one in full. |
 
 ## What it exports
 
