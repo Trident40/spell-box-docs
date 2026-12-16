@@ -116,6 +116,7 @@ The pictures come from **[hogwarts-icons](https://github.com/denizwp/hogwarts-ic
 | `/gearids [filter]` | `admin.items` | The game's clothing ids. |
 | `/wardrobe add <slot> <GearID> <label>` | `admin.items` | Make something wearable. |
 | `/wardrobe worn` | `admin.items` | What you've got on right now, as GearIDs. |
+| `/wardrobe check` | `admin.items` | Put your satchel clothes on you again and say in chat exactly what the game refused. |
 
 ## For developers
 

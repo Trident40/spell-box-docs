@@ -133,7 +133,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |
 | `/stash remove <id>`, `/stash list` | `admin.stashes` | sb-inventory |
 | `/gearids [filter]` | `admin.items` | sb-inventory |
-| `/wardrobe add <slot> <GearID> <label>`, `/wardrobe worn` | `admin.items` | sb-inventory |
+| `/wardrobe add <slot> <GearID> <label>`, `/wardrobe worn`, `/wardrobe check` | `admin.items` | sb-inventory |
 
 ## Server console
 
