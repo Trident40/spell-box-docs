@@ -34,9 +34,9 @@ You can delete `data/install-id` at any time. A new random id is made next time.
 
 ## Seeing the numbers
 
-Anyone can look:
+Anyone can look at the [live count page](https://spellbox-stats.spellbox.workers.dev/), with the versions and server sizes. For code:
 
-- [`/count`](https://spellbox-stats.spellbox.workers.dev/count) gives the count, plus how many servers are on each version and in each player range.
+- [`/count.json`](https://spellbox-stats.spellbox.workers.dev/count.json) gives the count, plus how many servers are on each version and in each player range.
 - [`/badge`](https://spellbox-stats.spellbox.workers.dev/badge) is the badge, in the format [shields.io](https://shields.io/badges/endpoint-badge) reads.
 
 The version split helps decide how long to keep supporting older releases.
