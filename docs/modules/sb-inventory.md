@@ -64,11 +64,12 @@ You can also give any item in sb-core's `items.json` a `gear` field (`{ "slot": 
 Stand where you want one and type:
 
 ```
-/stash add gryffindor_trunks 30 personal Your school trunk house=gryffindor
+/stash add gryffindor_trunks 30 personal Your school trunk house=gryffindor stage=student
 /stash add ministry_chest 50 shared Evidence locker job=auror
+/stash add flat_wardrobe 40 personal Wardrobe stage=adult
 ```
 
-`personal` means everyone gets their own private trunk at that spot. `shared` is one chest everyone can reach into. `job=` and `house=` lock it to a job or a house. `/stash list` shows them, `/stash remove <id>` takes one away (what's inside is kept, so putting it back with the same id brings it all back).
+`personal` means everyone gets their own private trunk at that spot. `shared` is one chest everyone can reach into. `job=` and `house=` lock it to a job or a house, and `stage=student` or `stage=adult` to students or to people who've left Hogwarts (so dorm trunks stay at school and grown-up storage is for grown-ups). Mix them as you like. The name is whatever you type at the end, nothing is added for you. `/stash list` shows them, `/stash remove <id>` takes one away (what's inside is kept, so putting it back with the same id brings it all back).
 
 Stashes are saved in the database (`sb_stashes` and `sb_stash_items`). Things on the ground aren't: they vanish after `ground.minutes` untouched, or when the server restarts.
 
