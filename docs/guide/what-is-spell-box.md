@@ -12,6 +12,7 @@ And your exam results follow you. Want to be an Auror? Better have decent N.E.W.
 - **Characters.** Several per account, each with their own look, made in a live character creator.
 - **School life.** Sorting, a school day that runs itself, a gold route to every class, lessons that teach spells, house points, the House Cup, exams and graduation. All seven years fit in a day or two of play.
 - **Adult life.** Jobs with grades, wages and duty, a job board, bosses who run their workplace, gangs, a Gringotts vault, and items in a satchel.
+- **Levels.** Every character climbs from 1 to 100 by actually playing (AFK time doesn't count), with a level-up moment worth waiting for.
 - **Proper wizarding money.** Galleons, Sickles and Knuts (17 Sickles to a Galleon, 29 Knuts to a Sickle). Everything's stored in Knuts so nothing ever rounds weirdly, and every coin movement is logged.
 - **A dev API you'll actually enjoy.** Grab a player, give them money, set their job, listen for events. Everything's typed.
 - **Built for big servers.** MySQL / MariaDB with a connection pool, batched saves and proper migrations. 300 characters save in well under a tenth of a second on a stock MariaDB.
@@ -31,6 +32,7 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-jobs`](/modules/sb-jobs) | Duty and wages, the Ministry job board, and bosses running their workplace. |
 | [`sb-gringotts`](/modules/sb-gringotts) | The bank: deposits, withdrawals, transfers between vaults, statements. |
 | [`sb-inventory`](/modules/sb-inventory) | The satchel screen: use, give and destroy items. |
+| [`sb-leveling`](/modules/sb-leveling) | Levels 1 to 100, earned by time actually spent playing. |
 | [`sb-admin`](/modules/sb-admin) | Staff tools: money, items, roles, `/getloc` and `/noclip`. |
 
 None of them reach into each other's code. They only talk to `sb-core` through its public API and events, which is exactly the same API your own resources get.

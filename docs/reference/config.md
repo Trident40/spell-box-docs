@@ -26,6 +26,7 @@ Every config file in Spell-Box, and every field in them.
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
 | [`inventory.json`](#inventory-json) | sb-inventory | Carry weight, hotbar, clothes, item pictures, the ground |
 | [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
+| [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
 
 ### Writing money
 
@@ -450,3 +451,28 @@ What the HUD shows, and the breath (stamina) rules. See [sb-ui](/modules/sb-ui#c
 ## sb-login and sb-admin
 
 No config files. The login screen's settings are in [`core.json` under `accounts`](#accounts).
+
+## sb-leveling
+
+### leveling.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `maxLevel` | `100` | The top level (2 to 1000). |
+| `hoursToMax` | `500` | Hours of active play from level 1 to the top. |
+| `curve` | `2` | How steep the climb is, `0.5` to `5`. `1` makes every level take as long; higher makes early levels quicker and late ones longer. |
+| `xpPerMinute` | `10` | XP for each active minute. |
+| `titles` | `{ "1": "Fledgling", "10": "Novice", ... "100": "Legendary" }` | Titles by the level they start at. A level with no entry keeps the title below it. |
+| `afk.awayAfterMinutes` | `3` | Quiet minutes before someone's marked away and stops earning. |
+| `afk.proofMinutes` | `15` | How long walking and looking around keep counting after their last real action (talking, typing, casting, using something). |
+| `afk.lookSeconds` | `4` | Seconds of camera movement in a minute that count as looking around. |
+| `afk.moveMetres` | `3` | How far they have to move in a minute, as the server sees it, for it to count. |
+| `native.mirror` | `true` | Show the level on the game's own level and XP bar too, spread over the game's shorter ladder. |
+| `celebration.effect` | `"auto"` | The burst everyone nearby sees: an effect path, `"auto"` (a magic effect from the game's catalog) or `""` for none. `/levelfx list` shows them. |
+| `celebration.effectScale` | `1` | Size of that burst. Milestones are bigger anyway. |
+| `celebration.sound` | `""` | A game sound event played where they stand. The screen has its own chime either way. |
+| `celebration.chime` | `0.6` | Volume of the level-up chime, `0` to `1`. |
+| `celebration.announceEvery` | `10` | Tell the whole server in chat when someone reaches a multiple of this. `0` for never. |
+| `celebration.glow` | `true` | The gold camera glow on a level-up. |
+| `bar` | `true` | The thin XP bar along the bottom of the screen. |
+| `rewards` | `{}` | Rewards by level: `{ "10": { "purse": "5g", "gringotts": "10g", "items": { "chocolate_frog": 3 }, "message": "..." } }`. |

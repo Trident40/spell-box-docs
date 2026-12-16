@@ -42,6 +42,7 @@ This is where the school pays off. A job (or a gang) can ask for any mix of thes
 | `owls` | `{ "potions": "A" }` | Same, for O.W.L.s. |
 | `minYear` | `5` | For student roles: at least this school year. |
 | `house` | `["Slytherin"]` | Only these houses. |
+| `level` | `20` | At least this level, from [sb-leveling](/modules/sb-leveling). Without it everyone counts as level 1. |
 
 Grades run **O, E, A, P, D, T**, best to worst. O, E and A are passes. "At least E" means O or E.
 
