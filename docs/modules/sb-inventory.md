@@ -57,6 +57,8 @@ Slots are `head`, `face`, `neck`, `hands`, `back` (robes and cloaks), `outfit` (
 
 Don't know the id? Put it on in game and type `/wardrobe worn`, or search with `/gearids scarf`. Then `/wardrobe add neck Neck_014 Woollen Scarf` adds it to the file for you.
 
+The game sometimes adds a bit to the end of an id (`/wardrobe worn` might say `Outfit_002_Basic`). That's the same piece as `Outfit_002`, and either spelling works everywhere. Anything someone wears that isn't in the file yet gets added on its own, with its proper name from the game ("Common Victorian Garb"), so you'll rarely need to name things yourself.
+
 You can also give any item in sb-core's `items.json` a `gear` field (`{ "slot": "head", "id": "Head_015" }`) and it becomes wearable. Wearables can't stack.
 
 ## Stashes and the ground
