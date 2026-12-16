@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box is eleven resources. One is the core, and the other ten sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box is twelve resources. One is the core, and the other eleven sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -13,6 +13,7 @@ Spell-Box is eleven resources. One is the core, and the other ten sit on top of 
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>The bank: deposits, withdrawals, transfers, statements.</span></a>
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>The satchel: items, clothes, a hotbar, trunks and chests.</span></a>
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Levels 1 to 100 from time actually spent playing, with a proper level-up moment.</span></a>
+  <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
   <a class="card" href="./sb-admin"><b>sb-admin</b><span>Staff tools: money, items, roles, /getloc and /noclip.</span></a>
 </div>
 
@@ -31,6 +32,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-gringotts` | The bank commands and menu. | Vault balances still exist, there's just no counter to visit. |
 | `sb-inventory` | The satchel screen, clothes, stashes and `/give`. | Items still exist and can be used through the API. |
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
+| `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
 | `sb-admin` | The staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand. |
 
 ## Who needs who
@@ -39,6 +41,7 @@ Every module depends on `sb-core`. Beyond that:
 
 - Anything that opens a menu or a progress bar wants `sb-ui` to draw it.
 - `sb-school` teaches spells through `sb-spells` when it's there.
+- `sb-3rdeye`'s player options lean on `sb-inventory`, `sb-jobs` and `sb-school`, and each one only shows up when the module it needs is running.
 - `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.
 
 None of them import each other's code. Where one uses another, it goes through the public API and checks it's there first, the same way [your resources should](/build/your-first-resource#using-the-other-modules).

@@ -33,6 +33,7 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-gringotts`](/modules/sb-gringotts) | The bank: deposits, withdrawals, transfers between vaults, statements. |
 | [`sb-inventory`](/modules/sb-inventory) | The satchel (**I**): items, clothes you wear, a hotbar, trunks, chests and the ground. |
 | [`sb-leveling`](/modules/sb-leveling) | Levels 1 to 100, earned by time actually spent playing. |
+| [`sb-3rdeye`](/modules/sb-3rdeye) | Hold Left Alt and look at someone or something to see what you can do with it: introduce yourself, show your papers, hand over coin or items, offer a job, give house points. |
 | [`sb-admin`](/modules/sb-admin) | Staff tools: money, items, roles, `/getloc` and `/noclip`. |
 
 None of them reach into each other's code. They only talk to `sb-core` through its public API and events, which is exactly the same API your own resources get.

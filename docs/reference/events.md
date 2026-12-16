@@ -70,6 +70,16 @@ Fired by [`sb-leveling`](/modules/sb-leveling).
 | `player:levelChanged` | `player, level, previous` | The level changed. Once per change, not once per level crossed. |
 | `player:awayChanged` | `player, away` | They stopped counting as at the keyboard, or came back. |
 
+## 3rd eye
+
+Fired by [`sb-3rdeye`](/modules/sb-3rdeye).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `3rdeye:selected` | `ctx` | Someone picked an option and the server's checks passed, after its `onSelect`. Handy for logs. `ctx` is the same [context](/api/thirdeye#the-context) `onSelect` got. |
+
+An option's own `serverEvent` also fires on this bus, with the same `ctx`.
+
 ## A few things worth knowing
 
 - **Handlers are isolated.** One that throws is logged, and the others still run.
