@@ -6,7 +6,7 @@ This is the part of the core that decides which screen has the mouse and keyboar
 
 ArcaneMP lets any resource focus a web view, which gives that page the cursor and the keyboard. Focus is easy to take and very easy to forget to give back. One missed "unfocus" on one code path, and the player is standing in the castle with a cursor on screen and a character that won't move.
 
-With twelve resources all opening screens, "everyone please remember to unfocus" isn't a plan. So in Spell-Box nobody focuses anything themselves. Every screen asks one manager, and the manager always takes input back.
+With thirteen resources all opening screens, "everyone please remember to unfocus" isn't a plan. So in Spell-Box nobody focuses anything themselves. Every screen asks one manager, and the manager always takes input back.
 
 ## The rules
 

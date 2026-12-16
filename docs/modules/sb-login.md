@@ -16,6 +16,7 @@ The castle gate. A full-screen sign-in page that sits over the game until the pl
 - **On a new PC:** sign in with name and password. That PC gets remembered.
 - **Forgot the PIN:** password, then a new PIN.
 - **Staff reset their account, or you've just switched the login on:** they keep their account and characters and just choose a password and PIN.
+- **Language:** a 🌐 language picker switches the whole screen (and the rest of Spell-Box) to another language. Their pick is saved on the account. See [Languages](/core/languages).
 
 Wrong answers shake the card and say how many tries are left before the account locks. Their session number and Spell-Box id sit in the bottom corner, and there's a *Leave the server* link.
 

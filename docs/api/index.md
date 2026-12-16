@@ -22,6 +22,7 @@ It's a dev dependency on purpose. Your bundler pulls what it needs into your res
 | [`getGringotts()`](/api/gringotts) | Server | `sb-gringotts`, or `undefined` |
 | [`getLeveling()`](/api/leveling) | Server | `sb-leveling`, or `undefined` |
 | [`getBillboards()`](/api/billboards) | Server | `sb-billboards`, or `undefined` |
+| [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
 | [`createManagedView()`](/api/views-and-focus) | Client | A web view that plays by the rules |
 | [`loadConfig()`](/build/config) | Server | A config file for your resource, from `@spellbox/sdk/config` |
@@ -67,6 +68,7 @@ function getJobs(): SpellBoxJobsApi | undefined
 function getGringotts(): SpellBoxGringottsApi | undefined
 function getLeveling(): SpellBoxLevelingApi | undefined
 function getBillboards(): SpellBoxBillboardsApi | undefined
+function getThirdEye(): SpellBoxThirdEyeApi | undefined
 function getSpellBoxUi(): SpellBoxUiApi | undefined   // client
 ```
 
@@ -96,6 +98,7 @@ RESOURCES.gringotts   // 'sb-gringotts'
 RESOURCES.inventory   // 'sb-inventory'
 RESOURCES.leveling    // 'sb-leveling'
 RESOURCES.billboards  // 'sb-billboards'
+RESOURCES.thirdEye    // 'sb-3rdeye'
 ```
 
 ## `SPELLBOX_VERSION`

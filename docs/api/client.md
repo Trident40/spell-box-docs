@@ -65,6 +65,7 @@ If a push arrived before anyone was listening, the most recent one for that even
 | `characters` | | The player is at character select. Close your screens. |
 | `login` | See [sb-login](/modules/sb-login#building-on-it) | The login screen's state. |
 | `error`, `errors:setup`, `errors:open`, `errors:test` | | The [error box](/core/error-box). sb-core handles these itself. |
+| `lang` | `LanguageState` | The player's language changed (or they just joined). Use `core.onLanguage` or [`createClientTranslator`](/api/i18n#client) rather than listening yourself. |
 
 ## Callbacks
 

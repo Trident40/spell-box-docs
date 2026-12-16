@@ -14,6 +14,7 @@ And your exam results follow you. Want to be an Auror? Better have decent N.E.W.
 - **Adult life.** Jobs with grades, wages and duty, a job board, bosses who run their workplace, gangs, a Gringotts vault, and items in a satchel.
 - **Levels.** Every character climbs from 1 to 100 by actually playing (AFK time doesn't count), with a level-up moment worth waiting for.
 - **Proper wizarding money.** Galleons, Sickles and Knuts (17 Sickles to a Galleon, 29 Knuts to a Sickle). Everything's stored in Knuts so nothing ever rounds weirdly, and every coin movement is logged.
+- **Speaks your players' language.** English, German, Dutch, Spanish, French, Italian, Hungarian, Polish, Portuguese, Thai, Turkish and Norwegian, picked per player. See [Languages](/core/languages).
 - **A dev API you'll actually enjoy.** Grab a player, give them money, set their job, listen for events. Everything's typed.
 - **Built for big servers.** MySQL / MariaDB with a connection pool, batched saves and proper migrations. 300 characters save in well under a tenth of a second on a stock MariaDB.
 
@@ -34,6 +35,7 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-inventory`](/modules/sb-inventory) | The satchel (**I**): items, clothes you wear, a hotbar, trunks, chests and the ground. |
 | [`sb-leveling`](/modules/sb-leveling) | Levels 1 to 100, earned by time actually spent playing. |
 | [`sb-billboards`](/modules/sb-billboards) | Signs, posters, notices and live boards anywhere in the world, put up by staff. |
+| [`sb-3rdeye`](/modules/sb-3rdeye) | Hold Left Alt and look at someone or something to see what you can do with it: introduce yourself, show your papers, hand over coin or items, offer a job, give house points. |
 | [`sb-admin`](/modules/sb-admin) | Staff tools: money, items, roles, `/getloc` and `/noclip`. |
 
 None of them reach into each other's code. They only talk to `sb-core` through its public API and events, which is exactly the same API your own resources get.

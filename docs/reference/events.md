@@ -35,6 +35,7 @@ Fired by `sb-core`.
 | `player:stageChanged` | `player, stage, previous` | Student to graduate, or back. |
 | `player:itemUsed` | `player, item` | An item was used and the use wasn't cancelled. |
 | `player:appearanceChanged` | `player, look` | The saved look changed. |
+| `player:languageChanged` | `source, language` | A player switched language (picked one, or their system's was detected). Fires with or without a character in play. |
 
 ## School
 
@@ -69,6 +70,16 @@ Fired by [`sb-leveling`](/modules/sb-leveling).
 | `player:xpGained` | `player, amount, reason, total` | XP landed (active time, or a resource's `addXp`). `amount` is after modifiers. |
 | `player:levelChanged` | `player, level, previous` | The level changed. Once per change, not once per level crossed. |
 | `player:awayChanged` | `player, away` | They stopped counting as at the keyboard, or came back. |
+
+## 3rd eye
+
+Fired by [`sb-3rdeye`](/modules/sb-3rdeye).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `3rdeye:selected` | `ctx` | Someone picked an option and the server's checks passed, after its `onSelect`. Handy for logs. `ctx` is the same [context](/api/thirdeye#the-context) `onSelect` got. |
+
+An option's own `serverEvent` also fires on this bus, with the same `ctx`.
 
 ## Billboards
 

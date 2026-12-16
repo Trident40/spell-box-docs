@@ -13,7 +13,7 @@ Every config file in Spell-Box, and every field in them.
 
 | File | In | For |
 | --- | --- | --- |
-| [`core.json`](#core-json) | sb-core | Database, login, characters, roles, the error box, the server count |
+| [`core.json`](#core-json) | sb-core | Database, login, characters, languages, roles, the error box, the server count |
 | [`items.json`](#items-json) | sb-core | The item list |
 | [`jobs.json`](#jobs-json) | sb-core | The job list |
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
@@ -29,6 +29,7 @@ Every config file in Spell-Box, and every field in them.
 | [`hud.json`](#hud-json) | sb-ui | What the HUD shows, and the breath rules |
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
+| [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 
 ### Writing money
 
@@ -109,6 +110,19 @@ That's only the settings you're most likely to touch. Everything below works too
 | `accounts.kickAfter` | `8` | Wrong guesses in one visit before the player is kicked (3 to 50). |
 | `accounts.loginTimeoutSeconds` | `300` | Kick anyone still on the login screen after this long. `0` never kicks. |
 | `accounts.allowRegistration` | `true` | New players can make an account. Turn it off to close the doors to newcomers. |
+
+#### language
+
+The [languages](/core/languages) players see.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `language.default` | `"en"` | The server's language: what everyone sees until they pick their own, and what console-made text uses. |
+| `language.available` | all twelve | Codes players can pick from: `en`, `de`, `nl`, `es`, `fr`, `it`, `hu`, `pl`, `pt`, `th`, `tr`, `no`. Empty means every language Spell-Box ships. |
+| `language.detect` | `true` | Start new players in their own system's language when it's on the list. |
+| `language.choose` | `true` | Players may pick their own (login screen picker and `/language`). Off: everyone sees `language.default`. |
+
+To reword any line, or add a language, put a `config/locales/<code>.json` next to `core.json`. See [Changing any line](/core/languages#changing-any-line).
 
 #### errors
 
@@ -477,6 +491,33 @@ No config files. The login screen's settings are in [`core.json` under `accounts
 | `celebration.glow` | `true` | The gold camera glow on a level-up. |
 | `bar` | `true` | The thin XP bar along the bottom of the screen. |
 | `rewards` | `{}` | Rewards by level: `{ "10": { "purse": "5g", "gringotts": "10g", "items": { "chocolate_frog": 3 }, "message": "..." } }`. |
+
+## sb-3rdeye
+
+### 3rdeye.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `key` | `"lalt"` | The default eye key: `lalt`, `g`, `mouse4` and so on. Players can move it in Controls. |
+| `mode` | `"hold"` | `"hold"` the key, or `"toggle"` it with a press. |
+| `selectKey` | `"mouse1"` | Opens the menu on what you're looking at. |
+| `rayLength` | `1500` | How far the eye sees, in cm. |
+| `defaultDistance` | `300` | How close you have to be for an option that doesn't set its own, in cm. |
+| `traceIntervalMs` | `50` | How often the eye looks again (16 at the least). |
+| `traceCharacters` | `true` | Also trace character bodies. Leave it on, or players are only seen while duelling you. |
+| `freezeMovement` | `false` | Stop the player walking while the eye is open. Casting is always held off. |
+| `zoneGridCm` | `25` | How far the aim has to move before zones are checked again. |
+| `resolvePerSecond` | `20` | How many "what's here?" questions a player can ask a second. |
+| `distanceToleranceCm` | `150` | Slack on the server's distance check. |
+| `canInteractTimeoutMs` | `250` | A `canInteract` slower than this counts as no. |
+| `debug` | `false` | Log looks and picks to the server console. |
+| `interactions.enabled` | `true` | Every built-in player option, on or off. |
+| `interactions.reach` | `250` | How close you have to be for them, in cm. |
+| `interactions.introduce`, `papers`, `coin`, `items`, `jobs`, `housePoints`, `staffLookup` | `true` | Each built-in option on its own. |
+| `interactions.maxCoin` | `"100g"` | Most coin in one hand-over. `0` for no limit. |
+| `interactions.prefectMaxPoints` | `5` | Most house points a prefect gives or takes at once. |
+| `interactions.staffMaxPoints` | `50` | Same, for staff with `school.points`. |
+| `interactions.cooldownSeconds` | `20` | Before someone can introduce themselves or show papers to the same player again. |
 
 ## sb-billboards
 

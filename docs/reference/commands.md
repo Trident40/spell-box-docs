@@ -16,6 +16,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/help` | Every command you can use. | sb-core |
 | `/id` | Your session number and Spell-Box id. | sb-core |
 | `/me` | Your character at a glance, including your citizen id. | sb-core |
+| `/language [code]` | Pick the language Spell-Box speaks to you in. Without a code it opens a menu (or lists the codes in chat if you have no character yet). Works on the login screen too. | sb-core |
 | `/characters` | List your characters and open the character screen. | sb-characters |
 | `/logout` | Back to character select. | sb-characters |
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
@@ -134,6 +135,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
+| `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |
@@ -155,6 +157,8 @@ Typed into the server's own console, no slash.
 | `sbaccount unlink <who>` | Forget every PC linked to the account. | sb-core |
 | `sbcheck [session]` | Ask players' games what has their mouse and keyboard. | sb-core |
 | `sberrors [ref]` | The last errors, or one in full by its reference. | sb-core |
+| `3rdeye list` | Everything on the 3rd eye: id, kind, resource, options. | sb-3rdeye |
+| `3rdeye debug` | Log what people look at and pick (and level object keys). Again to stop. | sb-3rdeye |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
 | `sbbillboards list` | Every board with its id. | sb-billboards |
@@ -166,6 +170,7 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 
 | Key | Does | Change it |
 | --- | --- | --- |
+| **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
 | **I** | Open the satchel. | Controls |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F8** | Toggle noclip, once you've used `/noclip`. | Controls |
