@@ -15,7 +15,7 @@ The screen has three parts:
 - **The Looking Glass** in the middle. A live mirror of your character with a socket for each thing you can wear: hat, face, neck, gloves, robes, attire and wand. Drag the glass to turn round, and switch between full length, waist and face.
 - **The side panel** on the right. Whatever's near you: a trunk, a shared chest, or the stuff someone left lying on the ground. Drop things on the empty space to leave them there.
 
-Under the mirror is the **hotbar**: the first five satchel slots, bound to **Z X C V B** by default. Tap a key to use whatever's in that slot without opening anything.
+Under the mirror is the **hotbar**: the first five satchel slots, bound to **5 6 7 8 9** by default (1 to 4 already cast your spells). Tap a key to use whatever's in that slot without opening anything.
 
 ## Moving things around
 

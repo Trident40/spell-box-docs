@@ -157,7 +157,7 @@ Typed into the server's own console, no slash.
 | Key | Does | Change it |
 | --- | --- | --- |
 | **I** | Open the satchel. | Controls → Spell-Box |
-| **Z X C V B** | Use what's in hotbar slots 1 to 5. | Controls → Spell-Box |
+| **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls → Spell-Box |
 | **F8** | Toggle noclip, once you've used `/noclip`. | Controls → Spell-Box |
 | **F10** | Open the [error log](/core/error-box). | Controls → Spell-Box |
 | **F7** | In the character creator: the camera tuning panel. | |
