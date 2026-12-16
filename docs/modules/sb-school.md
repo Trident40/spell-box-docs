@@ -30,6 +30,8 @@ The game's own clock follows along. ArcaneMP lets the server run the sun, so mor
 Adults out in Hogsmeade see the same sun as the students. If you'd rather run your own day and night, set `day.syncGameClock` to `false`.
 :::
 
+On the HUD, students see what's on under their purse with a countdown: the lesson and its room ("starts in", then "left"), then Lunch, Free time or Curfew. Everyone sees the castle clock next to where they are. Both come from `sb-school`, through [`player.ui.track`](/api/player#player-ui-track) and sb-ui's clock.
+
 ### Sections
 
 Hundreds of students can't all fit in one Charms classroom, so each year is split into **sections** by the classic house pairings: Gryffindor with Slytherin, Hufflepuff with Ravenclaw. That's 14 sections across the seven years. Change the pairings in `day.pairings`; a house left out of every pair gets a section of its own.

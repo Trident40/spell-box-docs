@@ -415,6 +415,36 @@ Everything that can be worn, by item name. Written with a starter set the first 
 
 An item with the same name in sb-core's `items.json` wins. See [sb-inventory](/modules/sb-inventory#wardrobe-json).
 
-## sb-ui, sb-login and sb-admin
+## sb-ui
+
+### hud.json
+
+What the HUD shows, and the breath (stamina) rules. See [sb-ui](/modules/sb-ui#config).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `health.show` | `true` | The health bar. |
+| `health.numbers` | `true` | "184 / 220" next to it. |
+| `health.lowAt` | `25` | At or under this percentage the heart beats and the screen edges go red. `0` turns that off. |
+| `stamina.enabled` | `true` | `false`: no breath meter, and sprinting is the game's own. |
+| `stamina.max` | `100` | How much breath there is. |
+| `stamina.sprintPerSecond` | `12` | Spent per second of sprinting. |
+| `stamina.jumpCost` | `6` | Spent per jump. |
+| `stamina.dodgeCost` | `10` | Spent per dodge roll. |
+| `stamina.regenPerSecond` | `18` | Comes back per second... |
+| `stamina.regenDelay` | `1.2` | ...once nothing has spent it for this many seconds. |
+| `stamina.windedBelow` | `30` | Run out and you can't sprint until it's back above this percentage. |
+| `mounts` | `true` | Broom boost and the mount's health while riding. |
+| `location` | `true` | Where you are, above the name card. |
+| `clock` | `true` | The castle clock, when sb-school runs the game's time. |
+| `tracker` | `true` | Lines resources keep on screen (the lesson that's on, a shift). |
+| `session` | `true` | Their session number next to their name. |
+| `brand.show` | `true` | The little mark under the meters. |
+| `brand.text` | `""` | Your server's name. Empty shows Spell-Box. |
+| `scale` | `1` | Bigger or smaller, 0.6 to 1.6. It already scales with screen height. |
+| `vitals` | `"bottom-left"` | Or `"bottom-centre"`. |
+| `hideGameHud` | `[]` | The game's own HUD groups to hide while playing. Their names go to the client console when a character loads. |
+
+## sb-login and sb-admin
 
 No config files. The login screen's settings are in [`core.json` under `accounts`](#accounts).
