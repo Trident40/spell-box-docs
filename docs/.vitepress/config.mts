@@ -77,6 +77,7 @@ export default defineConfig({
           { text: 'Events, callbacks & pushes', link: '/core/events-and-callbacks' },
           { text: 'The focus manager', link: '/core/focus-manager' },
           { text: 'The error box', link: '/core/error-box' },
+          { text: 'The server count', link: '/core/server-count' },
           { text: 'The database', link: '/core/database' },
         ],
       },

@@ -13,7 +13,7 @@ Every config file in Spell-Box, and every field in them.
 
 | File | In | For |
 | --- | --- | --- |
-| [`core.json`](#core-json) | sb-core | Database, login, characters, roles |
+| [`core.json`](#core-json) | sb-core | Database, login, characters, roles, the error box, the server count |
 | [`items.json`](#items-json) | sb-core | The item list |
 | [`jobs.json`](#jobs-json) | sb-core | The job list |
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
@@ -118,6 +118,15 @@ The [error box](/core/error-box).
 | `errors.logClientErrors` | `true` | Print players' client and page errors in the console. |
 | `errors.fadeSeconds` | `12` | How long a box stays (0 to 600). `0` keeps it until the log is opened. |
 | `errors.maxOnScreen` | `3` | Boxes on screen at once (1 to 8). |
+
+#### counter
+
+The [server count](/core/server-count).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `counter.enabled` | `true` | Send the anonymous "still here" ping (a random id, the version and a rough player count) about twice a day. `false` opts out. |
+| `counter.url` | the Spell-Box counter | Where it's sent. Leave it alone unless you run your own counter. |
 
 #### economy and jobs
 
