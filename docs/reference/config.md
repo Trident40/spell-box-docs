@@ -443,7 +443,7 @@ What the HUD shows, and the breath (stamina) rules. See [sb-ui](/modules/sb-ui#c
 | `brand.text` | `""` | Your server's name. Empty shows Spell-Box. |
 | `scale` | `1` | Bigger or smaller, 0.6 to 1.6. It already scales with screen height. |
 | `vitals` | `"bottom-centre"` | Or `"bottom-left"` (the game's minimap is there). |
-| `crests` | `"https://cdn.tools.deniz.cyou/icons/hud/UI_T_HUD_{house}.webp"` | House crest pictures, `{house}` (or `{house_lower}`) in the address, or a path in sb-ui's `dist/ui`. Loaded at runtime; the drawn shield shows if one doesn't load or this is `""`. |
+| `crests` | `"crests/{house}.webp"` | The house crests on the name card: the ones that ship in sb-ui's `dist/ui/crests/`, your own files there, or an address. `{house}` or `{house_lower}` in it. A drawn shield shows if one doesn't load or this is `""`. |
 | `hideGameHud` | `[]` | The game's own HUD groups to hide while playing. Their names go to the client console when a character loads. |
 
 ## sb-login and sb-admin

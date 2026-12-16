@@ -14,7 +14,7 @@ Everything you see while playing: the HUD, the notifications, the side menu, the
 **Top right**
 
 - **Where and when.** Hogwarts Castle (and which floor), Hogsmeade or the Highlands, read off the game's minimap. Next to it the castle clock, when [`sb-school`](/modules/sb-school#the-school-day) runs the game's time, with a sun by day and a moon at night.
-- **The name card.** The house crest (the game's own crest art when [`crests`](#config) points at it, otherwise a drawn shield), name, their session number (the one people type in commands), then house and year, or for grown-ups their job and an **On duty** tag.
+- **The name card.** The house crest (Spell-Box's own crest art, swappable with [`crests`](#config)), name, their session number (the one people type in commands), then house and year, or for grown-ups their job and an **On duty** tag.
 - **The purse.** Galleons, Sickles and Knuts. Money coming in glints and floats off as "+ 3S"; money going out does the same in red. Grown-ups get their Gringotts vault underneath.
 - **The tracker.** Lines other resources keep on screen with a countdown. `sb-school` puts the lesson that's on there, then lunch, free time and curfew. Yours can too, see [below](#putting-things-on-the-tracker).
 
@@ -53,7 +53,7 @@ Going down darkens the screen and shows **Gravely wounded** until you're back up
   "brand": { "show": true, "text": "" },
   "scale": 1,
   "vitals": "bottom-centre",
-  "crests": "https://cdn.tools.deniz.cyou/icons/hud/UI_T_HUD_{house}.webp",
+  "crests": "crests/{house}.webp",
   "hideGameHud": []
 }
 ```
@@ -63,7 +63,7 @@ A few worth knowing:
 - `brand.text` is where your server's name goes.
 - `stamina.enabled: false` drops the breath meter and gives sprinting back to the game.
 - `vitals: "bottom-left"` moves the meters into the corner, if your players turn the minimap off.
-- `crests` is where the house crest pictures load from, with `{house}` in the address. Each player's game loads them at runtime, so nothing is shipped with Spell-Box. A relative path loads from sb-ui's `dist/ui` folder. If a picture doesn't load, the drawn shield shows.
+- `crests` is where the house crests come from, with `{house}` in it. The default is the four crests that ship in sb-ui's `dist/ui/crests/`. Drop your own files over them, or point it at an address. If a picture doesn't load, a drawn shield shows.
 - `hideGameHud` hides pieces of the game's own HUD while playing. When a character loads, the client console lists the names the game knows.
 
 ## How you use it
