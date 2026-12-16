@@ -29,6 +29,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/housepoints` | The House Cup standings. | sb-school |
 | `/housecup` | This term's standings and past winners. | sb-school |
 | `/sbcheck` | What has your mouse and keyboard. Handy for bug reports. | sb-characters |
+| `/errors` | Your [error log](/core/error-box): click an error to copy it for the server owner. **F10** does the same. | sb-core |
 
 ### From the character screen
 
@@ -128,6 +129,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/noclip` | `admin.noclip` | sb-admin |
 | `/creatorspot` | `admin.creator` | sb-characters |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
+| `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 
 ## Server console
 
@@ -142,6 +144,7 @@ Typed into the server's own console, no slash.
 | `sbaccount reset <who>` | Wipe the password and PIN so they can set new ones. | sb-core |
 | `sbaccount unlink <who>` | Forget every PC linked to the account. | sb-core |
 | `sbcheck [session]` | Ask players' games what has their mouse and keyboard. | sb-core |
+| `sberrors [ref]` | The last errors, or one in full by its reference. | sb-core |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
 
@@ -151,5 +154,6 @@ Typed into the server's own console, no slash.
 | --- | --- | --- |
 | **F6** | Open the satchel. | Controls → Spell-Box |
 | **F8** | Toggle noclip, once you've used `/noclip`. | Controls → Spell-Box |
+| **F10** | Open the [error log](/core/error-box). | Controls → Spell-Box |
 | **F7** | In the character creator: the camera tuning panel. | |
 | `Q` / `E` | In the looking glass: turn your character round. | |

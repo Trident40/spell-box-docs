@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag client">Client</span><span class="tag">SpellBoxClientApi</span></div>
 
-The client half of `sb-core`. It draws nothing. It keeps the local copy of the character, runs callbacks, and hands everything the server pushes to whoever's listening.
+The client half of `sb-core`. Apart from the [error box](/core/error-box) it draws nothing. It keeps the local copy of the character, runs callbacks, and hands everything the server pushes to whoever's listening.
 
 ```ts
 import { getSpellBoxClient } from '@spellbox/sdk';
@@ -64,6 +64,7 @@ If a push arrived before anyone was listening, the most recent one for that even
 | `ui` | `{ id, kind, ... }` | The server is waiting on a menu, input or progress bar. |
 | `characters` | | The player is at character select. Close your screens. |
 | `login` | See [sb-login](/modules/sb-login#building-on-it) | The login screen's state. |
+| `error`, `errors:setup`, `errors:open`, `errors:test` | | The [error box](/core/error-box). sb-core handles these itself. |
 
 ## Callbacks
 
@@ -108,3 +109,33 @@ focus: SpellBoxFocusApi
 ```
 
 Who has the mouse and keyboard. You normally go through [`createManagedView`](/api/views-and-focus) and never touch this directly.
+
+## Errors
+
+### `errors`
+
+```ts
+errors: {
+  report(input: ErrorInput): void;
+  open(): void;
+  list(): ErrorEntry[];
+}
+```
+
+The [error box](/core/error-box). `report` shows an error in the player's red box and sends it to the server console; `open` opens the error log, the same as **F10**; `list` is what's in the log, newest first.
+
+```ts
+core.errors.report({ resource: 'honeydukes', message: 'No stock list', context: 'shop', stack: err.stack });
+```
+
+`ErrorInput` is `{ message, stack?, resource?, side?, context? }`. Only `message` is needed.
+
+### `catchErrors`
+
+```ts
+import { catchErrors } from '@spellbox/sdk';
+catchErrors(resource: string): (input: ErrorInput) => void
+```
+
+Not on `core` itself but the SDK helper you'll want: call it first thing in your client script and everything that goes wrong in it lands in the error box labelled with your resource. It hooks `console.error`, `Events.on` / `once` handlers and timers, and changes nothing about how they run. Returns the same `report` function as above, with your resource filled in.
+

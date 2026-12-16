@@ -520,3 +520,26 @@ A repeating timer that stops when `sb-core` stops.
 ```ts
 const stop = sb.every(60_000, () => tick());
 ```
+
+### `sb.errors.report`
+
+```ts
+errors.report(error: unknown, options?: { source?: number; resource?: string; context?: string }): string
+```
+
+Sends an error to the [error box](/core/error-box). It's printed in the console with a reference (`S-XXXXXX`), which is returned. With `source` that player sees it in their red box; without, staff who are online do. Players who aren't staff get a plain message and the reference, never your error text.
+
+You rarely need it: errors in commands, callbacks, `sb.on` listeners, `sb.every` timers and anything logged with `sb.logger(...).error(msg, err)` are reported already.
+
+```ts
+try { await restock(); } catch (err) { sb.errors.report(err, { source: player.source, context: 'restock' }); }
+```
+
+### `sb.errors.recent`
+
+```ts
+errors.recent(limit?: number): ErrorEntry[]
+```
+
+The latest errors on the server, newest first (up to 100). It's what the `sberrors` console command prints.
+
