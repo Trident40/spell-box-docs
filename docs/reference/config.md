@@ -24,7 +24,8 @@ Every config file in Spell-Box, and every field in them.
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
-| [`inventory.json`](#inventory-json) | sb-inventory | Carry weight |
+| [`inventory.json`](#inventory-json) | sb-inventory | Carry weight, hotbar, clothes, item pictures, the ground |
+| [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
 
 ### Writing money
 
@@ -387,7 +388,32 @@ Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `maxWeight` | `25000` | How much a character can carry, in grams. `0` means no limit. |
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `maxWeight` | `25000` | How much a character can carry, in grams. `0` means no limit. Worn clothes don't count. |
+| `hotbar` | `5` | How many of the first satchel slots are the hotbar (0 to 10). |
+| `gearStats` | `false` | `false`: clothes are looks only. `true`: they keep the game's stats and traits. |
+| `blockGameMenus` | `true` | Grey out the game's own Inventory and Gear pages. |
+| `takeWornClothes` | `true` | On a character's first load, turn what they're wearing into items. |
+| `giveReach` | `400` | How close you have to be to hand something over, in cm. |
+| `stashReach` | `250` | Default reach for stashes placed with `/stash`, in cm. |
+| `icons.cdn` | `"https://cdn.tools.deniz.cyou/icons/"` | Where item pictures load from. `""` turns it off. |
+| `ground.enabled` | `true` | Let people drop things on the ground. |
+| `ground.reach` | `250` | How close a pile has to be to see it, in cm. |
+| `ground.minutes` | `30` | Untouched piles vanish after this long. |
+| `ground.slots` | `30` | How much fits in one pile. |
+
+### wardrobe.json
+
+Everything that can be worn, by item name. Written with a starter set the first time the server starts. `slot` is `head`, `face`, `neck`, `hands`, `back`, `outfit` or `wand`; `id` is the game's GearID (find it with `/wardrobe worn` or `/gearids`).
+
+```json
+{
+  "robe_traditional": { "label": "Traditional School Robe", "slot": "back", "id": "Back_001", "weight": 900 }
+}
+```
+
+An item with the same name in sb-core's `items.json` wins. See [sb-inventory](/modules/sb-inventory#wardrobe-json).
 
 ## sb-ui, sb-login and sb-admin
 

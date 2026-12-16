@@ -10,7 +10,8 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.errors` | `/testerror`, the full text of server errors in the [error box](/core/error-box), and the boxes themselves when `errors.show` is `staff` | sb-core |
 | `admin.creator` | `/creatorspot` | sb-characters |
 | `admin.money` | `/givemoney`, `/takemoney` | sb-admin |
-| `admin.items` | `/giveitem` | sb-admin |
+| `admin.items` | `/giveitem` (sb-admin), `/gearids`, `/wardrobe` (sb-inventory) | sb-admin, sb-inventory |
+| `admin.stashes` | `/stash` | sb-inventory |
 | `admin.getloc` | `/getloc` | sb-admin |
 | `admin.noclip` | `/noclip` | sb-admin |
 | `admin.jobs` | `/setjob`, `/setgang` | sb-jobs |
