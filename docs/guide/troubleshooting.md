@@ -29,6 +29,10 @@ Three things to check:
 2. `sb-core` itself started. Scroll up in the console, its own error will be above this one.
 3. If it's *your* resource, `sb-core` is in its `resourceDependencies`. See [Your first resource](/build/your-first-resource#_1-set-up).
 
+## "These resources aren't Spell-Box x.y.z"
+
+`sb-core` found an `sb-*` folder from a different release. Mixing releases can cause odd bugs, because the resources expect each other's newest features. Replace that resource's `dist/` and `package.json` with the ones from the release `sb-core` is on, then restart. See [Updating](/guide/updating#versions).
+
 ## A player got a red box in the corner
 
 That's the [error box](/core/error-box): a script broke and Spell-Box is telling them. Ask them to press **F10**, click the error and paste it to you. The report has a reference like `S-Q4XH2P` or `C-7K2M9Q`; type `sberrors S-Q4XH2P` in the server console for the full error and stack.

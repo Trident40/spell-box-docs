@@ -95,6 +95,19 @@ RESOURCES.inventory   // 'sb-inventory'
 RESOURCES.leveling    // 'sb-leveling'
 ```
 
+## `SPELLBOX_VERSION`
+
+The Spell-Box version the SDK came from, as a string like `'0.2.24'`. It's baked in when your resource is built, so it tells you which release you built against. To see what the server is actually running, ask `sb-core` with [`sb.version`](/api/server#sb-version).
+
+```ts
+import { SPELLBOX_VERSION } from '@spellbox/sdk';
+
+const sb = await waitForSpellBox();
+if (sb.version !== SPELLBOX_VERSION) {
+  console.warn(`[honeydukes] built for Spell-Box ${SPELLBOX_VERSION}, server runs ${sb.version}`);
+}
+```
+
 ## Reading these pages
 
 Signatures are TypeScript. A few shapes turn up everywhere:
