@@ -89,6 +89,6 @@ Honestly the best thing you can do now is play through it once:
 2. `/timetable` to see your section and what's next, then `/nextclass` and follow the gold route.
 3. Walk in and you're seated. Stay for the lesson, then trace the wand movement when practice pops up.
 4. Give yourself the professor role and take over a class with `/class start charms lumos`, then `/class end charms pass`.
-5. `/graduate <id>` yourself, then try `/jobs`, `/gringotts` and the satchel on **F6**.
+5. `/graduate <id>` yourself, then try `/jobs`, `/gringotts` and the satchel on **I**.
 
 Every command is listed on the [commands page](/reference/commands).

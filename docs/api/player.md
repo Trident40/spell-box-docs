@@ -109,6 +109,39 @@ items.list(): ItemSlot[]
 
 Every occupied slot: `{ slot, name, count, metadata }`.
 
+### `player.items.at` / `size`
+
+```ts
+items.at(slot: number): ItemSlot | null
+items.size(): number
+```
+
+What's in one slot (`null` if it's empty), and how many slots the satchel has (40).
+
+### `player.items.take`
+
+```ts
+items.take(slot: number, count?: number): ItemSlot | null
+```
+
+Takes `count` (default: the lot) out of one slot and returns what came out, or `null` if there isn't that much there. Put it somewhere with `put`, or it's gone.
+
+### `player.items.put`
+
+```ts
+items.put(item: { name: string; count: number; metadata?: Record<string, unknown> }, slot?: number): number | null
+```
+
+Puts an item into `slot`, merging with the same item (same name, same metadata) if it stacks. With no slot it goes to the first one that fits. Returns the slot it landed in, or `null` if it doesn't fit.
+
+### `player.items.move`
+
+```ts
+items.move(from: number, to: number, count?: number): boolean
+```
+
+Exactly what dragging in the satchel does: move into an empty slot, merge into a matching stack, or swap two slots. Swapping only works with the whole stack.
+
 ## Job and gang
 
 More in [Jobs & gangs](/core/jobs-and-gangs).

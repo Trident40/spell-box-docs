@@ -11,7 +11,7 @@ Spell-Box is ten resources. One is the core, and the other nine sit on top of it
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Which spells each character knows, and locking the rest.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Duty, wages, the Ministry job board and bosses.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>The bank: deposits, withdrawals, transfers, statements.</span></a>
-  <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>The satchel: use, give and destroy items.</span></a>
+  <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>The satchel: items, clothes, a hotbar, trunks and chests.</span></a>
   <a class="card" href="./sb-admin"><b>sb-admin</b><span>Staff tools: money, items, roles, /getloc and /noclip.</span></a>
 </div>
 
@@ -28,7 +28,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-spells` | Spell tracking and locks. | Everyone can cast everything, and lessons stop teaching spells. |
 | `sb-jobs` | Duty, wages, the job board, boss tools. | Jobs still exist as data in the core, so `player.setJob` still works. |
 | `sb-gringotts` | The bank commands and menu. | Vault balances still exist, there's just no counter to visit. |
-| `sb-inventory` | The satchel screen and `/give`. | Items still exist and can be used through the API. |
+| `sb-inventory` | The satchel screen, clothes, stashes and `/give`. | Items still exist and can be used through the API. |
 | `sb-admin` | The staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand. |
 
 ## Who needs who

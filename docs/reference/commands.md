@@ -18,7 +18,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/me` | Your character at a glance, including your citizen id. | sb-core |
 | `/characters` | List your characters and open the character screen. | sb-characters |
 | `/logout` | Back to character select. | sb-characters |
-| `/inventory` | Open your satchel. **F6** does the same. | sb-inventory |
+| `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
 | `/job` | Your job and wages. | sb-jobs |
@@ -130,6 +130,10 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/creatorspot` | `admin.creator` | sb-characters |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
+| `/stash add <id> <slots> personal\|shared [job=x] [house=x] [label]` | `admin.stashes` | sb-inventory |
+| `/stash remove <id>`, `/stash list` | `admin.stashes` | sb-inventory |
+| `/gearids [filter]` | `admin.items` | sb-inventory |
+| `/wardrobe add <slot> <GearID> <label>`, `/wardrobe worn` | `admin.items` | sb-inventory |
 
 ## Server console
 
@@ -152,7 +156,8 @@ Typed into the server's own console, no slash.
 
 | Key | Does | Change it |
 | --- | --- | --- |
-| **F6** | Open the satchel. | Controls → Spell-Box |
+| **I** | Open the satchel. | Controls → Spell-Box |
+| **Z X C V B** | Use what's in hotbar slots 1 to 5. | Controls → Spell-Box |
 | **F8** | Toggle noclip, once you've used `/noclip`. | Controls → Spell-Box |
 | **F10** | Open the [error log](/core/error-box). | Controls → Spell-Box |
 | **F7** | In the character creator: the camera tuning panel. | |

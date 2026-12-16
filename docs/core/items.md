@@ -14,7 +14,9 @@ Every item has a definition:
 | `usable` | Whether it can be used at all. |
 | `consume` | Whether one is used up after a successful use. |
 | `description` | Optional. Shown in the satchel. |
-| `image` | Optional. Shown in the satchel in place of the wax-seal medallion. |
+| `image` | Optional. A picture for the satchel: a URL, or `cdn:<path>` for one from the [icon CDN](/modules/sb-inventory#item-pictures). |
+| `category` | Optional. Which satchel tab it sits under: `food`, `potion`, `ingredient`, `book`, `document`, `tool`, `clothing`, `wand`, `valuable` or `misc`. |
+| `gear` | Optional. Makes it [wearable](#wearables): `{ "slot": "head", "id": "Head_015" }`. |
 
 ## Where items come from
 
@@ -43,6 +45,21 @@ sb.items.define('sugar_quill', {
 
 If an owner already has an item with that name in `items.json`, **theirs wins** and `define` returns `false`. That's on purpose. Owners get the final say over their own server, and it means they can rename or rebalance your item without touching your code.
 
+## Wearables
+
+Give an item a `gear` field and it can be worn from the [satchel](/modules/sb-inventory). `slot` is one of `head`, `face`, `neck`, `hands`, `back` (robes and cloaks), `outfit` (the uniform or attire) or `wand` (a wand style), and `id` is the game's GearID for it:
+
+```json
+{
+  "hat_first_year": {
+    "label": "First-Year Hat", "weight": 300, "stack": false, "category": "clothing",
+    "gear": { "slot": "head", "id": "Head_015" }
+  }
+}
+```
+
+Wearables can't stack, since each one is its own piece of clothing. Most of the time you won't write these by hand: sb-inventory keeps its own list in `wardrobe.json`, and `/wardrobe add` fills it in for you.
+
 ## Giving and taking
 
 ```ts
@@ -50,6 +67,15 @@ player.items.add('butterbeer', 2);       // false if it won't fit
 player.items.remove('butterbeer', 1);    // false if they haven't got one
 player.items.count('butterbeer');        // 1
 player.items.list();                     // every slot: [{ slot, name, count, metadata }]
+```
+
+If you need to work with exact slots (a crafting bench, a shop's buy-back):
+
+```ts
+player.items.at(4);                      // what's in slot 4, or null
+player.items.take(4, 2);                 // takes 2 out of slot 4 and hands them back to you
+player.items.put(item, 9);               // into slot 9 (merges if it's the same thing), or the first free slot
+player.items.move(4, 9, 1);              // move, merge or swap, like dragging in the satchel
 ```
 
 `add` can take metadata too, for when two of the same item aren't really the same:
@@ -106,4 +132,4 @@ sb.items.all();               // everything, from items.json and from resources
 
 ## What ships by default
 
-Chocolate Frogs, Pumpkin Juice, Butterbeer, Wiggenweld Potion, *The Standard Book of Spells*, quills, parchment, a Hogsmeade permission slip and an Apparition licence. They're a starting point. Delete them, rename them, add two hundred more.
+Chocolate Frogs, Pumpkin Juice, Butterbeer, Wiggenweld Potion, *The Standard Book of Spells*, quills, parchment, a Hogsmeade permission slip and an Apparition licence, most with a picture from [hogwarts-icons](https://github.com/denizwp/hogwarts-icons) by denizwp. Clothes come from sb-inventory's `wardrobe.json`. They're a starting point. Delete them, rename them, add two hundred more.
