@@ -28,7 +28,7 @@ Stack:
 ```
 ````
 
-It's wrapped in a code block, so it pastes cleanly into Discord. **Copy all** copies every error in the log, **Details** shows the stack, and **Esc** (or F10 again) closes it. Players can move the key under Controls → Spell-Box.
+It's wrapped in a code block, so it pastes cleanly into Discord. **Copy all** copies every error in the log, **Details** shows the stack, and **Esc** (or F10 again) closes it. Players can move the key under Controls → Spell-Box. While the log is open the game's own pause menu is held shut, so Esc only closes the log.
 
 ## What gets caught
 
