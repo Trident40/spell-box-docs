@@ -24,14 +24,14 @@ There's a core that holds the important stuff, and everything else is its own re
 | Resource | What it does |
 | --- | --- |
 | [`sb-core`](/modules/sb-core) | The heart of it: accounts, characters, money, items, jobs data, permissions, the database and the API. Everything else needs this one. |
-| [`sb-ui`](/modules/sb-ui) | The HUD, notifications, menus, text input and progress bar. |
+| [`sb-ui`](/modules/sb-ui) | The HUD (health, breath, purse, location, clock and the lesson that's on), notifications, menus, text input and progress bar. |
 | [`sb-login`](/modules/sb-login) | The full-screen sign-in, registration and PIN screen. |
 | [`sb-characters`](/modules/sb-characters) | Character select and the looking-glass creator. |
 | [`sb-school`](/modules/sb-school) | Hogwarts: the Sorting, classes, exams, house points and graduation. |
 | [`sb-spells`](/modules/sb-spells) | Which spells each character knows, and locking the ones they don't. |
 | [`sb-jobs`](/modules/sb-jobs) | Duty and wages, the Ministry job board, and bosses running their workplace. |
 | [`sb-gringotts`](/modules/sb-gringotts) | The bank: deposits, withdrawals, transfers between vaults, statements. |
-| [`sb-inventory`](/modules/sb-inventory) | The satchel screen: use, give and destroy items. |
+| [`sb-inventory`](/modules/sb-inventory) | The satchel (**I**): items, clothes you wear, a hotbar, trunks, chests and the ground. |
 | [`sb-leveling`](/modules/sb-leveling) | Levels 1 to 100, earned by time actually spent playing. |
 | [`sb-admin`](/modules/sb-admin) | Staff tools: money, items, roles, `/getloc` and `/noclip`. |
 

@@ -29,7 +29,7 @@ features:
     linkText: sb-school
   - icon: 🦉
     title: Then grown-up life
-    details: Jobs with grades and wages, a Gringotts vault, a satchel of items. Your exam results decide which doors open.
+    details: Jobs with grades and wages, a Gringotts vault, a satchel of items, and levels earned by actually playing. Your exam results decide which doors open.
     link: /modules/sb-jobs
     linkText: sb-jobs
   - icon: 🪙
@@ -43,8 +43,8 @@ features:
     link: /core/accounts
     linkText: Accounts and ids
   - icon: 🧩
-    title: Ten resources, not one blob
-    details: A core and nine modules that only talk through the public API. Swap any of them for your own.
+    title: Eleven resources, not one blob
+    details: A core and ten modules that only talk through the public API. Swap any of them for your own.
     link: /modules/
     linkText: The modules
   - icon: ✨
@@ -120,7 +120,7 @@ waitForSpellBox().then((sb) => {
 
 ## Midnight and gold, everywhere
 
-<p class="lede">Every screen shares one look, so your server feels like one game and not ten plugins.</p>
+<p class="lede">Every screen shares one look, so your server feels like one game and not eleven plugins.</p>
 
 <div class="shots">
   <figure><img src="/img/login-pin.jpg" alt="The Spell-Box PIN screen" loading="lazy"></figure>

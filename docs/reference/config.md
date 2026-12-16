@@ -26,6 +26,7 @@ Every config file in Spell-Box, and every field in them.
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
 | [`inventory.json`](#inventory-json) | sb-inventory | Carry weight, hotbar, clothes, item pictures, the ground |
 | [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
+| [`hud.json`](#hud-json) | sb-ui | What the HUD shows, and the breath rules |
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
 
 ### Writing money
@@ -55,7 +56,8 @@ The file a fresh install writes:
   },
   "characters": { "maxCharacters": 3, "startingMoney": { "purse": "20g", "gringotts": 0 } },
   "accounts": { "login": true, "pinLength": { "min": 4, "max": 6 }, "maxAttempts": 5, "lockMinutes": 15 },
-  "permissions": { "owners": [] }
+  "permissions": { "owners": [] },
+  "counter": { "enabled": true }
 }
 ```
 
@@ -387,8 +389,6 @@ Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
 
 ### inventory.json
 
-| Setting | Default | What it does |
-| --- | --- | --- |
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `maxWeight` | `25000` | How much a character can carry, in grams. `0` means no limit. Worn clothes don't count. |
