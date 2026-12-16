@@ -13,7 +13,7 @@ Every config file in Spell-Box, and every field in them.
 
 | File | In | For |
 | --- | --- | --- |
-| [`core.json`](#core-json) | sb-core | Database, login, characters, roles, the error box, the server count |
+| [`core.json`](#core-json) | sb-core | Database, login, characters, languages, roles, the error box, the server count |
 | [`items.json`](#items-json) | sb-core | The item list |
 | [`jobs.json`](#jobs-json) | sb-core | The job list |
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
@@ -109,6 +109,19 @@ That's only the settings you're most likely to touch. Everything below works too
 | `accounts.kickAfter` | `8` | Wrong guesses in one visit before the player is kicked (3 to 50). |
 | `accounts.loginTimeoutSeconds` | `300` | Kick anyone still on the login screen after this long. `0` never kicks. |
 | `accounts.allowRegistration` | `true` | New players can make an account. Turn it off to close the doors to newcomers. |
+
+#### language
+
+The [languages](/core/languages) players see.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `language.default` | `"en"` | The server's language: what everyone sees until they pick their own, and what console-made text uses. |
+| `language.available` | all twelve | Codes players can pick from: `en`, `de`, `nl`, `es`, `fr`, `it`, `hu`, `pl`, `pt`, `th`, `tr`, `no`. Empty means every language Spell-Box ships. |
+| `language.detect` | `true` | Start new players in their own system's language when it's on the list. |
+| `language.choose` | `true` | Players may pick their own (login screen picker and `/language`). Off: everyone sees `language.default`. |
+
+To reword any line, or add a language, put a `config/locales/<code>.json` next to `core.json`. See [Changing any line](/core/languages#changing-any-line).
 
 #### errors
 

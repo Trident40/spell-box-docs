@@ -14,6 +14,7 @@ And your exam results follow you. Want to be an Auror? Better have decent N.E.W.
 - **Adult life.** Jobs with grades, wages and duty, a job board, bosses who run their workplace, gangs, a Gringotts vault, and items in a satchel.
 - **Levels.** Every character climbs from 1 to 100 by actually playing (AFK time doesn't count), with a level-up moment worth waiting for.
 - **Proper wizarding money.** Galleons, Sickles and Knuts (17 Sickles to a Galleon, 29 Knuts to a Sickle). Everything's stored in Knuts so nothing ever rounds weirdly, and every coin movement is logged.
+- **Speaks your players' language.** English, German, Dutch, Spanish, French, Italian, Hungarian, Polish, Portuguese, Thai, Turkish and Norwegian, picked per player. See [Languages](/core/languages).
 - **A dev API you'll actually enjoy.** Grab a player, give them money, set their job, listen for events. Everything's typed.
 - **Built for big servers.** MySQL / MariaDB with a connection pool, batched saves and proper migrations. 300 characters save in well under a tenth of a second on a stock MariaDB.
 
