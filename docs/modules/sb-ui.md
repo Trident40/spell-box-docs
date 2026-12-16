@@ -30,7 +30,7 @@ Everything you see while playing: the HUD, the notifications, the side menu, the
   <figcaption>An Auror on patrol, on a broom.</figcaption>
 </figure>
 
-Going down darkens the screen and shows **Gravely wounded** until you're back up. The whole HUD fades out while the game's pause menu is open and while the character screen is showing, and it scales with the screen's height.
+Going down darkens the screen and shows **Gravely wounded** until you're back up. The whole HUD fades out while the game's pause menu is open, while the character screen is showing, and while another resource's screen is up (the satchel, a shop: anything that claims the screen with `createManagedView`), and it scales with the screen's height.
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Low health, winded, riding a Thestral" loading="lazy">
