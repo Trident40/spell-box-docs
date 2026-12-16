@@ -37,10 +37,10 @@ Signs a student up for a subject taught in their year.
 ### `passLesson`
 
 ```ts
-passLesson(player: SpellBoxPlayer, subject: string, lessonId: string): Result
+passLesson(player: SpellBoxPlayer, subject: string, lessonId: string, options?: { practised?: boolean }): Result
 ```
 
-Marks a lesson as passed. If the lesson has `grantsSpell`, they learn the spell through `sb-spells`. Fires `player:lessonPassed`.
+Marks a lesson as passed, skipping theory and practice. If the lesson has `grantsSpell`, they learn the spell through `sb-spells`, and the game's wand lesson plays for it unless you pass `practised: true` (they've just done it). Fires `player:lessonPassed`.
 
 ```ts
 school?.passLesson(player, 'charms', 'lumos');
@@ -123,7 +123,7 @@ const standings = await school?.housePoints();
 classes.start(teacherSource: number, subject: string, lesson?: string): Result
 ```
 
-Starts a live class. Students who take the subject are told to `/attend`. Fires `school:classStarted`.
+Starts a live class. If the timetable's self-run lesson in that subject is on, the professor takes it over and keeps its students. Students who take the subject are told and shown the way. Fires `school:classStarted`.
 
 ### `classes.attend`
 
@@ -131,7 +131,7 @@ Starts a live class. Students who take the subject are told to `/attend`. Fires 
 classes.attend(player: SpellBoxPlayer, subject?: string): Result
 ```
 
-Takes a seat. With no subject, it picks the running class the student is enrolled in.
+Takes a seat. With no subject, it picks the class on now that the student belongs in. Once the classroom has a place set, they have to be standing in it (`classes.attendInRoom`).
 
 ### `classes.end`
 
@@ -140,13 +140,15 @@ classes.end(subject: string, pass?: boolean):
   { ok: true; present: number; passed: number } | { ok: false; reason: string }
 ```
 
-Ends the class. Everyone present gets attendance points, and with `pass` they pass the lesson too. Fires `school:classEnded`.
+Ends the class. Everyone who stayed gets attendance points. With `pass` they've had the lesson's theory: a lesson with a spell goes on to practice (the game's wand lesson), one without is passed. Fires `school:classEnded`.
 
 ### `classes.running`
 
 ```ts
-classes.running(): { subject: string; lesson?: string; teacher: string; attendees: number }[]
+classes.running(): { subject: string; lesson?: string; teacher: string; attendees: number; kind: 'auto' | 'live' }[]
 ```
+
+`auto` classes are the school day's self-run ones, `live` ones a professor runs.
 
 ```ts
 school?.classes.start(source, 'charms', 'lumos');
@@ -155,7 +157,23 @@ const result = school?.classes.end('charms', true);
 if (result?.ok) console.log(`${result.present} came, ${result.passed} passed`);
 ```
 
-## Timetable
+## The school day
+
+### `day`
+
+```ts
+day(): { kind: 'class' | 'lunch' | 'free' | 'curfew'; gameTime: string; endsAt: string; enabled: boolean }
+```
+
+Where the [school day](/modules/sb-school#the-school-day) is now. `gameTime` is the in-game time like `"14:20"`, `endsAt` an ISO time.
+
+### `nextClass`
+
+```ts
+nextClass(player: SpellBoxPlayer): { subject: string; label: string; place: string; at: string; now: boolean } | null
+```
+
+The student's next class: one that's on now (`now: true`, they're not seated yet) or the next one coming up. `place` is the place id to route to.
 
 ### `timetable`
 
@@ -163,7 +181,73 @@ if (result?.ok) console.log(`${result.present} came, ${result.passed} passed`);
 timetable(year?: number): { day: string; time: string; subject: string; room: string; at: string }[]
 ```
 
-Upcoming timetabled classes, soonest first. `at` is an ISO time. Pass a year to leave out classes that year doesn't take.
+The fixed timetable extras from `school.json`, soonest first. `at` is an ISO time. Pass a year to leave out classes that year doesn't take.
+
+## Finding the way
+
+### `guide`
+
+```ts
+guide(player: SpellBoxPlayer, place: string): Result
+```
+
+Shows the game's gold route on the map, minimap and compass to a place: a subject id, `"library"`, `"great_hall"`, `"common_<house>"`, any place you added to `places.json`, or `"next"` for their next class. It comes down once they get there. Fails when nobody has set where that place is.
+
+```ts
+school?.guide(player, 'library');
+```
+
+### `clearGuide`
+
+```ts
+clearGuide(player: SpellBoxPlayer): void
+```
+
+Takes the route down.
+
+### `places.get`
+
+```ts
+places.get(id: string): { label: string; position: { x: number; y: number; z: number } | null; radius: number; region: string } | undefined
+```
+
+A place from `config/places.json`. Positions are in centimetres, the radius in metres.
+
+### `places.isIn`
+
+```ts
+places.isIn(player: SpellBoxPlayer, id: string): boolean
+```
+
+Whether the player is standing in that place right now. Handy for your own "only in the library" rules.
+
+## Spells and practice
+
+### `practise`
+
+```ts
+practise(player: SpellBoxPlayer, which?: string): Result
+```
+
+Starts practice (the game's wand lesson) for a spell the student has had the theory for, like `/practice` does. `which` is a subject, lesson id or spell name; left out, the first one waiting.
+
+## Records
+
+### `transcript`
+
+```ts
+transcript(citizenId: string): Promise<{
+  citizenId: string; name: string; house: string; stage: string; year: number; graduatedAt: string | null;
+  owls: Record<string, ExamGrade>; newts: Record<string, ExamGrade>; spells: string[]; classes: number; updatedAt: string;
+} | null>
+```
+
+A character's Hogwarts record, in play or not. It's what `/transcript` shows. Null for a citizen id nobody has.
+
+```ts
+const record = await school?.transcript(applicant.citizenId);
+if (record && record.newts.defence === 'O') hire(applicant);
+```
 
 ## The House Cup
 
@@ -188,7 +272,7 @@ Past results, newest first.
 | Event | Arguments |
 | --- | --- |
 | `player:sorted` | `player, house` |
-| `player:lessonPassed` | `player, subject, lessonId` |
+| `player:lessonPassed` | `player, subject, lessonId, practised` |
 | `player:examRecorded` | `player, kind, subject, grade` |
 | `player:yearAdvanced` | `player, year` |
 | `player:graduated` | `player` |

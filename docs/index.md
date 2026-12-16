@@ -24,7 +24,7 @@ hero:
 features:
   - icon: 🏰
     title: School comes first
-    details: The Sorting, years one to seven, live classes run by real professors, house points, the House Cup, O.W.L.s and N.E.W.T.s.
+    details: The Sorting, a school day that runs itself (bells, lunch, curfew), real classrooms with a gold route to your next class, house points, O.W.L.s and N.E.W.T.s.
     link: /modules/sb-school
     linkText: sb-school
   - icon: 🦉
@@ -64,7 +64,7 @@ features:
 <div class="journey">
   <div><span class="n">I</span><b>Arrive</b><p>Sign in at the castle gate, make a character in the looking glass, open your Hogwarts letter.</p></div>
   <div><span class="n">II</span><b>Get sorted</b><p>The Hat decides, the player picks, or a professor does it in person. Your call as the server owner.</p></div>
-  <div><span class="n">III</span><b>Learn</b><p>Turn up to class, pass lessons, and the spells you've learned unlock. Win points for your house.</p></div>
+  <div><span class="n">III</span><b>Learn</b><p>Follow the gold route to class, learn the theory, trace the wand movement, and the spell is yours. Win points for your house.</p></div>
   <div><span class="n">IV</span><b>Sit your exams</b><p>O.W.L.s in fifth year and N.E.W.T.s in seventh. The grades stay on your record for good.</p></div>
   <div><span class="n">V</span><b>Graduate</b><p>A Gringotts vault opens, the job board opens, and the Auror Office checks those N.E.W.T.s.</p></div>
 </div>

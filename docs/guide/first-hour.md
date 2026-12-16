@@ -47,18 +47,21 @@ While someone's choosing or making a character they stand somewhere scenic (by d
 
 Done. It's saved to `sb-characters/config/creator.json`.
 
-## Set up the timetable
+## Mark the classrooms
 
-The timetable in `school.json` says when classes are meant to happen, in the server's local time. Students get a reminder a few minutes before each one. Change the times to suit when your players are actually on:
+Hogwarts runs itself: a school day of bells, classes, lunch and curfew repeats every 4 hours, and students are shown the way to each class with the game's gold route. For that, Spell-Box needs to know where the rooms are.
 
-```json
-"timetable": [
-  { "day": "monday", "time": "19:00", "subject": "charms", "room": "Charms Classroom" },
-  { "day": "saturday", "time": "18:00", "subject": "flying", "room": "the Quidditch pitch", "years": [1] }
-]
+Walk to each classroom (noclip helps), stand in the middle and type:
+
+```
+/place set charms
+/place set flying 60
+/place set great_hall 30
 ```
 
-The timetable only *announces* classes. A professor still has to turn up and [run them](/modules/sb-school#running-a-class).
+The number is the radius in metres, for rooms bigger or smaller than usual. `/place list` shows what's still missing, and the server console lists them at startup too. The full list (every classroom, the Great Hall, the library and the four common rooms) is on the [sb-school page](/modules/sb-school#setting-up-the-classrooms).
+
+Until a room is set, its classes still happen. Students just aren't guided there or seated automatically, and they use `/attend`.
 
 ## Have a look at the economy
 
@@ -83,8 +86,9 @@ By default a character can only cast what they've actually learned, the same way
 Honestly the best thing you can do now is play through it once:
 
 1. Make a character and go through the Sorting.
-2. `/timetable`, then give yourself the professor role and run a class with `/class start charms lumos`.
-3. On a second account (or with a friend), `/attend`, then `/class end charms pass`.
-4. `/graduate <id>` yourself, then try `/jobs`, `/gringotts` and the satchel on **F6**.
+2. `/timetable` to see your section and what's next, then `/nextclass` and follow the gold route.
+3. Walk in and you're seated. Stay for the lesson, then trace the wand movement when practice pops up.
+4. Give yourself the professor role and take over a class with `/class start charms lumos`, then `/class end charms pass`.
+5. `/graduate <id>` yourself, then try `/jobs`, `/gringotts` and the satchel on **F6**.
 
 Every command is listed on the [commands page](/reference/commands).

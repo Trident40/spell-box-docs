@@ -43,7 +43,7 @@ Fired by [`sb-school`](/modules/sb-school).
 | Event | Arguments | When |
 | --- | --- | --- |
 | `player:sorted` | `player, house` | The Sorting, or a staff re-sort. |
-| `player:lessonPassed` | `player, subject, lessonId` | A lesson went on their record. |
+| `player:lessonPassed` | `player, subject, lessonId, practised` | A lesson went on their record. `practised` is true when they just did the game's wand lesson for it. |
 | `player:examRecorded` | `player, kind, subject, grade` | `kind` is `'owl'` or `'newt'`. |
 | `player:yearAdvanced` | `player, year` | Moved up a year. |
 | `player:graduated` | `player` | They've left Hogwarts. |

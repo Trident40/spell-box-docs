@@ -13,10 +13,11 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.getloc` | `/getloc` | sb-admin |
 | `admin.noclip` | `/noclip` | sb-admin |
 | `admin.jobs` | `/setjob`, `/setgang` | sb-jobs |
-| `school.teach` | `/class`, `/passlesson`, `/advanceyear`, `/graduate`, `/sortplayer`, `/schoolrole`, `/detention`, `/teachspell`, `/forgetspell` | sb-school, sb-spells |
+| `school.teach` | `/class`, `/passlesson`, `/transcript`, `/outofbed`, `/advanceyear`, `/graduate`, `/sortplayer`, `/schoolrole`, `/detention`, `/teachspell`, `/forgetspell` | sb-school, sb-spells |
 | `school.points` | `/points` | sb-school |
 | `school.exam` | `/exam` | sb-school |
 | `school.housecup` | `/housecup end` | sb-school |
+| `school.places` | `/place`: set where the classrooms are | sb-school |
 
 ## The default roles
 

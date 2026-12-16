@@ -18,7 +18,8 @@ Every config file in Spell-Box, and every field in them.
 | [`jobs.json`](#jobs-json) | sb-core | The job list |
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
 | [`creator.json`](#creator-json) | sb-characters | The character screen's camera and scene |
-| [`school.json`](#school-json) | sb-school | Sorting, timetable, points, graduation |
+| [`school.json`](#school-json) | sb-school | Sorting, the school day, pacing, points, records |
+| [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
@@ -246,24 +247,29 @@ Where players stand while they choose or make a character.
 
 ### school.json
 
+The full list, with what each one does, is on the [sb-school page](/modules/sb-school#config). The ones you'll most likely touch:
+
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: the Hat decides on creation. `choice`: players pick in the creator. `staff`: a professor sorts them with `/sortplayer`. |
-| `allowMatureStudents` | `false` | Lets new characters skip school and start as graduates. |
-| `studentAllowance` | `"5s"` | Pocket money for students, into their purse. |
-| `allowanceMinutes` | `15` | How often it's paid. |
-| `graduation.minYear` | `7` | The year a student has to reach to graduate. |
-| `graduation.minNewtPasses` | `0` | How many N.E.W.T. passes they need. |
-| `maxPointsPerAward` | `50` | Most points one `/points` can give or take. |
-| `timetable` | a week of evening classes | See below. |
-| `classes.attendancePoints` | `5` | House points for each student who stays to the end of a class. |
-| `classes.reminderMinutes` | `5` | Minutes before a timetabled class that students are reminded. `0` turns it off. |
-| `prefects.roles` | `["prefect", "head_student"]` | School roles that count as prefects. |
-| `prefects.maxPoints` | `5` | Most points a prefect can give or take at once. |
+| `sorting` | `"random"` | `random`, `choice` or `staff`. |
+| `progression.classesPerYear` | `4` | Classes before a student moves up a year. All seven years take about 8 to 10 hours of play. |
+| `progression.mode` | `"auto"` | `staff` to move students up only with `/advanceyear`. |
+| `progression.leaveFromYear` | `5` | When `/leaveschool` opens. `0` turns it off. |
+| `day.enabled` | `true` | The repeating school day with self-run lessons. |
+| `day.classMinutes` | `15` | One class slot. |
+| `day.blocks` | 5 classes, lunch, 5 classes, free time, curfew | The day's blocks and their in-game times. |
+| `day.syncGameClock` | `true` | The game clock (and Great Hall meals) follow the school day. |
+| `day.autoLessons` | `true` | Lessons run themselves when no professor is on. |
+| `classes.seats` | `40` | Students per class. |
+| `learning.practice` | `true` | Spells need the game's wand lesson after the theory. |
+| `curfew.autoPoints` | `0` | Points the castle takes for being out of bed. |
+| `hourglasses.gameAwards` | `"refuse"` | Whether the game's own point awards count. |
+| `transcripts.readers` | `["auror", "mlep", "ministry"]` | Jobs that can pull Hogwarts records on duty. |
+| `timetable` | `[]` | Extra classes at fixed times. See below. |
 
 #### timetable
 
-A list of entries, in the server's local time:
+Extra classes at fixed times, on top of the school day, in the server's local time:
 
 ```json
 "timetable": [
@@ -289,11 +295,13 @@ A list of entries, in the server's local time:
     "years": [1, 2, 3, 4, 5, 6, 7],
     "core": true,
     "lessons": [
-      { "id": "lumos", "label": "Wand-Lighting Charm", "year": 1, "grantsSpell": "Lumos" }
+      { "id": "lumos", "label": "Wand-Lighting Charm", "year": 1, "grantsSpell": "Lumos", "theory": ["Wands up, everyone."] }
     ]
   }
 }
 ```
+
+A subject can also have `"night": true` (only taught during curfew, like Astronomy), and a lesson a `theory` list: the professor's lines during a self-run lesson. One spell can only be taught by one subject.
 
 | Field | Default | Means |
 | --- | --- | --- |
@@ -305,6 +313,22 @@ A list of entries, in the server's local time:
 `grantsSpell` is the game's own name for the spell.
 
 The subject's key (`charms`) is its id. That's what goes in timetables, in job requirements and in commands.
+
+### places.json
+
+Where things are. Set them in game with `/place set <id>` (see [Setting up the classrooms](/modules/sb-school#setting-up-the-classrooms)), or paste a `/getloc` line in.
+
+```json
+"charms": { "label": "the Charms Classroom", "position": { "x": 123456, "y": -98765, "z": -4321 }, "yaw": 90, "radius": 12, "region": "" }
+```
+
+| Field | Default | Means |
+| --- | --- | --- |
+| `label` | required | How it's named to players. |
+| `position` | `null` | Centimetres, as `/getloc` gives it. `null` until someone sets it. |
+| `yaw` | none | Facing, from `/getloc`. |
+| `radius` | `12` | Metres. Anyone this close is in the room. |
+| `region` | `""` | The game's own room name, like `HOG_Class_Potions`. Being in it counts too. |
 
 ## sb-spells
 

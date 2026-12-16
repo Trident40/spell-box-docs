@@ -10,7 +10,7 @@ And your exam results follow you. Want to be an Auror? Better have decent N.E.W.
 
 - **Accounts of its own.** Every player gets a permanent Spell-Box id (like `SB-7KQ2MX`) and, if you want it, a full-screen login with a password and PIN before character select. Lose your PC and you still have your characters.
 - **Characters.** Several per account, each with their own look, made in a live character creator.
-- **School life.** Sorting, years 1 to 7, classes, lessons that teach spells, house points, the House Cup, exams and graduation.
+- **School life.** Sorting, a school day that runs itself, a gold route to every class, lessons that teach spells, house points, the House Cup, exams and graduation. All seven years fit in a day or two of play.
 - **Adult life.** Jobs with grades, wages and duty, a job board, bosses who run their workplace, gangs, a Gringotts vault, and items in a satchel.
 - **Proper wizarding money.** Galleons, Sickles and Knuts (17 Sickles to a Galleon, 29 Knuts to a Sickle). Everything's stored in Knuts so nothing ever rounds weirdly, and every coin movement is logged.
 - **A dev API you'll actually enjoy.** Grab a player, give them money, set their job, listen for events. Everything's typed.

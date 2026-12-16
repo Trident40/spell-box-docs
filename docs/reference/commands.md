@@ -24,7 +24,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/job` | Your job and wages. | sb-jobs |
 | `/jobs` | The Ministry job board. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
-| `/timetable` | When classes are, and what's on right now. | sb-school |
+| `/timetable` | The time at Hogwarts, your section and your next classes. | sb-school |
+| `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
 | `/housepoints` | The House Cup standings. | sb-school |
 | `/housecup` | This term's standings and past winners. | sb-school |
 | `/sbcheck` | What has your mouse and keyboard. Handy for bug reports. | sb-characters |
@@ -46,7 +47,12 @@ These work before you've picked a character. So do `/help`, `/id`, `/characters`
 | `/school` | Your school record. |
 | `/subjects` | Classes you can take this year. |
 | `/enroll <subject>` | Join an elective. |
-| `/attend [subject]` | Take your seat in a class that's started. |
+| `/attend [subject]` | Take your seat in a class that's on (you're seated automatically when you walk in). |
+| `/nextclass [off\|on\|<place>]` | The gold route to your next class, or to `library`, `great_hall`, `common`. |
+| `/pointme` | The Four-Point Spell: which way, how far, how many floors. |
+| `/practice [spell]` | Practise a spell you've had the theory for. |
+| `/study <subject>` | Catch up on a lesson in the library. |
+| `/leaveschool confirm` | Leave Hogwarts early (from year 5). |
 | `/sort <house>` | Choose your house, on servers with `"sorting": "choice"`. |
 
 ### Prefects
@@ -57,6 +63,7 @@ Students with a prefect school role.
 | --- | --- |
 | `/prefect <id> <+/-n> <reason>` | Give or take a few house points. |
 | `/detention <id> <reason>` | Hand out detention. |
+| `/outofbed` | Who's out of bed after curfew. |
 
 ## Graduates
 
@@ -104,6 +111,9 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/teachspell <id> <spell>` | `school.teach` |
 | `/forgetspell <id> <spell>` | `school.teach` |
 | `/housecup end` | `school.housecup` |
+| `/place set <id> [radius]`, `/place clear <id>`, `/place list`, `/place here` | `school.places` |
+| `/outofbed` | `school.teach` |
+| `/transcript <id>` | `school.teach`, any job boss, or on-duty staff of `transcripts.readers` jobs |
 
 ### Admins
 
