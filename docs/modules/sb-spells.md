@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Keeps track of which spells each character knows. Passing a lesson in [`sb-school`](/modules/sb-school) teaches its spell, and when that happens the game's own spell lesson plays on the player's screen, for the spells ArcaneMP has one for.
+Keeps track of which spells each character knows. Students learn spells in [`sb-school`](/modules/sb-school#learning-spells): the theory in class, then practice with the game's own wand-tracing lesson. Pass the practice and the spell is theirs. Spells granted any other way (`/teachspell`, your own code) play the game's lesson when they're learned, for the spells ArcaneMP has one for.
 
 Anything else can teach spells too: a book, a quest, a shady tutor in Hogsmeade.
 
@@ -22,7 +22,7 @@ This is what makes school *matter*. A first year really can't cast Stupefy until
 
 ## Spell names
 
-Spells are named the way the game names them: `Lumos`, `Accio`, `Levioso`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, and so on. Use the same names in `subjects.json`, in `starterSpells` and in code.
+Spells are named the way the game names them: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, and so on. Use the same names in `subjects.json`, in `starterSpells` and in code.
 
 ## Config
 

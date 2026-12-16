@@ -1,62 +1,179 @@
 # sb-school
 
-<div class="api-meta"><span class="tag server">Server</span></div>
+<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Hogwarts. Every new character arrives as a first year and gets sorted. From there it's classes, lessons, house points, moving up a year, O.W.L.s in fifth year, N.E.W.T.s in seventh, and finally graduation into adult life.
+Hogwarts. Every new character arrives as a first year and gets sorted. From there it's a living school day: bells, classes in real classrooms, lunch in the Great Hall, curfew in your common room. Along the way students pick up spells, house points, O.W.L.s and N.E.W.T.s, then graduate into adult life.
 
-Exam results stick with the character, so [jobs](/core/jobs-and-gangs#requirements) can ask for them. The Auror Office wants decent N.E.W.T.s.
+School is the opening chapter, not the whole book. Out of the box a student gets through all seven years in about 8 to 10 hours of play, which is a day or two for most people. Every bit of that pacing is in the config.
+
+Exam results stick with the character as their [Hogwarts record](#hogwarts-records), so [jobs](/core/jobs-and-gangs#requirements) can ask for them and employers can look them up. The Auror Office wants decent N.E.W.T.s.
 
 ::: tip No school on your server?
 Leave this resource out and set `characters.startingStage` to `"graduate"` in `sb-core`'s `core.json`. Everyone starts as an adult.
 :::
 
-## A student's seven years
+## The school day
 
-1. **The Sorting.** Random, the player's choice, or a professor in person. It only happens once, unless staff re-sort someone.
-2. **Classes.** Core subjects are enrolled automatically each year. Electives (Care of Magical Creatures, Arithmancy) open in third year and students pick them with `/enroll`.
-3. **Lessons.** Each subject has lessons. Pass one and it goes on your record, and if it teaches a spell, you learn it.
-4. **House points.** Earned and lost all term, counted towards the House Cup.
-5. **Moving up.** A professor moves a student on with `/advanceyear`.
-6. **O.W.L.s** in fifth year, **N.E.W.T.s** in seventh. Graded O, E, A, P, D or T.
-7. **Graduation.** They become a graduate, the vault and the job board open, and the record stays with them.
+A school day is a cycle of blocks that repeats around the clock, so whenever someone logs on there's a lesson coming up. The default day is 4 hours long:
 
-## Running a class
+| Block | Real time | Game clock | Great Hall |
+| --- | --- | --- | --- |
+| 5 classes, 15 min each | 75 min | 08:00 to 12:00 | breakfast |
+| Lunch | 30 min | 12:00 to 13:00 | lunch |
+| 5 classes, 15 min each | 75 min | 13:00 to 17:00 | plates out |
+| Free time | 30 min | 17:00 to 21:00 | dinner |
+| Curfew | 30 min | 21:00 to 08:00 | cleared |
 
-The timetable says when classes *should* happen, and a professor actually runs them:
+The game's own clock follows along. ArcaneMP lets the server run the sun, so morning lessons are in daylight and curfew really is at night, for everyone. The Great Hall tables are laid to match. Since the day is 4 hours, it lines up with the real clock: a new day starts at midnight, 4am, 8am and so on (move that with `day.startsAt`).
 
-1. `/class start charms lumos` opens Charms, teaching the Lumos lesson. Every student taking Charms gets a notification.
-2. Students type `/attend` to take their seat.
-3. `/class end charms pass` dismisses the class. Everyone still there gets attendance points for their house, and with `pass` they pass the lesson too, which teaches them the spell. Leave off `pass` for a class where nobody quite managed it.
+::: warning The game clock is server-wide
+Adults out in Hogsmeade see the same sun as the students. If you'd rather run your own day and night, set `day.syncGameClock` to `false`.
+:::
 
-`/class list` shows what's running right now. If the professor logs off mid-lesson, the class just closes.
+### Sections
 
-The roleplay in the middle is yours. Spell-Box takes the register and keeps the records; what a Charms lesson actually looks like on your server is up to your professors.
+Hundreds of students can't all fit in one Charms classroom, so each year is split into **sections** by the classic house pairings: Gryffindor with Slytherin, Hufflepuff with Ravenclaw. That's 14 sections across the seven years. Change the pairings in `day.pairings`; a house left out of every pair gets a section of its own.
 
-## Subjects and lessons
+Every class slot, the timetable rotates each year through its subjects. A classroom holds one year at a time, and by default both halves of a year share it (`day.sectionsPerRoom: 2`), just like the books. If a year has nothing free, that section gets a free period: a good time for the library.
 
-`config/subjects.json` has the classes: which years teach them, whether they're core (everyone's enrolled), and the lessons in each.
+`/timetable` shows a student their section, the in-game time, and their next few classes.
+
+### Lessons run themselves
+
+When the bell goes, every student with a lesson gets told where it is and is shown the way. The first 3 minutes are for walking (`day.walkMinutes`). Then the lesson starts, the professor's lines come up as it goes (`theory` in `subjects.json`), and at the end everyone who stayed gets their house points and the lesson.
+
+Nobody has to be online to teach. When a professor *is* online, they can take over any class (see [Professors](#professors)).
+
+Turn self-run lessons off with `day.autoLessons: false` if you only want classes when staff run them. Turn the whole school day off with `day.enabled: false` and you're back to staff-run classes plus the fixed `timetable` extras.
+
+### Being in the room
+
+Every subject has a **place**: a classroom, Greenhouse Three, the Quidditch pitch for Flying, the top of the Astronomy Tower. A student standing inside that place when their class is on is marked present automatically. Nothing to type.
+
+- **Late:** arrive more than 2 minutes into the lesson (`classes.lateAfterMinutes`) and you're marked late. No attendance points by default (`classes.latePoints`).
+- **Leaving early:** a student has to spend most of the lesson in the room (`classes.minPresence`, 60%), or it doesn't count.
+- **Full classes:** a class takes 40 students (`classes.seats`). Anyone after that is sent to the library to catch up.
+
+`/attend` still works too. With a place set, you have to be in the room for it (`classes.attendInRoom`).
+
+### Lunch and curfew
+
+At lunch, students are pointed at the Great Hall. At curfew they're sent back to their own common room. Five minutes in (`curfew.graceMinutes`), anyone still wandering the corridors is **out of bed**. Prefects and staff can see who with `/outofbed`, and it's up to them what happens next. Set `curfew.autoPoints` if you'd rather the castle docked points on its own.
+
+Astronomy is the exception: it meets at night, at the start of curfew, one year a night in turn.
+
+## Finding your way to class
+
+At every bell, a student gets the game's own **gold mission route** to their next classroom, on the map and the minimap, with a marker and distance on the compass. It disappears once they arrive.
+
+- `/nextclass` says what's next and puts the route up.
+- `/nextclass library`, `/nextclass great_hall` or `/nextclass common` routes to those places.
+- `/nextclass off` turns the automatic routes off for that student; `/nextclass on` brings them back.
+- `/pointme` casts the Four-Point Spell: the wand says which way to turn, how far it is, and how many floors up or down.
+
+If the game ever refuses to draw a route, the student gets the Point Me directions instead.
+
+## Setting up the classrooms
+
+Routes and automatic attendance need to know where each room is. A fresh install has every place listed in `config/places.json` with no position yet. The console tells you which ones are still missing at startup.
+
+The quickest way to fill them in: stand in the middle of the room in game and type
+
+```
+/place set charms
+```
+
+That saves your position to `config/places.json` straight away. Add a radius in metres if the room is big or small (`/place set flying 60` for the pitch). If the game has its own name for the room, like `HOG_Class_Potions`, that's saved too, and anyone the game puts in that room counts as inside, whatever the radius.
+
+| Place id | Where |
+| --- | --- |
+| a subject id (`charms`, `defence`, `transfiguration`, `potions`, `herbology`, `history_of_magic`, `flying`, `astronomy`, `care_of_magical_creatures`, `arithmancy`, `divination`) | that subject's classroom |
+| `great_hall` | lunch |
+| `library` | `/study`, and practice |
+| `common_gryffindor`, `common_hufflepuff`, `common_ravenclaw`, `common_slytherin` | curfew |
+
+Other ways to work with places:
+
+- `/place list` shows every place and whether it's set.
+- `/place here` tells you which places you're standing in (handy for checking a radius).
+- `/place clear <id>` forgets one.
+
+You need the `school.places` permission. Admins and headmasters have it through `school.*`.
+
+### Using /getloc instead
+
+Prefer editing the file? `/getloc` (from [`sb-admin`](/modules/sb-admin)) copies your position to the clipboard in exactly the format `places.json` uses. Paste it into the place's entry:
 
 ```json
 "charms": {
-  "label": "Charms",
-  "years": [1, 2, 3, 4, 5, 6, 7],
-  "core": true,
-  "lessons": [
-    { "id": "levitation", "label": "Levitation Charm", "year": 1, "grantsSpell": "Levioso" },
-    { "id": "lumos", "label": "Wand-Lighting Charm", "year": 1, "grantsSpell": "Lumos" }
-  ]
+  "label": "the Charms Classroom",
+  "position": { "x": 123456, "y": -98765, "z": -4321 }, "yaw": 90,
+  "radius": 12,
+  "region": ""
 }
 ```
 
-A lesson with `grantsSpell` teaches that spell through [`sb-spells`](/modules/sb-spells). The spell name is the game's own name for it.
+Restart `sb-school` to pick up the file.
 
-Out of the box you get Charms, Defence Against the Dark Arts, Transfiguration, Potions, Herbology, Astronomy, Flying, History of Magic, and the electives Care of Magical Creatures and Arithmancy. Add Divination, Ancient Runes, Muggle Studies, whatever your server teaches.
+## Learning spells
 
-The subject ids here are the ones jobs use in their requirements, so `"newts": { "defence": "E" }` means the `defence` subject.
+Every spell belongs to the subject it's taught in, in the year it's usually learned. Lumos and Wingardium Leviosa are first-year Charms, Expelliarmus is second-year Defence, Evanesco is fifth-year Transfiguration. Spell-Box refuses to start if one spell is taught in two subjects.
+
+Learning one takes two steps:
+
+1. **Theory.** Sit through the lesson in class. At the end you've got the theory.
+2. **Practice.** The game's own wand-tracing lesson pops up. Trace it right and you know the spell. Fumble it and try again later with `/practice`, in that classroom or the library.
+
+Lessons without a spell (most of Potions and Herbology, say) are passed on the theory alone. For spells the game has no wand lesson for, practice is a short "practising" bar instead.
+
+Missed a class? `/study <subject>` in the library reads up on your next lesson in that subject. It takes 3 minutes, gives no house points, and has a cooldown (`learning.studyMinutes`, `learning.studyCooldownMinutes`). After that, practise as normal.
+
+A self-run class always teaches each student their *own* next lesson, earlier years included. Nobody gets stuck behind.
+
+Turn practice off with `learning.practice: false` and the theory alone teaches the spell.
+
+## Moving through the years
+
+With `progression.mode: "auto"` (the default), a student moves up a year after attending 4 classes in it (`progression.classesPerYear`). Then:
+
+- At the end of **year 5** they sit their **O.W.L.s**, and at the end of **year 7** their **N.E.W.T.s**, in every subject they take. The grade comes from how much of that subject they've mastered: 90% of its lessons is an O, 70% an E, 50% an A, and so on down to T. A grade a professor already gave with `/exam` is kept. Results arrive by owl. (`progression.autoExams`)
+- After year 7 they **graduate** automatically, as long as they meet the `graduation` rules (`progression.autoGraduate`).
+- From year 5, a student who's had enough can type `/leaveschool` and go straight to adult life, without N.E.W.T.s (`progression.leaveFromYear`, `0` to switch it off).
+
+Set `progression.mode` to `"staff"` and only `/advanceyear` moves students on, the old-fashioned way.
+
+## Professors
+
+A professor is anyone with the `professor` role (from the server console: `sbadmin role add <SB-id> professor`). That gives `/class`, `/points`, `/passlesson` and `/exam`.
+
+A professor can run a class whenever they like:
+
+1. `/class start charms lumos` opens Charms, teaching the Lumos lesson. If the timetable's self-run Charms lesson is on right now, the professor takes it over and the students already seated stay seated. Every student taking Charms is told and shown the way.
+2. Students in the classroom are seated as they arrive, or type `/attend`.
+3. `/class end charms pass` dismisses the class. Everyone who stayed gets attendance points. With `pass`, they've had the theory, so spell lessons go on to practice and the rest are passed. Leave off `pass` for a class where nobody quite managed it.
+
+`/class list` shows what's running, self-run classes included. If the professor logs off mid-lesson, their class just closes.
+
+During Defence lessons that teach a spell, the duelling table rises out of the classroom floor (`day.duelingTable`).
+
+## Hogwarts records
+
+Every character carries their Hogwarts record for life: house, how far they got, O.W.L.s, N.E.W.T.s, spells mastered and classes attended. It's kept in the database, so it can be looked up when they're offline too.
+
+- `/transcript <id>` pulls someone's record. It works for staff, the boss of any job, and anyone on duty in a job listed in `transcripts.readers` (the Auror Office, the Magical Law Enforcement Patrol and the Ministry by default). The record shows on a card and in chat, and the character is told someone asked (`transcripts.notify`).
+- `/showrecord <id>` hands your own record to someone, for a job interview.
+
+`<id>` is a session number, a Spell-Box id, or a citizen id (for someone who's offline).
+
+## The hourglasses
+
+The four giant hourglasses in the Reception Hall fill to the server's house points, the same for everyone. When the game tries to hand out points of its own (a single-player quest, say), it's refused by default, so only Spell-Box's points count. Set `hourglasses.gameAwards` to `"count"` to let those through as well.
+
+When a term ends with a clear winner, their banners go up in the Great Hall.
 
 ## The House Cup
 
-Points add up over a term. When the term's over, someone with `school.housecup` (the headmaster or an admin) types `/housecup end`. The winner gets announced to everyone online, the result is saved, and every house starts again from zero.
+Points add up over a term. When the term's over, someone with `school.housecup` (the headmaster or an admin) types `/housecup end`. The winner gets announced to everyone online, the result is saved, the hourglasses empty and every house starts again from zero.
 
 `/housecup` shows this term's standings and the last few winners.
 
@@ -68,20 +185,33 @@ Give a student the `prefect` school role:
 /schoolrole <id> add prefect
 ```
 
-Prefects can give or take a few points with `/prefect` (never to themselves, nice try) and hand out detention. Only staff can let someone off detention.
+Prefects can give or take a few points with `/prefect` (never to themselves, nice try), hand out detention and check `/outofbed` at curfew. Only staff can let someone off detention.
 
-Which school roles count as prefects, and how many points they can move at once, is in the config below.
+## Subjects and lessons
 
-## Exams
+`config/subjects.json` has the classes: which years teach them, whether they're core (everyone's enrolled), whether they only meet at night, and the lessons in each.
 
-A professor records each result:
-
+```json
+"charms": {
+  "label": "Charms",
+  "years": [1, 2, 3, 4, 5, 6, 7],
+  "core": true,
+  "lessons": [
+    {
+      "id": "lumos", "label": "Wand-Lighting Charm", "year": 1, "grantsSpell": "Lumos",
+      "theory": ["Wands up, everyone. A clear, steady voice: Lumos.", "And to put it out again, Nox. Lovely."]
+    }
+  ]
+}
 ```
-/exam <id> owl potions E
-/exam <id> newt defence O
-```
 
-How the exam itself is run is roleplay. Spell-Box just needs the grade.
+- `grantsSpell` is the spell the lesson teaches, through [`sb-spells`](/modules/sb-spells), by the game's own name for it.
+- `theory` is what the professor says during a self-run lesson, one line at a time (up to three).
+- `"night": true` on a subject means it's only taught during curfew (Astronomy).
+
+Out of the box you get Charms, Defence Against the Dark Arts, Transfiguration, Potions, Herbology, History of Magic, Flying, Astronomy, and the electives Care of Magical Creatures, Arithmancy and Divination. Electives open in third year and students pick them with `/enroll`. Add a subject and give it a place in `places.json` (or `/place set` it).
+
+The subject ids are the ones jobs use in their requirements, so `"newts": { "defence": "E" }` means the `defence` subject.
 
 ## Config
 
@@ -95,28 +225,69 @@ How the exam itself is run is roleplay. Spell-Box just needs the grade.
 | `allowanceMinutes` | `15` | ...paid this often. |
 | `graduation.minYear` | `7` | Year they need to reach to graduate. |
 | `graduation.minNewtPasses` | `0` | Passed N.E.W.T.s needed to graduate. |
+| `progression.mode` | `"auto"` | `auto`: students move up on their own. `staff`: only `/advanceyear`. |
+| `progression.classesPerYear` | `4` | Classes a student attends before moving up a year. |
+| `progression.autoExams` | `true` | Grade O.W.L.s and N.E.W.T.s from the lessons mastered. |
+| `progression.autoGraduate` | `true` | Graduate automatically after year 7. |
+| `progression.leaveFromYear` | `5` | Year from which `/leaveschool` works. `0` turns it off. |
 | `maxPointsPerAward` | `50` | Most points one `/points` can give or take. |
-| `timetable` | a week of evening classes | When classes are, in the server's local time. |
-| `classes.attendancePoints` | `5` | House points for every student who stays to the end of a class. |
-| `classes.reminderMinutes` | `5` | Students get a heads-up this long before a timetabled class. `0` turns it off. |
+| `day.enabled` | `true` | The school day cycle. Off: classes only when staff run them. |
+| `day.classMinutes` | `15` | One class slot, bell to bell. |
+| `day.walkMinutes` | `3` | Walking time after the bell, before the lesson starts. |
+| `day.blocks` | see above | The day's blocks, in order. `{ "type": "classes", "count": 5, "from": "08:00", "meal": "breakfast" }` or `{ "type": "lunch" \| "free" \| "curfew", "minutes": 30, "from": "12:00" }`. `from` is the in-game time the block starts. |
+| `day.startsAt` | `"00:00"` | Real time of day a cycle starts. |
+| `day.syncGameClock` | `true` | Drive the game clock and the Great Hall's tables from the school day. |
+| `day.pairings` | G+S, H+R | Houses that share lessons. |
+| `day.sectionsPerRoom` | `2` | Sections (of the same year) one classroom holds at once. |
+| `day.autoLessons` | `true` | Lessons run themselves when no professor takes them. |
+| `day.duelingTable` | `true` | Raise the duelling table during Defence spell lessons. |
+| `timetable` | `[]` | Extra classes at fixed times, in the server's local time. |
+| `classes.attendancePoints` | `5` | House points for every student who stays to the end. |
+| `classes.latePoints` | `0` | Points for a late arrival instead. Negative takes points. |
+| `classes.lateAfterMinutes` | `2` | Minutes into the lesson before an arrival is late. |
+| `classes.minPresence` | `0.6` | Share of the lesson a student must spend in the room. |
+| `classes.seats` | `40` | Students per class. `0` is no limit. |
+| `classes.attendInRoom` | `true` | `/attend` only works in the classroom (once it's set). |
+| `classes.reminderMinutes` | `5` | Heads-up before a fixed `timetable` class. `0` turns it off. |
+| `learning.practice` | `true` | Spells need practice after the theory. |
+| `learning.practiceCooldownSeconds` | `60` | Time between practice attempts. |
+| `learning.studyMinutes` | `3` | How long `/study` takes. |
+| `learning.studyCooldownMinutes` | `20` | Time between two `/study` sessions. |
+| `guidance.auto` | `true` | Students get the gold route at every bell, lunch and curfew. |
+| `curfew.graceMinutes` | `5` | Minutes into curfew before someone is out of bed. |
+| `curfew.autoPoints` | `0` | Points the castle takes for being out of bed, once a night. `0` leaves it to prefects. |
+| `hourglasses.enabled` | `true` | The Reception Hall hourglasses follow the server's points. |
+| `hourglasses.gameAwards` | `"refuse"` | `refuse` or `count` the game's own point awards. |
+| `transcripts.readers` | `["auror", "mlep", "ministry"]` | Jobs that can `/transcript` anyone while on duty. Bosses of any job can too. |
+| `transcripts.notify` | `true` | Tell the character when their record is pulled. |
 | `prefects.roles` | `["prefect", "head_student"]` | School roles that count as prefects. |
 | `prefects.maxPoints` | `5` | Most points a prefect can give or take at once. |
 
-A timetable entry looks like this. Add `years` for a class only some years take:
+A fixed timetable extra looks like this. Add `years` for a class only some years take:
 
 ```json
 { "day": "saturday", "time": "18:00", "subject": "flying", "room": "the Quidditch pitch", "years": [1] }
 ```
 
+`config/places.json` has the [places](#setting-up-the-classrooms): `label`, `position` (or `null`), `yaw`, `radius` in metres, and `region`, the game's own room name.
+
 ## Commands
 
 | Command | Who |
 | --- | --- |
-| `/school` | Students: your record. |
-| `/timetable` | When your classes are, and what's on right now. |
+| `/school` | Students: your record, what's ready to practise, and classes attended. |
+| `/timetable` | The time at Hogwarts, your section and your next classes. |
+| `/nextclass [off\|on\|<place>]` | Students: the gold route to your next class (or a place). |
+| `/pointme` | Students: which way to your next class. |
+| `/attend [subject]` | Students: take your seat in a class that's on. |
+| `/practice [spell]` | Students: practise a spell you've had the theory for. |
+| `/study <subject>` | Students: catch up on a lesson in the library. |
+| `/leaveschool confirm` | Students, from year 5: leave Hogwarts early. |
 | `/subjects`, `/enroll <subject>` | Students: see and join classes. |
-| `/attend [subject]` | Students: take your seat in a class that's started. |
 | `/sort <house>` | Students, only with `"sorting": "choice"`. |
+| `/showrecord <id>` | Anyone: hand someone your Hogwarts record. |
+| `/transcript <id>` | Staff, job bosses, and on-duty `transcripts.readers`. |
+| `/outofbed` | Prefects and `school.teach`: who's out after curfew. |
 | `/housepoints` | Anyone: the standings. |
 | `/housecup` | Anyone: this term's standings and past winners. |
 | `/prefect <id> <+/-n> <reason>` | Prefects. |
@@ -129,6 +300,7 @@ A timetable entry looks like this. Add `years` for a class only some years take:
 | `/advanceyear <id>`, `/graduate <id>` | `school.teach` |
 | `/sortplayer <id> <house>` | `school.teach` |
 | `/schoolrole <id> add\|remove <role>` | `school.teach` |
+| `/place set <id> [radius]`, `/place clear <id>`, `/place list`, `/place here` | `school.places` |
 | `/housecup end` | `school.housecup` |
 
 `<id>` is a session number (from `/id`) or a Spell-Box id.
@@ -138,9 +310,12 @@ A timetable entry looks like this. Add `years` for a class only some years take:
 ```ts
 import { getSchool } from '@spellbox/sdk';
 
-getSchool()?.awardPoints(player, 10, 'won the duelling club');
+const school = getSchool();
+school?.awardPoints(player, 10, 'won the duelling club');
+school?.guide(player, 'next');            // the gold route to their next class
+const record = await school?.transcript(citizenId);
 ```
 
 It fires `player:sorted`, `player:lessonPassed`, `player:examRecorded`, `player:yearAdvanced`, `player:graduated`, `school:classStarted`, `school:classEnded` and `school:houseCupWon` on the shared bus.
 
-Classes, the timetable and the House Cup are on the API too, so you could build a proper timetable screen or a trophy room on top. Everything is on the [school API page](/api/school).
+The school day, next classes, routes, places and records are on the API too, so you could build a proper timetable screen, a Ministry records office or a trophy room on top. Everything is on the [school API page](/api/school).
