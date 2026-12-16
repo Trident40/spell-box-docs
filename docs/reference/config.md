@@ -28,6 +28,7 @@ Every config file in Spell-Box, and every field in them.
 | [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
 | [`hud.json`](#hud-json) | sb-ui | What the HUD shows, and the breath rules |
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
+| [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 
 ### Writing money
@@ -517,3 +518,36 @@ No config files. The login screen's settings are in [`core.json` under `accounts
 | `interactions.prefectMaxPoints` | `5` | Most house points a prefect gives or takes at once. |
 | `interactions.staffMaxPoints` | `50` | Same, for staff with `school.points`. |
 | `interactions.cooldownSeconds` | `20` | Before someone can introduce themselves or show papers to the same player again. |
+
+## sb-billboards
+
+### billboards.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `maxBoards` | `200` | Most boards on the server (1 to 250). Each player's game draws 256 custom textures at most, across every resource. |
+| `allowImageLinks` | `true` | Staff can put their own pictures on boards by link (Imgur and the like). |
+| `allowUrls` | `true` | Staff can put outside web pages on boards. |
+| `streamRange` | `30000` | Players this close (cm) get a board's mesh. |
+| `drawDistance` | `20000` | Players stop drawing a board beyond this (cm). `0` never stops. |
+| `webRange` | `3000` | Live boards (designs, picture links, web pages) only run for players this close (cm). Server images ignore this. |
+| `collision` | `true` | Players bump into boards. |
+| `ghostMesh` | `true` | While placing, show the staff member the real mesh with the picture on it, not just the outline. |
+| `houseCupSeconds` | `60` | How often House Cup boards check the standings. `0` turns it off. |
+| `models` | `{}` | Board models by name. Most servers pick them in game instead (those live in the database). |
+
+A model looks like this:
+
+```json
+"shop_sign": {
+  "label": "Hanging shop sign",
+  "mesh": "/Game/Environment/.../SM_ShopSign_A.SM_ShopSign_A",
+  "slot": 0,
+  "parameter": "Diffuse Map",
+  "size": { "width": 180, "height": 90, "depth": 6 },
+  "pivotUp": 90,
+  "faceYaw": 0
+}
+```
+
+`slot` and `parameter` say where the picture goes on the mesh's material, `size` is in cm at scale 1, `pivotUp` is how far the mesh's own origin sits above its bottom edge, and `faceYaw` is which way its front faces when it isn't turned (`180` fixes one that's back to front). Add `"material"` with a material path for a mesh whose own material has no picture slot.

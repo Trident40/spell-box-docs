@@ -81,6 +81,15 @@ Fired by [`sb-3rdeye`](/modules/sb-3rdeye).
 
 An option's own `serverEvent` also fires on this bus, with the same `ctx`.
 
+## Billboards
+
+Fired by [`sb-billboards`](/modules/sb-billboards).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `billboards:placed` | `board, by` | A board went up, moved or changed. `by` is the staff member's source, or `0` for a resource. |
+| `billboards:removed` | `id, by` | A board came down. |
+
 ## A few things worth knowing
 
 - **Handlers are isolated.** One that throws is logged, and the others still run.
