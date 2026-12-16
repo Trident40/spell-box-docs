@@ -58,7 +58,7 @@ Something that makes no sense (a sphere with no radius, two options with one nam
 ```ts
 interface EyeOption {
   name: string;                 // unique within this call
-  label: string;                // what the menu says
+  label: string;                // what the menu says, or a locale key (translated per viewer)
   icon?: string;                // a built-in glyph, an emoji, or an image URL
   distance?: number;            // cm, default config.defaultDistance
   order?: number;               // lower first, then alphabetical
@@ -69,6 +69,8 @@ interface EyeOption {
   clientEvent?: string;         // pushed to their client
 }
 ```
+
+On the server, `label` can be one of your [locale keys](/api/i18n): each player sees it in their own language. Anything that isn't a key shows exactly as written. Options added on the client are shown as written, so translate them there with your `t()`.
 
 You can put `onSelect`, `serverEvent` and `clientEvent` on one option. They run in that order.
 

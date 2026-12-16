@@ -16,6 +16,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/help` | Every command you can use. | sb-core |
 | `/id` | Your session number and Spell-Box id. | sb-core |
 | `/me` | Your character at a glance, including your citizen id. | sb-core |
+| `/language [code]` | Pick the language Spell-Box speaks to you in. Without a code it opens a menu (or lists the codes in chat if you have no character yet). Works on the login screen too. | sb-core |
 | `/characters` | List your characters and open the character screen. | sb-characters |
 | `/logout` | Back to character select. | sb-characters |
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |

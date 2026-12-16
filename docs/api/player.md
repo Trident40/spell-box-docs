@@ -33,6 +33,19 @@ readonly citizenId: string
 
 Their connection right now, and their permanent character id.
 
+### `player.t` / `player.language`
+
+```ts
+t(key: string, vars?: TranslationVars): string
+language(): string
+```
+
+Text in this player's language, from the locales your resource registered, and the code they see (`"de"`). See [Translations](/api/i18n).
+
+```ts
+player.notify(player.t('honeydukes.welcome', { name: player.data.charinfo.firstName }));
+```
+
 ## Money
 
 Amounts are in Knuts. Build them with [`coins()`](/api/money#coins). More in [Money](/core/money).
