@@ -19,6 +19,8 @@ export default defineConfig({
     ['link', { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `${base}fonts/cinzel-latin.woff2` }],
     ['link', { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `${base}fonts/cormorant-garamond-latin.woff2` }],
     ['meta', { name: 'theme-color', content: '#0b0d22' }],
+    // Umami analytics. It follows page changes inside the site on its own.
+    ['script', { defer: '', src: 'https://cloud.umami.is/script.js', 'data-website-id': 'ab03efba-f423-4946-b3b8-689f18ce4037' }],
     ['meta', { property: 'og:title', content: 'Spell-Box docs' }],
     ['meta', { property: 'og:description', content: 'The roleplay framework for ArcaneMP. Start as a Hogwarts student, graduate into the wizarding world.' }],
   ],
