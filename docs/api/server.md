@@ -55,7 +55,7 @@ The `source` of everyone signed in, whether or not they've picked a character ye
 readonly version: string
 ```
 
-The Spell-Box version, like `"0.2.0"`.
+The Spell-Box version, like `"0.2.24"`. Every `sb-*` resource in a release has the same one. If you only need it at build time, the SDK exports it too as [`SPELLBOX_VERSION`](/api/#spellbox-version).
 
 ## Accounts
 

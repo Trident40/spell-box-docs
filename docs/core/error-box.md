@@ -21,7 +21,7 @@ Where:   sb-inventory, client script (satchel)
 Error:   TypeError: Cannot read properties of undefined (reading 'slot')
 Seen:    4 times, first 2026-12-17 00:58:12, last 2026-12-17 00:59:40
 Player:  session 4, SB-7KQ2MX, character CIT10293
-Version: Spell-Box 0.2.0, ArcaneMP 1.18.2
+Version: Spell-Box 0.2.24, ArcaneMP 1.18.2
 Stack:
   at useItem (sb-inventory/dist/client.js:212:18)
   at Object.use (sb-inventory/dist/client.js:240:5)
