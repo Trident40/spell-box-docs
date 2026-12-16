@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag client">Client</span><span class="tag">SpellBoxUiApi</span></div>
 
-The `ui` export of [`sb-ui`](/modules/sb-ui): notifications, menus, text input and the progress bar, from client code.
+The `ui` export of [`sb-ui`](/modules/sb-ui): notifications, menus, text input, the progress bar and the HUD's tracker, from client code.
 
 ```ts
 import { getSpellBoxUi } from '@spellbox/sdk';
@@ -65,6 +65,18 @@ cancelProgress(): void
 
 Stops the bar that's showing. Its promise resolves `false`.
 
+## `track`
+
+```ts
+track(key: string, entry: HudTrack | null): void
+```
+
+Puts a line on the HUD's tracker, under the purse, or takes it off with `null`. The same as [`player.ui.track`](/api/player#player-ui-track) on the server, which has the details.
+
+```ts
+ui?.track('owlery:delivery', { title: 'Deliver the letter', detail: 'To Hogsmeade', icon: 'pin', endsInMs: 5 * 60_000 });
+```
+
 ## Replacing sb-ui
 
-Write your own resource that exports `ui` with these five functions and everything else keeps working. The details are on the [`sb-ui` page](/modules/sb-ui#making-it-your-own).
+Write your own resource that exports `ui` with these six functions and everything else keeps working. The details are on the [`sb-ui` page](/modules/sb-ui#making-it-your-own).

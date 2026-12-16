@@ -4,7 +4,7 @@ Spell-Box is ten resources. One is the core, and the other nine sit on top of it
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
-  <a class="card" href="./sb-ui"><b>sb-ui</b><span>The HUD, notifications, menus, text input and progress bar.</span></a>
+  <a class="card" href="./sb-ui"><b>sb-ui</b><span>The HUD (health, breath, purse, clock, the lesson that's on), notifications, menus, text input and progress bar.</span></a>
   <a class="card" href="./sb-login"><b>sb-login</b><span>The castle gate: sign-in, registration and the PIN pad.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Character select and the looking-glass creator.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>The Sorting, classes, house points, exams and graduation.</span></a>
@@ -21,7 +21,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 
 | Without | You lose | Worth knowing |
 | --- | --- | --- |
-| `sb-ui` | The HUD, toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. Replace it with your own UI and keep the same export. |
+| `sb-ui` | The HUD (health, breath, purse, clock, tracker), toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. Replace it with your own UI and keep the same export. |
 | `sb-login` | The sign-in page. | Set `accounts.login` to `false` in `core.json` too, or players will have nothing to sign in with. |
 | `sb-characters` | Character select and the creator. | You need *something* to pick a character. Write your own against `sb.characters`. |
 | `sb-school` | Everything Hogwarts. | Set `characters.startingStage` to `"graduate"` for an adults-only server. |

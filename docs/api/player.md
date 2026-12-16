@@ -291,6 +291,29 @@ ui.progress(label: string, ms: number): Promise<boolean>
 
 `true` when the bar fills, `false` if they cancelled or left.
 
+### `player.ui.track`
+
+```ts
+ui.track(key: string, entry: HudTrack | null): void
+```
+
+```ts
+interface HudTrack {
+  title: string;
+  detail?: string;
+  icon?: string;        // bell, book, goblet, moon, star, briefcase, hourglass, pin, broom, wing, heart, sun
+  startsInMs?: number;  // counts down to the start first
+  endsInMs?: number;    // then to the end, and drops off just after
+}
+```
+
+Keeps a line on their HUD, under the purse, until you replace it (same key) or clear it (`null`). Nothing to wait for. Start the key with your resource's name.
+
+```ts
+player.ui.track('honeydukes:shift', { title: 'Shift at Honeydukes', detail: 'Restock the shelves', icon: 'briefcase', endsInMs: 20 * 60_000 });
+player.ui.track('honeydukes:shift', null);
+```
+
 ```ts
 const pick = await player.ui.menu('The Leaky Cauldron', [
   { label: 'A room for the night', description: '1 Galleon', value: 'room' },
