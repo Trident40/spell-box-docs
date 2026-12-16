@@ -20,6 +20,7 @@ It's a dev dependency on purpose. Your bundler pulls what it needs into your res
 | [`getSpells()`](/api/spells) | Server | `sb-spells`, or `undefined` |
 | [`getJobs()`](/api/jobs) | Server | `sb-jobs`, or `undefined` |
 | [`getGringotts()`](/api/gringotts) | Server | `sb-gringotts`, or `undefined` |
+| [`getLeveling()`](/api/leveling) | Server | `sb-leveling`, or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
 | [`createManagedView()`](/api/views-and-focus) | Client | A web view that plays by the rules |
 | [`loadConfig()`](/build/config) | Server | A config file for your resource, from `@spellbox/sdk/config` |
@@ -63,6 +64,7 @@ function getSchool(): SpellBoxSchoolApi | undefined
 function getSpells(): SpellBoxSpellsApi | undefined
 function getJobs(): SpellBoxJobsApi | undefined
 function getGringotts(): SpellBoxGringottsApi | undefined
+function getLeveling(): SpellBoxLevelingApi | undefined
 function getSpellBoxUi(): SpellBoxUiApi | undefined   // client
 ```
 
@@ -90,6 +92,7 @@ RESOURCES.jobs        // 'sb-jobs'
 RESOURCES.admin       // 'sb-admin'
 RESOURCES.gringotts   // 'sb-gringotts'
 RESOURCES.inventory   // 'sb-inventory'
+RESOURCES.leveling    // 'sb-leveling'
 ```
 
 ## Reading these pages
@@ -118,6 +121,7 @@ Every other type is on the [types page](/api/types).
   <a class="card" href="./spells"><b>Spells</b><span>List, has, grant, revoke.</span></a>
   <a class="card" href="./jobs"><b>Jobs</b><span>Apply, quit, hire, promote, fire, payday.</span></a>
   <a class="card" href="./gringotts"><b>Gringotts</b><span>Deposit, withdraw, transfer, fee.</span></a>
+  <a class="card" href="./leveling"><b>Leveling</b><span>Give XP, modifiers, level-up hooks, lookup, top.</span></a>
   <a class="card" href="./money"><b>Money helpers</b><span>coins, formatCoins, parseCoins, splitCoins.</span></a>
   <a class="card" href="./views-and-focus"><b>Views & focus</b><span>createManagedView and the focus manager.</span></a>
   <a class="card" href="./types"><b>Types</b><span>PlayerData, SchoolRecord, CharacterLook and friends.</span></a>

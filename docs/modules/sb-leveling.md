@@ -1,0 +1,122 @@
+# sb-leveling
+
+<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
+
+Every character has a level, 1 to 100, and the only way up is to actually play. Not sit there. Play.
+
+Once a minute Spell-Box checks whether you were really around for it, and if you were, that minute earns XP. With the default config that's about 4 hours of play to level 10, a day and a bit to 25, around 120 hours to 50 and 500 hours to the top. Early levels come quickly so new players feel it straight away. The last ones are for the people who basically live on your server.
+
+## The level-up
+
+A level-up gets a proper moment. A gold sigil draws itself across the screen, the number lands with a burst of sparks and a little glass-bell chime, the camera glows gold for a second, and everyone standing near you sees a burst of magic go off around you. A new title gets its own stamp, and any rewards are listed underneath.
+
+<figure>
+  <img src="/img/level-up.jpg" alt="The level-up screen" loading="lazy">
+  <figcaption>Level 24. The sparks pick up your house colours.</figcaption>
+</figure>
+
+Every tenth level is a milestone and goes bigger: an extra ring, more light, house colours in the glow and a lower, fuller chime. Level-ups happen wherever you are and never take the mouse or keyboard, so nobody gets stuck in a menu mid-duel.
+
+<figure>
+  <img src="/img/level-up-milestone.jpg" alt="A milestone level-up with a new title" loading="lazy">
+  <figcaption>Level 30, a milestone and a new title.</figcaption>
+</figure>
+
+Along the bottom edge of the screen there's a thin gold XP bar with your level on the left. It gets out of the way when the satchel or another Spell-Box screen is open, and turns grey with an **Away** note when your time isn't counting.
+
+## /level
+
+`/level` opens your page: your level and title, the next title and when it comes, how long until the next level, total XP, time played, what you've earned this visit, the title ladder and a Hall of Fame of the top ten on the server.
+
+<figure>
+  <img src="/img/level-page.jpg" alt="The /level page" loading="lazy">
+  <figcaption>The /level page.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/level-titles.jpg" alt="The title ladder" loading="lazy">
+  <figcaption>The titles, from Fledgling to Legendary.</figcaption>
+</figure>
+
+## Why AFK farming doesn't work
+
+Each minute is judged on two kinds of signal:
+
+- **Real ones.** Talking on voice, a chat line, a command, casting, a Spell-Box keybind, using an item, opening a door, looting, a lesson, a fight. A mouse jiggler can't fake these.
+- **Light ones.** Walking about (the server checks your position itself) and looking around (the camera turning).
+
+A minute with a real signal always counts. A minute with only light signals counts as long as you've done something real in the last 15 minutes (`afk.proofMinutes`). Someone flying around exploring keeps earning. Auto-walk into a wall, running in circles, a weighted key or a jiggler stops paying after a few minutes.
+
+Three quiet minutes (`afk.awayAfterMinutes`) and you're marked **away**. Do anything real and you're back on the spot.
+
+::: details What stops someone faking it from their client?
+The client sends one small report a minute (how long the camera turned, how long you moved, voice, actions). Movement only counts if the server saw you move as well, every number is clamped, reports are rate limited and only the newest one is used. Commands, item use, lessons and the game's own events (doors, loot, casts, fights) are seen by the server directly, so they can't be made up.
+:::
+
+## The game's own level
+
+The game has its own level and XP bar, which shows up in the pause menu and decides how much health you have. With `native.mirror` on (the default), Spell-Box puts your level on it too, spread over the game's shorter ladder. A level 100 character sits at the game's top level, and health grows as you climb. The game's own level-up banner is kept quiet so ours is the one you see.
+
+## Rewards
+
+Give something at certain levels from config:
+
+```json
+"rewards": {
+  "10": { "purse": "5g", "message": "The Ministry has heard of you." },
+  "25": { "items": { "chocolate_frog": 3 } },
+  "50": { "gringotts": "100g" }
+}
+```
+
+Each reward is given once, when the level is reached, and listed on the level-up screen. Students get `gringotts` rewards in their purse, since they don't have a vault yet. Other resources can add their own with [`onLevelUp`](/api/leveling#onlevelup).
+
+## Jobs that need a level
+
+Any job or gang can ask for a level with `requires.level`. See [jobs and gangs](/core/jobs-and-gangs#requirements).
+
+```json
+"curse_breaker": {
+  "label": "Curse-Breaker",
+  "open": true,
+  "requires": { "stage": "graduate", "level": 20 },
+  "grades": { "0": { "label": "Trainee", "pay": "30g" } }
+}
+```
+
+## Config
+
+`config/leveling.json`. Every field is on the [config reference](/reference/config#leveling-json).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `maxLevel` | `100` | The top level. |
+| `hoursToMax` | `500` | Hours of active play from level 1 to the top. |
+| `curve` | `2` | How steep the climb is. `1` makes every level take as long. Higher makes early levels quicker and late ones longer. |
+| `xpPerMinute` | `10` | XP for each active minute. |
+| `titles` | Fledgling ... Legendary | Titles by the level they start at. |
+| `afk` | | What counts as being at the keyboard. |
+| `native.mirror` | `true` | Show the level on the game's own level bar. |
+| `celebration` | | The burst, sound, chime, glow and server-wide announcements. |
+| `bar` | `true` | The thin XP bar along the bottom. |
+| `rewards` | `{}` | Rewards by level. |
+
+## Commands
+
+| Command | Who | Does |
+| --- | --- | --- |
+| `/level` | Everyone | Your level page. |
+| `/leveltop` | Everyone | The top ten in chat. |
+| `/givexp <id> <amount> [reason]` | `admin.leveling` | Give XP. A negative amount takes it away. |
+| `/setlevel <id> <level>` | `admin.leveling` | Put someone at the start of a level. |
+| `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | Play the level-up on yourself, with any effect from the game's catalog. |
+
+::: tip Picking the burst
+`celebration.effect` is `"auto"` out of the box, which picks a magic effect from the game's own catalog. Type `/levelfx list` to see the others, `/levelfx 4` to try one on yourself, and put the path you like into the config.
+:::
+
+## For developers
+
+The [leveling API](/api/leveling) gives XP, changes XP on the way in, hooks level-ups and reads anyone's level, online or not. Events: `player:xpGained`, `player:levelChanged` and `player:awayChanged`.
+
+The level is kept on the character in metadata (`leveling`: `{ level, xp, minutes }`), and the table `sb_leveling` keeps a copy for lookups and the Hall of Fame.

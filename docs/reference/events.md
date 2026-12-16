@@ -60,6 +60,16 @@ Fired by [`sb-spells`](/modules/sb-spells).
 | `player:spellLearned` | `player, spell` | A spell was granted. |
 | `player:spellForgotten` | `player, spell` | A spell was revoked. |
 
+## Leveling
+
+Fired by [`sb-leveling`](/modules/sb-leveling).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `player:xpGained` | `player, amount, reason, total` | XP landed (active time, or a resource's `addXp`). `amount` is after modifiers. |
+| `player:levelChanged` | `player, level, previous` | The level changed. Once per change, not once per level crossed. |
+| `player:awayChanged` | `player, away` | They stopped counting as at the keyboard, or came back. |
+
 ## A few things worth knowing
 
 - **Handlers are isolated.** One that throws is logged, and the others still run.

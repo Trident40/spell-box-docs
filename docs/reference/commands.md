@@ -24,6 +24,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/job` | Your job and wages. | sb-jobs |
 | `/jobs` | The Ministry job board. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
+| `/level` | Your level page: level, title, time played, titles, Hall of Fame. | sb-leveling |
+| `/leveltop` | The top ten levels in chat. | sb-leveling |
 | `/timetable` | The time at Hogwarts, your section and your next classes. | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
 | `/housepoints` | The House Cup standings. | sb-school |
@@ -128,6 +130,9 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/getloc [note]` | `admin.getloc` | sb-admin |
 | `/noclip` | `admin.noclip` | sb-admin |
 | `/creatorspot` | `admin.creator` | sb-characters |
+| `/givexp <id> <amount> [reason]` | `admin.leveling` | sb-leveling |
+| `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
+| `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |

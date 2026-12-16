@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box is ten resources. One is the core, and the other nine sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box is eleven resources. One is the core, and the other ten sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -12,6 +12,7 @@ Spell-Box is ten resources. One is the core, and the other nine sit on top of it
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Duty, wages, the Ministry job board and bosses.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>The bank: deposits, withdrawals, transfers, statements.</span></a>
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>The satchel: items, clothes, a hotbar, trunks and chests.</span></a>
+  <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Levels 1 to 100 from time actually spent playing, with a proper level-up moment.</span></a>
   <a class="card" href="./sb-admin"><b>sb-admin</b><span>Staff tools: money, items, roles, /getloc and /noclip.</span></a>
 </div>
 
@@ -29,6 +30,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-jobs` | Duty, wages, the job board, boss tools. | Jobs still exist as data in the core, so `player.setJob` still works. |
 | `sb-gringotts` | The bank commands and menu. | Vault balances still exist, there's just no counter to visit. |
 | `sb-inventory` | The satchel screen, clothes, stashes and `/give`. | Items still exist and can be used through the API. |
+| `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-admin` | The staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand. |
 
 ## Who needs who
