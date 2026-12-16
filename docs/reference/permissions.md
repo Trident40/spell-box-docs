@@ -16,6 +16,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.noclip` | `/noclip` | sb-admin |
 | `admin.jobs` | `/setjob`, `/setgang` | sb-jobs |
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
+| `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
 | `school.teach` | `/class`, `/passlesson`, `/transcript`, `/outofbed`, `/advanceyear`, `/graduate`, `/sortplayer`, `/schoolrole`, `/detention`, `/teachspell`, `/forgetspell` | sb-school, sb-spells |
 | `school.points` | `/points` | sb-school |
 | `school.exam` | `/exam` | sb-school |

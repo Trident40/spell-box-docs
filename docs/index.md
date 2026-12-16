@@ -46,8 +46,8 @@ features:
     link: /core/accounts
     linkText: Accounts and ids
   - icon: 🧩
-    title: Eleven resources, not one blob
-    details: A core and ten modules that only talk through the public API. Swap any of them for your own.
+    title: Twelve resources, not one blob
+    details: A core and eleven modules that only talk through the public API. Swap any of them for your own.
     link: /modules/
     linkText: The modules
   - icon: ✨
@@ -123,7 +123,7 @@ waitForSpellBox().then((sb) => {
 
 ## Midnight and gold, everywhere
 
-<p class="lede">Every screen shares one look, so your server feels like one game and not eleven plugins.</p>
+<p class="lede">Every screen shares one look, so your server feels like one game and not twelve plugins.</p>
 
 <div class="shots">
   <figure><img src="/img/login-pin.jpg" alt="The Spell-Box PIN screen" loading="lazy"></figure>

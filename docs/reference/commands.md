@@ -133,6 +133,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/givexp <id> <amount> [reason]` | `admin.leveling` | sb-leveling |
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
+| `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |
@@ -156,6 +157,8 @@ Typed into the server's own console, no slash.
 | `sberrors [ref]` | The last errors, or one in full by its reference. | sb-core |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
+| `sbbillboards list` | Every board with its id. | sb-billboards |
+| `sbbillboards remove <id>` | Take a board down. | sb-billboards |
 
 ## Keys
 
@@ -169,3 +172,4 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **F10** | Open the [error log](/core/error-box). | Controls |
 | **F7** | In the character creator: the camera tuning panel. | |
 | `Q` / `E` | In the looking glass: turn your character round. | |
+| Mouse wheel, `Q` `E`, `Z` `X`, `R` `F`, `G`, `T`, Alt | While placing a board: turn, size, raise and lower, snap, reset, walk. See [sb-billboards](/modules/sb-billboards#controls-while-placing). | |

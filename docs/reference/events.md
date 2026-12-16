@@ -70,6 +70,15 @@ Fired by [`sb-leveling`](/modules/sb-leveling).
 | `player:levelChanged` | `player, level, previous` | The level changed. Once per change, not once per level crossed. |
 | `player:awayChanged` | `player, away` | They stopped counting as at the keyboard, or came back. |
 
+## Billboards
+
+Fired by [`sb-billboards`](/modules/sb-billboards).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `billboards:placed` | `board, by` | A board went up, moved or changed. `by` is the staff member's source, or `0` for a resource. |
+| `billboards:removed` | `id, by` | A board came down. |
+
 ## A few things worth knowing
 
 - **Handlers are isolated.** One that throws is logged, and the others still run.

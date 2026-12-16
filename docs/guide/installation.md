@@ -24,6 +24,7 @@ resources/
   sb-gringotts/
   sb-inventory/
   sb-leveling/
+  sb-billboards/
   sb-admin/
 ```
 
@@ -31,7 +32,7 @@ resources/
 The modules find `sb-core` by name, and it's set to start before everything else. Rename it and nothing can find it.
 :::
 
-You don't have to run all eleven. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
+You don't have to run all twelve. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
 
 If you're already running something else that draws a character screen or a HUD, take it out first so the two don't fight over the screen.
 
