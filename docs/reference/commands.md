@@ -37,7 +37,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 
 ### From the character screen
 
-These work before you've picked a character. So do `/help`, `/id`, `/characters`, `/housepoints` and `/housecup`.
+These work before you've picked a character. So do `/help`, `/id`, `/language`, `/errors`, `/report`, `/characters`, `/housepoints` and `/housecup`, and every staff command below that needs a permission.
 
 | Command | Does |
 | --- | --- |

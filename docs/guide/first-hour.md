@@ -27,6 +27,7 @@ Roles live in `core.json`. Out of the box you get these:
 | `headmaster` | Everything to do with the school, including ending the House Cup. |
 | `professor` | Run classes, give and take points, record exams. |
 | `prefect` | Give and take points. |
+| `moderator` | Day-to-day staff: the staff menu, kicks, warnings, notes, reports, spectate, freeze, teleport, heal and noclip. No bans, money or items. |
 
 Hand them out from the server console. `<who>` can be a Spell-Box id, an account name, or the session number of someone online:
 

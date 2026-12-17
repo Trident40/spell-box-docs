@@ -7,16 +7,21 @@ The short version: your resource depends on `sb-core`, you grab the API with `wa
 Worth knowing up front: the built-in modules use the exact same API you do. There's no secret back door. If you can see a built-in resource do something, yours can too.
 
 ::: tip In a hurry?
-Copy `examples/ollivanders` from the Spell-Box repo (a little wand shop) and start changing things. There's a [line-by-line walkthrough](/build/ollivanders) of it.
+Copy `examples/ollivanders` from the Spell-Box download (a little wand shop), run `npm install` and `npm run build` in it, and start changing things. There's a [line-by-line walkthrough](/build/ollivanders) of it.
 :::
 
 ## 1. Set up
 
+The SDK isn't on npm. It comes in the `sdk` folder of every Spell-Box download (and lives in `packages/sdk` in the repo). Copy that folder into your project as `spellbox-sdk` and install it from there along with the build tools:
+
 ```sh
 mkdir honeydukes && cd honeydukes
 npm init -y
-npm i -D @spellbox/sdk @hogwartsmp/types esbuild typescript @types/node
+cp -r path/to/spell-box-download/sdk ./spellbox-sdk
+npm i -D ./spellbox-sdk @hogwartsmp/types esbuild typescript @types/node
 ```
+
+When you update Spell-Box, copy the new `sdk` folder over the old one so your types match the server.
 
 Your `package.json` needs a `mafiahub` block so ArcaneMP knows how to load the resource, and `sb-core` has to start first:
 
@@ -38,6 +43,23 @@ Your `package.json` needs a `mafiahub` block so ArcaneMP knows how to load the r
 List `sb-ui` too if you use menus or notifications, since that's what draws them.
 
 The build bundles everything into one CommonJS file, SDK included, so there's nothing to install on the server.
+
+A `tsconfig.json` gets your editor (and `npx tsc` if you like checking) seeing the SDK and the game's types:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "@hogwartsmp/types/server"]
+  },
+  "include": ["server"]
+}
+```
 
 ## 2. Say hello
 

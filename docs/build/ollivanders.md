@@ -1,6 +1,8 @@
 # Walkthrough: Ollivanders
 
-`examples/ollivanders` in the Spell-Box repo is a tiny wand shop. It's about a hundred lines and it shows most of what a resource needs. Copy it, rename it, make it yours.
+`examples/ollivanders` in the Spell-Box download is a tiny wand shop. It's about a hundred lines and it shows most of what a resource needs. Copy it, rename it, make it yours.
+
+It carries its own copy of the SDK (`spellbox-sdk`), so the folder works wherever you put it: `npm install`, then `npm run build`, and drop it in your server's `resources` next to the `sb-*` folders.
 
 Here's the whole thing, a piece at a time.
 

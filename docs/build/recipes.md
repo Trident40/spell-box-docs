@@ -7,8 +7,7 @@ Short answers to "how do I...". All of these assume you're inside `waitForSpellB
 ### Find a player from what staff typed
 
 ```ts
-const source = sb.accounts.resolve(args[0]);    // session number or Spell-Box id
-const target = source === undefined ? undefined : sb.getPlayer(source);
+const target = sb.findPlayer(args[0]);    // session number, Spell-Box id or citizen id
 if (!target) return sb.sendChat(mySource, 'Nobody in play matches that.');
 ```
 
@@ -80,8 +79,7 @@ if (amount === null || amount <= 0) return player.notify('Amounts look like 5g, 
 ```ts
 sb.commands.register('fine', { help: '/fine <id> <amount> <reason>', graduatesOnly: true }, (officer, args) => {
   if (officer!.data.job.name !== 'mlep' || !officer!.data.job.onDuty) return officer!.notify('Patrol only.', 'error');
-  const source = sb.accounts.resolve(args[0] ?? '');
-  const target = source === undefined ? undefined : sb.getPlayer(source);
+  const target = sb.findPlayer(args[0]);
   const amount = parseCoins(args[1] ?? '');
   if (!target || !amount || amount <= 0) return officer!.notify('/fine <id> <amount> <reason>', 'error');
 

@@ -4,9 +4,11 @@ Updating Spell-Box is mostly "replace the built files and restart".
 
 ## The short version
 
+New releases are posted on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6).
+
 1. Stop the server.
 2. Take a backup of your database. (You should be doing this anyway. `mysqldump spellbox > backup.sql` takes seconds.)
-3. In each `sb-*` folder, replace the `dist/` folder and `package.json` with the ones from the new release.
+3. In each `sb-*` folder, replace the `dist/` folder and `package.json` with the ones from the new release's `resources` folder.
 4. **Keep your `config/` folders.** Don't copy over them.
 5. Start the server.
 
@@ -15,13 +17,13 @@ Updating Spell-Box is mostly "replace the built files and restart".
 Spell-Box has one version number, and every `sb-*` resource in a release carries it in its `package.json`. When `sb-core` starts, the first thing it prints is that version:
 
 ```
-[sb-core] Spell-Box 0.2.24 starting on ArcaneMP 1.18.2
+[sb-core] Spell-Box 0.2.28 starting on ArcaneMP 1.18.2
 ```
 
 If any `sb-*` folder next to `sb-core` has a different version, it says so straight after:
 
 ```
-[sb-core] these resources aren't Spell-Box 0.2.24: sb-school (0.2.23). Update every sb-* folder from the same release (dist/ and package.json) so they match.
+[sb-core] these resources aren't Spell-Box 0.2.28: sb-school (0.2.27). Update every sb-* folder from the same release (dist/ and package.json) so they match.
 ```
 
 That's a warning, not an error, and the server keeps going. It almost always means a folder got missed during an update. Copy that resource's `dist/` and `package.json` from the release and restart.

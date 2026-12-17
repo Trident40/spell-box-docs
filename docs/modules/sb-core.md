@@ -27,7 +27,7 @@ Four files in `sb-core/config/`. Full details on the [config reference](/referen
 
 | File | What's in it |
 | --- | --- |
-| `core.json` | Database, the login screen, the error box, character limits, starting money and stage, money accounts, the default job, roles and owners. |
+| `core.json` | Database, the login screen, languages, the error box, the server count, character limits, starting money and stage, money accounts, the default job, roles and owners. |
 | `items.json` | Every item: label, weight, whether it stacks or can be used. |
 | `jobs.json` | Jobs, their grades and pay, and what you need to get them. |
 | `gangs.json` | Same idea as jobs, for gangs. |
@@ -41,6 +41,7 @@ Four files in `sb-core/config/`. Full details on the [config reference](/referen
 | `/help` | Anyone | Every command you're allowed to use, from every resource. |
 | `/id` | Anyone | Your session number and Spell-Box id. |
 | `/me` | Anyone with a character | Your character at a glance. |
+| `/language [code]` | Anyone | Pick the [language](/core/languages) Spell-Box speaks to you in. Works on the login screen too. |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | [Account tools](/core/accounts#staff-tools). |
 | `/errors` | Anyone | Opens the [error log](/core/error-box). **F10** does the same. |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | A harmless test error, to see the [error box](/core/error-box) working. |
@@ -66,4 +67,4 @@ Two things, which is what the SDK helpers fetch for you:
 
 ## Events it fires
 
-`account:connected`, `account:disconnected`, `character:created`, `player:loaded`, `player:unloaded`, `player:moneyChanged`, `player:jobChanged`, `player:gangChanged`, `player:dutyChanged`, `player:stageChanged`, `player:itemUsed` and `player:appearanceChanged`. Arguments for each are on the [events reference](/reference/events).
+`account:connected`, `account:disconnected`, `character:created`, `player:loaded`, `player:unloaded`, `player:moneyChanged`, `player:jobChanged`, `player:gangChanged`, `player:dutyChanged`, `player:stageChanged`, `player:itemUsed`, `player:appearanceChanged` and `player:languageChanged`. Arguments for each are on the [events reference](/reference/events).

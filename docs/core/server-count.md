@@ -7,7 +7,7 @@ The badge on the home page and in the README counts the servers running Spell-Bo
 About twice a day `sb-core` sends one small message to the counter:
 
 ```json
-{ "id": "3f9c0a7e5b1d48c2a6e0f4b9d2c7183a", "v": "0.2.24", "p": "11-50" }
+{ "id": "3f9c0a7e5b1d48c2a6e0f4b9d2c7183a", "v": "0.2.28", "p": "11-50" }
 ```
 
 | Field | What it is |

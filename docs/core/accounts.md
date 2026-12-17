@@ -37,13 +37,14 @@ That's the number staff type in commands, because nobody wants to type `SB-7KQ2M
 /points 12 +5 lovely wand work
 ```
 
-Any player can see their own with `/id`. Commands that take a player accept either the session number or a Spell-Box id, and in your own code `sb.accounts.resolve(...)` does that lookup for you:
+Any player can see their own with `/id`. Commands that take a player accept either the session number or a Spell-Box id, and in your own code `sb.findPlayer(...)` does that lookup for you (it takes a citizen id too):
 
 ```ts
-const source = sb.accounts.resolve(args[0]);     // "3" or "SB-7KQ2MX" -> their source
-if (source === undefined) return say('Nobody online matches that.');
-const target = sb.getPlayer(source);
+const target = sb.findPlayer(args[0]);     // "3", "SB-7KQ2MX" or a citizen id -> their character
+if (!target) return say('Nobody in play matches that.');
 ```
+
+If you need the connection rather than the character (someone still on the login screen, say), `sb.accounts.resolve(...)` gives you their `source`.
 
 ::: warning Never store a session number
 It means somebody else ten minutes later. Store the citizen id for a character, or the Spell-Box id for an account.

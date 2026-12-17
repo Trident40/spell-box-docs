@@ -2,11 +2,14 @@
 
 Everything you can call lives in one package, `@spellbox/sdk`. It's types and a handful of small helpers; the real work happens in `sb-core` and the modules.
 
+It isn't on npm. It comes in the `sdk` folder of every Spell-Box download (`packages/sdk` in the repo). Copy the folder into your project and install it from there:
+
 ```sh
-npm i -D @spellbox/sdk
+cp -r path/to/spell-box-download/sdk ./spellbox-sdk
+npm i -D ./spellbox-sdk
 ```
 
-It's a dev dependency on purpose. Your bundler pulls what it needs into your resource's own file, so there's nothing to install on the server.
+You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your bundler pulls what it needs into your resource's own file, so there's nothing to install on the server.
 
 ## The entry points
 
@@ -105,7 +108,7 @@ RESOURCES.thirdEye    // 'sb-3rdeye'
 
 ## `SPELLBOX_VERSION`
 
-The Spell-Box version the SDK came from, as a string like `'0.2.24'`. It's baked in when your resource is built, so it tells you which release you built against. To see what the server is actually running, ask `sb-core` with [`sb.version`](/api/server#sb-version).
+The Spell-Box version the SDK came from, as a string like `'0.2.28'`. It's baked in when your resource is built, so it tells you which release you built against. To see what the server is actually running, ask `sb-core` with [`sb.version`](/api/server#sb-version).
 
 ```ts
 import { SPELLBOX_VERSION } from '@spellbox/sdk';
