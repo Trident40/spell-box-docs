@@ -54,7 +54,7 @@ Bitti. `sb-characters/config/creator.json` dosyasına kaydedilir.
 
 ## Büyük Salon'u ve Kütüphane'yi işaretle
 
-Hogwarts kendi kendine işler: zil, ders, öğle yemeği ve sokağa çıkma yasağıyla geçen bir okul günü her 4 saatte bir tekrarlanır ve öğrencilere her dersin yolu oyunun altın yoluyla gösterilir. Her sınıf ve ortak salon, oyunun kendi oda verileri sayesinde nerede olduğunu zaten bilir, yani burada yapacak çok az şey var.
+Hogwarts kendi kendine işler: zil, ders, öğle yemeği ve yat saatiyle geçen bir okul günü her 4 saatte bir tekrarlanır ve öğrencilere her dersin yolu oyunun altın yoluyla gösterilir. Her sınıf ve ortak salon, oyunun kendi oda verileri sayesinde nerede olduğunu zaten bilir, yani burada yapacak çok az şey var.
 
 İki oda bu verilerde yok: Büyük Salon (öğle yemeği) ve Kütüphane (`/study`). İkisine de git (noclip yardımcı olur), ortada dur ve yaz:
 

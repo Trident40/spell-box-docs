@@ -31,7 +31,7 @@ features:
       width: 48
       height: 48
     title: Önce okul
-    details: Binalara ayrılma, kendi kendine işleyen bir okul günü (zil, öğle yemeği, sokağa çıkma yasağı), bir sonraki derse altın bir yolla giden gerçek sınıflar, bina puanları, S.B.D. ve F.B.S.
+    details: Binalara ayrılma, kendi kendine işleyen bir okul günü (zil, öğle yemeği, yat saati), bir sonraki derse altın bir yolla giden gerçek sınıflar, bina puanları, S.B.D. ve F.B.S.
     link: /modules/sb-school
     linkText: sb-school
   - icon:

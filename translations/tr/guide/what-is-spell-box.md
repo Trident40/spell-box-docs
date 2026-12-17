@@ -41,7 +41,7 @@ Sınav notların da peşini bırakmaz. Seherbaz mı olmak istiyorsun? Karanlık 
 | [`sb-billboards`](/modules/sb-billboards) | Dünyanın her yerinde tabelalar, posterler, duyurular ve canlı panolar, ekip tarafından asılır. |
 | [`sb-shops`](/modules/sb-shops) | Dükkân tezgâhları: Bakanlık dükkânları, bir mesleğin işlettiği dükkânlar ve oyuncuların tapuyla satın alıp kendilerinin işlettiği dükkânlar; kasa, çalışanlar ve "alıyoruz" listesiyle. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Sol Alt'a basılı tut ve birine ya da bir şeye bak, onunla ne yapabileceğini gör: kendini tanıt, belgelerini göster, para ya da eşya ver, iş teklif et, bina puanı ver. |
-| [`sb-auror`](/modules/sb-auror) | Seherbazlar ve Sihir Yasalarını Uygulama Devriyesi: Incarcerous, kolundan götürme, aramalar, asalar, nezarethaneler, Azkaban, para cezaları, tutuklama emirleri, sabıka kayıtları ve aranıyor posterleri, hepsi Seherbaz Ofisi'nden. |
+| [`sb-auror`](/modules/sb-auror) | Seherbazlar ve Sihirli Yasa Uygulama Devriyesi: Incarcerous, kolundan götürme, aramalar, asalar, nezarethaneler, Azkaban, para cezaları, tutuklama emirleri, sabıka kayıtları ve aranıyor posterleri, hepsi Seherbaz Ofisi'nden. |
 | [`sb-admin`](/modules/sb-admin) | Ekip menüsü (F7) ve bir web paneli: banlar, uyarılar, şikâyetler, izleme, noclip, canlı konsol ve ekip rolleri. |
 
 Hiçbiri diğerinin koduna dokunmaz. `sb-core` ile yalnızca herkese açık API ve olaylar üzerinden konuşurlar, bu da senin resource'larının aldığı API'nin ta kendisidir.
