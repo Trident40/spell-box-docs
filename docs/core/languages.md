@@ -80,7 +80,7 @@ Items, jobs, grades, subjects and places come from your config files. The ones S
 
 ## What stays in English
 
-Staff and console tools (`sb-admin`, the console commands, staff-only lookups) stay in English. They're for server staff and it keeps support simple. Anything a player reads is translated, including notifications a staff action sends them.
+Staff and console tools (the `sb-admin` staff menu and web panel, the console commands, staff-only lookups) stay in English. They're for server staff and it keeps support simple. Anything a player reads is translated, including notifications a staff action sends them.
 
 Command names stay the same in every language too (`/timetable` is `/timetable` everywhere), so guides and help from other servers still work.
 

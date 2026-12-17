@@ -106,7 +106,11 @@ You can use your account name there instead of the id if that's easier. Or, if y
 "permissions": { "owners": ["SB-7KQ2MX"] }
 ```
 
-Type `/help` in chat and you'll see every command you now have.
+Type `/help` in chat and you'll see every command you now have. Press **F7** for the staff menu.
+
+### The web panel
+
+sb-admin also runs a staff panel you open in your browser. Type `/panel` in game for a one-time login link. To reach it from another PC, open TCP port **40125** on your box (or change `web.port` in `sb-admin/config/admin.json`). More on the [sb-admin page](/modules/sb-admin#the-web-panel).
 
 That's you installed. Head to [First hour on your server](/guide/first-hour) for what to set up next.
 

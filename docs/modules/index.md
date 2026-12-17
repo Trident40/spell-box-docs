@@ -15,7 +15,7 @@ Spell-Box is thirteen resources. One is the core, and the other twelve sit on to
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Levels 1 to 100 from time actually spent playing, with a proper level-up moment.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Signs, posters and live boards anywhere in the world, placed by staff with a ghost outline.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
-  <a class="card" href="./sb-admin"><b>sb-admin</b><span>Staff tools: money, items, roles, /getloc and /noclip.</span></a>
+  <a class="card" href="./sb-admin"><b>sb-admin</b><span>The staff menu (F7) and a web panel: bans, warns, reports, spectate, noclip, a live console and staff roles.</span></a>
 </div>
 
 ## What happens if I leave one out?
@@ -35,7 +35,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
 | `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
-| `sb-admin` | The staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand. |
+| `sb-admin` | The staff menu, the web panel, bans, warns, reports and the staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand, and roles can only be handed out by editing the database. |
 
 ## Who needs who
 

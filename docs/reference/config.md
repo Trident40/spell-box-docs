@@ -463,9 +463,34 @@ What the HUD shows, and the breath (stamina) rules. See [sb-ui](/modules/sb-ui#c
 | `crests` | `"crests/{house}.webp"` | The house crests on the name card: the ones that ship in sb-ui's `dist/ui/crests/`, your own files there, or an address. `{house}` or `{house_lower}` in it. A drawn shield shows if one doesn't load or this is `""`. |
 | `hideGameHud` | `[]` | The game's own HUD groups to hide while playing. Their names go to the client console when a character loads. |
 
-## sb-login and sb-admin
+## sb-login
 
-No config files. The login screen's settings are in [`core.json` under `accounts`](#accounts).
+No config file. The login screen's settings are in [`core.json` under `accounts`](#accounts).
+
+## sb-admin
+
+### admin.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `menuKey` | `"f7"` | The default key for the staff menu. Staff can rebind it in Controls. |
+| `bans.appeal` | `""` | A link (Discord, website) shown on the ban screen. Empty shows none. |
+| `bans.matchHardware` | `true` | Bans also stick to the PC's hardware id, so a fresh account doesn't get round them. |
+| `bans.matchIp` | `false` | Bans also stick to the IP address. Off because of shared houses and networks. |
+| `bans.durations` | `["1h", "6h", "1d", "3d", "1w", "2w", "30d", "perm"]` | The quick picks in the ban dialog. Any of `30m`, `6h`, `3d`, `2w`, `1mo`, `perm` works when typed. |
+| `warns.holdSeconds` | `6` | How long the warning box waits before *I understand* can be clicked. |
+| `reports.enabled` | `true` | Turns `/report` on or off. |
+| `reports.cooldownSeconds` | `60` | Time between reports from one player. |
+| `announce.seconds` | `12` | How long an announcement stays on screen. |
+| `restarts.times` | `[]` | Daily restarts by the server's clock, like `["06:00", "18:00"]`. |
+| `restarts.warnAt` | `[30, 15, 5, 1]` | Minutes before a restart when everyone's warned. |
+| `restarts.exit` | `true` | Save everyone and stop the server process at zero, so your host brings it back up. `false` only kicks everyone. |
+| `world.weather` | `[]` | Weather names offered in the menus. You can still type any. |
+| `web.enabled` | `true` | The web panel. |
+| `web.port` | `40125` | Its port. Open it on your box (TCP) to use the panel from elsewhere. |
+| `web.host` | `"0.0.0.0"` | The address it listens on. `"127.0.0.1"` keeps it to the box itself, for a reverse proxy. |
+| `web.publicUrl` | `""` | The address staff open, like `https://staff.myserver.net`, if it's behind a proxy. Login links use it. |
+| `web.sessionHours` | `12` | How long a web panel login lasts. |
 
 ## sb-leveling
 

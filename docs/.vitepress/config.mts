@@ -129,6 +129,7 @@ export default defineConfig({
           { text: 'Leveling', link: '/api/leveling' },
           { text: 'Billboards', link: '/api/billboards' },
           { text: '3rd eye', link: '/api/thirdeye' },
+          { text: 'Admin', link: '/api/admin' },
           { text: 'Translations', link: '/api/i18n' },
           { text: 'Money helpers', link: '/api/money' },
           { text: 'Managed views & focus', link: '/api/views-and-focus' },
