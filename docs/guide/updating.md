@@ -15,13 +15,13 @@ Updating Spell-Box is mostly "replace the built files and restart".
 Spell-Box has one version number, and every `sb-*` resource in a release carries it in its `package.json`. When `sb-core` starts, the first thing it prints is that version:
 
 ```
-[sb-core] Spell-Box 0.2.24 starting on ArcaneMP 1.18.2
+[sb-core] Spell-Box 0.2.28 starting on ArcaneMP 1.18.2
 ```
 
 If any `sb-*` folder next to `sb-core` has a different version, it says so straight after:
 
 ```
-[sb-core] these resources aren't Spell-Box 0.2.24: sb-school (0.2.23). Update every sb-* folder from the same release (dist/ and package.json) so they match.
+[sb-core] these resources aren't Spell-Box 0.2.28: sb-school (0.2.27). Update every sb-* folder from the same release (dist/ and package.json) so they match.
 ```
 
 That's a warning, not an error, and the server keeps going. It almost always means a folder got missed during an update. Copy that resource's `dist/` and `package.json` from the release and restart.

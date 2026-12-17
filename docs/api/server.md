@@ -33,6 +33,24 @@ getPlayerByCitizenId(citizenId: string): SpellBoxPlayer | undefined
 
 The same, found by character. `undefined` if that character isn't in play right now.
 
+### `sb.findPlayer`
+
+```ts
+findPlayer(target: string | number | undefined): SpellBoxPlayer | undefined
+```
+
+The character in play that someone means when they type an id into a command: a session number from `/id` (`"3"`), a Spell-Box id (`"SB-7KQ2MX"`) or a citizen id. Use it for every `<id>` argument. `undefined` if nobody in play matches, or if `target` is empty.
+
+```ts
+sb.commands.register('slap', { help: '/slap <id>', permission: 'fun.slap' }, (_player, args, source) => {
+  const target = sb.findPlayer(args[0]);
+  if (!target) return sb.sendChat(source, 'Nobody in play matches that.');
+  target.notify('A wet trout appears out of nowhere.');
+});
+```
+
+`getPlayer` wants the game's own connection number, which players never see, so it's the wrong one for anything typed.
+
 ### `sb.getPlayers`
 
 ```ts
@@ -55,7 +73,7 @@ The `source` of everyone signed in, whether or not they've picked a character ye
 readonly version: string
 ```
 
-The Spell-Box version, like `"0.2.24"`. Every `sb-*` resource in a release has the same one. If you only need it at build time, the SDK exports it too as [`SPELLBOX_VERSION`](/api/#spellbox-version).
+The Spell-Box version, like `"0.2.28"`. Every `sb-*` resource in a release has the same one. If you only need it at build time, the SDK exports it too as [`SPELLBOX_VERSION`](/api/#spellbox-version).
 
 ## Accounts
 

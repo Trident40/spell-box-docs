@@ -12,11 +12,19 @@ Copy `examples/ollivanders` from the Spell-Box repo (a little wand shop) and sta
 
 ## 1. Set up
 
+The SDK lives in the Spell-Box repo, in `packages/sdk`, and isn't on npm. Copy that folder into your project (call it `spellbox-sdk`) and install it from there along with the build tools:
+
 ```sh
 mkdir honeydukes && cd honeydukes
 npm init -y
-npm i -D @spellbox/sdk @hogwartsmp/types esbuild typescript @types/node
+cp -r path/to/spell-box/packages/sdk ./spellbox-sdk
+rm spellbox-sdk/tsconfig.json
+npm i -D ./spellbox-sdk @hogwartsmp/types esbuild typescript @types/node
 ```
+
+(That `tsconfig.json` only makes sense inside the Spell-Box repo, and esbuild grumbles about it anywhere else.)
+
+When you update Spell-Box, copy the new `packages/sdk` over the old one so your types match the server.
 
 Your `package.json` needs a `mafiahub` block so ArcaneMP knows how to load the resource, and `sb-core` has to start first:
 
@@ -38,6 +46,23 @@ Your `package.json` needs a `mafiahub` block so ArcaneMP knows how to load the r
 List `sb-ui` too if you use menus or notifications, since that's what draws them.
 
 The build bundles everything into one CommonJS file, SDK included, so there's nothing to install on the server.
+
+A `tsconfig.json` gets your editor (and `npx tsc` if you like checking) seeing the SDK and the game's types:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "@hogwartsmp/types/server"]
+  },
+  "include": ["server"]
+}
+```
 
 ## 2. Say hello
 

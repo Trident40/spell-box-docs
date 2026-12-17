@@ -67,7 +67,7 @@ The whole file is on the [config reference](/reference/config#creator-json).
 
 ## Commands
 
-All of these work before you've picked a character.
+All of these except `/logout` work before you've picked a character.
 
 | Command | Does |
 | --- | --- |
