@@ -358,19 +358,30 @@ The subject's key (`charms`) is its id. That's what goes in timetables, in job r
 
 ### places.json
 
-Where things are. Set them in game with `/place set <id>` (see [Setting up the classrooms](/modules/sb-school#setting-up-the-classrooms)), or paste a `/getloc` line in.
+Where things are. Every classroom and common room ships placed from the game's own room data. The Great Hall and the Library you set in game with `/place set <id>` (see [Setting up the classrooms](/modules/sb-school#setting-up-the-classrooms)), or paste a `/getloc` line in.
 
 ```json
-"charms": { "label": "the Charms Classroom", "position": { "x": 123456, "y": -98765, "z": -4321 }, "yaw": 90, "radius": 12, "region": "" }
+"potions": {
+  "label": "the Potions Classroom",
+  "position": { "x": 357404.28, "y": -462495.94, "z": -85650 },
+  "radius": 12,
+  "region": "HOG_Class_Potions",
+  "volume": {
+    "center": { "x": 357404.28, "y": -462495.94, "z": -85543.96 },
+    "extent": { "x": 418.85, "y": 1014.06, "z": 183.66 },
+    "yaw": -63
+  }
+}
 ```
 
 | Field | Default | Means |
 | --- | --- | --- |
 | `label` | required | How it's named to players. |
-| `position` | `null` | Centimetres, as `/getloc` gives it. `null` until someone sets it. |
+| `position` | the game's room, or `null` | Centimetres, as `/getloc` gives it. Where routes lead. `null` until someone sets it. |
 | `yaw` | none | Facing, from `/getloc`. |
-| `radius` | `12` | Metres. Anyone this close is in the room. |
-| `region` | `""` | The game's own room name, like `HOG_Class_Potions`. Being in it counts too. |
+| `radius` | `12` | Metres. Anyone this close is in the room. Not used when there's a `volume`. |
+| `region` | the game's room, or `""` | The game's own room name, like `HOG_Class_Potions`. Being in it counts too. |
+| `volume` | the game's room, or none | The room's shape: a box with a `center`, an `extent` (half its size on each axis, in centimetres) and a `yaw` in degrees. Anyone inside it (give or take 1.5 m) is in the room. `/place set` drops it. |
 
 ## sb-spells
 

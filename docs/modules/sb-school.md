@@ -56,7 +56,7 @@ Every subject has a **place**: a classroom, Greenhouse Three, the Quidditch pitc
 - **Leaving early:** a student has to spend most of the lesson in the room (`classes.minPresence`, 60%), or it doesn't count.
 - **Full classes:** a class takes 40 students (`classes.seats`). Anyone after that is sent to the library to catch up.
 
-`/attend` still works too. With a place set, you have to be in the room for it (`classes.attendInRoom`).
+`/attend` still works too. You have to be in the room for it (`classes.attendInRoom`).
 
 ### Lunch and curfew
 
@@ -77,34 +77,40 @@ If the game ever refuses to draw a route, the student gets the Point Me directio
 
 ## Setting up the classrooms
 
-Routes and automatic attendance need to know where each room is. A fresh install has every place listed in `config/places.json` with no position yet. The console tells you which ones are still missing at startup.
+You mostly don't have to. Every classroom and all four common rooms come already placed in `config/places.json`, using the game's own room data: a spot in each room for the route to lead to, and the room's real shape, so "in class" and "in bed" mean inside the walls, not near a dot on the map.
 
-The quickest way to fill them in: stand in the middle of the room in game and type
+Two places aren't in that data: the **Great Hall** and the **Library**. Stand in the middle of each in game and type
 
 ```
-/place set charms
+/place set great_hall
+/place set library 25
 ```
 
-That saves your position to `config/places.json` straight away. Add a radius in metres if the room is big or small (`/place set flying 60` for the pitch). If the game has its own name for the room, like `HOG_Class_Potions`, that's saved too, and anyone the game puts in that room counts as inside, whatever the radius.
+That saves your position to `config/places.json` straight away. The number is a radius in metres. If the game has its own name for the spot you're in, that's saved too, and anyone the game puts in that room counts as inside, whatever the radius.
 
-| Place id | Where |
-| --- | --- |
-| a subject id (`charms`, `defence`, `transfiguration`, `potions`, `herbology`, `history_of_magic`, `flying`, `astronomy`, `care_of_magical_creatures`, `arithmancy`, `divination`) | that subject's classroom |
-| `great_hall` | lunch |
-| `library` | `/study`, and practice |
-| `common_gryffindor`, `common_hufflepuff`, `common_ravenclaw`, `common_slytherin` | curfew |
+| Place id | Where | Comes placed |
+| --- | --- | --- |
+| a subject id (`charms`, `defence`, `transfiguration`, `potions`, `herbology`, `history_of_magic`, `flying`, `astronomy`, `care_of_magical_creatures`, `arithmancy`, `divination`) | that subject's classroom | yes |
+| `great_hall` | lunch | no, use `/place set` |
+| `library` | `/study`, and practice | no, use `/place set` |
+| `common_gryffindor`, `common_hufflepuff`, `common_ravenclaw`, `common_slytherin` | curfew | yes |
 
-Other ways to work with places:
+### Moving a class somewhere else
 
-- `/place list` shows every place and whether it's set.
-- `/place here` tells you which places you're standing in (handy for checking a radius).
-- `/place clear <id>` forgets one.
+- `/place set <id> [radius]` puts it where you're standing.
+- `/place use <id> <game room>` points it at one of the game's other rooms, like `/place use arithmancy HOG_Class_MuggleStudies`.
+- `/place rooms [filter]` lists the game's rooms: every classroom (Alchemy, Muggle Studies, Music, Art Appreciation and Detention included), their doorways, where each professor stands, and the common rooms. `/place rooms class` narrows it down.
+- `/place clear <id>` puts it back to the game's own room (or unsets the Great Hall and Library).
+- `/place list` shows every place and what it uses.
+- `/place here` tells you which places you're standing in.
 
 You need the `school.places` permission. Admins and headmasters have it through `school.*`.
 
+Already running a server with a `places.json` from an older version? sb-school fills in the game's rooms for every place nobody had set, and leaves the ones you set alone. Nothing to delete.
+
 ### Using /getloc instead
 
-Prefer editing the file? `/getloc` (from [`sb-admin`](/modules/sb-admin)) copies your position to the clipboard in exactly the format `places.json` uses. Paste it into the place's entry:
+Prefer editing the file? `/getloc` (from [`sb-admin`](/modules/sb-admin)) copies your position to the clipboard in exactly the format `places.json` uses. Paste it into the place's entry, and take out its `volume` if it has one (a place with a `volume` counts anyone inside that box, not around the position):
 
 ```json
 "charms": {
@@ -211,7 +217,7 @@ Prefects can give or take a few points with `/prefect` (never to themselves, nic
 - `theory` is what the professor says during a self-run lesson, one line at a time (up to three).
 - `"night": true` on a subject means it's only taught during curfew (Astronomy).
 
-Out of the box you get Charms, Defence Against the Dark Arts, Transfiguration, Potions, Herbology, History of Magic, Flying, Astronomy, and the electives Care of Magical Creatures, Arithmancy and Divination. Electives open in third year and students pick them with `/enroll`. Add a subject and give it a place in `places.json` (or `/place set` it).
+Out of the box you get Charms, Defence Against the Dark Arts, Transfiguration, Potions, Herbology, History of Magic, Flying, Astronomy, and the electives Care of Magical Creatures, Arithmancy and Divination. Electives open in third year and students pick them with `/enroll`. Add a subject and give it a place in `places.json` (or `/place set` or `/place use` it).
 
 The subject ids are the ones jobs use in their requirements, so `"newts": { "defence": "E" }` means the `defence` subject.
 
@@ -271,7 +277,7 @@ A fixed timetable extra looks like this. Add `years` for a class only some years
 { "day": "saturday", "time": "18:00", "subject": "flying", "room": "the Quidditch pitch", "years": [1] }
 ```
 
-`config/places.json` has the [places](#setting-up-the-classrooms): `label`, `position` (or `null`), `yaw`, `radius` in metres, and `region`, the game's own room name.
+`config/places.json` has the [places](#setting-up-the-classrooms): `label`, `position` (or `null`), `yaw`, `radius` in metres, `region`, the game's own room name, and `volume`, the room's shape (classrooms and common rooms ship with both).
 
 ## Commands
 
