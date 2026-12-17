@@ -395,3 +395,11 @@ body::after { /* a scatter of stars */
 .home-count a { display: inline-flex; border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease; }
 .home-count a:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
 .home-count img { height: 28px; display: block; }
+
+/* Thai has no capitals and breaks apart when letters are spaced out, so the spaced-caps display style
+   is switched off there. Latin words on Thai pages (Spell-Box, API) still use the display font. */
+html[lang|='th'] *, html[lang|='th'] *::before { letter-spacing: 0 !important; }
+html[lang|='th'] .vp-doc, html[lang|='th'] .VPSidebar, html[lang|='th'] .VPNav, html[lang|='th'] .VPHero, html[lang|='th'] .VPFeatures { line-height: 1.75; }
+
+/* The draft-translation strip sits above the page title. */
+.vp-doc .sb-translation-notice + h1, .sb-translation-notice + * { margin-top: 0; }

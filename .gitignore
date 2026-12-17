@@ -1,3 +1,14 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/de/
+docs/nl/
+docs/es/
+docs/fr/
+docs/it/
+docs/hu/
+docs/pl/
+docs/pt/
+docs/th/
+docs/tr/
+docs/no/

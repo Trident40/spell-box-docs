@@ -1,4 +1,5 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig, type DefaultTheme } from 'vitepress';
+import { LANG_CODES, strings } from './i18n';
 
 // The site lives at https://<user>.github.io/spell-box-docs/. Renamed the repo or using a custom
 // domain? Change this one line ('/' for a custom domain).
@@ -32,134 +33,116 @@ export default defineConfig({
   themeConfig: {
     logo: '/icon.svg',
     siteTitle: 'Spell-Box',
-    search: { provider: 'local' },
-    outline: { level: [2, 3], label: 'On this page' },
+    search: {
+      provider: 'local',
+      options: {
+        locales: Object.fromEntries(['root', ...LANG_CODES].map((code) => [code, { translations: searchStrings(code) }])),
+      },
+    },
+    socialLinks: [
+      { icon: 'discord', link: 'https://discord.gg/tkCjNeGZY6', ariaLabel: 'Spell-Box Discord' },
+    ],
+    ...themeFor('root'),
+  },
+
+  // English sits at /, every other language at /<code>/ (built from translations/ by
+  // scripts/locales.mjs). Pages without a translation yet show the English text with a notice.
+  locales: {
+    root: { label: 'English', lang: 'en-GB' },
+    ...Object.fromEntries(
+      LANG_CODES.map((code) => {
+        const t = strings(code);
+        return [code, { label: t.name, lang: t.lang, link: `/${code}/`, description: t.description, themeConfig: themeFor(code) }];
+      }),
+    ),
+  },
+});
+
+/** Menus, sidebar and labels for one language ('root' is English). */
+function themeFor(code: string): DefaultTheme.Config {
+  const t = strings(code);
+  const p = code === 'root' ? '' : `/${code}`;
+  const page = (link: string, text = t.pages[link] ?? link) => ({ text, link: p + link });
+  const mod = (name: string) => page(`/modules/${name}`, name);
+
+  return {
+    outline: { level: [2, 3], label: t.ui.outline },
+    docFooter: { prev: t.ui.prev, next: t.ui.next },
+    lastUpdated: { text: t.ui.lastUpdated },
+    returnToTopLabel: t.ui.returnToTop,
+    sidebarMenuLabel: t.ui.menu,
+    langMenuLabel: t.ui.language,
+    skipToContentLabel: t.ui.skipToContent,
+    notFound: { title: t.ui.notFoundTitle, quote: t.ui.notFoundQuote, linkText: t.ui.notFoundLink, linkLabel: t.ui.notFoundLink },
+    footer: { message: t.ui.footer, copyright: t.ui.footerCopyright },
 
     nav: [
-      { text: 'Guide', link: '/guide/what-is-spell-box', activeMatch: '^/guide/' },
-      { text: 'The Core', link: '/core/overview', activeMatch: '^/core/' },
-      { text: 'Modules', link: '/modules/', activeMatch: '^/modules/' },
-      { text: 'Build', link: '/build/your-first-resource', activeMatch: '^/build/' },
-      { text: 'API', link: '/api/', activeMatch: '^/api/' },
+      { text: t.nav.guide, link: `${p}/guide/what-is-spell-box`, activeMatch: `^${p}/guide/` },
+      { text: t.nav.core, link: `${p}/core/overview`, activeMatch: `^${p}/core/` },
+      { text: t.nav.modules, link: `${p}/modules/`, activeMatch: `^${p}/modules/` },
+      { text: t.nav.build, link: `${p}/build/your-first-resource`, activeMatch: `^${p}/build/` },
+      { text: t.nav.api, link: `${p}/api/`, activeMatch: `^${p}/api/` },
       {
-        text: 'Reference',
-        activeMatch: '^/reference/',
-        items: [
-          { text: 'Config files', link: '/reference/config' },
-          { text: 'Commands', link: '/reference/commands' },
-          { text: 'Permissions', link: '/reference/permissions' },
-          { text: 'Events', link: '/reference/events' },
-        ],
+        text: t.nav.reference,
+        activeMatch: `^${p}/reference/`,
+        items: ['/reference/config', '/reference/commands', '/reference/permissions', '/reference/events'].map((l) => page(l)),
       },
     ],
 
     sidebar: [
       {
-        text: 'Getting started',
+        text: t.groups.start,
+        items: ['/guide/what-is-spell-box', '/guide/installation', '/guide/first-hour', '/guide/updating', '/guide/changelog', '/guide/troubleshooting'].map((l) => page(l)),
+      },
+      {
+        text: t.groups.core,
         items: [
-          { text: 'What is Spell-Box?', link: '/guide/what-is-spell-box' },
-          { text: 'Installing', link: '/guide/installation' },
-          { text: 'First hour on your server', link: '/guide/first-hour' },
-          { text: 'Updating', link: '/guide/updating' },
-          { text: 'Changelog', link: '/guide/changelog' },
-          { text: 'Something broke', link: '/guide/troubleshooting' },
+          '/core/overview', '/core/accounts', '/core/characters', '/core/money', '/core/items', '/core/jobs-and-gangs',
+          '/core/permissions', '/core/languages', '/core/events-and-callbacks', '/core/focus-manager', '/core/error-box',
+          '/core/server-count', '/core/database',
+        ].map((l) => page(l)),
+      },
+      {
+        text: t.groups.modules,
+        items: [
+          page('/modules/'),
+          ...['sb-core', 'sb-ui', 'sb-login', 'sb-characters', 'sb-school', 'sb-spells', 'sb-jobs', 'sb-gringotts', 'sb-inventory',
+            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-3rdeye', 'sb-auror', 'sb-admin'].map(mod),
         ],
       },
       {
-        text: 'How the core works',
+        text: t.groups.build,
         items: [
-          { text: 'The big picture', link: '/core/overview' },
-          { text: 'Accounts & Spell-Box ids', link: '/core/accounts' },
-          { text: 'Characters', link: '/core/characters' },
-          { text: 'Money', link: '/core/money' },
-          { text: 'Items', link: '/core/items' },
-          { text: 'Jobs & gangs', link: '/core/jobs-and-gangs' },
-          { text: 'Permissions', link: '/core/permissions' },
-          { text: 'Languages', link: '/core/languages' },
-          { text: 'Events, callbacks & pushes', link: '/core/events-and-callbacks' },
-          { text: 'The focus manager', link: '/core/focus-manager' },
-          { text: 'The error box', link: '/core/error-box' },
-          { text: 'The server count', link: '/core/server-count' },
-          { text: 'The database', link: '/core/database' },
-        ],
+          '/build/your-first-resource', '/build/ollivanders', '/build/config', '/build/database', '/build/client-and-ui',
+          '/build/glyphs', '/build/replacing-a-module', '/build/recipes', '/build/house-rules',
+        ].map((l) => page(l)),
       },
       {
-        text: 'Modules',
+        text: t.groups.api,
         items: [
-          { text: 'All of them at a glance', link: '/modules/' },
-          { text: 'sb-core', link: '/modules/sb-core' },
-          { text: 'sb-ui', link: '/modules/sb-ui' },
-          { text: 'sb-login', link: '/modules/sb-login' },
-          { text: 'sb-characters', link: '/modules/sb-characters' },
-          { text: 'sb-school', link: '/modules/sb-school' },
-          { text: 'sb-spells', link: '/modules/sb-spells' },
-          { text: 'sb-jobs', link: '/modules/sb-jobs' },
-          { text: 'sb-gringotts', link: '/modules/sb-gringotts' },
-          { text: 'sb-inventory', link: '/modules/sb-inventory' },
-          { text: 'sb-leveling', link: '/modules/sb-leveling' },
-          { text: 'sb-billboards', link: '/modules/sb-billboards' },
-          { text: 'sb-shops', link: '/modules/sb-shops' },
-          { text: 'sb-3rdeye', link: '/modules/sb-3rdeye' },
-          { text: 'sb-auror', link: '/modules/sb-auror' },
-          { text: 'sb-admin', link: '/modules/sb-admin' },
-        ],
+          '/api/', '/api/server', '/api/player', '/api/client', '/api/ui', '/api/school', '/api/spells', '/api/jobs', '/api/gringotts',
+          '/api/leveling', '/api/billboards', '/api/shops', '/api/thirdeye', '/api/auror', '/api/admin', '/api/i18n', '/api/money',
+          '/api/views-and-focus', '/api/types',
+        ].map((l) => page(l)),
       },
       {
-        text: 'Building your own',
-        items: [
-          { text: 'Your first resource', link: '/build/your-first-resource' },
-          { text: 'Walkthrough: Ollivanders', link: '/build/ollivanders' },
-          { text: 'Config for your resource', link: '/build/config' },
-          { text: 'Your own tables', link: '/build/database' },
-          { text: 'Client scripts & web views', link: '/build/client-and-ui' },
-          { text: 'Glyphs & badges', link: '/build/glyphs' },
-          { text: 'Replacing a built-in module', link: '/build/replacing-a-module' },
-          { text: 'Recipes', link: '/build/recipes' },
-          { text: 'House rules', link: '/build/house-rules' },
-        ],
-      },
-      {
-        text: 'API',
-        items: [
-          { text: 'Getting the API', link: '/api/' },
-          { text: 'sb (server)', link: '/api/server' },
-          { text: 'The player', link: '/api/player' },
-          { text: 'Client', link: '/api/client' },
-          { text: 'UI (sb-ui)', link: '/api/ui' },
-          { text: 'School', link: '/api/school' },
-          { text: 'Spells', link: '/api/spells' },
-          { text: 'Jobs', link: '/api/jobs' },
-          { text: 'Gringotts', link: '/api/gringotts' },
-          { text: 'Leveling', link: '/api/leveling' },
-          { text: 'Billboards', link: '/api/billboards' },
-          { text: 'Shops', link: '/api/shops' },
-          { text: '3rd eye', link: '/api/thirdeye' },
-          { text: 'Auror', link: '/api/auror' },
-          { text: 'Admin', link: '/api/admin' },
-          { text: 'Translations', link: '/api/i18n' },
-          { text: 'Money helpers', link: '/api/money' },
-          { text: 'Managed views & focus', link: '/api/views-and-focus' },
-          { text: 'Types', link: '/api/types' },
-        ],
-      },
-      {
-        text: 'Reference',
-        items: [
-          { text: 'Config files', link: '/reference/config' },
-          { text: 'Commands', link: '/reference/commands' },
-          { text: 'Permissions', link: '/reference/permissions' },
-          { text: 'Events', link: '/reference/events' },
-        ],
+        text: t.groups.reference,
+        items: ['/reference/config', '/reference/commands', '/reference/permissions', '/reference/events'].map((l) => page(l)),
       },
     ],
+  };
+}
 
-    docFooter: { prev: 'Before this', next: 'Up next' },
-    socialLinks: [
-      { icon: 'discord', link: 'https://discord.gg/tkCjNeGZY6', ariaLabel: 'Spell-Box Discord' },
-    ],
-    footer: {
-      message: 'MIT licensed. Not affiliated with Warner Bros., Avalanche Software or Portkey Games.',
-      copyright: 'Spell-Box, a roleplay framework for ArcaneMP',
+function searchStrings(code: string) {
+  const u = strings(code).ui;
+  return {
+    button: { buttonText: u.search, buttonAriaLabel: u.search },
+    modal: {
+      displayDetails: u.searchDetails,
+      resetButtonTitle: u.searchReset,
+      backButtonTitle: u.searchBack,
+      noResultsText: u.searchNoResults,
+      footer: { selectText: u.searchSelect, navigateText: u.searchNavigate, closeText: u.searchClose },
     },
-  },
-});
+  };
+}

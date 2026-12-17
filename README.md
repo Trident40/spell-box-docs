@@ -34,6 +34,10 @@ docs/
 
 Adding a page? Write the `.md` file, then add it to the sidebar in `docs/.vitepress/config.mts`.
 
+## Translations
+
+The site comes in 12 languages. Translations live in `translations/<code>/` and are copied into `docs/<code>/` when you run `npm run dev` or `npm run build`. See [TRANSLATING.md](TRANSLATING.md) for how it works and how to help.
+
 ## Publishing
 
 Every push to `main` builds the site and publishes it to GitHub Pages (see `.github/workflows/deploy.yml`). In the repo's **Settings → Pages**, the source needs to be set to **GitHub Actions**.
