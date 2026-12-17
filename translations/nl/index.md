@@ -92,7 +92,7 @@ features:
   <div><span class="n">II</span><b>Ingedeeld worden</b><p>De Hoed beslist, de speler kiest, of een professor doet het persoonlijk. Jij bepaalt het als servereigenaar.</p></div>
   <div><span class="n">III</span><b>Leren</b><p>Volg de gouden route naar de les, leer de theorie, teken de toverstokbeweging na en de spreuk is van jou. Win punten voor je afdeling.</p></div>
   <div><span class="n">IV</span><b>Examens doen</b><p>SLIJMBALlen in het vijfde jaar en PUISTen in het zevende. De cijfers blijven voor altijd op je dossier.</p></div>
-  <div><span class="n">V</span><b>Afstuderen</b><p>Er gaat een kluis bij Goudgrijp open, het banenbord gaat open en het Schouwerskantoor kijkt naar die PUISTen.</p></div>
+  <div><span class="n">V</span><b>Afstuderen</b><p>Er gaat een kluis bij Goudgrijp open, het banenbord gaat open en het Schouwersbureau kijkt naar die PUISTen.</p></div>
 </div>
 </div>
 

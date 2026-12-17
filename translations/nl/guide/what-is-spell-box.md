@@ -41,7 +41,7 @@ Er is een kern met de belangrijke dingen, en al het andere is een eigen resource
 | [`sb-billboards`](/modules/sb-billboards) | Borden, posters, mededelingen en live borden overal in de wereld, opgehangen door het team. |
 | [`sb-shops`](/modules/sb-shops) | Winkeltoonbanken: winkels van het Ministerie, winkels die een baan runt, en panden die spelers met een akte kopen en zelf runnen, met kassa, personeel en een inkooplijst. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Houd linker Alt ingedrukt en kijk naar iemand of iets om te zien wat je ermee kunt: jezelf voorstellen, je papieren laten zien, geld of voorwerpen geven, een baan aanbieden, afdelingspunten geven. |
-| [`sb-auror`](/modules/sb-auror) | Schouwers en de Patrouille van Magische Wetshandhaving: Incarcerous, meevoeren, fouilleren, toverstokken, cellen, Azkaban, boetes, arrestatiebevelen, strafbladen en opsporingsposters, allemaal vanuit het Schouwerskantoor. |
+| [`sb-auror`](/modules/sb-auror) | Schouwers en de Magische Wetshandhavingspatrouille: Incarcerous, meevoeren, fouilleren, toverstokken, cellen, Azkaban, boetes, arrestatiebevelen, strafbladen en opsporingsposters, allemaal vanuit het Schouwerskantoor. |
 | [`sb-admin`](/modules/sb-admin) | Het teammenu (F7) en een webpaneel: bans, waarschuwingen, meldingen, meekijken, noclip, een live console en teamrollen. |
 
 Geen van hen grijpt in elkaars code. Ze praten alleen met `sb-core` via de publieke API en events, en dat is precies dezelfde API die jouw eigen resources krijgen.
