@@ -41,7 +41,7 @@ Van egy mag, ami a fontos dolgokat tartja, és minden más egy saját erőforrá
 | [`sb-billboards`](/modules/sb-billboards) | Táblák, plakátok, hirdetmények és élő táblák bárhol a világban, a stáb helyezi ki őket. |
 | [`sb-shops`](/modules/sb-shops) | Bolti pultok: minisztériumi boltok, egy munka által vitt boltok, és üzlethelyiségek, amiket a játékosok adásvételi okirattal vesznek meg és maguk vezetnek, kasszával, alkalmazottakkal és felvásárlási listával. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Tartsd lenyomva a bal Altot, és nézz valakire vagy valamire, hogy lásd, mit tehetsz vele: bemutatkozás, papírok felmutatása, pénz vagy tárgy átadása, munka felajánlása, házpontok adása. |
-| [`sb-auror`](/modules/sb-auror) | Aurorok és a Varázsbűn-üldözési Járőr: Incarcerous, elvezetés, motozás, pálcák, fogdák, Azkaban, bírságok, elfogatóparancsok, bűnügyi nyilvántartás és körözési plakátok, mind az Auror Irodából. |
+| [`sb-auror`](/modules/sb-auror) | Aurorok és a Varázsbűn-üldözési Járőrszolgálat: Incarcerous, elvezetés, motozás, pálcák, fogdák, Azkaban, bírságok, elfogatóparancsok, bűnügyi nyilvántartás és körözési plakátok, mind az Auror Irodából. |
 | [`sb-admin`](/modules/sb-admin) | A stábmenü (F7) és egy webes panel: kitiltások, figyelmeztetések, bejelentések, megfigyelés, noclip, élő konzol és stábszerepek. |
 
 Egyik sem nyúl bele a másik kódjába. Csak a nyilvános API-n és eseményeken keresztül beszélnek a `sb-core`-ral, és pontosan ugyanezt az API-t kapják a saját erőforrásaid is.

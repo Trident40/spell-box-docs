@@ -92,7 +92,7 @@ features:
   <div><span class="n">II</span><b>Beosztás</b><p>A Süveg dönt, a játékos választ, vagy egy professzor intézi személyesen. Szervertulajdonosként te döntöd el.</p></div>
   <div><span class="n">III</span><b>Tanulás</b><p>Kövesd az arany útvonalat az órára, tanuld meg az elméletet, rajzold le a pálcamozdulatot, és a varázslat a tiéd. Szerezz pontokat a házadnak.</p></div>
   <div><span class="n">IV</span><b>Vizsgák</b><p>RBF ötödévben és RAVASZ hetedévben. A jegyek örökre a nyilvántartásodban maradnak.</p></div>
-  <div><span class="n">V</span><b>Végzés</b><p>Kinyílik egy széf a Gringottsban, kinyílik az állásbörze, és az Auror Iroda megnézi a RAVASZ-jegyeidet.</p></div>
+  <div><span class="n">V</span><b>Végzés</b><p>Kinyílik egy széf a Gringottsban, kinyílik az állásbörze, és az Auror Parancsnokság megnézi a RAVASZ-jegyeidet.</p></div>
 </div>
 </div>
 
