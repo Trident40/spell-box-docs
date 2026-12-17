@@ -69,12 +69,12 @@ The ban in force on an account right now, or `null`. It's read from memory, so i
 history(spellboxId: string): Promise<AdminRecord[]>
 ```
 
-Bans, warns, kicks and notes on an account, newest first.
+Bans, warns, kicks, notes and character edits on an account, newest first. Edits are staff changing a character from the player card (school year, house, job, name and so on); their `reason` says what changed, like `year 2 → 6`.
 
 ```ts
 interface AdminRecord {
-  ref: string;                 // B-7KQ2MX
-  kind: 'ban' | 'warn' | 'kick' | 'note';
+  ref: string;                 // B-7KQ2MX, or E-... for an edit
+  kind: 'ban' | 'warn' | 'kick' | 'note' | 'edit';
   accountId: string | null;    // their Spell-Box id
   targetName: string;
   reason: string;
