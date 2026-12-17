@@ -41,7 +41,7 @@ Hay un núcleo que guarda lo importante, y todo lo demás es su propio recurso e
 | [`sb-billboards`](/modules/sb-billboards) | Letreros, carteles, avisos y tablones en vivo en cualquier parte del mundo, puestos por el staff. |
 | [`sb-shops`](/modules/sb-shops) | Mostradores de tienda: tiendas del Ministerio, tiendas que lleva un trabajo y locales que los jugadores compran con una escritura y llevan ellos mismos, con caja, empleados y una lista de "compramos". |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Mantén Alt izquierdo y mira a alguien o algo para ver qué puedes hacer: presentarte, enseñar tus papeles, dar monedas u objetos, ofrecer un trabajo, dar puntos de casa. |
-| [`sb-auror`](/modules/sb-auror) | Aurores y la Patrulla de Aplicación de la Ley Mágica: Incarcerous, escoltar, registros, varitas, celdas, Azkaban, multas, órdenes de arresto, antecedentes penales y carteles de "se busca", todo desde la Oficina de Aurores. |
+| [`sb-auror`](/modules/sb-auror) | Aurores y la Patrulla de Seguridad Mágica: Incarcerous, escoltar, registros, varitas, celdas, Azkaban, multas, órdenes de arresto, antecedentes penales y carteles de "se busca", todo desde la Oficina de Aurores. |
 | [`sb-admin`](/modules/sb-admin) | El menú de staff (F7) y un panel web: baneos, avisos, reportes, espectar, noclip, una consola en directo y roles de staff. |
 
 Ninguno se mete en el código de otro. Solo hablan con `sb-core` a través de su API pública y sus eventos, que es exactamente la misma API que reciben tus propios recursos.
