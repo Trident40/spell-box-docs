@@ -25,6 +25,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getGringotts()`](/api/gringotts) | Server | `sb-gringotts`, or `undefined` |
 | [`getLeveling()`](/api/leveling) | Server | `sb-leveling`, or `undefined` |
 | [`getBillboards()`](/api/billboards) | Server | `sb-billboards`, or `undefined` |
+| [`getShops()`](/api/shops) | Server | `sb-shops`, or `undefined` |
 | [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`getAdmin()`](/api/admin) | Server | `sb-admin`, or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
@@ -72,6 +73,7 @@ function getJobs(): SpellBoxJobsApi | undefined
 function getGringotts(): SpellBoxGringottsApi | undefined
 function getLeveling(): SpellBoxLevelingApi | undefined
 function getBillboards(): SpellBoxBillboardsApi | undefined
+function getShops(): SpellBoxShopsApi | undefined
 function getAdmin(): SpellBoxAdminApi | undefined
 function getThirdEye(): SpellBoxThirdEyeApi | undefined
 function getSpellBoxUi(): SpellBoxUiApi | undefined   // client
@@ -103,6 +105,7 @@ RESOURCES.gringotts   // 'sb-gringotts'
 RESOURCES.inventory   // 'sb-inventory'
 RESOURCES.leveling    // 'sb-leveling'
 RESOURCES.billboards  // 'sb-billboards'
+RESOURCES.shops       // 'sb-shops'
 RESOURCES.thirdEye    // 'sb-3rdeye'
 ```
 

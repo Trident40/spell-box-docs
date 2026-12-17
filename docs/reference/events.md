@@ -99,6 +99,16 @@ Fired by [`sb-billboards`](/modules/sb-billboards).
 | `billboards:placed` | `board, by` | A board went up, moved or changed. `by` is the staff member's source, or `0` for a resource. |
 | `billboards:removed` | `id, by` | A board came down. |
 
+## Shops
+
+Fired by [`sb-shops`](/modules/sb-shops). More on the [shops API page](/api/shops#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `shop:purchased` | `player, shopId, lines, total` | A customer paid at the counter. `lines` is `{ item, count, price }[]`; amounts in Knuts. |
+| `shop:sold` | `player, shopId, item, count, total` | A player sold something to a shop's "we buy" list. |
+| `shop:deedChanged` | `shopId, owner, previous` | A deed shop changed hands. Citizen ids, `null` for the Ministry. |
+
 ## A few things worth knowing
 
 - **Handlers are isolated.** One that throws is logged, and the others still run.
