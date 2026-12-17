@@ -8,7 +8,7 @@ Spell-Box er et rollespill-rammeverk for [ArcaneMP](https://github.com/arcane-mp
 
 Jeg ville ha noe som faktisk *føles* som Galtvort. Så i Spell-Box starter hver karakter som elev. Du blir sortert, går på timer, lærer formler ved å bestå leksjoner, vinner (eller taper...) poeng for huset ditt og tar O.W.L. og N.E.W.T. Når du er ferdig, legger du Galtvort bak deg, og voksenlivet åpner seg: en jobb, lønn, et hvelv i Flirgots.
 
-Og eksamensresultatene følger deg. Vil du bli Auror? Da bør du ha gode N.E.W.T. i Forsvar, Trylleformler, Eliksirer og Forvandling.
+Og eksamensresultatene følger deg. Vil du bli Auror? Da bør du ha gode N.E.W.T. i Forsvar, Formler, Eliksirer og Transfigurasjon.
 
 ## Hva som er i boksen
 
