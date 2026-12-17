@@ -2,6 +2,28 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## 0.2.34
+
+Choose where you wake up.
+
+### Changes to existing modules
+
+**[sb-characters](/modules/sb-characters)**
+
+- After picking a character, players choose where they wake up: where they left off, their common room (for Sorted students), or any spot the server sets up. Hogsmeade and the Great Hall come ready.
+- Characters remember where they were in the open world. Their spot is noted every few seconds and written down every minute and when they leave. Dungeons and other maps aren't remembered.
+- `/spawnspot add <id> <name>`, `/spawnspot list` and `/spawnspot remove <id>` set up spots where staff stand. Spots can be a Floo Flame or an exact place, and can be limited to students, graduates, certain jobs or a permission.
+- `/play <slot> [where]` picks a character and a spot from chat.
+- With only one choice the screen is skipped. Anyone held in a cell or Azkaban skips it too and goes back to their cell.
+- New config file `config/spawns.json` and new permission `admin.spawns`.
+
+### Updating from 0.2.33
+
+1. Copy `dist/` and `package.json` into every `sb-*` folder.
+2. **No config changes are needed.** `config/spawns.json` writes itself on first start with Hogsmeade, the Great Hall and the four common rooms.
+3. If you made your own staff roles in `core.json`, add `admin.spawns` to the ones that should set up spots. Roles with `admin.*` already have it.
+4. A new table, `sb_character_spawns`, is created on start. Nothing to run by hand.
+
 ## 0.2.33
 
 Two new modules, staff character editing, and Hogwarts that's ready to go out of the box.
