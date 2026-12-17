@@ -1,3 +1,7 @@
+---
+source: 8f4b31fad1
+---
+
 # Accounts & Spell-Box-id’s
 
 Er zijn drie id's in Spell-Box en het loont om ze goed uit elkaar te houden, want de verkeerde gebruiken is de klassieke fout.

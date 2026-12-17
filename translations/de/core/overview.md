@@ -1,3 +1,7 @@
+---
+source: 5dc1f0ab66
+---
+
 # Das große Ganze
 
 Bevor es um Details geht, hier das Ganze auf einer Seite. Wenn du in diesem Abschnitt nur eine Seite liest, dann diese.

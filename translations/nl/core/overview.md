@@ -1,3 +1,7 @@
+---
+source: 5dc1f0ab66
+---
+
 # Het grote plaatje
 
 Voor de details, eerst het geheel op één pagina. Lees je maar één pagina uit deze sectie, maak het dan deze.

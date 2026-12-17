@@ -1,3 +1,7 @@
+---
+source: 28c8d38c4b
+---
+
 # Personages
 
 Een personage is wat een speler echt speelt. Een account kan er meerdere hebben (standaard drie, tot tien als je `characters.maxCharacters` verhoogt).

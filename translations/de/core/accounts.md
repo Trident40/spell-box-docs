@@ -1,3 +1,7 @@
+---
+source: 8f4b31fad1
+---
+
 # Konten & Spell-Box-IDs
 
 Es gibt drei IDs in Spell-Box, und es lohnt sich, sie auseinanderzuhalten, denn die falsche zu benutzen ist der klassische Fehler.

@@ -1,3 +1,7 @@
+---
+source: 28c8d38c4b
+---
+
 # Charaktere
 
 Ein Charakter ist das, was ein Spieler tatsächlich spielt. Ein Konto kann mehrere haben (standardmäßig drei, bis zu zehn, wenn du `characters.maxCharacters` erhöhst).
