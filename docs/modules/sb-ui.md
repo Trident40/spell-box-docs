@@ -30,7 +30,7 @@ Everything you see while playing: the HUD, the notifications, the side menu, the
   <figcaption>An Auror on patrol, on a broom.</figcaption>
 </figure>
 
-Going down darkens the screen and shows **Gravely wounded** until you're back up. The whole HUD fades out while the game's pause menu is open and while the character screen is showing, and it scales with the screen's height.
+Going down darkens the screen and shows **Gravely wounded** until you're back up. The whole HUD fades out while the game's pause menu is open, while the character screen is showing, and while another resource's screen is up (the satchel, a shop: anything that claims the screen with `createManagedView`), and it scales with the screen's height.
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Low health, winded, riding a Thestral" loading="lazy">
@@ -63,7 +63,7 @@ A few worth knowing:
 - `brand.text` is where your server's name goes.
 - `stamina.enabled: false` drops the breath meter and gives sprinting back to the game.
 - `vitals: "bottom-left"` moves the meters into the corner, if your players turn the minimap off.
-- `crests` is where the house crests come from, with `{house}` in it. The default is the four crests that ship in sb-ui's `dist/ui/crests/`. Drop your own files over them, or point it at an address. If a picture doesn't load, a drawn shield shows.
+- `crests` is where the house crests come from, with `{house}` in it. The default is the four crests that ship in sb-ui's `dist/ui/crests/` (character select and creation use the same art). Drop your own files over them, or point it at an address. If a picture doesn't load, a drawn shield shows.
 - `hideGameHud` hides pieces of the game's own HUD while playing. When a character loads, the client console lists the names the game knows.
 
 ## How you use it
