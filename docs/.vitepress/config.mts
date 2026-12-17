@@ -61,6 +61,7 @@ export default defineConfig({
           { text: 'Installing', link: '/guide/installation' },
           { text: 'First hour on your server', link: '/guide/first-hour' },
           { text: 'Updating', link: '/guide/updating' },
+          { text: 'Changelog', link: '/guide/changelog' },
           { text: 'Something broke', link: '/guide/troubleshooting' },
         ],
       },
