@@ -428,7 +428,10 @@ The job list from `jobs.json`. `default` is the job everyone starts with and goe
 ```ts
 gangs.get(name: string): GangDefinition | undefined
 gangs.all(): Record<string, GangDefinition>
+readonly gangs.default: string
 ```
+
+`default` is the group everyone starts in (`jobs.defaultGang` in core.json, `none` out of the box).
 
 ### `sb.subjects`
 

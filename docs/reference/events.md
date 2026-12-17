@@ -33,6 +33,7 @@ Fired by `sb-core`.
 | `player:gangChanged` | `player, gang, previous` | Same, for gangs. |
 | `player:dutyChanged` | `player, onDuty` | On or off duty. |
 | `player:stageChanged` | `player, stage, previous` | Student to graduate, or back. |
+| `player:infoChanged` | `player, info, previous` | Name, birthdate, nationality or Witch/Wizard pick changed (`player.setInfo`, or staff on the player card). Both are `CharInfo`. |
 | `player:itemUsed` | `player, item` | An item was used and the use wasn't cancelled. |
 | `player:appearanceChanged` | `player, look` | The saved look changed. |
 | `player:languageChanged` | `source, language` | A player switched language (picked one, or their system's was detected). Fires with or without a character in play. |
