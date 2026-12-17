@@ -162,10 +162,10 @@ More in [Jobs & gangs](/core/jobs-and-gangs).
 ### `player.setJob`
 
 ```ts
-setJob(name: string, grade: number): Result
+setJob(name: string, grade: number, options?: { force?: boolean }): Result
 ```
 
-Refused if the job or grade doesn't exist, or the character doesn't meet the job's requirements. Fires `player:jobChanged`.
+Refused if the job or grade doesn't exist, or the character doesn't meet the job's requirements. `force: true` skips the requirements (staff tools use it); the job and grade still have to exist. Fires `player:jobChanged`.
 
 ```ts
 const r = player.setJob('auror', 0);
@@ -183,10 +183,26 @@ Fires `player:dutyChanged`.
 ### `player.setGang`
 
 ```ts
-setGang(name: string, grade: number): Result
+setGang(name: string, grade: number, options?: { force?: boolean }): Result
 ```
 
-Fires `player:gangChanged`.
+`force: true` skips the group's requirements, like `setJob`. Fires `player:gangChanged`.
+
+## Who they are
+
+### `player.setInfo`
+
+```ts
+setInfo(change: Partial<CharInfo>): Result
+```
+
+Changes the character's name, birthdate, nationality or Witch/Wizard pick (`gender`). Leave out what you're not changing. Names follow the same rules as the character creator (`characters.nameMinLength` to `nameMaxLength`, letters, spaces, hyphens and apostrophes). Birthdates are `YYYY-MM-DD`. The saved look's name follows along. Fires `player:infoChanged`.
+
+```ts
+// A Ministry marriage certificate
+const r = player.setInfo({ lastName: 'Thornfield' });
+if (!r.ok) player.notify(r.reason, 'error');
+```
 
 ## Metadata
 

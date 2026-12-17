@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span><span class="tag staff">Staff</span></div>
 
-Everything your staff team needs, in two places: a menu in game (**F7**) and a web panel in your browser. Bans, warns, kicks, notes, player reports, spectating, noclip, a live console, staff roles and server restarts. It all lands in one history per player, so whoever's on shift next can see what happened before them.
+Everything your staff team needs, in two places: a menu in game (**F7**) and a web panel in your browser. Bans, warns, kicks, notes, player reports, editing characters (school year, house, exams, job, name and more), spectating, noclip, a live console, staff roles and server restarts. It all lands in one history per player, so whoever's on shift next can see what happened before them.
 
 ## The staff menu
 
@@ -13,11 +13,11 @@ Press **F7** or type `/admin`. A panel opens on the left with six tabs:
 | **Main** | Toggles for noclip, invisible, god mode and session numbers over heads. Heal yourself, teleport to your map marker, copy your position. |
 | **Players** | Everyone online with their ping and job. Click one to open their card. |
 | **Reports** | What players sent with `/report`. Take one so the rest of the team knows you've got it, then close it with a note. The player's told. |
-| **History** | Every ban, warn, kick and note, searchable. There's a filter for bans still in force. |
+| **History** | Every ban, warn, kick, note and character edit, searchable. There's a filter for bans still in force. |
 | **Log** | What the rest of the staff did, live. |
 | **Server** | Announcements, scheduled restarts, game time and weather. |
 
-The player card sits next to the menu. Up top are the buttons: message, go to, bring, send back, spectate, freeze, heal, give money, give an item, set a job, warn, kick, ban, note. Below that are their details (Spell-Box id, ping, map, character, money, IP and position) and their whole history.
+The player card sits next to the menu. Up top are the buttons: message, go to, bring, send back, spectate, freeze and heal, then everything for [editing their character](#editing-a-character), then warn, kick, ban and note. Below that are their details (Spell-Box id, ping, map, character, money, school record, level, spells, IP and position) and their whole history.
 
 Buttons only show for what your role allows. A moderator doesn't see Ban, for example.
 
@@ -63,13 +63,39 @@ The web panel runs inside sb-admin itself. There's nothing else to install.
 | **Dashboard** | Players online, a 24 hour player chart, the peak, memory, CPU, open reports, bans in force and the latest staff actions. |
 | **Players** | Everyone online. Click one for the same card as in game. Search finds offline accounts too, so you can ban or note someone who isn't on. |
 | **Reports** | The same as in game, with a live badge in the sidebar. |
-| **History** | Every ban, warn, kick and note. |
+| **History** | Every ban, warn, kick, note and character edit. |
 | **Live console** | The server log as it happens, and a box to run console commands in (needs `admin.console`). |
 | **Staff activity** | Who did what, from the game, the panel or the console. |
 | **Staff roles** | Who has which role. Hand roles out or take them away (needs `admin.roles`). |
 | **Server** | Announce, restart in a few minutes, kick everyone, game time and weather. |
 
 A session lasts `web.sessionHours` (12). Every 15 seconds the panel checks the person still has `admin.panel`, so take someone's role away and they're out straight away. Login attempts are rate limited per IP. IPs and hardware ids only show to people with `admin.ban`.
+
+## Editing a character
+
+Open someone's card and the middle of it is all about their character. It works on anyone with a character in play, from the F7 menu or the web panel.
+
+| Group | Buttons | Permission |
+| --- | --- | --- |
+| **Character** | Name & details (first and last name, witch or wizard, birthdate, nationality). Character select saves them and sends them back to their character list. | `admin.character` |
+| **Hogwarts** | Year (1 to 7), House (or unsorted), Graduate / Back to Hogwarts, Exams (set or clear any O.W.L. or N.E.W.T.), House points, School role (prefect, head student, Quidditch captain or one you type) | `admin.school` |
+| **Magic** | Spells (teach one, or take it away), Level (set a level, or give or take XP) | `admin.spells`, `admin.level` |
+| **Work** | Job (any job in `jobs.json`, any grade), Remove job, On/Off duty, Group (shows when you've set up gangs) | `admin.jobs` |
+| **Money & items** | Money (give, take or set an account to an amount), Item (give or take) | `admin.money`, `admin.items` |
+
+These are staff overrides, so the school's and the jobs' rules don't get in the way. You can put a second year into year 6, write down a N.E.W.T. for someone who never sat it, send a graduate back to school or make a first year an Auror. A few things still apply: a job's grade has to exist, names follow the same rules as the character creator, and house points only go to sorted students (they count towards the House Cup).
+
+What each change does underneath:
+
+- **Year** moves their classes to the new year's subjects and restarts the count of classes towards the next year. For a graduate it only changes the last year on their record.
+- **Graduate** ends their classes and school roles, the same as leaving through sb-school. **Back to Hogwarts** makes them a student again in the year on their record. Their job and money stay as they are.
+- **House** goes through the Sorting, so anything listening for `player:sorted` hears about it. Points they earned stay with their old house.
+- **Remove job** puts them back on the default job (`jobs.default` in core.json, `unemployed` out of the box).
+- **Setting a level** skips level-up rewards. Giving XP plays the level-up as normal.
+
+The player gets a small note on screen for most changes ("A member of staff moved you to year 4"), in their own language. Spells, house points and XP already tell them on their own.
+
+Every change is written down twice. It shows up live in the **Log** tab, and it's saved on the player's record as an **edit** with an `E-` id, saying what it was before and after (`year 2 → 6`, `Unemployed → Auror · Head Auror`). That means it's still there after a restart, it's on their card next to their warns and bans, and the History tab can filter to just edits.
 
 ## Bans
 
@@ -81,7 +107,7 @@ A session lasts `web.sessionHours` (12). Every 15 seconds the panel checks the p
 
 Times are `30m`, `6h`, `3d`, `2w`, `1mo` or `perm`. You can ban someone who's offline by their Spell-Box id, from chat or from the web panel's search.
 
-Every ban, warn, kick and note gets a short id: `B-` for bans, `W-` warns, `K-` kicks, `N-` notes. Players quote it when they appeal, and `/unban` takes it.
+Every ban, warn, kick, note and character edit gets a short id: `B-` for bans, `W-` warns, `K-` kicks, `N-` notes, `E-` edits. Players quote it when they appeal, and `/unban` takes it.
 
 Bans stick to the Spell-Box account. With `bans.matchHardware` on (the default) they also stick to the PC's hardware id, so a fresh account doesn't get round them. If a banned player turns up on a new account, that account gets added to the ban. `bans.matchIp` does the same with IP addresses. It's off by default, because people share houses, uni networks and phone carriers.
 
@@ -109,7 +135,7 @@ For daily restarts, put times in `restarts.times`, like `["06:00", "18:00"]` (th
 Roles live in sb-core's `core.json` ([Permissions](/core/permissions)). Out of the box:
 
 - `owner` and `admin` can do everything here.
-- `moderator` covers the day-to-day: the menu, players, kick, warn, notes, history, reports, messages, spectate, freeze, teleport, heal, noclip and ids. No bans, money, items or server controls.
+- `moderator` covers the day-to-day: the menu, players, kick, warn, notes, history, reports, messages, spectate, freeze, teleport, heal, noclip and ids. No bans, money, items, character edits or server controls.
 
 Every permission sb-admin uses is on the [permissions page](/reference/permissions).
 
@@ -139,12 +165,23 @@ Every permission sb-admin uses is on the [permissions page](/reference/permissio
 | `/restartin <minutes> [reason]`, `/restartin cancel` | `admin.server` |
 | `/givemoney <id> purse\|gringotts <amount>` | `admin.money` |
 | `/takemoney <id> purse\|gringotts <amount>` | `admin.money` |
+| `/setmoney <id> purse\|gringotts <amount>` | `admin.money` |
 | `/giveitem <id> <item> [count]` | `admin.items` |
+| `/takeitem <id> <item> [count]` | `admin.items` |
+| `/setyear <id> <1-7>` | `admin.school` |
+| `/sethouse <id> <house or none>` | `admin.school` |
+| `/setstage <id> student\|graduate` | `admin.school` |
+| `/setexam <id> owl\|newt <subject> <O\|E\|A\|P\|D\|T\|none>` | `admin.school` |
+| `/removejob <id>` | `admin.jobs` |
+| `/setname <id> <first name> <last name>` | `admin.character` |
+| `/charselect <id>` | `admin.character` |
 | `/getloc [note]` | `admin.getloc` |
 | `/noclip` | `admin.noclip` |
 | `/report [id] <what happened>` | everyone |
 
-Money given or taken by staff goes in the money log marked as an admin grant or removal, so it's easy to tell apart from what players earned.
+Money given, taken or set by staff goes in the money log marked as an admin grant, removal or set, so it's easy to tell apart from what players earned.
+
+To set a job, a group or a level from chat, `/setjob`, `/setgang` (sb-jobs) and `/setlevel`, `/givexp` (sb-leveling) are still there. `/setjob` from chat checks the job's requirements, the player card doesn't.
 
 If sb-school runs the school day, its clock takes the time back at its next tick after a `/settime`.
 

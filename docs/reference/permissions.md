@@ -15,7 +15,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.warn` | `/warn`, and taking a warning back | sb-admin |
 | `admin.ban` | `/ban`, `/unban`, kick everyone, and seeing IPs and hardware ids | sb-admin |
 | `admin.notes` | `/note`: staff-only notes on a player | sb-admin |
-| `admin.history` | The History tab: every ban, warn, kick and note | sb-admin |
+| `admin.history` | The History tab: every ban, warn, kick, note and character edit | sb-admin |
 | `admin.dm` | `/dm`: a message on the player's screen | sb-admin |
 | `admin.announce` | `/announce` | sb-admin |
 | `admin.teleport` | `/goto`, `/bring`, `/sendback`, `/tp`, `/tpm` | sb-admin |
@@ -30,12 +30,16 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.web` | `/panel`: a web panel login link | sb-admin |
 | `admin.console` | The web panel's live console, and running console commands from it | sb-admin |
 | `admin.roles` | The web panel's Staff roles page: hand roles out and take them away | sb-admin |
-| `admin.money` | `/givemoney`, `/takemoney` | sb-admin |
-| `admin.items` | `/giveitem` (sb-admin), `/gearids`, `/wardrobe` (sb-inventory) | sb-admin, sb-inventory |
+| `admin.money` | `/givemoney`, `/takemoney`, `/setmoney`, and Money on the player card | sb-admin |
+| `admin.items` | `/giveitem`, `/takeitem` (sb-admin), `/gearids`, `/wardrobe` (sb-inventory) | sb-admin, sb-inventory |
+| `admin.character` | `/setname`, `/charselect`, and Name & details / Character select on the player card | sb-admin |
+| `admin.school` | `/setyear`, `/sethouse`, `/setstage`, `/setexam`, and the Hogwarts buttons on the player card: year, house, graduate or back to school, O.W.L.s and N.E.W.T.s, house points, school roles | sb-admin |
+| `admin.spells` | Spells on the player card: teach a spell or take one away | sb-admin |
+| `admin.level` | Level on the player card: set a level, give or take XP | sb-admin |
 | `admin.stashes` | `/stash` | sb-inventory |
 | `admin.getloc` | `/getloc` | sb-admin |
 | `admin.noclip` | `/noclip` | sb-admin |
-| `admin.jobs` | `/setjob`, `/setgang` | sb-jobs |
+| `admin.jobs` | `/setjob`, `/setgang` (sb-jobs), `/removejob` and the Work buttons on the player card: any job at any grade, remove job, duty, group (sb-admin) | sb-jobs, sb-admin |
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
 | `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
 | `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
@@ -56,7 +60,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `headmaster` | `school.*` | The whole school, including ending the House Cup. |
 | `professor` | `school.teach`, `school.points`, `school.exam` | Run classes, give points, record exams, teach spells. |
 | `prefect` | `school.points` | Give and take points with `/points`. |
-| `moderator` | `admin.panel`, `admin.players`, `admin.kick`, `admin.warn`, `admin.dm`, `admin.spectate`, `admin.teleport`, `admin.freeze`, `admin.heal`, `admin.reports`, `admin.notes`, `admin.history`, `admin.noclip`, `admin.ids` | Day-to-day staff: the staff menu, kicks, warnings, notes, reports, spectate, freeze, teleport, heal and noclip. No bans, money, items or server controls. |
+| `moderator` | `admin.panel`, `admin.players`, `admin.kick`, `admin.warn`, `admin.dm`, `admin.spectate`, `admin.teleport`, `admin.freeze`, `admin.heal`, `admin.reports`, `admin.notes`, `admin.history`, `admin.noclip`, `admin.ids` | Day-to-day staff: the staff menu, kicks, warnings, notes, reports, spectate, freeze, teleport, heal and noclip. No bans, money, items, character edits or server controls. |
 
 ::: info Two kinds of prefect
 The `prefect` *role* above is a staff role on an account. Most servers will want the `prefect` *school role* instead, which goes on a student character with `/schoolrole` and gives them the limited `/prefect` command. See [sb-school](/modules/sb-school#prefects).

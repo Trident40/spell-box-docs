@@ -146,7 +146,16 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/restartin <minutes> [reason]`, `/restartin cancel` | `admin.server` | sb-admin |
 | `/givemoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
 | `/takemoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
+| `/setmoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
 | `/giveitem <id> <item> [count]` | `admin.items` | sb-admin |
+| `/takeitem <id> <item> [count]` | `admin.items` | sb-admin |
+| `/setyear <id> <1-7>` | `admin.school` | sb-admin |
+| `/sethouse <id> <house or none>` | `admin.school` | sb-admin |
+| `/setstage <id> student\|graduate` | `admin.school` | sb-admin |
+| `/setexam <id> owl\|newt <subject> <O\|E\|A\|P\|D\|T\|none>` | `admin.school` | sb-admin |
+| `/removejob <id>` | `admin.jobs` | sb-admin |
+| `/setname <id> <first name> <last name>` | `admin.character` | sb-admin |
+| `/charselect <id>` | `admin.character` | sb-admin |
 | `/setjob <id> <job> <grade>` | `admin.jobs` | sb-jobs |
 | `/setgang <id> <gang> <grade>` | `admin.jobs` | sb-jobs |
 | `/getloc [note]` | `admin.getloc` | sb-admin |
