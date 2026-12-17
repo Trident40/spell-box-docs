@@ -10,7 +10,7 @@ This takes about ten minutes, and most of that is making a database. There's not
 
 ## 1. Drop the resources in
 
-Every Spell-Box release is posted on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6). Download the latest zip, open it, and copy every `sb-*` folder from its `resources` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
+Grab the latest `spell-box-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases) (new builds are announced on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6) too). Open it, and copy every `sb-*` folder from its `resources` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
 
 ```
 resources/
