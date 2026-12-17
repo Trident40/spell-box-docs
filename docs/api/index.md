@@ -2,11 +2,10 @@
 
 Everything you can call lives in one package, `@spellbox/sdk`. It's types and a handful of small helpers; the real work happens in `sb-core` and the modules.
 
-It's in the Spell-Box repo under `packages/sdk`, not on npm. Copy the folder into your project and install it from there:
+It isn't on npm. It comes in the `sdk` folder of every Spell-Box download (`packages/sdk` in the repo). Copy the folder into your project and install it from there:
 
 ```sh
-cp -r path/to/spell-box/packages/sdk ./spellbox-sdk
-rm spellbox-sdk/tsconfig.json
+cp -r path/to/spell-box-download/sdk ./spellbox-sdk
 npm i -D ./spellbox-sdk
 ```
 

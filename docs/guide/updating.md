@@ -4,9 +4,11 @@ Updating Spell-Box is mostly "replace the built files and restart".
 
 ## The short version
 
+New releases are posted on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6).
+
 1. Stop the server.
 2. Take a backup of your database. (You should be doing this anyway. `mysqldump spellbox > backup.sql` takes seconds.)
-3. In each `sb-*` folder, replace the `dist/` folder and `package.json` with the ones from the new release.
+3. In each `sb-*` folder, replace the `dist/` folder and `package.json` with the ones from the new release's `resources` folder.
 4. **Keep your `config/` folders.** Don't copy over them.
 5. Start the server.
 

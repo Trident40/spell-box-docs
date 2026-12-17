@@ -10,7 +10,7 @@ This takes about ten minutes, and most of that is making a database. There's not
 
 ## 1. Drop the resources in
 
-Grab the latest Spell-Box release and copy every `sb-*` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
+Every Spell-Box release is posted on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6). Download the latest zip, open it, and copy every `sb-*` folder from its `resources` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
 
 ```
 resources/
@@ -34,6 +34,8 @@ The modules find `sb-core` by name, and it's set to start before everything else
 :::
 
 You don't have to run all thirteen. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
+
+The zip also has an `sdk` folder and an `examples` folder. Those are for building your own resources (see [Your first resource](/build/your-first-resource)); the server doesn't need them.
 
 If you're already running something else that draws a character screen or a HUD, take it out first so the two don't fight over the screen.
 

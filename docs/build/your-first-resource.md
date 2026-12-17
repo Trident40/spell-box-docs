@@ -7,24 +7,21 @@ The short version: your resource depends on `sb-core`, you grab the API with `wa
 Worth knowing up front: the built-in modules use the exact same API you do. There's no secret back door. If you can see a built-in resource do something, yours can too.
 
 ::: tip In a hurry?
-Copy `examples/ollivanders` from the Spell-Box repo (a little wand shop) and start changing things. There's a [line-by-line walkthrough](/build/ollivanders) of it.
+Copy `examples/ollivanders` from the Spell-Box download (a little wand shop), run `npm install` and `npm run build` in it, and start changing things. There's a [line-by-line walkthrough](/build/ollivanders) of it.
 :::
 
 ## 1. Set up
 
-The SDK lives in the Spell-Box repo, in `packages/sdk`, and isn't on npm. Copy that folder into your project (call it `spellbox-sdk`) and install it from there along with the build tools:
+The SDK isn't on npm. It comes in the `sdk` folder of every Spell-Box download (and lives in `packages/sdk` in the repo). Copy that folder into your project as `spellbox-sdk` and install it from there along with the build tools:
 
 ```sh
 mkdir honeydukes && cd honeydukes
 npm init -y
-cp -r path/to/spell-box/packages/sdk ./spellbox-sdk
-rm spellbox-sdk/tsconfig.json
+cp -r path/to/spell-box-download/sdk ./spellbox-sdk
 npm i -D ./spellbox-sdk @hogwartsmp/types esbuild typescript @types/node
 ```
 
-(That `tsconfig.json` only makes sense inside the Spell-Box repo, and esbuild grumbles about it anywhere else.)
-
-When you update Spell-Box, copy the new `packages/sdk` over the old one so your types match the server.
+When you update Spell-Box, copy the new `sdk` folder over the old one so your types match the server.
 
 Your `package.json` needs a `mafiahub` block so ArcaneMP knows how to load the resource, and `sb-core` has to start first:
 

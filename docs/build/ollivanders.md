@@ -1,10 +1,8 @@
 # Walkthrough: Ollivanders
 
-`examples/ollivanders` in the Spell-Box repo is a tiny wand shop. It's about a hundred lines and it shows most of what a resource needs. Copy it, rename it, make it yours.
+`examples/ollivanders` in the Spell-Box download is a tiny wand shop. It's about a hundred lines and it shows most of what a resource needs. Copy it, rename it, make it yours.
 
-::: tip Copying it out of the repo
-Inside the repo its `package.json` points at the SDK with `"@spellbox/sdk": "workspace:*"`. Once you copy the folder somewhere else, copy `packages/sdk` in beside it as `spellbox-sdk`, change that line to `"@spellbox/sdk": "file:./spellbox-sdk"`, then `npm install` and `npm run build`. Its `tsconfig.json` (and the SDK's) extend the repo's base config, so swap them for the one in [Your first resource](/build/your-first-resource#_1-set-up) and delete `spellbox-sdk/tsconfig.json`.
-:::
+It carries its own copy of the SDK (`spellbox-sdk`), so the folder works wherever you put it: `npm install`, then `npm run build`, and drop it in your server's `resources` next to the `sb-*` folders.
 
 Here's the whole thing, a piece at a time.
 
