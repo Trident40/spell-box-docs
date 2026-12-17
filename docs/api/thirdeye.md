@@ -59,7 +59,7 @@ Something that makes no sense (a sphere with no radius, two options with one nam
 interface EyeOption {
   name: string;                 // unique within this call
   label: string;                // what the menu says, or a locale key (translated per viewer)
-  icon?: string;                // a built-in glyph, an emoji, or an image URL
+  icon?: string;                // a glyph name, an emoji, or an image URL
   distance?: number;            // cm, default config.defaultDistance
   order?: number;               // lower first, then alphabetical
   args?: unknown;               // anything, handed back to you
@@ -74,7 +74,7 @@ On the server, `label` can be one of your [locale keys](/api/i18n): each player 
 
 You can put `onSelect`, `serverEvent` and `clientEvent` on one option. They run in that order.
 
-Built-in glyphs, drawn in the same gold line style as the rest of Spell-Box: `wave`, `scroll`, `coins`, `satchel`, `briefcase`, `star`, `hourglass`, `eye`, `hand`, `chat`, `wand`, `potion`, `book`, `door`, `lock`, `key`, `search`, `paw`, `shield`, `heart`, `sparkle`. An image works too, like `fw://resources/my-res/ui/icon.png`.
+`icon` can be any of Spell-Box's [glyphs](/build/glyphs) by name, the same hand-inked pictures the rest of Spell-Box uses (`wave`, `coins`, `satchel`, `potion`, `key`, `paw` and the rest). An image works too, like `fw://resources/my-res/ui/icon.png`.
 
 ## The context
 
