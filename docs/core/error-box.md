@@ -2,7 +2,7 @@
 
 When a script breaks, nobody should have to guess. Spell-Box shows the error to the player straight away, in a red box in the top-left corner, and gives them a one-click way to copy the whole thing and send it to you.
 
-<img src="/img/error-boxes.jpg" alt="Three red error boxes in the top-left corner" loading="lazy">
+<img src="/img/error-boxes.jpg" alt="Red error boxes in the top-left corner" loading="lazy">
 
 Each box says which resource broke, where (a client script, a server script or a UI page), the error, and a short reference like `C-7K2M9Q`. Your server console prints the same error under the same reference, so a player can paste "C-7K2M9Q" and you can find it.
 

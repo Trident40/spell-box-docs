@@ -105,7 +105,7 @@ player.ui.track('honeydukes:shift', {
 player.ui.track('honeydukes:shift', null); // take it off
 ```
 
-Same key, same line: sending it again replaces it. With `startsInMs` it counts down to the start, then to the end, and it drops off a moment after it ends. Icons are `bell`, `book`, `goblet`, `moon`, `star`, `briefcase`, `hourglass`, `pin`, `broom`, `wing`, `heart` and `sun`. Up to four lines show at once.
+Same key, same line: sending it again replaces it. With `startsInMs` it counts down to the start, then to the end, and it drops off a moment after it ends. The icon can be any of Spell-Box's [glyphs](/build/glyphs) by name (`bell`, `book`, `goblet`, `hourglass`, `case`, `potion`...); a name it doesn't know shows the star. Up to four lines show at once.
 
 ## The pieces
 

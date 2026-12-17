@@ -34,7 +34,7 @@ Under the mirror is the **hotbar**: the first five satchel slots, bound to **5 6
 
 Everything is checked on the server. The page only asks; sb-core decides. Nothing gets duplicated, however fast anyone clicks, and giving takes the item out of your satchel before it reaches theirs (if their pockets are full it comes straight back).
 
-## Clothes are items now 👗
+## Clothes are items now
 
 The game's own Inventory and Gear pages are greyed out (`blockGameMenus`), so the satchel is the only way to dress. Robes, hats, scarves, the lot, are real items: you can carry them, trade them, sell them, lose them.
 
@@ -75,7 +75,7 @@ Stand where you want one and type:
 
 Stashes are saved in the database (`sb_stashes` and `sb_stash_items`). Things on the ground aren't: they vanish after `ground.minutes` untouched, or when the server restarts.
 
-## Item pictures 🖼️ {#item-pictures}
+## Item pictures {#item-pictures}
 
 For each item the satchel tries, in this order:
 

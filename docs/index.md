@@ -25,32 +25,50 @@ hero:
       link: https://discord.gg/tkCjNeGZY6
 
 features:
-  - icon: 🏰
+  - icon:
+      src: /glyphs/tower.svg
+      width: 48
+      height: 48
     title: School comes first
     details: The Sorting, a school day that runs itself (bells, lunch, curfew), real classrooms with a gold route to your next class, house points, O.W.L.s and N.E.W.T.s.
     link: /modules/sb-school
     linkText: sb-school
-  - icon: 🦉
+  - icon:
+      src: /glyphs/case.svg
+      width: 48
+      height: 48
     title: Then grown-up life
     details: Jobs with grades and wages, a Gringotts vault, a satchel of items, and levels earned by actually playing. Your exam results decide which doors open.
     link: /modules/sb-jobs
     linkText: sb-jobs
-  - icon: 🪙
+  - icon:
+      src: /glyphs/coins.svg
+      width: 48
+      height: 48
     title: Proper wizarding money
     details: Galleons, Sickles and Knuts. Stored as whole Knuts so nothing ever rounds, and every coin that moves is logged.
     link: /core/money
     linkText: How money works
-  - icon: 🗝️
+  - icon:
+      src: /glyphs/key.svg
+      width: 48
+      height: 48
     title: Accounts of its own
     details: A permanent Spell-Box id for every player, plus a full-screen login with a password and PIN before character select.
     link: /core/accounts
     linkText: Accounts and ids
-  - icon: 🧩
+  - icon:
+      src: /glyphs/box.svg
+      width: 48
+      height: 48
     title: Thirteen resources, not one blob
     details: A core and twelve modules that only talk through the public API. Swap any of them for your own.
     link: /modules/
     linkText: The modules
-  - icon: ✨
+  - icon:
+      src: /glyphs/wand.svg
+      width: 48
+      height: 48
     title: An API you'll enjoy
     details: Grab a player, pay them, set their job, open a menu and await the answer. Fully typed, same API the built-in modules use.
     link: /api/

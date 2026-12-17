@@ -109,6 +109,7 @@ export default defineConfig({
           { text: 'Config for your resource', link: '/build/config' },
           { text: 'Your own tables', link: '/build/database' },
           { text: 'Client scripts & web views', link: '/build/client-and-ui' },
+          { text: 'Glyphs & badges', link: '/build/glyphs' },
           { text: 'Replacing a built-in module', link: '/build/replacing-a-module' },
           { text: 'Recipes', link: '/build/recipes' },
           { text: 'House rules', link: '/build/house-rules' },

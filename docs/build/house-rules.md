@@ -101,4 +101,4 @@ Players notice, and it's most of what makes a server feel like the wizarding wor
 
 ## Share it
 
-Built something good? Other server owners would love it. Give it a config file, a short readme with its commands and permissions, and put it out there. 🦉
+Built something good? Other server owners would love it. Give it a config file, a short readme with its commands and permissions, and put it out there.

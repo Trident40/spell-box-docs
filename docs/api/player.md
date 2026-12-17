@@ -314,7 +314,7 @@ ui.track(key: string, entry: HudTrack | null): void
 interface HudTrack {
   title: string;
   detail?: string;
-  icon?: string;        // bell, book, goblet, moon, star, briefcase, hourglass, pin, broom, wing, heart, sun
+  icon?: string;        // any glyph name: bell, book, goblet, hourglass, case, potion... (see Glyphs & badges)
   startsInMs?: number;  // counts down to the start first
   endsInMs?: number;    // then to the end, and drops off just after
 }
