@@ -32,6 +32,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/housepoints` | The House Cup standings. | sb-school |
 | `/housecup` | This term's standings and past winners. | sb-school |
 | `/sbcheck` | What has your mouse and keyboard. Handy for bug reports. | sb-characters |
+| `/report [id] <what happened>` | Tell the staff about a problem. A number first names that player. | sb-admin |
 | `/errors` | Your [error log](/core/error-box): click an error to copy it for the server owner. **F10** does the same. | sb-core |
 
 ### From the character screen
@@ -123,6 +124,24 @@ Each needs a permission. Which roles have which is on the [permissions reference
 
 | Command | Permission | From |
 | --- | --- | --- |
+| `/admin` (or **F7**) | `admin.panel` | sb-admin |
+| `/panel` | `admin.web` | sb-admin |
+| `/kick <id> <reason>` | `admin.kick` | sb-admin |
+| `/warn <id> <reason>` | `admin.warn` | sb-admin |
+| `/ban <id> <30m\|6h\|3d\|2w\|1mo\|perm> <reason>` | `admin.ban` | sb-admin |
+| `/unban <ban id> [reason]` | `admin.ban` | sb-admin |
+| `/note <id> <text>` | `admin.notes` | sb-admin |
+| `/dm <id> <message>` | `admin.dm` | sb-admin |
+| `/announce <message>` | `admin.announce` | sb-admin |
+| `/goto <id>`, `/bring <id>`, `/sendback <id>` | `admin.teleport` | sb-admin |
+| `/tp <x> <y> <z>`, `/tpm` | `admin.teleport` | sb-admin |
+| `/spectate [id]` | `admin.spectate` | sb-admin |
+| `/freeze <id>` | `admin.freeze` | sb-admin |
+| `/heal [id]` | `admin.heal` | sb-admin |
+| `/invisible`, `/god` | `admin.ghost` | sb-admin |
+| `/ids` | `admin.ids` | sb-admin |
+| `/settime <hour> [minute]`, `/setweather <name>` | `admin.world` | sb-admin |
+| `/restartin <minutes> [reason]`, `/restartin cancel` | `admin.server` | sb-admin |
 | `/givemoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
 | `/takemoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
 | `/giveitem <id> <item> [count]` | `admin.items` | sb-admin |
@@ -159,6 +178,15 @@ Typed into the server's own console, no slash.
 | `sberrors [ref]` | The last errors, or one in full by its reference. | sb-core |
 | `3rdeye list` | Everything on the 3rd eye: id, kind, resource, options. | sb-3rdeye |
 | `3rdeye debug` | Log what people look at and pick (and level object keys). Again to stop. | sb-3rdeye |
+| `sbadmin players` | Everyone connected, with session numbers and Spell-Box ids. | sb-admin |
+| `sbadmin kick <who> <reason>` | Kick someone. | sb-admin |
+| `sbadmin warn <who> <reason>` | Warn someone (online now, or when they next join). | sb-admin |
+| `sbadmin ban <who> <time> <reason>` | Ban someone, online or not. | sb-admin |
+| `sbadmin unban <ban id>` | Lift a ban. | sb-admin |
+| `sbadmin bans` | The bans in force. | sb-admin |
+| `sbadmin announce <text>` | An announcement to everyone. | sb-admin |
+| `sbadmin restart <minutes>\|cancel` | Schedule a restart, or call it off. | sb-admin |
+| `sbadmin web` | A one-time web panel login code with full access. | sb-admin |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
 | `sbbillboards list` | Every board with its id. | sb-billboards |
@@ -173,7 +201,9 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
 | **I** | Open the satchel. | Controls |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
-| **F8** | Toggle noclip, once you've used `/noclip`. | Controls |
+| **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
+| **F8** | Staff: toggle noclip. | Controls |
+| **Backspace** | Staff: stop spectating. | |
 | **F10** | Open the [error log](/core/error-box). | Controls |
 | **F7** | In the character creator: the camera tuning panel. | |
 | `Q` / `E` | In the looking glass: turn your character round. | |

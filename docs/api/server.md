@@ -106,6 +106,52 @@ readonly accounts.loginEnabled: boolean
 
 Whether the login screen is switched on for this server.
 
+### `sb.accounts.kick`
+
+```ts
+accounts.kick(source: number, reason: string): boolean
+```
+
+Disconnects a connected player, signed in or still on the login screen. `reason` is what they see.
+
+### `sb.accounts.details`
+
+```ts
+accounts.details(source: number): SpellBoxConnection | undefined
+```
+
+Everything the server knows about a connection, for staff tools: session number, Spell-Box id, username, ArcaneMP account id, nickname, ping, when they joined, and the ids their client reports (`ip`, `hardwareId`, `discordId`, `discordName`, `steamId`, `epicId`). Only the ArcaneMP account id is proven by the game; the rest are fine to show and to use as a second line, like sb-admin's hardware bans.
+
+### `sb.accounts.gate`
+
+```ts
+accounts.gate(check: (who: JoinCheck) => string | void | Promise<string | void>): void
+```
+
+A check that runs on every join, before the login screen shows. Return a reason to turn them away (it's their kick message), or nothing to let them in. `who` has `source`, `arcaneId`, `spellboxId` (the account their PC is linked to, or `null`), `nickname` and the same client ids as `details`.
+
+```ts
+sb.accounts.gate((who) => {
+  if (!whitelist.has(who.spellboxId ?? '')) return 'This server is whitelisted. Apply on our Discord!';
+});
+```
+
+### `sb.accounts.profile`
+
+```ts
+accounts.profile(spellboxId: string): Promise<SpellBoxAccountProfile | undefined>
+```
+
+One account, online or not: username, when it was made and last signed in, whether it's locked, its language, linked PCs and every character (deleted ones too). Password and PIN hashes never leave sb-core.
+
+### `sb.accounts.search`
+
+```ts
+accounts.search(query: string, limit?: number): Promise<{ spellboxId; username; lastLogin; characters; online }[]>
+```
+
+Accounts matching a Spell-Box id, account name, linked ArcaneMP id or character name. The web panel's player search uses it.
+
 ## Events
 
 How they fit in: [Events, callbacks & pushes](/core/events-and-callbacks). Every built-in event: [events reference](/reference/events).
@@ -402,6 +448,38 @@ Grants a role from `core.json` to an account. `false` if the role doesn't exist.
 permissions.revoke(accountId: string, role: string): Promise<void>
 ```
 
+### `sb.permissions.hasAccount`
+
+```ts
+permissions.hasAccount(accountId: string, permission: string): Promise<boolean>
+```
+
+`has` for an account that might not be online. Tools outside the game (like the web panel) use it.
+
+### `sb.permissions.rolesOf`
+
+```ts
+permissions.rolesOf(accountId: string): Promise<string[]>
+```
+
+The roles an account holds, online or not.
+
+### `sb.permissions.roles`
+
+```ts
+permissions.roles(): Record<string, string[]>
+```
+
+The roles as `core.json` defines them: role name to permission patterns.
+
+### `sb.permissions.holders`
+
+```ts
+permissions.holders(): Promise<{ accountId: string; role: string; grantedBy: string; at: string }[]>
+```
+
+Every role handed out, newest first. Owners from `permissions.owners` in the config aren't in it.
+
 ## Commands
 
 ### `sb.commands.register`
@@ -454,6 +532,22 @@ console.register(command: string, handler: (args: string[]) => void | Promise<vo
 ```
 
 A server console command: `<command> args...`.
+
+### `sb.console.run`
+
+```ts
+console.run(line: string): boolean
+```
+
+Runs a line as if it was typed in the console. `false` when no command by that name is registered. The web panel's live console uses it.
+
+### `sb.console.list`
+
+```ts
+console.list(): string[]
+```
+
+The console commands registered so far.
 
 ## Database
 
@@ -508,6 +602,15 @@ logger(name: string): { debug(msg): void; info(msg): void; warn(msg): void; erro
 ```
 
 A logger that prints `[name]` and respects the core's `logLevel`.
+
+### `sb.logs`
+
+```ts
+logs.recent(limit?: number): LogLine[]
+logs.on(handler: (line: LogLine) => void): Unsubscribe
+```
+
+The last 500 lines Spell-Box loggers printed, and new ones as they come. A `LogLine` is `{ at, level, text }`, with `level` one of `debug`, `info`, `warn`, `error`. It's what the web panel's live console shows.
 
 ### `sb.every`
 

@@ -9,6 +9,27 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.accounts` | `/sbaccount info`, `unlock`, `reset`, `unlink` | sb-core |
 | `admin.errors` | `/testerror`, the full text of server errors in the [error box](/core/error-box), and the boxes themselves when `errors.show` is `staff` | sb-core |
 | `admin.creator` | `/creatorspot` | sb-characters |
+| `admin.panel` | The staff menu (F7, `/admin`) and staying signed in to the web panel | sb-admin |
+| `admin.players` | The player list and player cards | sb-admin |
+| `admin.kick` | `/kick` | sb-admin |
+| `admin.warn` | `/warn`, and taking a warning back | sb-admin |
+| `admin.ban` | `/ban`, `/unban`, kick everyone, and seeing IPs and hardware ids | sb-admin |
+| `admin.notes` | `/note`: staff-only notes on a player | sb-admin |
+| `admin.history` | The History tab: every ban, warn, kick and note | sb-admin |
+| `admin.dm` | `/dm`: a message on the player's screen | sb-admin |
+| `admin.announce` | `/announce` | sb-admin |
+| `admin.teleport` | `/goto`, `/bring`, `/sendback`, `/tp`, `/tpm` | sb-admin |
+| `admin.spectate` | `/spectate` | sb-admin |
+| `admin.freeze` | `/freeze` | sb-admin |
+| `admin.heal` | `/heal` | sb-admin |
+| `admin.ghost` | `/invisible`, `/god` | sb-admin |
+| `admin.ids` | `/ids`: session numbers over heads | sb-admin |
+| `admin.reports` | The Reports tab: take and close player reports | sb-admin |
+| `admin.world` | `/settime`, `/setweather` | sb-admin |
+| `admin.server` | `/restartin`, scheduled restarts | sb-admin |
+| `admin.web` | `/panel`: a web panel login link | sb-admin |
+| `admin.console` | The web panel's live console, and running console commands from it | sb-admin |
+| `admin.roles` | The web panel's Staff roles page: hand roles out and take them away | sb-admin |
 | `admin.money` | `/givemoney`, `/takemoney` | sb-admin |
 | `admin.items` | `/giveitem` (sb-admin), `/gearids`, `/wardrobe` (sb-inventory) | sb-admin, sb-inventory |
 | `admin.stashes` | `/stash` | sb-inventory |
@@ -34,6 +55,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `headmaster` | `school.*` | The whole school, including ending the House Cup. |
 | `professor` | `school.teach`, `school.points`, `school.exam` | Run classes, give points, record exams, teach spells. |
 | `prefect` | `school.points` | Give and take points with `/points`. |
+| `moderator` | `admin.panel`, `admin.players`, `admin.kick`, `admin.warn`, `admin.dm`, `admin.spectate`, `admin.teleport`, `admin.freeze`, `admin.heal`, `admin.reports`, `admin.notes`, `admin.history`, `admin.noclip`, `admin.ids` | Day-to-day staff: the staff menu, kicks, warnings, notes, reports, spectate, freeze, teleport, heal and noclip. No bans, money, items or server controls. |
 
 ::: info Two kinds of prefect
 The `prefect` *role* above is a staff role on an account. Most servers will want the `prefect` *school role* instead, which goes on a student character with `/schoolrole` and gives them the limited `/prefect` command. See [sb-school](/modules/sb-school#prefects).
@@ -51,7 +73,7 @@ Roles live in `sb-core/config/core.json`:
     "headmaster": ["school.*"],
     "professor": ["school.teach", "school.points", "school.exam"],
     "prefect": ["school.points"],
-    "moderator": ["admin.noclip", "admin.getloc", "admin.accounts"]
+    "moderator": ["admin.panel", "admin.players", "admin.kick", "admin.warn", "admin.dm", "admin.spectate", "admin.teleport", "admin.freeze", "admin.heal", "admin.reports", "admin.notes", "admin.history", "admin.noclip", "admin.ids"]
   },
   "owners": ["SB-7KQ2MX"]
 }

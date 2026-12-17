@@ -33,7 +33,8 @@ In `core.json`:
     "admin": ["admin.*", "school.*"],
     "headmaster": ["school.*"],
     "professor": ["school.teach", "school.points", "school.exam"],
-    "prefect": ["school.points"]
+    "prefect": ["school.points"],
+    "moderator": ["admin.panel", "admin.players", "admin.kick", "admin.warn", "admin.dm", "admin.spectate", "admin.teleport", "admin.freeze", "admin.heal", "admin.reports", "admin.notes", "admin.history", "admin.noclip", "admin.ids"]
   },
   "owners": []
 }
