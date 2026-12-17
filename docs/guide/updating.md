@@ -4,7 +4,7 @@ Updating Spell-Box is mostly "replace the built files and restart".
 
 ## The short version
 
-New releases are posted on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6).
+New releases go up on [GitHub Releases](https://github.com/Trident40/spell-box/releases) and get announced on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6).
 
 1. Stop the server.
 2. Take a backup of your database. (You should be doing this anyway. `mysqldump spellbox > backup.sql` takes seconds.)
