@@ -18,6 +18,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/me` | Your character at a glance, including your citizen id. | sb-core |
 | `/language [code]` | Pick the language Spell-Box speaks to you in. Without a code it opens a menu (or lists the codes in chat if you have no character yet). Works on the login screen too. | sb-core |
 | `/characters` | List your characters and open the character screen. | sb-characters |
+| `/struggle` | Struggle against the ropes when you're tied up (or press Space). | sb-auror |
 | `/logout` | Back to character select. | sb-characters |
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
@@ -95,6 +96,19 @@ The top grade of a job.
 | `/promote <id> <grade>` | Move someone to another grade below your own. |
 | `/fire <id>` | Let someone go. |
 
+### Auror Office
+
+Aurors and the Magical Law Enforcement Patrol, on duty. What each grade can do is on [sb-auror](/modules/sb-auror#who-can-do-what).
+
+| Command | Does |
+| --- | --- |
+| `/auror` (or **F5**) | Open the Auror Office. |
+| `/incarcerous <id>` | Tie someone up. |
+| `/relashio <id>` | Untie them. |
+| `/escort <id>` | Lead someone who's tied up, or let go. |
+| `/search <id>` | Search someone who's tied up. |
+| `/backup` | Call every officer on duty to where you are. |
+
 ## Staff
 
 Each needs a permission. Which roles have which is on the [permissions reference](/reference/permissions).
@@ -127,6 +141,9 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | Command | Permission | From |
 | --- | --- | --- |
 | `/admin` (or **F7**) | `admin.panel` | sb-admin |
+| `/aurorplace cell <name> [label]\|azkaban\|release\|remove <name>\|list` | `admin.auror` | sb-auror |
+| `/release <id>` | `admin.auror` | sb-auror |
+| `/clearrecord <id or citizen id>` | `admin.auror` | sb-auror |
 | `/panel` | `admin.web` | sb-admin |
 | `/kick <id> <reason>` | `admin.kick` | sb-admin |
 | `/warn <id> <reason>` | `admin.warn` | sb-admin |
@@ -212,6 +229,8 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | --- | --- | --- |
 | **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
 | **I** | Open the satchel. | Controls |
+| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). | Controls, or `key` in `auror.json` |
+| **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
 | **F8** | Staff: toggle noclip. | Controls |

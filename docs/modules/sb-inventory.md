@@ -34,6 +34,8 @@ Under the mirror is the **hotbar**: the first five satchel slots, bound to **5 6
 
 Everything is checked on the server. The page only asks; sb-core decides. Nothing gets duplicated, however fast anyone clicks, and giving takes the item out of your satchel before it reaches theirs (if their pockets are full it comes straight back).
 
+Someone who's been tied up with Incarcerous ([sb-auror](/modules/sb-auror)) can look in their satchel but can't move, use, drop, give or wear anything until they're untied. Your own resources can check the same thing with `player.metadata.get('restrained')`.
+
 ## Clothes are items now
 
 The game's own Inventory and Gear pages are greyed out (`blockGameMenus`), so the satchel is the only way to dress. Robes, hats, scarves, the lot, are real items: you can carry them, trade them, sell them, lose them.

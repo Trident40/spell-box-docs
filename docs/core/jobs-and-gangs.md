@@ -31,6 +31,10 @@ Jobs are in `sb-core/config/jobs.json`. Here's the Auror Office:
 | `dutyRequired` | They only get paid while on duty. |
 | `open` | It's listed on the Ministry job board, so anyone who qualifies can sign up at grade 0. |
 
+::: tip The top grade is always a boss
+Every job and gang (except the default `unemployed` and `none`) has a boss, so somebody can always hire, let go and promote. If the highest grade isn't marked `isBoss`, sb-core marks it at start-up and says so in the console. You can still make lower grades bosses too.
+:::
+
 ## Requirements
 
 This is where the school pays off. A job (or a gang) can ask for any mix of these:

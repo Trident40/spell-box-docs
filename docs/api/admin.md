@@ -93,6 +93,20 @@ restart(minutes: number, reason?: string): Promise<AdminResult>
 
 Schedules a restart, with the same on-screen warnings `/restartin` gives.
 
+## `log`
+
+```ts
+log(action: string, target: string | null, detail: string, by?: string): void
+```
+
+Adds a line to the staff activity log (the **Log** tab in the staff menu and the web panel) and fires `admin:action`, for things done outside the staff menu that staff should still see. [sb-auror](/modules/sb-auror) logs every arrest, fine and pardon this way.
+
+```ts
+getAdmin()?.log('arrest', 'Sebastian Sallow', 'C-7KQ2MX: theft, 40g', 'Auror Ominis Gaunt');
+```
+
+`action` is cut to 32 characters, `target` to 80 and `detail` to 300.
+
 ## Events
 
 Listen with [`sb.on`](/api/server#sb-on):

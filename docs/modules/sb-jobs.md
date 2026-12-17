@@ -16,7 +16,7 @@ Out of the box that's the Patrol, the Ministry, the apothecary, the wandmaker an
 
 ## Running a workplace
 
-Every job has a top grade marked `isBoss`: Head of the Auror Office, the Landlord of the Three Broomsticks, and so on.
+Every job has a top grade marked `isBoss`: Head of the Auror Office, the Landlord of the Three Broomsticks, and so on. If a server's own `jobs.json` forgets to mark one, the top grade becomes the boss anyway, so every workplace always has someone who can hire, fire and promote.
 
 Bosses get `/boss`, a menu with their staff who are in town. From there they can promote or demote someone to any grade below their own, let them go, or hire someone new.
 

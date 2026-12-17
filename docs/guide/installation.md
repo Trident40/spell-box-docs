@@ -27,6 +27,7 @@ resources/
   sb-billboards/
   sb-shops/
   sb-3rdeye/
+  sb-auror/
   sb-admin/
 ```
 
@@ -34,7 +35,7 @@ resources/
 The modules find `sb-core` by name, and it's set to start before everything else. Rename it and nothing can find it.
 :::
 
-You don't have to run all fourteen. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
+You don't have to run all fifteen. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
 
 The zip also has an `sdk` folder and an `examples` folder. Those are for building your own resources (see [Your first resource](/build/your-first-resource)); the server doesn't need them.
 

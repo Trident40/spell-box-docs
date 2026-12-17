@@ -82,6 +82,20 @@ Fired by [`sb-3rdeye`](/modules/sb-3rdeye).
 
 An option's own `serverEvent` also fires on this bus, with the same `ctx`.
 
+## Auror
+
+Fired by [`sb-auror`](/modules/sb-auror).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `auror:restrained` | `target, by` | Incarcerous landed. `by` is the officer, or `null` when a resource did it. |
+| `auror:released` | `target, by, how` | The ropes came off. `how` is `'released'` (an officer), `'escaped'` (a struggle worked), `'custody'` (they were locked up) or `'staff'`. |
+| `auror:charged` | `record` | A case file was written. `record` is an [`AurorCase`](/api/auror#cases). |
+| `auror:custody` | `custody` | Someone went into a holding cell or Azkaban. |
+| `auror:freed` | `citizenId, kind, early` | Someone came out. `kind` is `'cell'` or `'azkaban'`, `early` is true for a pardon or staff. |
+| `auror:warrant` | `warrant` | A warrant was issued, or closed (`closedAt` is set). |
+| `auror:backup` | `officer, at` | An officer called for backup at `{ x, y, z }`. |
+
 ## Admin
 
 Fired by [`sb-admin`](/modules/sb-admin). More on the [admin API page](/api/admin#events).

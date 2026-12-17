@@ -37,6 +37,7 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-billboards`](/modules/sb-billboards) | Signs, posters, notices and live boards anywhere in the world, put up by staff. |
 | [`sb-shops`](/modules/sb-shops) | Shop counters: Ministry shops, shops run by a job, and premises players buy with a deed and run themselves, with tills, staff and a "we buy" list. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Hold Left Alt and look at someone or something to see what you can do with it: introduce yourself, show your papers, hand over coin or items, offer a job, give house points. |
+| [`sb-auror`](/modules/sb-auror) | Aurors and the Magical Law Enforcement Patrol: Incarcerous, escorting, searches, wands, holding cells, Azkaban, fines, warrants, criminal records and wanted posters, all from the Auror Office. |
 | [`sb-admin`](/modules/sb-admin) | The staff menu (F7) and a web panel: bans, warns, reports, spectate, noclip, a live console and staff roles. |
 
 None of them reach into each other's code. They only talk to `sb-core` through its public API and events, which is exactly the same API your own resources get.

@@ -61,8 +61,8 @@ features:
       src: /glyphs/box.svg
       width: 48
       height: 48
-    title: Fourteen resources, not one blob
-    details: A core and thirteen modules that only talk through the public API. Swap any of them for your own.
+    title: Fifteen resources, not one blob
+    details: A core and fourteen modules that only talk through the public API. Swap any of them for your own.
     link: /modules/
     linkText: The modules
   - icon:
@@ -141,7 +141,7 @@ waitForSpellBox().then((sb) => {
 
 ## Midnight and gold, everywhere
 
-<p class="lede">Every screen shares one look, so your server feels like one game and not fourteen plugins.</p>
+<p class="lede">Every screen shares one look, so your server feels like one game and not fifteen plugins.</p>
 
 <div class="shots">
   <figure><img src="/img/login-pin.jpg" alt="The Spell-Box PIN screen" loading="lazy"></figure>

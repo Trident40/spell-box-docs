@@ -31,6 +31,7 @@ Every config file in Spell-Box, and every field in them.
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
+| [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants |
 
 ### Writing money
 
@@ -555,6 +556,48 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `interactions.prefectMaxPoints` | `5` | Most house points a prefect gives or takes at once. |
 | `interactions.staffMaxPoints` | `50` | Same, for staff with `school.points`. |
 | `interactions.cooldownSeconds` | `20` | Before someone can introduce themselves or show papers to the same player again. |
+
+
+## sb-auror
+
+### auror.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `key` | `"f5"` | Opens the Auror Office. Players can move it in Controls. F9 and F12 can't be used. |
+| `dutyRequired` | `true` | Officers only have their powers while on duty. |
+| `forces` | `auror`, `mlep` | Which jobs are law enforcement, and the lowest grade that gets each power: `restrain`, `escort`, `search`, `wand`, `cell`, `fine`, `azkaban`, `warrant`, `records`, `pardon`. Leave a power out and nobody in that job has it. |
+| `reach` | `250` | How close an officer has to be for anything hands-on, in cm. |
+| `restrain.castMs` | `1500` | How long casting Incarcerous takes, in ms. |
+| `restrain.struggle` | `true` | Tied-up players can press Space to struggle. |
+| `restrain.struggleMs` | `5000` | How long one struggle takes, in ms. |
+| `restrain.breakChance` | `0.2` | Chance one struggle works, 0 to 1. |
+| `restrain.struggleCooldown` | `30` | Seconds between struggles. |
+| `restrain.clip` | `""` | An animation to hold tied-up players in, or `""` for none. |
+| `restrain.keepOnLogout` | `true` | Logging out doesn't untie you. You come back tied up where you were. |
+| `escort.distance` | `140` | How far behind the officer they walk, in cm. |
+| `search.contraband` | `["dark_artefact"]` | Items any officer can seize. Everything else is only looked at. |
+| `search.seizeAnythingFrom` | `2` | Officers of this grade or higher can seize anything. `-1` for nobody. |
+| `cells.maxMinutes` | `15` | Longest stay in a holding cell. |
+| `cells.defaultMinutes` | `5` | How long a cell holds someone when the officer doesn't say. |
+| `cells.radius` | `180` | How far a prisoner can wander from the middle of the cell, in cm. |
+| `azkaban.maxMinutes` | `60` | Longest Azkaban sentence. Only time in town counts. |
+| `azkaban.radius` | `1500` | How far a prisoner can wander from the Azkaban spot, in cm. |
+| `fines.max` | `"1000g"` | Biggest fine on one case. |
+| `fines.mode` | `"vanish"` | `"vanish"` takes fines out of the game. `"treasury"` keeps them in a Ministry treasury the Office can see. |
+| `fines.fromVault` | `true` | Take what's missing from the Gringotts vault when the purse runs short. |
+| `charges` | 12 charges | Each one is `{ "label": "Theft", "fine": "40g", "minutes": 5 }`. Fines and minutes add up across a case. Add your own, or rename ours (a renamed label isn't translated any more). |
+| `warrants.maxReward` | `"500g"` | Biggest reward a warrant can carry. |
+| `warrants.announceArrivals` | `true` | On-duty officers hear when someone wanted comes into town. |
+| `billboards.enabled` | `true` | Put wanted posters on sb-billboards boards. |
+| `billboards.match` | `"wanted"` | Boards whose name has this in it get the posters. |
+| `billboards.emptyNotice` | `true` | When nobody is wanted, those boards say so. |
+| `backup.seconds` | `180` | How long a call for backup stays on officers' maps. |
+| `backup.cooldown` | `30` | Seconds between calls from the same officer. |
+
+The charges that ship: disturbing the peace (10g), hexing (25g), apparating without a licence (20g), misuse of Muggle artefacts (30g), theft (40g, 5 min), resisting arrest (20g, 5 min), cursing someone (50g, 10 min), a dark artefact (75g, 10 min), impersonating a Ministry official (60g, 10 min), an unregistered Animagus (100g, 15 min), breaching the Statute of Secrecy (150g, 20 min) and an Unforgivable Curse (500g, 60 min).
+
+The places (Azkaban, the release point and holding cells) aren't in this file. Staff set them in game with [`/aurorplace`](/reference/commands#auror-office).
 
 ## sb-billboards
 
