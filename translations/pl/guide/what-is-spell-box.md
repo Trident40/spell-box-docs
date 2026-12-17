@@ -41,7 +41,7 @@ Jest rdzeń, który trzyma ważne rzeczy, a wszystko inne to osobny zasób na ni
 | [`sb-billboards`](/modules/sb-billboards) | Szyldy, plakaty, ogłoszenia i tablice na żywo w dowolnym miejscu świata, stawiane przez administrację. |
 | [`sb-shops`](/modules/sb-shops) | Lady sklepowe: sklepy Ministerstwa, sklepy prowadzone przez pracę i lokale, które gracze kupują z aktem własności i prowadzą sami, z kasą, pracownikami i listą „skupujemy”. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Przytrzymaj lewy Alt i spójrz na kogoś lub coś, żeby zobaczyć, co możesz z tym zrobić: przedstawić się, pokazać dokumenty, dać monety lub przedmioty, zaproponować pracę, dać punkty domu. |
-| [`sb-auror`](/modules/sb-auror) | Aurorzy i Patrol Magicznego Egzekwowania Prawa: Incarcerous, prowadzenie pod rękę, przeszukania, różdżki, cele, Azkaban, grzywny, nakazy, kartoteki i listy gończe, wszystko z Biura Aurorów. |
+| [`sb-auror`](/modules/sb-auror) | Aurorzy i Magiczny Patrol Porządku Publicznego: Incarcerous, prowadzenie pod rękę, przeszukania, różdżki, cele, Azkaban, grzywny, nakazy, kartoteki i listy gończe, wszystko z Biura Aurorów. |
 | [`sb-admin`](/modules/sb-admin) | Menu administracji (F7) i panel webowy: bany, ostrzeżenia, zgłoszenia, podgląd, noclip, konsola na żywo i role administracji. |
 
 Żaden nie grzebie w kodzie innego. Rozmawiają z `sb-core` tylko przez publiczne API i eventy, a to dokładnie to samo API, które dostają twoje własne zasoby.
