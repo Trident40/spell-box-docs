@@ -41,7 +41,7 @@ C’è un nucleo che tiene le cose importanti, e tutto il resto è una risorsa a
 | [`sb-billboards`](/modules/sb-billboards) | Insegne, manifesti, avvisi e bacheche in tempo reale ovunque nel mondo, messi dallo staff. |
 | [`sb-shops`](/modules/sb-shops) | Banconi dei negozi: negozi del Ministero, negozi gestiti da un lavoro e locali che i giocatori comprano con un atto e gestiscono da sé, con cassa, personale e una lista "compriamo". |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Tieni premuto Alt sinistro e guarda qualcuno o qualcosa per vedere cosa puoi farci: presentarti, mostrare i documenti, dare monete o oggetti, offrire un lavoro, dare punti della casa. |
-| [`sb-auror`](/modules/sb-auror) | Auror e la Pattuglia dell’Applicazione della Legge sulla Magia: Incarceramus, scortare, perquisizioni, bacchette, celle, Azkaban, multe, mandati, fedine penali e manifesti da ricercato, tutto dall’Ufficio Auror. |
+| [`sb-auror`](/modules/sb-auror) | Auror e la Pattuglia della Squadra Speciale Magica: Incarcerous, scortare, perquisizioni, bacchette, celle, Azkaban, multe, mandati, fedine penali e manifesti da ricercato, tutto dall’Ufficio Auror. |
 | [`sb-admin`](/modules/sb-admin) | Il menu dello staff (F7) e un pannello web: ban, avvisi, segnalazioni, spettatore, noclip, una console dal vivo e ruoli dello staff. |
 
 Nessuna mette le mani nel codice di un’altra. Parlano con `sb-core` solo tramite la sua API pubblica e gli eventi, che è esattamente la stessa API che ricevono le tue risorse.
