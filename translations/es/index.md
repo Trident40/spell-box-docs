@@ -39,7 +39,7 @@ features:
       width: 48
       height: 48
     title: Después, la vida adulta
-    details: Trabajos con rangos y sueldo, una cámara en Gringotts, una bolsa llena de objetos y niveles que se ganan jugando de verdad. Tus notas de los exámenes deciden qué puertas se abren.
+    details: Trabajos con rangos y sueldo, una cámara en Gringotts, un morral lleno de objetos y niveles que se ganan jugando de verdad. Tus notas de los exámenes deciden qué puertas se abren.
     link: /modules/sb-jobs
     linkText: sb-jobs
   - icon:
@@ -148,7 +148,7 @@ waitForSpellBox().then((sb) => {
   <figure><img src="/img/login-pin.jpg" alt="La pantalla de PIN de Spell-Box" loading="lazy"></figure>
   <figure><img src="/img/character-select.jpg" alt="Selección de personaje" loading="lazy"></figure>
   <figure><img src="/img/looking-glass.jpg" alt="El espejo, el creador de personajes" loading="lazy"></figure>
-  <figure><img src="/img/satchel.jpg" alt="La bolsa" loading="lazy"></figure>
+  <figure><img src="/img/satchel.jpg" alt="El morral" loading="lazy"></figure>
 </div>
 </div>
 

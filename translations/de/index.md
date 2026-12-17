@@ -39,7 +39,7 @@ features:
       width: 48
       height: 48
     title: Dann das Erwachsenenleben
-    details: Jobs mit Rängen und Lohn, ein Verlies bei Gringotts, eine Tasche voller Gegenstände und Level, die man sich durch echtes Spielen verdient. Deine Prüfungsnoten entscheiden, welche Türen aufgehen.
+    details: Jobs mit Rängen und Lohn, ein Verlies bei Gringotts, ein Ranzen voller Gegenstände und Level, die man sich durch echtes Spielen verdient. Deine Prüfungsnoten entscheiden, welche Türen aufgehen.
     link: /modules/sb-jobs
     linkText: sb-jobs
   - icon:
@@ -148,7 +148,7 @@ waitForSpellBox().then((sb) => {
   <figure><img src="/img/login-pin.jpg" alt="Der PIN-Bildschirm von Spell-Box" loading="lazy"></figure>
   <figure><img src="/img/character-select.jpg" alt="Charakterauswahl" loading="lazy"></figure>
   <figure><img src="/img/looking-glass.jpg" alt="Der Spiegel, der Charakter-Editor" loading="lazy"></figure>
-  <figure><img src="/img/satchel.jpg" alt="Die Tasche" loading="lazy"></figure>
+  <figure><img src="/img/satchel.jpg" alt="Der Ranzen" loading="lazy"></figure>
 </div>
 </div>
 
