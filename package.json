@@ -6,9 +6,13 @@
   "description": "The documentation site for Spell-Box, the roleplay framework for ArcaneMP.",
   "license": "MIT",
   "scripts": {
+    "predev": "node scripts/locales.mjs",
     "dev": "vitepress dev docs",
+    "prebuild": "node scripts/locales.mjs",
     "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "locales": "node scripts/locales.mjs",
+    "locales:status": "node scripts/locales.mjs status"
   },
   "devDependencies": {
     "vitepress": "^1.6.3"
