@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Mettre à jour
 
 Mettre à jour Spell-Box, c’est surtout « remplacer les fichiers construits et redémarrer ».

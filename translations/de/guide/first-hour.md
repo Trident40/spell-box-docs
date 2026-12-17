@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # Die erste Stunde auf deinem Server
 
 Du hast installiert und bist Besitzer. Das hier würde ich als Nächstes machen, ungefähr in dieser Reihenfolge.

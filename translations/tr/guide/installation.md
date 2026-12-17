@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Kurulum
 
 Yaklaşık on dakika sürer, çoğu da veritabanı oluşturmakla geçer. Sunucuda derlenecek bir şey ya da çalıştırılacak bir `npm install` yok: her resource hazır derlenmiş gelir, MySQL sürücüsü de `sb-core`'un içine gömülüdür.

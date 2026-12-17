@@ -1,3 +1,7 @@
+---
+source: 058bff57b4
+---
+
 # Er is iets stuk
 
 De gebruikelijke verdachten, en wat je aan elk kunt doen.

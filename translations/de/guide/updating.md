@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Aktualisieren
 
 Spell-Box zu aktualisieren heißt meistens: gebaute Dateien ersetzen und neu starten.

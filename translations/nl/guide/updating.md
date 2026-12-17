@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Bijwerken
 
 Spell-Box bijwerken komt meestal neer op "vervang de gebouwde bestanden en herstart".

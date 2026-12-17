@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Instalacja
 
 To zajmuje jakieś dziesięć minut, a większość z tego to zakładanie bazy danych. Na serwerze nie ma nic do kompilowania i nie trzeba odpalać `npm install`: każdy zasób przychodzi już zbudowany, ze sterownikiem MySQL wbudowanym w `sb-core`.

@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # Het eerste uur op je server
 
 Je bent geïnstalleerd en je bent eigenaar. Dit zou ik als volgende doen, ongeveer in deze volgorde.

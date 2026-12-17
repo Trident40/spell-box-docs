@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # Pierwsza godzina na serwerze
 
 Masz zainstalowane i jesteś właścicielem. Oto co ja bym zrobił dalej, mniej więcej w tej kolejności.

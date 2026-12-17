@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Frissítés
 
 A Spell-Box frissítése nagyjából annyi, hogy „cseréld le a lefordított fájlokat és indítsd újra”.

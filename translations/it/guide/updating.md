@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Aggiornare
 
 Aggiornare Spell-Box è quasi sempre "sostituisci i file compilati e riavvia".

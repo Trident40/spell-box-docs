@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Atualizando
 
 Atualizar o Spell-Box é quase sempre "troque os arquivos prontos e reinicie".

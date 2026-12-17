@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Telepítés
 
 Ez körülbelül tíz perc, és ennek nagy része az adatbázis létrehozása. A szerveren nincs mit lefordítani és nincs `npm install` sem: minden erőforrás előre elkészítve érkezik, a MySQL-driver pedig bele van építve a `sb-core`-ba.

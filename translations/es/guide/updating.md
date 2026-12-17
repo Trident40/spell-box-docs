@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Actualizar
 
 Actualizar Spell-Box es casi siempre "cambia los archivos construidos y reinicia".

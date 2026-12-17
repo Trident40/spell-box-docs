@@ -1,3 +1,7 @@
+---
+source: 2b03b55741
+---
+
 # O que é o Spell-Box?
 
 O Spell-Box é um framework de roleplay para o [ArcaneMP](https://github.com/arcane-mp), o mod multiplayer de Hogwarts Legacy. Você joga ele na pasta `resources` do seu servidor e já tem a base de um servidor de RP de verdade: contas, personagens, dinheiro, itens, empregos, uma escola, um banco e uma API para construir o resto do servidor em cima.

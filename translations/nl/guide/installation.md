@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Installeren
 
 Dit duurt ongeveer tien minuten, en het meeste daarvan is een database aanmaken. Er hoeft niets gecompileerd te worden op de server en er is geen `npm install` nodig: elke resource komt al gebouwd, met de MySQL-driver ingebakken in `sb-core`.

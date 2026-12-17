@@ -1,3 +1,7 @@
+---
+source: 058bff57b4
+---
+
 # Bir şey bozuldu
 
 Her zamanki şüpheliler ve her biri için ne yapacağın.

@@ -1,3 +1,7 @@
+---
+source: 2b03b55741
+---
+
 # Spell-Box nedir?
 
 Spell-Box, Hogwarts Legacy'nin çok oyunculu modu [ArcaneMP](https://github.com/arcane-mp) için bir roleplay framework'üdür. Sunucunun `resources` klasörüne atarsın ve düzgün bir RP sunucusunun temeli hazır olur: hesaplar, karakterler, para, eşyalar, meslekler, bir okul, bir banka ve sunucunun geri kalanını üzerine kuracağın bir API.

@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # Az első óra a szervereden
 
 Telepítve van, és te vagy a tulajdonos. Én nagyjából ebben a sorrendben csinálnám a következőket.

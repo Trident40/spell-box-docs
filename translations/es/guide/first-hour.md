@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # La primera hora en tu servidor
 
 Ya está instalado y eres el dueño. Esto es lo que yo haría a continuación, más o menos en este orden.

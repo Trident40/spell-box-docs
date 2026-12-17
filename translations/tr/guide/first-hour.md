@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # Sunucundaki ilk saat
 
 Kurulum tamam ve sahip sensin. Ben sırada şunları yapardım, kabaca bu sırayla.

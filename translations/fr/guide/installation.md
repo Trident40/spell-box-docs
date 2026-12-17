@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Installation
 
 Ça prend une dizaine de minutes, et l’essentiel, c’est de créer une base de données. Il n’y a rien à compiler sur le serveur et aucun `npm install` à lancer : chaque ressource arrive déjà construite, avec le pilote MySQL intégré dans `sb-core`.

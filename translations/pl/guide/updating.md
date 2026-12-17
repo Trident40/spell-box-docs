@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Aktualizacja
 
 Aktualizacja Spell-Box to zwykle „podmień zbudowane pliki i zrestartuj”.

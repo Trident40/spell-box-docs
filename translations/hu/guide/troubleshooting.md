@@ -1,3 +1,7 @@
+---
+source: 058bff57b4
+---
+
 # Valami elromlott
 
 A szokásos gyanúsítottak, és hogy mit kezdj velük.

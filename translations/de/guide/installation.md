@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Installation
 
 Das dauert etwa zehn Minuten, und die meiste Zeit davon geht für die Datenbank drauf. Auf dem Server muss nichts kompiliert und kein `npm install` ausgeführt werden: Jede Ressource kommt fertig gebaut, der MySQL-Treiber steckt schon in `sb-core`.

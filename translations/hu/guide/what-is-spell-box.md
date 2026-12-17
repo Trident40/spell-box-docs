@@ -1,3 +1,7 @@
+---
+source: 2b03b55741
+---
+
 # Mi az a Spell-Box?
 
 A Spell-Box egy szerepjáték-keretrendszer az [ArcaneMP](https://github.com/arcane-mp)-hez, a Hogwarts Legacy többjátékos modjához. Bedobod a szervered `resources` mappájába, és máris megvan az alapja egy rendes RP-szervernek: fiókok, karakterek, pénz, tárgyak, munkák, egy iskola, egy bank, és egy API, amire a szervered többi részét építheted.

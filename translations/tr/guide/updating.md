@@ -1,3 +1,7 @@
+---
+source: 223ce19d8d
+---
+
 # Güncelleme
 
 Spell-Box'ı güncellemek çoğunlukla "derlenmiş dosyaları değiştir ve yeniden başlat" demektir.

@@ -1,3 +1,7 @@
+---
+source: 77d1baa6a4
+---
+
 # Instalação
 
 Leva uns dez minutos, e a maior parte é criar um banco de dados. Não tem nada para compilar no servidor nem `npm install` para rodar: cada resource já vem pronto, com o driver do MySQL embutido no `sb-core`.

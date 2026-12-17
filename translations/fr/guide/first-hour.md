@@ -1,3 +1,7 @@
+---
+source: 3540850aec
+---
+
 # Ta première heure sur ton serveur
 
 C’est installé et tu es propriétaire. Voilà ce que je ferais ensuite, à peu près dans cet ordre.

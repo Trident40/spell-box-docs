@@ -1,3 +1,7 @@
+---
+source: 058bff57b4
+---
+
 # Qualcosa si è rotto
 
 I soliti sospetti, e cosa fare con ognuno.
