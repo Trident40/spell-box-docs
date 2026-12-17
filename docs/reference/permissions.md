@@ -42,6 +42,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.jobs` | `/setjob`, `/setgang` (sb-jobs), `/removejob` and the Work buttons on the player card: any job at any grade, remove job, duty, group (sb-admin) | sb-jobs, sb-admin |
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
 | `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
+| `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
 | `admin.3rdeye` | `/3rdeye list`, `/3rdeye debug` | sb-3rdeye |
 | `admin.lookup` | **Who is this? (staff)** on the 3rd eye: session number, ids, job and purse of the player you're looking at | sb-3rdeye |
 | `school.teach` | `/class`, `/passlesson`, `/transcript`, `/outofbed`, `/advanceyear`, `/graduate`, `/sortplayer`, `/schoolrole`, `/detention`, `/teachspell`, `/forgetspell` | sb-school, sb-spells |

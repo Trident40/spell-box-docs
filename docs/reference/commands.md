@@ -27,6 +27,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/quitjob` | Hand in your notice. | sb-jobs |
 | `/level` | Your level page: level, title, time played, titles, Hall of Fame. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
+| `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
+| `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
 | `/timetable` | The time at Hogwarts, your section and your next classes. | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
 | `/housepoints` | The House Cup standings. | sb-school |
@@ -163,6 +165,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
+| `/shopadmin create\|list\|open\|move\|rename\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |

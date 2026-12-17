@@ -29,6 +29,7 @@ Every config file in Spell-Box, and every field in them.
 | [`hud.json`](#hud-json) | sb-ui | What the HUD shows, and the breath rules |
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
+| [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 
 ### Writing money
@@ -587,3 +588,41 @@ A model looks like this:
 ```
 
 `slot` and `parameter` say where the picture goes on the mesh's material, `size` is in cm at scale 1, `pivotUp` is how far the mesh's own origin sits above its bottom edge, and `faceYaw` is which way its front faces when it isn't turned (`180` fixes one that's back to front). Add `"material"` with a material path for a mesh whose own material has no picture slot.
+
+## sb-shops
+
+### shops.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `levy` | `0.05` | The Ministry's cut of every sale in trade and deed shops (0 to 0.5). `0` turns it off. |
+| `deedRefund` | `0.5` | How much of the deed price the Ministry pays back when a Proprietor sells up. |
+| `maxDeeds` | `1` | How many deeds one character can hold. |
+| `reach` | `300` | How close to the counter you have to stand, in cm. |
+| `maxPrice` | `"10000g"` | The most anything can cost. |
+| `maxListings` | `40` | Lines on a shop's shelves (and on its "we buy" list). |
+| `defaultDeedPrice` | `"500g"` | What a new deed costs when staff don't say. |
+| `catalogues` | Honeydukes, the Three Broomsticks, Scrivenshaft's, J. Pippin's Potions | Price lists for Ministry shops: `{ "label": "...", "items": { "chocolate_frog": "7s" } }`. |
+| `shops` | `[]` | Shops written into config instead of put up in game: `{ "id", "label", "kind", "spot": { "area", "x", "y", "z" }, "catalogue" \| "job" \| "deedPrice", "reach" }`. Use `/getloc` at the counter for the spot. |
+
+Prices take Galleons, Sickles and Knuts: `"1g 2s 10k"`, `"7s"`, or a plain number of Galleons.
+
+The starter price lists sell a few things sb-core's `items.json` doesn't have, so sb-shops adds them: Bertie Bott's Every Flavour Beans, Pepper Imps, Acid Pops, Gillywater, a Bottle of Ink, and Edurus and Maxima Potions. An item of the same name in your `items.json` always wins.
+
+A whole file with one shop of each kind:
+
+```json
+{
+  "levy": 0.05,
+  "shops": [
+    { "id": "honeydukes", "label": "Honeydukes", "kind": "ministry", "catalogue": "honeydukes",
+      "spot": { "area": "Overland", "x": 1200, "y": -340, "z": 95 } },
+    { "id": "pippins", "label": "J. Pippin's Potions", "kind": "trade", "job": "apothecary",
+      "spot": { "area": "Overland", "x": 4100, "y": 220, "z": 90 } },
+    { "id": "high_street_5", "label": "5 High Street", "kind": "deed", "deedPrice": "750g", "reach": 400,
+      "spot": { "area": "Overland", "x": 6020, "y": 870, "z": 102 } }
+  ]
+}
+```
+
+Shops put up in game with `/shopadmin create` live in the database, not in this file. A config shop with the same id as one put up in game wins.
