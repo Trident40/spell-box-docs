@@ -45,9 +45,34 @@ What the Sorting step shows depends on `sorting` in [`school.json`](/reference/c
 
 ## The scene
 
-While someone picks or makes a character they're taken somewhere nice to stand: by default the first Floo Flame out in Hogwarts Valley that the game knows (Falbarton Castle, then a few others), at golden hour. Once they pick a character they go straight back to where they were.
+While someone picks or makes a character they're taken somewhere nice to stand: by default the first Floo Flame out in Hogwarts Valley that the game knows (Falbarton Castle, then a few others), at golden hour. Once they pick a character they go wherever they chose to [wake up](#waking-up).
 
 Want your own spot? Walk there with any character and type `/creatorspot` (it needs the `admin.creator` permission, which admins have). It saves the exact place and the way you're facing to `config/creator.json`.
+
+## Waking up
+
+After picking a character, players choose where they wake up.
+
+<figure>
+  <img src="/img/wake-up.jpg" alt="Choosing where to wake up" loading="lazy">
+  <figcaption>Where will you wake up?</figcaption>
+</figure>
+
+- **Where you left off.** Spell-Box remembers where each character was in the open world. It notes their spot every few seconds and writes it down every minute and when they leave. Dungeons and other maps aren't remembered, so someone who logs off inside one wakes up where they last were outside.
+- **Your common room**, for students who have been Sorted.
+- **Any spot you set up**: a Floo Flame by its name, or an exact place. Out of the box that's Hogsmeade for everyone and the Great Hall for students.
+
+If there's only one choice the screen is skipped. Someone held in a cell or Azkaban by [sb-auror](/modules/sb-auror) skips it too, because they go back to their cell. A Floo spot only shows when the player's game can find that Floo Flame on its map.
+
+From chat, `/play <slot>` wakes them where they left off, and `/play <slot> <where>` picks another spot by its id: `last`, `common_room`, or one of yours that isn't a Floo.
+
+### Setting up spots
+
+Walk to the spot and type `/spawnspot add <id> <name>`, for example `/spawnspot add leaky_cauldron The Leaky Cauldron`. It saves the place and the way you're facing to `config/spawns.json`. `/spawnspot list` shows them and `/spawnspot remove <id>` takes one away. It needs the `admin.spawns` permission, which admins have.
+
+A spot can be kept for students or graduates, for certain jobs (an Auror Office spot for `auror`), or for accounts with a permission. Everything is in [`spawns.json`](/reference/config#spawns-json).
+
+Last locations are kept in their own table, `sb_character_spawns`, one row per character.
 
 ## Lining up the camera
 
@@ -67,16 +92,17 @@ The whole file is on the [config reference](/reference/config#creator-json).
 
 ## Commands
 
-All of these except `/logout` work before you've picked a character.
+All of these except `/logout` and `/spawnspot` work before you've picked a character.
 
 | Command | Does |
 | --- | --- |
 | `/characters` | List your characters (and open the screen). |
 | `/newchar <first> <last> [male\|female] [mature] [house]` | Make a character from chat. |
-| `/play <slot>` | Play a character. |
+| `/play <slot> [where]` | Play a character, optionally waking up somewhere else (`last`, `common_room` or a spot id). |
 | `/deletechar <slot> confirm` | Delete one, for good. |
 | `/logout` | Back to character select. |
 | `/creatorspot` | Staff: use where you stand as the character screen scene. |
+| `/spawnspot add <id> <name>`, `remove <id>`, `list` | Staff: set up the spots players can wake up at. |
 | `/sbcheck` | Says in chat which screen (if any) has your mouse and keyboard. |
 
 ## Swapping it out
