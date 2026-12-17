@@ -41,7 +41,7 @@ Il y a un cœur qui contient l’essentiel, et tout le reste est une ressource �
 | [`sb-billboards`](/modules/sb-billboards) | Panneaux, affiches, avis et tableaux en direct n’importe où dans le monde, installés par le staff. |
 | [`sb-shops`](/modules/sb-shops) | Des comptoirs de boutique : boutiques du Ministère, boutiques tenues par un métier, et locaux que les joueurs achètent avec un acte et gèrent eux-mêmes, avec caisse, employés et liste de rachat. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Maintiens Alt gauche et regarde quelqu’un ou quelque chose pour voir ce que tu peux en faire : te présenter, montrer tes papiers, donner de l’argent ou des objets, proposer un emploi, donner des points de maison. |
-| [`sb-auror`](/modules/sb-auror) | Les Aurors et la Patrouille de la Police magique : Incarcerem, escorte, fouilles, baguettes, cellules, Azkaban, amendes, mandats, casiers judiciaires et avis de recherche, le tout depuis le Bureau des Aurors. |
+| [`sb-auror`](/modules/sb-auror) | Les Aurors et la Brigade de police magique : Incarcerous, escorte, fouilles, baguettes, cellules, Azkaban, amendes, mandats, casiers judiciaires et avis de recherche, le tout depuis le Bureau des Aurors. |
 | [`sb-admin`](/modules/sb-admin) | Le menu du staff (F7) et un panneau web : bans, avertissements, signalements, spectateur, noclip, une console en direct et des rôles de staff. |
 
 Aucune ne touche au code d’une autre. Elles ne parlent à `sb-core` qu’à travers son API publique et ses événements, et c’est exactement la même API que reçoivent tes propres ressources.

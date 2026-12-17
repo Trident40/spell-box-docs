@@ -1,0 +1,68 @@
+---
+source: b097bbcf10
+---
+
+# sb-spells
+
+<div class="api-meta"><span class="tag server">Serveur</span><span class="tag client">Client</span></div>
+
+Garde la trace des sorts que connaît chaque personnage. Les élèves apprennent les sorts dans [`sb-school`](/modules/sb-school#learning-spells) : la théorie en cours, puis la pratique avec la leçon de tracé de baguette du jeu lui-même. Réussis la pratique et le sort est à toi. Les sorts accordés autrement (`/teachspell`, ton propre code) lancent la leçon du jeu quand ils sont appris, pour les sorts où ArcaneMP en a une.
+
+N’importe quoi d’autre peut aussi apprendre des sorts : un livre, une quête, un précepteur louche à Pré-au-Lard.
+
+```ts
+import { getSpells } from '@spellbox/sdk';
+
+getSpells()?.grant(player, 'Accio');
+```
+
+## Le verrouillage des sorts
+
+Par défaut, les personnages ne peuvent lancer que ce qu’ils ont vraiment appris. `sb-spells` utilise pour ça les verrous de sorts du jeu lui-même, donc un sort que tu ne connais pas n’est tout simplement pas là, comme au début du jeu solo.
+
+Retire un sort et il est de nouveau verrouillé et enlevé des sets de sorts du personnage.
+
+C’est ce qui donne de l’*importance* à l’école. Un première année ne peut vraiment pas lancer Stupéfix tant que personne ne le lui a appris.
+
+## Les noms des sorts
+
+Les sorts sont nommés comme le jeu les nomme : `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, et ainsi de suite. Utilise les mêmes noms dans `subjects.json`, dans `starterSpells` et dans le code.
+
+## Config
+
+`config/spells.json` :
+
+| Réglage | Par défaut | Ce qu’il fait |
+| --- | --- | --- |
+| `lockSpells` | `true` | Désactive-le pour que tout le monde puisse tout lancer. Les sorts sont quand même suivis. |
+| `starterSpells` | `[]` | Les sorts que chaque nouveau personnage connaît déjà, comme `["Lumos"]`. |
+
+## Commandes
+
+| Commande | Qui |
+| --- | --- |
+| `/spells` | Tout le monde : les sorts que tu connais. |
+| `/teachspell <id> <spell>` | `school.teach` |
+| `/forgetspell <id> <spell>` | `school.teach` |
+
+## Pour les développeurs
+
+```ts
+const spells = getSpells();
+
+spells?.list(player);               // ['Lumos', 'Levioso']
+spells?.has(player, 'Accio');       // false
+spells?.grant(player, 'Accio');     // true (false if they already knew it)
+spells?.grant(player, 'Accio', { lesson: false });  // skip the game's lesson
+spells?.revoke(player, 'Accio');
+```
+
+Il déclenche `player:spellLearned` et `player:spellForgotten` :
+
+```ts
+sb.on('player:spellLearned', (player, spell) => {
+  if (spell === 'Expelliarmus') player.notify('The duelling club would like a word.');
+});
+```
+
+Plus de détails sur la [page de l’API des sorts](/api/spells).
