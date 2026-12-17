@@ -45,7 +45,7 @@ These work before you've picked a character. So do `/help`, `/id`, `/language`, 
 | Command | Does |
 | --- | --- |
 | `/newchar <first> <last> [male\|female] [mature] [house]` | Make a character from chat. |
-| `/play <slot>` | Play a character. |
+| `/play <slot> [where]` | Play a character. `where` picks where they wake up: `last`, `common_room` or a spot id. |
 | `/deletechar <slot> confirm` | Delete one, for good. |
 
 ## Students
@@ -178,6 +178,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/getloc [note]` | `admin.getloc` | sb-admin |
 | `/noclip` | `admin.noclip` | sb-admin |
 | `/creatorspot` | `admin.creator` | sb-characters |
+| `/spawnspot add <id> <name>\|remove <id>\|list` | `admin.spawns` | sb-characters |
 | `/givexp <id> <amount> [reason]` | `admin.leveling` | sb-leveling |
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |

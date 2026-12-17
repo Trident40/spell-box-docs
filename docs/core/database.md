@@ -41,6 +41,7 @@ For the curious, and for anyone writing reports against the database:
 | `sb_characters` | sb-core | Every character: names, stage, school record, job, money, items, metadata, look. |
 | `sb_money_log` | sb-core | Every coin that ever moved, with a reason. |
 | `sb_account_roles` | sb-core | Which account holds which staff role. |
+| `sb_character_spawns` | sb-characters | Where each character last stood in the open world, for [waking up](/modules/sb-characters#waking-up). |
 | `sb_house_points` | sb-school | This term's house points. |
 | `sb_house_cup` | sb-school | Past House Cup results. |
 | `sb_migrations_*` | everyone | Which migrations have run, per owner. |

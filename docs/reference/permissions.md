@@ -9,6 +9,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.accounts` | `/sbaccount info`, `unlock`, `reset`, `unlink` | sb-core |
 | `admin.errors` | `/testerror`, the full text of server errors in the [error box](/core/error-box), and the boxes themselves when `errors.show` is `staff` | sb-core |
 | `admin.creator` | `/creatorspot` | sb-characters |
+| `admin.spawns` | `/spawnspot`, setting up the spots players can wake up at | sb-characters |
 | `admin.panel` | The staff menu (F7, `/admin`) and staying signed in to the web panel | sb-admin |
 | `admin.players` | The player list and player cards | sb-admin |
 | `admin.kick` | `/kick` | sb-admin |

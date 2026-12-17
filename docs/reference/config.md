@@ -18,6 +18,7 @@ Every config file in Spell-Box, and every field in them.
 | [`jobs.json`](#jobs-json) | sb-core | The job list |
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
 | [`creator.json`](#creator-json) | sb-characters | The character screen's camera and scene |
+| [`spawns.json`](#spawns-json) | sb-characters | Where players can wake up after picking a character |
 | [`school.json`](#school-json) | sb-school | Sorting, the school day, pacing, points, records |
 | [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
@@ -286,6 +287,56 @@ Where players stand while they choose or make a character.
 | `yaw` | `0` | Which way they face, in degrees. |
 | `floo` | five Floo Flames | With no `position`, the first of these the game knows is used. |
 | `hour`, `minute` | `17`, `30` | The time of day players see on the screen. |
+
+### spawns.json
+
+Where players can wake up after picking a character. See [Waking up](/modules/sb-characters#waking-up).
+
+```json
+{
+  "enabled": true,
+  "lastLocation": true,
+  "commonRooms": true,
+  "commonRoomSpots": {
+    "Gryffindor": { "x": 356266, "y": -450406, "z": -80796, "yaw": 0 },
+    "Hufflepuff": { "x": 364171, "y": -449072, "z": -83794, "yaw": 0 },
+    "Ravenclaw": { "x": 356963, "y": -457631, "z": -78100, "yaw": 0 },
+    "Slytherin": { "x": 360037, "y": -456090, "z": -86300, "yaw": 0 }
+  },
+  "spots": [
+    { "id": "hogsmeade", "label": "Hogsmeade", "icon": "home", "position": null, "yaw": 0, "floo": "Hogsmeade", "for": "everyone", "jobs": [], "permission": null },
+    { "id": "great_hall", "label": "The Great Hall", "icon": "tower", "position": null, "yaw": 0, "floo": "Great Hall", "for": "students", "jobs": [], "permission": null }
+  ],
+  "sampleSeconds": 10,
+  "saveSeconds": 60
+}
+```
+
+| Field | Default | Means |
+| --- | --- | --- |
+| `enabled` | `true` | Show the "where will you wake up?" step. Off: everyone wakes up where they left off. |
+| `lastLocation` | `true` | Remember where characters were and offer it. |
+| `commonRooms` | `true` | Offer Sorted students their own common room. |
+| `commonRoomSpots` | the game's rooms | Where each house's common room spawn is. |
+| `spots` | Hogsmeade, the Great Hall | Your spots, in the order they show. Add them in game with `/spawnspot add`. |
+| `sampleSeconds` | `10` | How often to note where people are, 2 to 600. |
+| `saveSeconds` | `60` | How often to write it down, 10 to 3600. It's also written when they leave. |
+
+#### spots
+
+| Field | Means |
+| --- | --- |
+| `id` | Short name: lowercase letters, numbers and `_`. `last` and `common_room` are taken. |
+| `label` | What players see. The shipped names are translated unless you change them. |
+| `icon` | A glyph from the ui-kit, such as `home`, `tower`, `pin`, `door` or `globe`. |
+| `position` | An exact place, `{ "x": .., "y": .., "z": .. }`, or `null`. Wins over `floo`. |
+| `yaw` | Which way they face, in degrees. |
+| `floo` | A Floo Flame by its map name (part of it is enough) or its id. |
+| `for` | `everyone`, `students` or `graduates`. |
+| `jobs` | Only these jobs, by their `jobs.json` name. Empty: anyone. |
+| `permission` | Only accounts with this permission, or `null`. |
+
+A spot needs a `position` or a `floo`.
 
 ## sb-school
 
