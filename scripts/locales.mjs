@@ -14,6 +14,7 @@
 //
 // Usage:  node scripts/locales.mjs           build docs/<code>/
 //         node scripts/locales.mjs status    show what's translated, missing or out of date
+//         node scripts/locales.mjs stamp <files>   mark translations as matching today's English
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -214,14 +215,27 @@ function status() {
   console.log('\n(add --missing to list untranslated pages)');
 }
 
-/** Prints the `source:` line a translation of this English page should carry. */
-function stamp(page) {
-  console.log(`source: ${fingerprint(readFileSync(join(docs, page), 'utf8'))}`);
+/**
+ * Marks translations as up to date with their English page: writes `source: <fingerprint>` into
+ * their front matter. Run it after translating or checking a page.
+ *   node scripts/locales.mjs stamp translations/de/guide/installation.md [more files...]
+ */
+function stamp(files) {
+  for (const file of files) {
+    const abs = join(root, file);
+    const rel = relative(translations, abs).split(/[\\/]/);
+    const page = rel.slice(1).join('/');
+    const source = `source: ${fingerprint(readFileSync(join(docs, page), 'utf8'))}`;
+    const { fm, body } = splitFrontMatter(readFileSync(abs, 'utf8'));
+    const next = /^source:.*$/m.test(fm) ? fm.replace(/^source:.*$/m, source) : `${source}\n${fm}`;
+    writeFileSync(abs, `---\n${next.trim()}\n---\n\n${body.replace(/^\n+/, '')}`);
+    console.log(`${file}: ${source}`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cmd = process.argv[2];
   if (cmd === 'status') status();
-  else if (cmd === 'stamp') stamp(process.argv[3]);
+  else if (cmd === 'stamp') stamp(process.argv.slice(3));
   else build();
 }
