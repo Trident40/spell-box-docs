@@ -116,7 +116,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/teachspell <id> <spell>` | `school.teach` |
 | `/forgetspell <id> <spell>` | `school.teach` |
 | `/housecup end` | `school.housecup` |
-| `/place set <id> [radius]`, `/place clear <id>`, `/place list`, `/place here` | `school.places` |
+| `/place set <id> [radius]`, `/place use <id> <game room>`, `/place clear <id>`, `/place list`, `/place here`, `/place rooms [filter]` | `school.places` |
 | `/outofbed` | `school.teach` |
 | `/transcript <id>` | `school.teach`, any job boss, or on-duty staff of `transcripts.readers` jobs |
 

@@ -48,21 +48,20 @@ While someone's choosing or making a character they stand somewhere scenic (by d
 
 Done. It's saved to `sb-characters/config/creator.json`.
 
-## Mark the classrooms
+## Mark the Great Hall and Library
 
-Hogwarts runs itself: a school day of bells, classes, lunch and curfew repeats every 4 hours, and students are shown the way to each class with the game's gold route. For that, Spell-Box needs to know where the rooms are.
+Hogwarts runs itself: a school day of bells, classes, lunch and curfew repeats every 4 hours, and students are shown the way to each class with the game's gold route. Every classroom and common room already knows where it is, from the game's own room data, so there's very little to do here.
 
-Walk to each classroom (noclip helps), stand in the middle and type:
+Two rooms aren't in that data: the Great Hall (lunch) and the Library (`/study`). Walk to each (noclip helps), stand in the middle and type:
 
 ```
-/place set charms
-/place set flying 60
 /place set great_hall 30
+/place set library 25
 ```
 
-The number is the radius in metres, for rooms bigger or smaller than usual. `/place list` shows what's still missing, and the server console lists them at startup too. The full list (every classroom, the Great Hall, the library and the four common rooms) is on the [sb-school page](/modules/sb-school#setting-up-the-classrooms).
+The number is the radius in metres. `/place list` shows what's still missing, and the server console lists them at startup too. Want a class in a different room? `/place use` and the full list are on the [sb-school page](/modules/sb-school#setting-up-the-classrooms).
 
-Until a room is set, its classes still happen. Students just aren't guided there or seated automatically, and they use `/attend`.
+Until the Great Hall and Library are set, lunch and studying still happen. Students just aren't guided there.
 
 ## Have a look at the economy
 

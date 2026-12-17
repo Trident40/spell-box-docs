@@ -131,7 +131,7 @@ Starts a live class. If the timetable's self-run lesson in that subject is on, t
 classes.attend(player: SpellBoxPlayer, subject?: string): Result
 ```
 
-Takes a seat. With no subject, it picks the class on now that the student belongs in. Once the classroom has a place set, they have to be standing in it (`classes.attendInRoom`).
+Takes a seat. With no subject, it picks the class on now that the student belongs in. Classrooms ship placed, so they have to be standing in it (`classes.attendInRoom`).
 
 ### `classes.end`
 
@@ -191,7 +191,7 @@ The fixed timetable extras from `school.json`, soonest first. `at` is an ISO tim
 guide(player: SpellBoxPlayer, place: string): Result
 ```
 
-Shows the game's gold route on the map, minimap and compass to a place: a subject id, `"library"`, `"great_hall"`, `"common_<house>"`, any place you added to `places.json`, or `"next"` for their next class. It comes down once they get there. Fails when nobody has set where that place is.
+Shows the game's gold route on the map, minimap and compass to a place: a subject id, `"library"`, `"great_hall"`, `"common_<house>"`, any place you added to `places.json`, or `"next"` for their next class. It comes down once they get there. Fails when the place has no position (out of the box that's only the Great Hall and the Library, until staff set them).
 
 ```ts
 school?.guide(player, 'library');
@@ -219,7 +219,7 @@ A place from `config/places.json`. Positions are in centimetres, the radius in m
 places.isIn(player: SpellBoxPlayer, id: string): boolean
 ```
 
-Whether the player is standing in that place right now. Handy for your own "only in the library" rules.
+Whether the player is standing in that place right now: inside the room's shape for the rooms that ship placed, or within the radius for ones staff set. Handy for your own "only in the library" rules.
 
 ## Spells and practice
 

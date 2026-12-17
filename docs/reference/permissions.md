@@ -44,7 +44,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `school.points` | `/points` (sb-school), and **Award / Take house points** on the 3rd eye up to `interactions.staffMaxPoints` (sb-3rdeye) | sb-school, sb-3rdeye |
 | `school.exam` | `/exam` | sb-school |
 | `school.housecup` | `/housecup end` | sb-school |
-| `school.places` | `/place`: set where the classrooms are | sb-school |
+| `school.places` | `/place`: set or move where the classrooms are | sb-school |
 
 ## The default roles
 
