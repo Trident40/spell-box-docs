@@ -1054,3 +1054,17 @@ body::after {
   width: max-content;
   min-width: 100%;
 }
+
+
+/* Keep exceptionally long configuration samples inside the article column. */
+.vp-doc {
+  max-width: 100%;
+  overflow-x: clip !important;
+}
+.vp-doc div[class*="language-"] {
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+}
+.vp-doc div[class*="language-"] > pre {
+  overflow-x: auto !important;
+}
