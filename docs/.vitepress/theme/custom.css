@@ -954,3 +954,79 @@ body::before {
     overflow-x: auto;
   }
 }
+
+
+/* ---------- approved Spell-Box wordmark treatment ---------- */
+:root {
+  --sb-night-0: #03020a;
+  --sb-night-1: #080414;
+  --sb-night-2: #100822;
+  --sb-night-3: #1b1036;
+  --sb-violet: #7c35e8;
+  --sb-violet-bright: #c18aff;
+  --sb-purple-glow: rgba(124, 53, 232, .26);
+}
+.dark {
+  --vp-c-bg: #03020a;
+  --vp-c-bg-alt: #080414;
+  --vp-c-bg-elv: #100822;
+  --vp-c-bg-soft: #100822;
+  --vp-c-brand-1: #e9c060;
+  --vp-c-brand-2: #f5d98c;
+  --vp-c-brand-3: #b47a32;
+  --vp-c-brand-soft: rgba(160, 104, 255, .15);
+  --vp-nav-bg-color: rgba(3, 2, 10, .82);
+  --vp-code-block-bg: #070410;
+}
+html.dark { background: #03020a; }
+body::before {
+  background:
+    radial-gradient(850px 520px at 50% -4%, rgba(100, 38, 184, .30), transparent 68%),
+    radial-gradient(720px 480px at 8% 52%, rgba(64, 24, 132, .18), transparent 70%),
+    radial-gradient(720px 480px at 92% 58%, rgba(75, 20, 160, .18), transparent 70%),
+    #03020a;
+}
+body::after {
+  opacity: .72;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #d6b3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 41% 9%, #b77aff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 69% 78%, #d6b3ff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 83% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 52%, #c18aff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 88%, #fff 50%, transparent 51%);
+}
+.VPHero .image {
+  filter: drop-shadow(0 0 24px rgba(126, 48, 232, .24))
+          drop-shadow(0 0 54px rgba(91, 32, 176, .18));
+}
+.VPHero .image-src {
+  max-width: min(720px, 100%) !important;
+  max-height: 420px !important;
+}
+.VPNavBarTitle .logo {
+  filter: drop-shadow(0 0 8px rgba(151, 91, 255, .48))
+          drop-shadow(0 0 3px rgba(233, 192, 96, .42));
+}
+.VPNavBar .social-links { margin-right: 14px; }
+.vp-doc div[class*="language-"] {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.vp-doc div[class*="language-"] > pre {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+}
+@media (max-width: 767px) {
+  .VPHero .image-src {
+    max-width: min(300px, 86vw) !important;
+    max-height: 300px !important;
+  }
+}
