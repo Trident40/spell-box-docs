@@ -1030,3 +1030,27 @@ body::after {
     max-height: 300px !important;
   }
 }
+
+
+/* Long reference examples scroll inside their own code panel, never the page. */
+.vp-doc div[class*="language-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+}
+.vp-doc div[class*="language-"] > pre,
+.vp-doc pre.vp-code {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+}
+.vp-doc div[class*="language-"] > pre > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
