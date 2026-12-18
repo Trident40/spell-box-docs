@@ -774,3 +774,165 @@ body::after { opacity: .22; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* ==========================================================================
+   THE SPELL-BOX ARTEFACT IDENTITY
+   The enchanted chest is the visual anchor: gilded reliquary details, violet
+   spelllight and restrained observatory teal. Keep this layer consistent from
+   the landing page through every reference and API page.
+   ========================================================================== */
+:root {
+  --sb-violet: #a98af0;
+  --sb-violet-bright: #d4b5ff;
+  --sb-teal: #79d0c5;
+  --sb-gold: #dfbd78;
+  --sb-gold-hi: #fff0c9;
+  --sb-hairline: rgba(223,189,120,.2);
+  --sb-hairline-soft: rgba(223,189,120,.095);
+  --sb-panel: rgba(15,17,35,.88);
+}
+body::before {
+  background:
+    radial-gradient(ellipse 560px 390px at 50% 4%, rgba(126,83,190,.18), transparent 72%),
+    radial-gradient(ellipse 520px 420px at 96% 46%, rgba(67,139,139,.085), transparent 74%),
+    radial-gradient(ellipse 620px 500px at 3% 78%, rgba(94,66,145,.10), transparent 72%),
+    var(--sb-night-0);
+}
+.VPNavBarTitle .logo {
+  height: 42px;
+  width: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 9px rgba(177,133,238,.25)) drop-shadow(0 0 12px rgba(223,189,120,.18));
+}
+.VPNavBarTitle .title { letter-spacing: .14em; }
+.VPHero {
+  position: relative;
+  isolation: isolate;
+  padding-top: 62px !important;
+}
+.VPHero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(760px, 90vw);
+  height: 420px;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: .42;
+  background:
+    radial-gradient(ellipse at center, rgba(143,103,211,.16), transparent 58%),
+    repeating-radial-gradient(circle at center, transparent 0 54px, rgba(223,189,120,.07) 55px 56px, transparent 57px 88px);
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 72%);
+}
+.VPHero .image-src {
+  max-width: 330px !important;
+  max-height: 330px !important;
+  filter: drop-shadow(0 20px 36px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(160,115,225,.27)) drop-shadow(0 0 15px rgba(223,189,120,.16));
+}
+.VPHero .image-bg {
+  background: radial-gradient(circle, rgba(167,119,232,.27), rgba(217,182,110,.13) 42%, transparent 72%);
+  filter: blur(44px);
+}
+.VPHero .name {
+  background: linear-gradient(120deg, #fff0c9 0%, #dfbd78 42%, #c4a0f2 76%, #fff0c9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+.VPHero .text { color: #f2e9dc; }
+.VPHero .tagline { color: #b9b3c6; }
+.VPButton.brand {
+  background: linear-gradient(135deg, #f1d99f, #c89c58) !important;
+  border-color: #f3dfad !important;
+  color: #20162a !important;
+  box-shadow: 0 8px 30px rgba(199,157,91,.17), inset 0 1px rgba(255,255,255,.5);
+}
+.VPButton.alt {
+  border-color: rgba(169,138,240,.27) !important;
+  background: linear-gradient(135deg, rgba(169,138,240,.09), rgba(255,255,255,.025)) !important;
+}
+.VPFeature {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(169,138,240,.09), transparent 48%),
+    linear-gradient(145deg, rgba(25,24,47,.94), rgba(10,13,27,.96)) !important;
+}
+.VPFeature::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -54px;
+  top: -54px;
+  border: 1px solid rgba(223,189,120,.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 9px rgba(223,189,120,.025), 0 0 0 19px rgba(169,138,240,.025);
+  pointer-events: none;
+}
+.VPFeature .icon {
+  background: linear-gradient(145deg, rgba(169,138,240,.14), rgba(223,189,120,.07)) !important;
+  border-color: rgba(223,189,120,.2) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 7px 24px rgba(0,0,0,.2);
+}
+.vp-doc a.card {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(169,138,240,.10), transparent 52%),
+    linear-gradient(145deg, rgba(25,24,47,.9), rgba(10,13,27,.94));
+}
+.vp-doc div[class*="language-"] {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(111,82,164,.08), transparent 58%),
+    linear-gradient(180deg, #0d1022, #080a16);
+  border-color: rgba(169,138,240,.19);
+}
+.vp-doc div[class*="language-"]::before {
+  background: linear-gradient(90deg, transparent, rgba(223,189,120,.45), rgba(169,138,240,.34), transparent);
+}
+.vp-doc h1::after {
+  background:
+    url(/glyphs/flourish.svg) 0 50% / 54px 10px no-repeat,
+    linear-gradient(90deg, var(--sb-gold), rgba(169,138,240,.48), transparent) 62px 50% / min(360px, 75%) 1px no-repeat;
+}
+.vp-doc h2 { border-top-color: rgba(169,138,240,.16); }
+.vp-doc h4 { color: var(--sb-teal); }
+.VPSidebar {
+  background:
+    radial-gradient(ellipse at 0 0, rgba(117,82,168,.10), transparent 54%),
+    linear-gradient(180deg, rgba(13,15,32,.97), rgba(7,9,20,.96)) !important;
+}
+.VPSidebarItem.level-1.is-active > .item > .indicator {
+  background: linear-gradient(180deg, var(--sb-violet), var(--sb-gold), var(--sb-teal));
+}
+.VPDocFooter .pager-link {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(169,138,240,.09), transparent 55%),
+    linear-gradient(145deg, rgba(25,24,47,.72), rgba(10,13,27,.78));
+}
+.home-section > .eyebrow { color: var(--sb-violet-bright); }
+.home-section > .eyebrow::before,
+.home-section > .eyebrow::after {
+  background: linear-gradient(90deg, transparent, rgba(169,138,240,.48));
+}
+.home-section > .eyebrow::after { background: linear-gradient(270deg, transparent, rgba(169,138,240,.48)); }
+.journey {
+  border-color: rgba(223,189,120,.17);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(169,138,240,.08), transparent 52%),
+    linear-gradient(145deg, rgba(25,24,47,.78), rgba(10,13,27,.84));
+}
+.journey .n {
+  background: linear-gradient(135deg, #fff0c9, #dfbd78 55%, #b697e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.shots img { border-color: rgba(223,189,120,.2); }
+@media (max-width: 767px) {
+  .VPHero { padding-top: 28px !important; }
+  .VPHero .image-src { max-width: 250px !important; max-height: 250px !important; }
+  .VPNavBarTitle .logo { height: 34px; width: 34px; }
+}
