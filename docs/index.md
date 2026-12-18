@@ -8,7 +8,7 @@ hero:
   text: The roleplay framework for ArcaneMP
   tagline: Every character starts as a Hogwarts student. Get sorted, go to class, learn your spells, sit your N.E.W.T.s, then graduate into the wizarding world.
   image:
-    src: /logo.svg
+    src: /spell-box-approved.webp
     alt: Spell-Box ornate gold wordmark and enchanted chest with violet arcane light
   actions:
     - theme: brand
