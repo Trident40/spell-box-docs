@@ -24,3 +24,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Install Chromium for visual smoke tests
+        run: npx playwright install --with-deps chromium
+      - name: Start VitePress preview
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/spellbox-preview.log 2>&1 &
+          echo $! > /tmp/spellbox-preview.pid
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/spell-box-docs/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/spellbox-preview.log
+          exit 1
+      - name: Capture desktop and mobile homepage screenshots
+        run: |
+          npx playwright screenshot --browser chromium --full-page --viewport-size="1440,1100" http://127.0.0.1:4173/spell-box-docs/ spellbox-home-desktop.png
+          npx playwright screenshot --browser chromium --full-page --viewport-size="390,844" http://127.0.0.1:4173/spell-box-docs/ spellbox-home-mobile.png
+      - name: Upload visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellbox-visual-review
+          path: |
+            spellbox-home-desktop.png
+            spellbox-home-mobile.png
+          if-no-files-found: warn
+          retention-days: 7
