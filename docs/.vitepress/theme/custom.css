@@ -936,3 +936,21 @@ body::before {
   .VPHero .image-src { max-width: 250px !important; max-height: 250px !important; }
   .VPNavBarTitle .logo { height: 34px; width: 34px; }
 }
+
+
+/* Mobile layout guard: keep the two-column developer example inside the viewport. */
+@media (max-width: 767px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px;
+  }
+  .split > * { min-width: 0; }
+  .vp-doc div[class*="language-"] {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .vp-doc pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
