@@ -1068,3 +1068,31 @@ body::after {
 .vp-doc div[class*="language-"] > pre {
   overflow-x: auto !important;
 }
+
+
+/* The supplied wordmark already contains the Spell-Box name. */
+.VPHero .name {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.VPHero .image-src {
+  mix-blend-mode: screen;
+}
+
+/* Clamp the documentation grid as well as the prose column. */
+.VPDoc {
+  max-width: 100vw;
+  overflow-x: clip !important;
+}
+.VPDoc .container,
+.VPDoc .content {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
