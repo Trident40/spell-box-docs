@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Character select and creation. When someone joins (or types `/logout`) they get a full-screen page with their characters as cards. They can pick one, delete one (it asks twice), or make a new one in four steps: who they are, their look, the Sorting, and their Hogwarts letter. Or a Ministry letter, if your server lets mature students skip school.
+Character select and creation. When someone joins (or types `/logout`) they get a full-screen page with their characters as cards, with the one they played last already picked. They can pick one (arrow keys, number keys, Home/End or the mouse), delete one (it asks twice: press ✕ or `Delete`, then again before the 4 second fuse burns down), or make a new one in four steps: who they are, their look, the Sorting, and their Hogwarts letter. Or a Ministry letter, if your server lets mature students skip school.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Character select" loading="lazy">
@@ -11,7 +11,7 @@ Character select and creation. When someone joins (or types `/logout`) they get 
 
 ## The looking glass
 
-The look step turns the middle of the screen into a standing mirror and points the game camera at the player's own character, so every pick shows up on them live. Drag (or hold `Q` / `E`) to turn them round, scroll to go from full length to a close-up of the face, or hit *Surprise me*.
+The look step turns the middle of the screen into a standing mirror and points the game camera at the player's own character, so every pick shows up on them live. Drag (or hold `Q` / `E`) to turn them round, scroll to go from full length to a close-up of the face, or hit *Surprise me*. Every change can be taken back with the undo button (or `Ctrl+Z`, up to 40 steps), and *Start over* puts back the look they started with.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="The looking glass, choosing a hair style" loading="lazy">
@@ -36,7 +36,7 @@ The finished look is sent with the new character and saved by `sb-core`. See [lo
   <figcaption>The Sorting.</figcaption>
 </figure>
 
-What the Sorting step shows depends on `sorting` in [`school.json`](/reference/config#school-json): the Hat's decision, a choice of four houses, or a note that a professor will sort them in person. Then the letter arrives, and they're in.
+What the Sorting step shows depends on `sorting` in [`school.json`](/reference/config#school-json): the Hat's decision, a choice of four houses, or a note that a professor will sort them in person. Then the letter arrives. *Accept & begin* goes straight on to choosing where they wake up, no second click on the new card.
 
 <figure>
   <img src="/img/letter.jpg" alt="The Hogwarts letter" loading="lazy">
@@ -62,7 +62,7 @@ After picking a character, players choose where they wake up.
 - **Your common room**, for students who have been Sorted.
 - **Any spot you set up**: a Floo Flame by its name, or an exact place. Out of the box that's Hogsmeade for everyone and the Great Hall for students.
 
-If there's only one choice the screen is skipped. Someone held in a cell or Azkaban by [sb-auror](/modules/sb-auror) skips it too, because they go back to their cell. A Floo spot only shows when the player's game can find that Floo Flame on its map.
+The spot each character woke up at last time is already picked, number keys pick a spot straight away, and Backspace or Esc goes back to the characters. If there's only one choice the screen is skipped. Someone held in a cell or Azkaban by [sb-auror](/modules/sb-auror) skips it too, because they go back to their cell. A Floo spot only shows when the player's game can find that Floo Flame on its map.
 
 From chat, `/play <slot>` wakes them where they left off, and `/play <slot> <where>` picks another spot by its id: `last`, `common_room`, or one of yours that isn't a Floo.
 
@@ -107,4 +107,8 @@ All of these except `/logout` and `/spawnspot` work before you've picked a chara
 
 ## Swapping it out
 
-The rules (slots, name checks, the house, saving) all live in `sb-core` and `sb-school`. This resource just shows the screens and passes picks along, so it's a nice one to rewrite if you want a different look. There's a how-to in [Replacing a built-in module](/build/replacing-a-module).
+The rules (slots, name checks, the house, saving) all live in `sb-core` and `sb-school`. This resource just shows the screens and passes picks along, so it's a nice one to rewrite if you want a different look.
+
+If you keep the client script and only swap the page, the looking glass has three more messages: the page sends `creatorUndo` and `creatorReset`, and the client answers with `creatorHistory` (`{ undo, changed }`: how many steps can be undone, and whether the look differs from where it started) so you can enable your buttons.
+
+A player's character list is kept for 30 seconds while they sit on the screen (dropped the moment anything about it changes), and wake-up spots are looked up once, so picking a character no longer reads the same rows three times. There's a how-to in [Replacing a built-in module](/build/replacing-a-module).

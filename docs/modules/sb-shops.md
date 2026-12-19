@@ -5,7 +5,7 @@
 Counters players walk up to and spend their Galleons at. Three kinds:
 
 - **Ministry-stocked shops.** Staff put them up and fill the shelves from a price list. Stock never runs out and the coin leaves the economy, so they're good for basics: sweets, parchment, a Wiggenweld or two.
-- **Trade shops.** Run by a job from `jobs.json` (the Apothecary, the Three Broomsticks, the Wandmaker). Anyone in that job stocks the shelves from their satchel, the higher grades set prices, and the boss takes the takings. Hiring for these goes through the job's own `/boss` menu in sb-jobs.
+- **Trade shops.** Run by a job from `jobs.json` (the Apothecary, the Three Broomsticks, the Wandmaker). Anyone in that job stocks the shelves from their satchel, the higher grades set prices, and the boss takes the takings. The boss hires, promotes, demotes and lets people go from the counter's **Staff** tab, with the same rules as the job's own `/boss` page in sb-jobs.
 - **Deed shops.** Empty premises with a deed for sale. Whoever buys it becomes the **Proprietor**: they stock it, set the prices, take on their own staff and keep the till. They can hand the deed on to someone else for a price, or sell it back to the Ministry.
 
 Every sale in a trade or deed shop goes into the shop's own till, less the Ministry's trading levy (5% by default). The till has a ledger, so the owner can see who sold what and who took money out.
@@ -22,6 +22,12 @@ Hold Left Alt and look at the counter (sb-3rdeye), or stand there and type `/sho
 | Read the deed | Everyone, on premises that are for sale |
 
 The counter page has tabs for whatever you're allowed to do: **Shelves** (a basket, paying from your purse or your Gringotts vault), **We buy**, **Back room** (stock from your satchel, prices, the "we buy" list, the Open/Closed sign), **Till**, **Staff** and **Deed**.
+
+Prices show as gold Galleon, silver Sickle and bronze Knut coins, and a price box reads back what you typed ("5 Galleons, 3 Sickles") so there's no doubt before you save it.
+
+On the shelves, click a ware to put one in the basket, shift-click for five, and right-click to take one back. Each basket line has its own **−** / **+** and quantity box, and the basket says what you'll have left afterwards, or how much you're short. The **We buy** tab has the same quantity picker with an **All** button, and the sell button shows what you'll be paid.
+
+Keys: `1` to `6` switch tabs, `/` searches the shelves, and `Esc` closes the counter. When someone else buys, sells or restocks, everyone with that counter open sees the shelves change straight away.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="The counter: shelves and a basket" loading="lazy">
@@ -40,12 +46,14 @@ The counter page has tabs for whatever you're allowed to do: **Shelves** (a bask
 | Put stock on the shelves, take it back | ✓ | ✓ | ✓ | ✓ |
 | Set prices and the "we buy" list, turn the sign | | ✓ | ✓ | ✓ |
 | See the till and its ledger, pay money in | | | ✓ | ✓ |
-| Take someone on, promote, demote, let go (below their own grade) | | | ✓ | ✓ |
+| Take someone on, promote, demote, let go (below their own grade) | | | ✓ | ✓ (trade bosses: through sb-jobs) |
 | Take money out of the till, hand on or sell the deed | | | | ✓ |
 
 In trade shops the grades come from the job: grade 0 is an assistant, higher grades are shopkeepers, and the job's `isBoss` grade is the boss. Staff with `admin.shops` can run any shop's shelves and staff, but can't empty anyone's till.
 
-New staff always start as Shop Assistant and have to accept the offer. Anyone can hand in their notice from the Staff tab.
+New staff always start as Shop Assistant and have to accept the offer. Anyone can hand in their notice from the Staff tab. In a trade shop, assistants see the staff list read-only, with their own hand-in-notice button.
+
+Every sale, payout and deed change is written to the database together with its ledger line, in one transaction, so the till and its history always agree. A deed can only have one offer out at a time.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="The till and its ledger" loading="lazy">
@@ -98,3 +106,5 @@ The starter price lists sell a few things sb-core's `items.json` doesn't have, s
 ## For developers
 
 Other resources can fill shelves, pay into tills, stop a sale or change a price. See the [shops API](/api/shops) for the `shops` export, and the [events reference](/reference/events#shops) for `shop:purchased`, `shop:sold` and `shop:deedChanged`.
+
+If you write your own counter page, the server pushes `shops:refresh` with the fresh view to everyone who has that shop open whenever its shelves, till or staff change.

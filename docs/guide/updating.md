@@ -8,7 +8,7 @@ New releases go up on [GitHub Releases](https://github.com/Trident40/spell-box/r
 
 1. Stop the server.
 2. Take a backup of your database. (You should be doing this anyway. `mysqldump spellbox > backup.sql` takes seconds.)
-3. In each `sb-*` folder, replace the `dist/` folder and `package.json` with the ones from the new release's `resources` folder.
+3. In each `sb-*` folder, replace the `dist/` folder and `package.json` with the ones from the new release's `resources` folder. Both, every folder, every time: `package.json` is also where a resource tells the server which scripts and pages it has.
 4. **Keep your `config/` folders.** Don't copy over them.
 5. Start the server.
 
@@ -41,6 +41,12 @@ New settings get their defaults automatically even though they're not in your fi
 ## Restart the server, not just the resource
 
 After updating, restart the whole server and have players rejoin. Restarting single resources while people are connected can leave their client running the old scripts.
+
+## When a module gains a page
+
+Sometimes a module that only ran on the server gets a client script and a page of its own. In 0.2.35 that's sb-gringotts and sb-jobs. Nothing extra to do: the new files are inside the new `dist/`, and the new `package.json` lists them. If you copy only `dist/` and keep the old `package.json`, the server never loads the new page, and `/gringotts` or `/job` quietly do nothing on screen.
+
+Pages like these need `sb-ui`, so keep it running.
 
 ## New resources in a release
 

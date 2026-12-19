@@ -179,6 +179,8 @@ window.addEventListener('sb:blur', () => (document.activeElement as HTMLElement 
 
 ::: tip Working inside the Spell-Box repo?
 Then import `send`, `on`, `$` and `el` from `@spellbox/ui-kit` and you get all of that for free, plus the theme, the fonts and the house crests. The build script copies `theme.css`, the fonts and the crest pictures (`crests/<House>.webp`) next to your page. `crest(house)` gives you Spell-Box's house crest art, or a drawn shield if there's no house or the picture can't load (`drawnCrest(house)` always gives the shield). For icons and labels, use Spell-Box's own [glyphs and badges](/build/glyphs) so your screens match the rest.
+
+`on(name, fn)` returns a function that stops listening, handy for a panel you build and throw away. The kit starts loading the Spell-Box fonts straight away and puts an `sb-fonts` class on `<html>` once they're in, so you can hold back anything that would jump when the fonts swap (`html:not(.sb-fonts) .title { visibility: hidden; }`).
 :::
 
 ## Reading the character on the client

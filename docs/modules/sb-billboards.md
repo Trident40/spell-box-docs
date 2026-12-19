@@ -62,9 +62,11 @@ You can also put models in `config/billboards.json` if you want them in version 
 
 Your character doesn't move or cast while you place (the camera still does), so clicks don't fire spells at the wall.
 
+The outline is gold on a good spot, red when there's nothing to stick to, and violet when you've turned snapping off on purpose. Moving a board draws a faint line back to where it hangs now.
+
 ## The panel
 
-`/billboard` opens it. **Boards** lists everything that's up, nearest first, with Edit, Move and Take down. **New board** is where you fill one in and see it live before it goes up. **Models** is the list of meshes boards can use.
+`/billboard` opens it. **Boards** lists everything that's up, nearest first, with Edit, Move, Copy and Take down, and a search box (press `/`) that looks at the name, what it shows, the model, the id and the map. **New board** is where you fill one in and see it live before it goes up. **Models** is the list of meshes boards can use.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="The billboards panel" loading="lazy">
@@ -76,6 +78,14 @@ Your character doesn't move or cast while you place (the camera still does), so 
   <figcaption>Editing a board, with a live preview on the right.</figcaption>
 </figure>
 
+### Changing boards that are already up
+
+- **Edit** (or look at a board and type `/billboard`) changes what it shows, its name and its size. **Adjust where it hangs** turns it 15° either way, turns it round, or raises and lowers it 10 cm, right where it is, without picking it up.
+- **Move** picks it up with the placing tool. **Copy** places another board just like it.
+- **Undo** (the button at the top, or Ctrl+Z in the panel) steps back through your own last changes: putting up, editing, moving, taking down. A board you took down comes back with the same id. Each staff member has their own list, `undoSteps` long, and it's forgotten when they leave or the server restarts.
+- The form checks what you type as you go, and a half-filled board isn't lost when the panel redraws or you switch tabs.
+- Picture links are checked as you paste them: the panel loads the picture, says whether it works and how big it is, picks the matching picture shape for you, and warns about links that won't last (Discord) or aren't the picture itself (Google search results, Pinterest pages, Drive pages).
+
 ## Commands
 
 | Command | Who | What |
@@ -85,6 +95,12 @@ Your character doesn't move or cast while you place (the camera still does), so 
 | `sbbillboards remove <id>` | server console | Takes one down |
 
 The `admin` role already has `admin.*`, so admins have it.
+
+## How boards reach players
+
+Each player's game gets the list of boards once when they join, then only the boards that change. It paints them in by distance: nearest first, a few at a time so walking into a busy street doesn't hitch. Server images go out to `drawDistance`, live boards to `webRange`, and it never paints more than `clientBudget` boards or runs more than `maxLivePages` live ones at once. A board already painted keeps a little extra range before it's dropped, so it doesn't flicker at the edge.
+
+Moving or resizing a board slides the mesh where it is, so players keep the picture they already have. Only a turn or a new map respawns it.
 
 ## Config
 
@@ -101,6 +117,9 @@ The `admin` role already has `admin.*`, so admins have it.
 | `collision` | `true` | Players bump into boards. |
 | `ghostMesh` | `true` | Show the placer the real mesh while aiming, not just the outline. |
 | `houseCupSeconds` | `60` | How often House Cup boards check the standings. `0` turns it off. |
+| `clientBudget` | `200` | Most boards one player's game paints at once, nearest first. The game allows 256 custom textures per player across every resource, so leave some room. |
+| `maxLivePages` | `24` | Most live boards (designs, picture links, web pages) one player's game runs at once, nearest first. |
+| `undoSteps` | `20` | How many of their own changes each staff member can undo. `0` turns undo off. |
 | `models` | `{}` | Board models by name: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Boards and models picked in game live in the database (`sb_billboards`, `sb_billboard_models`). The full config reference is on [the config page](/reference/config#billboards-json).

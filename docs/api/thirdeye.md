@@ -64,6 +64,7 @@ interface EyeOption {
   order?: number;               // lower first, then alphabetical
   args?: unknown;               // anything, handed back to you
   canInteract?: (ctx) => boolean | Promise<boolean>;
+  disabled?: boolean | string | ((ctx) => boolean | string | null | undefined | Promise<...>);
   onSelect?: (ctx) => void | Promise<void>;   // runs on the server
   serverEvent?: string;         // sb.on(serverEvent, (ctx) => ...)
   clientEvent?: string;         // pushed to their client
@@ -90,6 +91,30 @@ Every `canInteract` and `onSelect` gets this:
 | `registrationId`, `option`, `args` | Which option this is. |
 
 `canInteract` runs when they look (to decide what to show) and again when they pick (in case things changed). Keep it quick. If it throws or takes longer than `canInteractTimeoutMs` (250 ms), the option stays hidden.
+
+Options keep the order you registered them in between looks, however long each `canInteract` takes. The menu then sorts them by `order` and label.
+
+## Greyed-out options
+
+Sometimes the player should know an option is there even though they can't use it right now. That's `disabled`:
+
+```ts
+{
+  name: 'buy_round',
+  label: 'Buy a round',
+  icon: 'goblet',
+  disabled: (ctx) => ctx.player.money.get('purse') < 500 ? 'Not enough coin' : false,
+  onSelect: (ctx) => { /* ... */ },
+}
+```
+
+- `true` greys it out with a generic reason.
+- A string is the reason shown under it. On the server it can be one of your [locale keys](/api/i18n), so each player reads it in their own language.
+- A function (sync or async) decides on every look. Return a string or `true` to grey it out, or anything falsy to leave it usable.
+
+`disabled` runs after `canInteract` says yes, so an option you hide stays hidden. The row stays on the menu, greyed out, with the reason underneath, and the keyboard skips over it. If a client tries to pick it anyway, the server refuses and tells the player the reason. A `disabled` function that's too slow to answer counts as greyed out, never as let through.
+
+It's on the SDK's `EyeOption` type, so TypeScript knows about it.
 
 ## Opening your own screen
 
@@ -186,4 +211,5 @@ Every target works except `model`. Local options are checked on that client only
 - The client only ever says "I'm looking at X, at this spot". The server checks X exists, isn't the player, and is within reach of where the server sees them, then runs `canInteract` and sends back only what passed.
 - When they pick, the server starts over: the target still exists and still matches, the distance from the server's own positions, and `canInteract` again. Only then does `onSelect` run. A client can only pick something the server offered on its last look, and only once.
 - Looks are rate limited per player (`resolvePerSecond`) and need a character in play.
+- The client only asks the server about kinds of things something is registered for. The server sends each client a short summary of those kinds when they join, and again (the `sb-3rdeye:interest` push) whenever registrations change it.
 - Your handlers still own their own rules: can they afford it, is there room in their satchel. If yours asks the player something first, check again afterwards. People walk off.

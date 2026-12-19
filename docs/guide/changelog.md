@@ -2,6 +2,309 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## 0.2.35
+
+Every module, faster, nicer to look at and easier to use. Gringotts and jobs get proper pages.
+
+This one touched all fifteen modules, so it's a long list. The short version: fewer database writes everywhere, lighter screens, keyboard shortcuts on nearly every page, and a pile of small things that used to trip people up.
+
+### Do I need to change my config?
+
+**No.** Every new setting has a default and picks it up on its own. Your `config/` folders stay exactly as they are. If you want to tune something new, the settings are `database.slowQueryMs` in `core.json`, `fadeWhenIdle` in `hud.json`, `idleTraceMs` in `3rdeye.json`, and `clientBudget`, `maxLivePages` and `undoSteps` in `billboards.json`. All of them are on the [config reference](/reference/config).
+
+### Changes to existing modules
+
+**[sb-core](/modules/sb-core)**
+
+*Performance*
+
+- Character saves are batched: up to 50 characters to a transaction, three transactions at a time. Each character only sends the columns that changed, and one with nothing new costs no query at all.
+- Money log lines that land close together go in as one multi-row insert.
+- Joining loads the PC and the account in one query, and account search asks the database far fewer times.
+- The rate limiter sweeps out idle buckets every 60 seconds, so it doesn't grow over a long uptime.
+
+*How it works*
+
+- New console command `spellbox stats`: characters in play, the save and money-log queues, rate-limit buckets held, and memory.
+- `spellbox save` now says how many characters it wrote and how long it took.
+- New setting `database.slowQueryMs` (default `1000`, `0` turns it off) warns about slow queries, at most once every 10 seconds.
+- Clearer MySQL errors: a wrong password, a missing database, nothing listening, or a bad host name each get their own line on what to check. A failed migration names the database's own error.
+- The console notes which character each player loads, when they leave and how long they played, warns if the minute save runs slow, and says how many characters it saved on shutdown.
+- A callback that gets input it doesn't accept is turned away with a short warning in the console, not a red error box.
+- Picking a character and `money.addOffline` wait for that character's save if one is still going. It's usually a few milliseconds, and it's what makes the fixes below work.
+- The error log (**F10**) works from the keyboard: ↑ ↓ Home End move, Enter copies, → ← show or hide details.
+- Going back to character select closes any screen left open from play.
+- Toasts have a fourth kind, `warning` (or `warn`), in amber with its own glyph.
+
+*Looks*
+
+- Lighter pages all round: cheaper floating motes, cached glyphs, fonts that start loading straight away, and no background blur on see-through pages.
+
+*Fixes*
+
+- A quick logout and rejoin could lose money or items.
+- `addOffline` landing during a logout could be overwritten by the logout save.
+- Stopping the server now waits for writes that are still going.
+- Role grants are applied in one go, so two at once can't trip over each other.
+
+**SDK and ui-kit**
+
+- `createManagedView` keeps only the latest copy of `replay` events while a page loads, caps its queue at 500, and cleans up its listeners on `destroy()`.
+- ui-kit's `on()` returns a function that stops listening, and `<html>` gets an `sb-fonts` class once the fonts are in.
+- `EyeOption` has the new `disabled` field (see sb-3rdeye).
+
+**[sb-ui](/modules/sb-ui)**
+
+*Performance*
+
+- The HUD reads the game ten times a second only while something is moving, five times a second otherwise, and less again with the pause menu up. Breath now drains and fills at the same speed whatever the frame rate.
+- Nothing is sent to the page unless it changed, and the page updates what's drawn instead of rebuilding it.
+
+*Looks*
+
+- New setting `fadeWhenIdle` (seconds, default `12`, `0` to `600`, `0` never fades): after a calm spell the meters and the name card fade back, and come straight back the moment anything changes.
+- The purse counts coins up and down, with a label for the difference. Tracker lines slide in and out. The clock swaps between sun and moon.
+- The same toast again shows ×2, ×3 instead of stacking copies.
+- A side menu slides the name card out of its way. When you go down the card steps back and the breath, broom and mount bars tuck away.
+- Menus take Home and End.
+
+*Fixes*
+
+- The pause menu fade.
+- The progress bar overlapping the mount meters.
+- A second progress bar leaving the first one waiting.
+
+**[sb-login](/modules/sb-login)**
+
+*How it works*
+
+- The PIN pad's number keys actually work now. Escape goes back a step, Delete clears the PIN, and pasting a PIN types it in.
+- Mistakes show under the box they belong to, and going back keeps everything you'd typed. There's a Caps Lock warning on the confirm box.
+- After a few wrong guesses the pad counts down to the next try. For anyone building their own page: `spellbox:authr` may carry `retryAfter` (seconds), and the page's `auth` may carry a `rid` that comes back on `authResult`.
+
+*Performance*
+
+- The page's script went from 220 KB to 96 KB, and the crest pictures no longer ship with the login, so the gate comes up faster.
+
+**[sb-characters](/modules/sb-characters)**
+
+*How it works*
+
+- *Accept & begin* goes straight on to the wake-up step.
+- The character you played last is picked for you, and so is each character's last wake-up spot.
+- Keys: number keys, Home/End, Delete arms a deletion (with a 4 second fuse), Backspace or Esc back from the wake-up screen.
+- The looking glass has **Undo** (the button or Ctrl+Z, 40 steps) and **Start over**.
+- For custom pages: new page messages `creatorUndo`, `creatorReset` and `creatorHistory { undo, changed }`.
+
+*Performance*
+
+- A player's character list is kept for 30 seconds while they're on the screen, and wake-up spots are looked up once, instead of the same rows being read three times per pick.
+
+**[sb-inventory](/modules/sb-inventory)**
+
+*How it works*
+
+- New buttons: **Tidy** (joins stacks and sorts, hotbar slots stay put), **Take all**, and **Stow matching** for trunks and chests.
+- With the satchel open, a hotbar key puts the item under the mouse on that slot. `/` or Ctrl+F jumps to search; Esc clears it.
+- Shared chests and things on the ground update live for everyone looking at them.
+- New exports `refresh(player)` and `flush()`. New callbacks `sb-inventory:sort`, `takeAll`, `stow` and `close`. `sb-inventory:open` takes `{ diff: true }` to get only what changed (`delta`), with a new `inventory:delta` push.
+
+*Looks*
+
+- While you drag, the weight bar says "Room for 2 kg more" or "Too heavy by 300 g", and sockets that won't take it light up red.
+- The how-many dialog has 1, Half and All.
+
+*Performance*
+
+- Trunk saves are gathered: the first write goes straight away, quick changes after it go as one write about 750 ms later.
+
+*Fixes*
+
+- Ctrl-click could get round the weight limit.
+- `/give` accepted a count that wasn't a whole number.
+
+**[sb-school](/modules/sb-school)**
+
+*How it works*
+
+- The HUD card says "Head to the Charms Classroom" until you're seated, then "In your seat" with the lesson. In free time it says what's next and when.
+- "2 of 4 classes done in year 3" after each class, and in `/school`. `/timetable` marks the slot that's on with ».
+- After the night class, students get the curfew grace and a route home before they count as out of bed.
+
+*Performance*
+
+- House points are written once per house per burst, not once per student. The timetable and room checks are cheaper.
+
+*Fixes*
+
+- `/timetable` and `/nextclass` read the computer's clock instead of the school clock.
+
+**[sb-leveling](/modules/sb-leveling) and [sb-spells](/modules/sb-spells)**
+
+*Performance*
+
+- Time XP goes onto the character every 5 minutes. Level changes, `addXp` and staff changes are still instant, and nothing is lost on logout. Leaderboard rows are upserts, and the Hall of Fame is cached for 30 seconds.
+
+*Looks*
+
+- `/level`: keys 1 2 3 and the arrows switch tabs. The Hall of Fame shows titles, crowns the top three, and shows your own place if you're outside the top ten. The recent list says "2m ago". A "Welcome back" note when you return from being away, and repeated XP notes merge into one.
+
+*How it works*
+
+- An open mic that talks nonstop with nothing else going on stops counting after `afk.proofMinutes`. Normal chatting is never affected.
+- More things count as really playing: typing or clicking in any Spell-Box screen, doors, chests, emotes, brewing, herb plots and letters.
+- Spell lessons wait their turn instead of playing over each other. Locks are retried while the game is still loading. Staff commands take spell names in any case. A player is told when a spell is taken away ("Accio has slipped from your memory.").
+
+*Fixes*
+
+- Switching characters could leave the last character's spells unlocked.
+
+**[sb-3rdeye](/modules/sb-3rdeye)**
+
+*Performance*
+
+- The eye only traces while the camera moves. With it still, it looks again every `idleTraceMs` (new setting, default `250`). The client only asks the server about kinds of things that have options registered.
+
+*How it works*
+
+- Options can be greyed out with a reason instead of hidden: the new `disabled` field takes `true`, a reason, or a function (sync or async). The server refuses a greyed-out pick. Cooldowns on the built-in options use it.
+- A "Draw nearer" state when you're too far, and a caption of what you're looking at.
+- Tab, Shift+Tab, Home and End in the menu. The arrows wrap and skip greyed-out rows.
+- New push `sb-3rdeye:interest`; `hello` and `config` carry `interest` too. Options keep their registration order between looks.
+- Everything a resource added is cleaned up when it stops.
+
+**[sb-admin](/modules/sb-admin)**
+
+*How it works (in game, F7)*
+
+- Keys 1 to 6 switch tabs, `/` finds a player, and Esc leaves a text box before it closes the menu.
+- The Main tab shows **Waiting reports** (the newest three, each with *Take it*). Players are told when staff take their report.
+- Closing a report that's already closed returns an error. `sb-admin:open` and `refresh` include `latestReports`.
+
+*Performance*
+
+- The ban check on join is indexed in memory, and open reports are cached.
+
+*Looks*
+
+- The menu scales properly at 1440p and 4K.
+
+*Web panel: security*
+
+- Requests from other websites are refused (`Origin` and `Sec-Fetch-Site` checks).
+- Changes must be JSON (`415` otherwise), bodies over 64 KB get `413`, and each session can make 120 changes a minute (`429` with `Retry-After`).
+- Stricter headers, a `Secure` cookie and HSTS when `web.publicUrl` is `https://`. `X-Forwarded-For` is only trusted with `publicUrl` set and the request coming from the same machine.
+- Live streams close as soon as someone loses access or signs out.
+
+*Web panel: performance and looks*
+
+- The panel's files are cached with an ETag and sent with brotli or gzip. Log lines go out in batches, and dashboard numbers are pushed every 10 seconds instead of polled.
+- The console filters by level and text, has Tab completion, keeps your command history across a reload, and shows a "new lines" button when you've scrolled up. Shortcuts: `/` and Alt+1 to Alt+8.
+- New routes `/api/counts` and `/api/dashboard?points=N`. Stream events `hello`, `logs` (a batch, replaces `log`), `stats` and `counts`.
+
+**[sb-auror](/modules/sb-auror)**
+
+*How it works*
+
+- Records search finds anyone on file by name, citizen id or case and warrant reference, in town or not.
+- A sentence sheet before filing, with running totals for the fine, cell time and Azkaban time.
+- Suspects who aren't in town can be cautioned or fined. Locking them up is blocked, with an **Issue a warrant instead** button. Their fines are split across purse and vault.
+- A **Personnel** page for the head of each force: set ranks, dismiss, recruit (through sb-jobs). `/boss` still works too.
+- Keys: 1 to 5 switch pages, `/` searches, Enter and Esc in dialogs.
+- Someone released while they're away is walked to the release point, with their wand back, the next time they arrive.
+- New callbacks `sb-auror:search`, `promote`, `dismiss` and `recruit`. A record now includes `online` and `totals`. `/clearrecord` fires `auror:warrant` for each warrant it closes.
+
+*Performance*
+
+- New indexes for record lookups (migration `006_lookups`) and a small table for people let out while away (`007_pending`). Both run on their own.
+
+**[sb-shops](/modules/sb-shops)**
+
+*Looks*
+
+- Prices show as Galleon, Sickle and Knut coins, and price boxes read back what you typed.
+- The basket has − and + per line. Click adds 1, shift-click adds 5, right-click takes one back, and it shows what you'll have left or how short you are. "We buy" has a quantity picker and an **All** button.
+
+*How it works*
+
+- Live counters: when someone else buys or sells, your view refreshes. Keys 1 to 6 switch tabs, `/` searches, Esc closes.
+- Trade shop bosses get a **Staff** tab (hire, promote, demote, let go). Assistants see the staff list read-only, with their hand-in-notice button.
+- New push `shops:refresh`.
+
+*Performance*
+
+- Saves are batched, and the ledger and the shop's state are written together in one transaction.
+
+*Fixes*
+
+- A double deed offer could charge twice.
+- Selling up, `setowner` and `evict` could pay out twice.
+
+**[sb-gringotts](/modules/sb-gringotts)**
+
+*Looks*
+
+- A proper counter page: vault and purse tiles that stay live, a **Counter** tab with quick amounts, a **Transfer** tab with recent payees and a sealed slip to confirm, and a **Statement** tab.
+
+*How it works*
+
+- `/gringotts send` and `/gringotts statement` open it on that tab. `/transfer <id> <amount> [note]` takes a note.
+- New exports `quote`, `statement` and `open`. New client events `gringotts:open` and `gringotts:balance`.
+- It now ships a client script and a page, and depends on sb-ui.
+
+*Fixes*
+
+- A half-finished deposit could leave money in limbo.
+- A refunded transfer now gives back the fee too.
+
+**[sb-jobs](/modules/sb-jobs)**
+
+*Looks*
+
+- `/job` opens your post: duty, wages with a countdown, and the ranks. `/jobs` is the job board as parchment notices, each saying what you're missing. `/boss` opens the staff page.
+
+*How it works*
+
+- Every job's top grade (and any `isBoss` grade) gets the boss page.
+- The staff book (table `sb_jobs_roster`): bosses can promote, demote or fire staff who are away, and it's applied, with an owl, the next time they play. `/promote` and `/fire` take a citizen id for that.
+- Job offers are checked against the requirements before they're sent, and the boss hears what's missing. One open offer per person.
+- `/duty` is refused without a post. Going on duty shows a wages countdown on the HUD.
+- New exports `isBoss`, `manage`, `open` and `nextPayday`. New client events `jobs:open` and `jobs:update`.
+- It now ships a client script and a page, and depends on sb-ui.
+
+*Fixes*
+
+- Some messages named the old grade after a promotion.
+
+**[sb-billboards](/modules/sb-billboards)**
+
+*Performance*
+
+- Boards stream in by distance, nearest first, a few at a time. New settings `clientBudget` (`200`) and `maxLivePages` (`24`) cap what one player's game paints and runs. Moving a board slides the mesh instead of respawning it.
+
+*How it works*
+
+- **Undo** per staff member (the button or Ctrl+Z, `undoSteps` deep, default `20`), **Copy**, and adjusting a board in place: turn ±15°, turn round, raise or lower 10 cm.
+- A search box on the Boards list (press `/`), checks as you type, and a picture link preview with its size and shape that picks the matching shape for you.
+- New callback `sb-billboards:undo`, and `sb-billboards:edit` takes `turn` and `lift`.
+
+*Looks*
+
+- The placing outline is gold on a good spot, red when there's nothing to stick to, and violet with snapping off. Moving a board draws a faint line back to where it hangs.
+
+**Languages**
+
+- Everything new is in all 12 languages.
+
+### Updating from 0.2.34
+
+1. Stop the server and take a database backup.
+2. Replace `dist/` **and** `package.json` in **every** `sb-*` folder. Every module changed in this release, and the versions have to match: sb-core warns at start-up about any folder still on 0.2.34. Don't skip `package.json` for sb-gringotts and sb-jobs in particular: it's what tells the server about their new client script and page.
+3. **No config changes are needed.** Keep your `config/` folders.
+4. Keep `sb-ui` running. sb-gringotts, sb-jobs and sb-shops won't start without it.
+5. Start the server. Two new auror migrations and the jobs staff book table (`sb_jobs_roster`) are created on their own. Nothing to run by hand.
+6. Restart the whole server rather than single resources, so everyone's game picks up the new pages.
+
 ## 0.2.34
 
 Choose where you wake up.

@@ -10,12 +10,14 @@ Press **F7** or type `/admin`. A panel opens on the left with six tabs:
 
 | Tab | What's on it |
 | --- | --- |
-| **Main** | Toggles for noclip, invisible, god mode and session numbers over heads. Heal yourself, teleport to your map marker, copy your position. |
+| **Main** | Toggles for noclip, invisible, god mode and session numbers over heads. Heal yourself, teleport to your map marker, copy your position. **Waiting reports** shows the newest three open reports, each with a *Take it* button. |
 | **Players** | Everyone online with their ping and job. Click one to open their card. |
-| **Reports** | What players sent with `/report`. Take one so the rest of the team knows you've got it, then close it with a note. The player's told. |
+| **Reports** | What players sent with `/report`. Take one so the rest of the team knows you've got it (the player's told someone's on it), then close it with a note (and they're told again). |
 | **History** | Every ban, warn, kick, note and character edit, searchable. There's a filter for bans still in force. |
 | **Log** | What the rest of the staff did, live. |
 | **Server** | Announcements, scheduled restarts, game time and weather. |
+
+Keys `1` to `6` switch tabs and `/` jumps to the player search. With a text box focused, **Esc** leaves the box first, and a second press closes the menu. The menu scales up properly on 1440p and 4K screens.
 
 The player card sits next to the menu. Up top are the buttons: message, go to, bring, send back, spectate, freeze and heal, then everything for [editing their character](#editing-a-character), then warn, kick, ban and note. Below that are their details (Spell-Box id, ping, map, character, money, school record, level, spells, IP and position) and their whole history.
 
@@ -69,7 +71,23 @@ The web panel runs inside sb-admin itself. There's nothing else to install.
 | **Staff roles** | Who has which role. Hand roles out or take them away (needs `admin.roles`). |
 | **Server** | Announce, restart in a few minutes, kick everyone, game time and weather. |
 
-A session lasts `web.sessionHours` (12). Every 15 seconds the panel checks the person still has `admin.panel`, so take someone's role away and they're out straight away. Login attempts are rate limited per IP. IPs and hardware ids only show to people with `admin.ban`.
+The dashboard, the report badge and the live console are pushed to the browser as they change (the dashboard numbers every 10 seconds), so nothing sits polling.
+
+The **Live console** filters by level and by text, completes commands with **Tab**, keeps your command history across a page reload, and shows a "new lines" button when you've scrolled up instead of yanking you back down. Anywhere in the panel, `/` jumps to the search box and **Alt+1** to **Alt+8** switch pages.
+
+A session lasts `web.sessionHours` (12). Every 15 seconds the panel checks the person still has `admin.panel`, so take someone's role away and they're out straight away, and their live streams close the moment that happens (or when anyone signs out). Login attempts are rate limited per IP. IPs and hardware ids only show to people with `admin.ban`.
+
+### How the panel keeps itself safe
+
+- Requests from other websites are turned away (the panel checks `Origin` and `Sec-Fetch-Site`), so a page somewhere else can't act with your staff member's session.
+- Every change has to be sent as JSON (anything else gets `415`), bodies over 64 KB get `413`, and each session can make 120 changes a minute (then `429` with `Retry-After`).
+- Stricter security headers on every answer. When `web.publicUrl` starts with `https://`, the session cookie is marked `Secure` and the panel sends HSTS.
+- `X-Forwarded-For` is only trusted when `web.publicUrl` is set and the request comes from the same machine (your reverse proxy). Otherwise the panel uses the real address it sees.
+- The panel's own files are cached with an ETag and sent compressed (brotli or gzip), so it opens quickly even over a slow connection.
+
+::: details For anyone poking at the panel's API
+The live stream now sends `hello` when it connects, `logs` (a batch of console lines, which replaces the old one-line `log`), `stats` (dashboard numbers, every 10 seconds) and `counts` (open reports). `GET /api/counts` returns the same counts, and `GET /api/dashboard?points=N` adds the last `N` points of the player chart. In game, the `sb-admin:open` and `sb-admin:refresh` callbacks now include `latestReports`.
+:::
 
 ## Editing a character
 
@@ -122,7 +140,7 @@ Any player can type:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-A number first names that player. Staff online get it straight away in both panels. If nobody's on, it's saved and waits on the Reports tab. There's a cooldown (`reports.cooldownSeconds`) so nobody can spam it.
+A number first names that player. Staff online get it straight away in both panels. If nobody's on, it's saved and waits on the Reports tab (and on the Main tab's **Waiting reports**). When someone on the team takes it, the player is told. Closing a report that's already closed is refused, so two staff members can't close the same one twice. There's a cooldown (`reports.cooldownSeconds`) so nobody can spam it.
 
 ## Restarts
 

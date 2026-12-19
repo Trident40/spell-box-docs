@@ -108,10 +108,10 @@ interface BillboardInfo {
   facing: number;
   scale: number;
   content: BillboardContent;
-  entity: number;       // the mesh's network id right now (changes when it moves), 0 while not spawned
+  entity: number;       // the mesh's network id right now (changes when it's turned or goes to another map), 0 while not spawned
 }
 ```
 
 ## Events
 
-`billboards:placed` (`board, by`) when a board goes up, moves or changes, and `billboards:removed` (`id, by`) when one comes down. `by` is the staff member's session source, or `0` when a resource did it. See [events](/reference/events#billboards).
+`billboards:placed` (`board, by`) when a board goes up, moves or changes (staff undoing a change counts too), and `billboards:removed` (`id, by`) when one comes down. `by` is the staff member's session source, or `0` when a resource did it. See [events](/reference/events#billboards).

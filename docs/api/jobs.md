@@ -36,7 +36,7 @@ Back to the default job.
 hire(boss: SpellBoxPlayer, target: SpellBoxPlayer): Promise<Result>
 ```
 
-A boss offers someone a job at grade 0 in their own workplace. The other player gets a menu to accept or turn it down, and this resolves once they've answered.
+A boss offers someone a job at grade 0 in their own workplace. The other player gets a menu to accept or turn it down, and this resolves once they've answered. The offer is checked against the job's requirements first (the reason says what's missing), and a player can only have one open offer at a time.
 
 ```ts
 const r = await jobs?.hire(boss, target);
@@ -57,6 +57,43 @@ A boss moves an employee to another grade below their own.
 fire(boss: SpellBoxPlayer, target: SpellBoxPlayer): Result
 ```
 
+## `manage`
+
+```ts
+manage(boss: SpellBoxPlayer, citizenId: string, action: { fire: true } | { grade: number }): Promise<Result & { queued?: boolean }>
+```
+
+A boss promotes, demotes or lets go of someone by citizen id, in town or not. For someone who's away the change waits in the staff book and lands, with an owl, the next time they play; then the result has `queued: true`. This is what `/promote`, `/fire` and the staff page use.
+
+```ts
+const r = await jobs?.manage(boss, 'AB12CD34', { grade: 2 });
+if (r?.ok) boss.notify(r.queued ? 'They\'ll hear about it when they\'re back.' : 'Done.', 'success');
+```
+
+## `isBoss`
+
+```ts
+isBoss(player: SpellBoxPlayer): boolean
+```
+
+Whether this character runs their workplace: their grade is marked `isBoss`, or it's the top grade of their job.
+
+## `open`
+
+```ts
+open(player: SpellBoxPlayer, tab?: 'job' | 'board' | 'staff'): Promise<void>
+```
+
+Puts the workplace page on the player's screen, on a tab: their post, the job board, or the staff page (bosses only). Defaults to `job`.
+
+## `nextPayday`
+
+```ts
+nextPayday(): number
+```
+
+Milliseconds until the next round of wages. Handy for your own HUD line or a "payday in 4 minutes" note.
+
 ## `payday`
 
 ```ts
@@ -73,3 +110,7 @@ Job changes fire the core's events:
 | --- | --- |
 | `player:jobChanged` | `player, job, previous` |
 | `player:dutyChanged` | `player, onDuty` |
+
+## The workplace page
+
+If you write your own page instead, the server pushes `jobs:open` with the whole view when the page should open, and `jobs:update` with a fresh one while it's open (someone joined the team, wages landed). The page talks back through the `sb-jobs:view`, `duty`, `apply`, `quit`, `hire`, `grade`, `fire` and `close` callbacks.

@@ -86,6 +86,7 @@ That's only the settings you're most likely to touch. Everything below works too
 | `database.mysql.database` | `"spellbox"` | The database name. |
 | `database.mysql.connectionLimit` | `20` | Connections kept in the pool, 1 to 200. Twenty comfortably covers a few hundred players. |
 | `database.sqlite.file` | `"spellbox.db"` | The SQLite file, inside the `sb-core` folder. |
+| `database.slowQueryMs` | `1000` | Any query slower than this (in ms) gets a warning in the console, with the start of the query. At most one warning every 10 seconds, with a count of the ones it skipped. `0` turns it off. |
 
 #### characters
 
@@ -526,6 +527,7 @@ What the HUD shows, and the breath (stamina) rules. See [sb-ui](/modules/sb-ui#c
 | `vitals` | `"bottom-centre"` | Or `"bottom-left"` (the game's minimap is there). |
 | `crests` | `"crests/{house}.webp"` | The house crests on the name card: the ones that ship in sb-ui's `dist/ui/crests/`, your own files there, or an address. `{house}` or `{house_lower}` in it. A drawn shield shows if one doesn't load or this is `""`. |
 | `hideGameHud` | `[]` | The game's own HUD groups to hide while playing. Their names go to the client console when a character loads. |
+| `fadeWhenIdle` | `12` | Seconds of calm (full health, full breath, not riding, nothing new in the purse or on the tracker) before the meters and the name card fade back. 0 to 600. `0` keeps them at full strength all the time. |
 
 ## sb-login
 
@@ -592,7 +594,8 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `selectKey` | `"mouse1"` | Opens the menu on what you're looking at. |
 | `rayLength` | `1500` | How far the eye sees, in cm. |
 | `defaultDistance` | `300` | How close you have to be for an option that doesn't set its own, in cm. |
-| `traceIntervalMs` | `50` | How often the eye looks again (16 at the least). |
+| `traceIntervalMs` | `50` | How often the eye looks again while the camera moves (16 at the least). |
+| `idleTraceMs` | `250` | How often it looks again while the camera is still (16 at the least). |
 | `traceCharacters` | `true` | Also trace character bodies. Leave it on, or players are only seen while duelling you. |
 | `freezeMovement` | `false` | Stop the player walking while the eye is open. Casting is always held off. |
 | `zoneGridCm` | `25` | How far the aim has to move before zones are checked again. |
@@ -665,6 +668,9 @@ The places (Azkaban, the release point and holding cells) aren't in this file. S
 | `collision` | `true` | Players bump into boards. |
 | `ghostMesh` | `true` | While placing, show the staff member the real mesh with the picture on it, not just the outline. |
 | `houseCupSeconds` | `60` | How often House Cup boards check the standings. `0` turns it off. |
+| `clientBudget` | `200` | Most boards one player's game paints at once, nearest first (1 to 250). Leave some of the 256 texture slots for other resources. |
+| `maxLivePages` | `24` | Most live boards (designs, picture links, web pages) one player's game runs at once, nearest first (1 to 128). |
+| `undoSteps` | `20` | How many of their own changes each staff member can undo (0 to 100). `0` turns undo off. |
 | `models` | `{}` | Board models by name. Most servers pick them in game instead (those live in the database). |
 
 A model looks like this:

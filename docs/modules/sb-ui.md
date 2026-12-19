@@ -13,10 +13,10 @@ Everything you see while playing: the HUD, the notifications, the side menu, the
 
 **Top right**
 
-- **Where and when.** Hogwarts Castle (and which floor), Hogsmeade or the Highlands, read off the game's minimap. Next to it the castle clock, when [`sb-school`](/modules/sb-school#the-school-day) runs the game's time, with a sun by day and a moon at night.
+- **Where and when.** Hogwarts Castle (and which floor), Hogsmeade or the Highlands, read off the game's minimap. Next to it the castle clock, when [`sb-school`](/modules/sb-school#the-school-day) runs the game's time, with a sun by day and a moon at night (it swaps over as dusk and dawn come round).
 - **The name card.** The house crest (Spell-Box's own crest art, swappable with [`crests`](#config)), name, their session number (the one people type in commands), then house and year, or for grown-ups their job and an **On duty** tag.
-- **The purse.** Galleons, Sickles and Knuts. Money coming in glints and floats off as "+ 3S"; money going out does the same in red. Grown-ups get their Gringotts vault underneath.
-- **The tracker.** Lines other resources keep on screen with a countdown. `sb-school` puts the lesson that's on there, then lunch, free time and curfew. Yours can too, see [below](#putting-things-on-the-tracker).
+- **The purse.** Galleons, Sickles and Knuts. Money coming in counts the coins up and floats off the difference as "+ 3S"; money going out counts down and does the same in red. Grown-ups get their Gringotts vault underneath.
+- **The tracker.** Lines other resources keep on screen with a countdown. `sb-school` puts the lesson that's on there, then lunch, free time and curfew. New lines slide in and finished ones slide out. Yours can go there too, see [below](#putting-things-on-the-tracker).
 
 **Bottom middle**, clear of the game's minimap
 
@@ -30,7 +30,11 @@ Everything you see while playing: the HUD, the notifications, the side menu, the
   <figcaption>An Auror on patrol, on a broom.</figcaption>
 </figure>
 
-Going down darkens the screen and shows **Gravely wounded** until you're back up. The whole HUD fades out while the game's pause menu is open, while the character screen is showing, and while another resource's screen is up (the satchel, a shop: anything that claims the screen with `createManagedView`), and it scales with the screen's height.
+Going down darkens the screen and shows **Gravely wounded** until you're back up. The card steps back and only your health stays: breath, broom and mount meters tuck away until you're on your feet. The whole HUD fades out while the game's pause menu is open, while the character screen is showing, and while another resource's screen is up (the satchel, a shop: anything that claims the screen with `createManagedView`). A side menu slides the name card out of its way, and a text box dims the HUD behind it. It scales with the screen's height, and with its width on narrow screens.
+
+When nothing is happening (full health, full breath, not riding, nothing new in the purse or on the tracker) the meters and the name card fade back after `fadeWhenIdle` seconds, and come straight back the moment anything changes.
+
+The progress bar sits above the meters and moves up with them while you ride, so the two never overlap. The same message arriving again while its toast is still up is counted on that toast (×3) instead of stacking copies.
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Low health, winded, riding a Thestral" loading="lazy">
@@ -54,7 +58,8 @@ Going down darkens the screen and shows **Gravely wounded** until you're back up
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -65,6 +70,13 @@ A few worth knowing:
 - `vitals: "bottom-left"` moves the meters into the corner, if your players turn the minimap off.
 - `crests` is where the house crests come from, with `{house}` in it. The default is the four crests that ship in sb-ui's `dist/ui/crests/` (character select and creation use the same art). Drop your own files over them, or point it at an address. If a picture doesn't load, a drawn shield shows.
 - `hideGameHud` hides pieces of the game's own HUD while playing. When a character loads, the client console lists the names the game knows.
+- `fadeWhenIdle` is how many seconds of calm before the meters and the card fade back (0 to 600). `0` keeps them at full strength all the time.
+
+### Keeping it light
+
+The HUD reads the game ten times a second only while something is moving (sprinting, catching your breath, riding, just been hit). Otherwise it's five times a second, and less again while the pause menu is up. Breath is worked out from the real time between reads, so it drains and fills at the same speed whatever the frame rate.
+
+Nothing is sent to the page unless it changed, and the page updates what's already drawn instead of rebuilding it. Animations only move and fade things, and there's no background blur behind the card. If the page ever has to be rebuilt, it gets the meters, settings and tracker straight back.
 
 ## How you use it
 
@@ -112,8 +124,8 @@ Same key, same line: sending it again replaces it. With `startsInMs` it counts d
 | Piece | What it's for |
 | --- | --- |
 | HUD | Who you are, your purse, health, breath, where you are, the time, and what's on. Updates itself. |
-| Notifications | Toasts in three flavours: `info`, `success` and `error`. |
-| Menu | A titled list. The player picks one or closes it. |
+| Notifications | Toasts in four flavours: `info`, `success`, `warning` (or `warn`) and `error`. The same message again while it's up shows as ×2, ×3 on the toast. |
+| Menu | A titled list. The player picks one (mouse, arrows, Home/End, Enter) or closes it. |
 | Input | One line of text with a label. |
 | Progress bar | A timed bar the player can cancel. |
 
