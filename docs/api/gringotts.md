@@ -96,10 +96,6 @@ open(player: SpellBoxPlayer, tab?: 'counter' | 'send' | 'statement'): Promise<vo
 
 Puts the counter page on their screen, on a tab. Students get a note that they don't have a vault yet instead.
 
-::: warning Not on the SDK's type yet
-`quote`, `statement` and `open` are on the `gringotts` export, but `SpellBoxGringottsApi` in the SDK doesn't list them yet. Until it does, widen the type yourself (`getGringotts() as SpellBoxGringottsApi & { open(player: SpellBoxPlayer, tab?: string): Promise<void> }` and so on).
-:::
-
 ## The counter page
 
 If you write your own page, the server pushes `gringotts:open` with the whole view (purse, vault, fee, recent payees and statement lines), and `gringotts:balance` (`{ purse, vault, line }`) whenever money moves while it's open. The page talks back through the `sb-gringotts:deposit`, `withdraw`, `quote`, `transfer`, `statement` and `close` callbacks.

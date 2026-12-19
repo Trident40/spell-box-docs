@@ -94,20 +94,6 @@ nextPayday(): number
 
 Milliseconds until the next round of wages. Handy for your own HUD line or a "payday in 4 minutes" note.
 
-::: warning Not on the SDK's type yet
-`manage`, `isBoss`, `open` and `nextPayday` are on the `jobs` export, but `SpellBoxJobsApi` in the SDK doesn't list them yet. Until it does, widen the type yourself:
-
-```ts
-type JobsExtras = {
-  isBoss(player: SpellBoxPlayer): boolean;
-  open(player: SpellBoxPlayer, tab?: string): Promise<void>;
-  manage(boss: SpellBoxPlayer, citizenId: string, action: { fire: true } | { grade: number }): Promise<{ ok: boolean; reason?: string; queued?: boolean }>;
-  nextPayday(): number;
-};
-const jobs = getJobs() as (SpellBoxJobsApi & JobsExtras) | undefined;
-```
-:::
-
 ## `payday`
 
 ```ts
