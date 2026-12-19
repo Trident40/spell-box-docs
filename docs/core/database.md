@@ -17,18 +17,32 @@ Set-up is in the [install guide](/guide/installation#_2-make-a-database), and th
 
 - **Every minute**, every character in play that has changed is saved in one batch.
 - **When a character leaves play** (they disconnect or `/logout`), they're saved there and then.
-- **When the server stops**, everyone is saved.
-- **Money is logged the moment it moves**, separately from the character save.
+- **When the server stops**, everyone is saved, and sb-core waits for any write still in flight before it lets go of the database.
+- **Money is logged as it moves**, separately from the character save. Log lines that land close together go in as one multi-row insert.
 
-Batching is what keeps it quick: 300 characters save in well under a tenth of a second on a stock MariaDB.
+Batching is what keeps it quick. Saves go out up to 50 characters to a transaction, three transactions at a time, and each character only sends the columns that actually changed. A character with nothing new costs no query at all. If the once-a-minute save ever runs slow, the console says so.
 
-You can force a save from the console with `spellbox save`, and from code with `await player.save()`.
+You can force a save from the console with `spellbox save` (it tells you how many characters it wrote and how long it took), and from code with `await player.save()`. `spellbox stats` shows how the save and money-log queues are doing.
+
+### Logging out and straight back in
+
+A character is locked while they're being saved. Picking a character (`characters.select`) or paying someone offline (`money.addOffline`) while that character's save is still going waits for it to finish first, usually a few milliseconds. That's what stops a quick logout and rejoin from loading an old copy, or an offline payment landing just as a logout save overwrites it.
+
+## Slow queries
+
+Any query slower than `database.slowQueryMs` (1000 ms by default) gets a warning in the console with how long it took and the start of the query. You get at most one every 10 seconds, with a count of the ones it skipped, so a struggling database shows up without burying everything else. Set it to `0` to turn the warning off.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migrations
 
 You never run SQL by hand to install or update Spell-Box. The core and each module carry their own migrations, which are small numbered steps that each run exactly once.
 
 Each owner's migrations are tracked separately in the database, so `sb-school` can add a table without `sb-core` knowing or caring, and so can your resource.
+
+If one ever fails, the console names the migration and the database's own error, and nothing after it is applied. Fix the cause and restart, and it picks up from there.
 
 ## The tables
 

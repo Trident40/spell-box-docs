@@ -26,7 +26,7 @@ Out of the box it already does a fair bit, so a server has something on day one.
 | **Award / Take house points** | Prefects (up to 5) and staff with `school.points` (up to 50) | Pick how many, say why, done. Goes on the House Cup record. Needs sb-school. |
 | **Who is this? (staff)** | Staff with `admin.lookup` | Session number, Spell-Box id, citizen id, year or job, purse. Works from further off. |
 
-Introductions and papers have a short cooldown per pair, so nobody can spam someone's screen. Every option can be switched off in config, or all of them at once if you'd rather bring your own.
+Introductions and papers have a short cooldown per pair, so nobody can spam someone's screen. While it runs the option stays on the list, greyed out, with "Give it a moment" underneath. Every option can be switched off in config, or all of them at once if you'd rather bring your own.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="The 3rd eye menu open, with numbered options" loading="lazy">
@@ -39,8 +39,12 @@ Introductions and papers have a short cooldown per pair, so nobody can spam some
 | --- | --- |
 | Open the eye | Hold **Left Alt**. Players can move it in the game's Controls, under your server's name. |
 | Open the menu | **Left-click** |
-| Pick | Click it, or **1 to 9**, or **↑/↓** (or W/S) then **Enter** |
+| Pick | Click it, or **1 to 9**, or **↑/↓** (or W/S, Tab and Shift+Tab) then **Enter**. **Home** and **End** jump to the first or last. The arrows wrap round and skip greyed-out options. |
 | Close | Let go of Alt, **Esc**, **right-click**, or click anywhere else |
+
+Look at something that has options but is too far off and the eye half wakes, with **Draw nearer** and roughly how many metres. Under the eye a short caption says what you're looking at. Walk away from someone with the menu open and the options you're now out of reach for grey out, then come back as you return.
+
+Some options stay on the menu greyed out, with a reason underneath ("Give it a moment", "Not enough coin"). They can't be picked until the reason goes away.
 
 While the eye is open only casting is held off, so the click doesn't also throw a spell. You can still walk and look about. The eye stays shut while the satchel, a menu or the chat has the keyboard, and before a character is in play.
 
@@ -55,6 +59,8 @@ While the eye is open only casting is held off, so the click doesn't also throw 
 | `selectKey` | `"mouse1"` | Opens the menu. |
 | `rayLength` | `1500` | How far the eye sees, in cm. |
 | `defaultDistance` | `300` | How close you have to be for an option that doesn't say, in cm. |
+| `traceIntervalMs` | `50` | How often the eye looks again while the camera moves, in ms. |
+| `idleTraceMs` | `250` | How often it looks again while the camera is still, in ms. |
 | `freezeMovement` | `false` | Stop the player walking while the eye is open. |
 | `interactions` | | The built-in player options: each one on or off, reach, coin limit, point limits, cooldown. |
 
@@ -72,10 +78,11 @@ The same two work in the server console as `3rdeye list` and `3rdeye debug`.
 - The server console should say `[sb-3rdeye] ready`.
 - Check nothing else on the player's PC uses Left Alt. Or set `key` to something else (`"g"`, `"mouse4"`), or `mode` to `"toggle"`.
 - The eye stays shut while chat, the satchel or any Spell-Box menu has the keyboard.
+- The eye only asks the server about kinds of things that have options registered (players, NPCs, level objects, zones...). Sweeping it across bare floor with nothing registered sends nothing, which is expected.
 - Nothing on someone? Turn on `/3rdeye debug`, look at them and watch the console. `0 option(s)` means nothing matched: too far away, or every `canInteract` said no.
 
 ## For developers
 
-The [3rd eye API](/api/thirdeye) puts your own options on players, NPCs, beasts, props, the map's objects and zones. Each option can run on the server, fire an event, or tell the player's client to open your own screen. Pass `{ resource: 'your-resource' }` and your options tidy themselves away when your resource stops.
+The [3rd eye API](/api/thirdeye) puts your own options on players, NPCs, beasts, props, the map's objects and zones. Each option can run on the server, fire an event, or tell the player's client to open your own screen. Pass `{ resource: 'your-resource' }` and your options tidy themselves away when your resource stops. An option can also be shown [greyed out with a reason](/api/thirdeye#greyed-out-options) instead of hidden.
 
 Event: `3rdeye:selected`.

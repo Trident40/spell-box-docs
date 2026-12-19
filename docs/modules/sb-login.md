@@ -12,13 +12,17 @@ The castle gate. A full-screen sign-in page that sits over the game until the pl
 ## What players see
 
 - **First visit:** "The Book of Admittance". Pick an account name and a password, then a PIN (typed twice).
-- **Coming back on the same PC:** their name and a PIN pad. Mouse or number keys, both work.
+- **Coming back on the same PC:** their name and a PIN pad. Mouse or number keys, both work, and pasting a PIN types it in.
 - **On a new PC:** sign in with name and password. That PC gets remembered.
 - **Forgot the PIN:** password, then a new PIN.
 - **Staff reset their account, or you've just switched the login on:** they keep their account and characters and just choose a password and PIN.
 - **Language:** a language picker (the little globe) switches the whole screen (and the rest of Spell-Box) to another language. Their pick is saved on the account. See [Languages](/core/languages).
 
-Wrong answers shake the card and say how many tries are left before the account locks. Their session number and Spell-Box id sit in the bottom corner, and there's a *Leave the server* link.
+Wrong answers shake the card and say how many tries are left before the account locks. Mistakes show up under the box they belong to (a name that breaks the rules, a short password, passwords that don't match), and there's a Caps Lock warning on the confirm box. Nothing typed is lost when sb-core turns a name down at the PIN step: they go back to step one with it all still filled in.
+
+On the keyboard: number keys, Backspace and Delete work the PIN pad (Delete clears it), Enter submits, Tab moves between the boxes and links, and Escape goes back a step. After a few wrong guesses the pad waits a moment between tries, with a countdown, so an honest player never runs into the server's "slow down". Their session number and Spell-Box id sit in the bottom corner, and there's a *Leave the server* link.
+
+The page is light, too: less than half the size it was, and the crest pictures no longer ship with it, so the gate is up quickly while the game loads.
 
 <figure>
   <img src="/img/login-register.jpg" alt="The Book of Admittance" loading="lazy">
@@ -56,10 +60,12 @@ Your page answers by sending `spellbox:auth` to the server:
 And `sb-core` replies on `spellbox:authr`:
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` is already written for the player, and `field` says which box it's about.
+`error` is already written for the player, and `field` says which box it's about. `retryAfter` (seconds, optional) asks the page to count down before the next try is allowed.
+
+Between the page and its own client script, the page may number each `auth` request with `rid`. The matching `authResult` carries the same `rid` back, so a late answer is never taken for a newer one. The client script sends one request at a time; a second one while the first is still out is answered with an empty error.
 
 ::: tip Look at a screen without starting the game
 Open `dist/ui/index.html?screen=pin` in a normal browser. The screens are `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` and `opening`.

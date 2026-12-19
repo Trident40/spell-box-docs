@@ -26,13 +26,13 @@ Everything except `sb-core` is optional, and the others are written to cope when
 
 | Without | You lose | Worth knowing |
 | --- | --- | --- |
-| `sb-ui` | The HUD (health, breath, purse, clock, tracker), toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. Replace it with your own UI and keep the same export. |
+| `sb-ui` | The HUD (health, breath, purse, clock, tracker), toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. `sb-jobs`, `sb-gringotts` and `sb-shops` list it as a dependency and won't start without a resource called `sb-ui`. Replace it with your own UI and keep the same name and export. |
 | `sb-login` | The sign-in page. | Set `accounts.login` to `false` in `core.json` too, or players will have nothing to sign in with. |
 | `sb-characters` | Character select and the creator. | You need *something* to pick a character. Write your own against `sb.characters`. |
 | `sb-school` | Everything Hogwarts. | Set `characters.startingStage` to `"graduate"` for an adults-only server. |
 | `sb-spells` | Spell tracking and locks. | Everyone can cast everything, and lessons stop teaching spells. |
 | `sb-jobs` | Duty, wages, the job board, boss tools. | Jobs still exist as data in the core, so `player.setJob` still works. |
-| `sb-gringotts` | The bank commands and menu. | Vault balances still exist, there's just no counter to visit. |
+| `sb-gringotts` | The bank commands and the counter page. | Vault balances still exist, there's just no counter to visit. |
 | `sb-inventory` | The satchel screen, clothes, stashes and `/give`. | Items still exist and can be used through the API. |
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
@@ -46,6 +46,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 Every module depends on `sb-core`. Beyond that:
 
 - Anything that opens a menu or a progress bar wants `sb-ui` to draw it.
+- `sb-jobs`, `sb-gringotts` and `sb-shops` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
 - `sb-school` teaches spells through `sb-spells` when it's there.
 - `sb-3rdeye`'s player options lean on `sb-inventory`, `sb-jobs` and `sb-school`, and each one only shows up when the module it needs is running.
 - `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.

@@ -50,11 +50,23 @@ Four files in `sb-core/config/`. Full details on the [config reference](/referen
 
 | Command | Does |
 | --- | --- |
-| `spellbox save` | Saves every character in play, right now. |
+| `spellbox save` | Saves every character in play with unsaved changes, right now, and says how many and how long it took. |
+| `spellbox stats` | Who's in play, how the save and money-log queues are doing, rate-limit buckets held, and memory use. |
 | `spellbox players` | Lists who's in play, with session numbers. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | The same account tools as in game. |
 | `sbcheck [session]` | Asks players' games [what has their mouse and keyboard](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | The last [errors](/core/error-box), or one in full. |
+
+## What it tells you in the console
+
+Besides errors, sb-core keeps a short running story of the server:
+
+- which character loads for whom, when they leave, and how long they played,
+- a warning if the once-a-minute save runs slow, and [any slow query](/core/database#slow-queries),
+- on shutdown, how many characters it saved,
+- a clear line on what's wrong when it [can't reach MySQL](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) or a migration fails.
+
+A callback that gets input it doesn't accept is turned away with a short warning in the console, not a red error box.
 
 ## What it exports
 

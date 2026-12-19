@@ -4,7 +4,18 @@ The usual suspects, and what to do about each.
 
 ## sb-core says it can't log in to MySQL
 
-On a brand new install that's normal, see [step 3 of installing](/guide/installation#_3-start-once-it-s-meant-to-complain). Otherwise check the `database.mysql` block in `sb-core/config/core.json`:
+On a brand new install that's normal, see [step 3 of installing](/guide/installation#_3-start-once-it-s-meant-to-complain). The message names the code MySQL gave and adds a line on what it usually means:
+
+| Code | Usually means |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Wrong user or password, or that user isn't allowed to connect from this machine. |
+| `ER_BAD_DB_ERROR` | The database doesn't exist yet. Create it first. |
+| `ER_DBACCESS_DENIED_ERROR` | The user exists but isn't allowed to use that database. `GRANT ALL` on it. |
+| `ECONNREFUSED` | Nothing is listening on that address and port. Is MySQL running? |
+| `ENOTFOUND` | The host name doesn't resolve. Check `host` for a typo. |
+| `ETIMEDOUT` | The connection timed out. A firewall, or the wrong host. |
+
+Codes that won't fix themselves (a wrong password, a missing database, a bad host name) stop straight away instead of retrying. Otherwise check the `database.mysql` block in `sb-core/config/core.json`:
 
 - Is the password right? The default `change-me` is a placeholder.
 - Is MySQL on another machine? Then the user has to be allowed from the game server's address, not just `localhost`.

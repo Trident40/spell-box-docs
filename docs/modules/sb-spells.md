@@ -16,13 +16,17 @@ getSpells()?.grant(player, 'Accio');
 
 By default, characters can only cast what they've actually learned. `sb-spells` uses the game's own spell locks for this, so a spell you don't know simply isn't there, the same as early in the single-player game.
 
-Revoke a spell and it's locked again and taken off the character's spell sets.
+Revoke a spell and it's locked again, taken off the character's spell sets, and the player is told "Accio has slipped from your memory." Switching to another character locks whatever the last one knew and the new one doesn't. If the game isn't ready for the locks yet (still loading in), they're put on as soon as it is.
+
+When a spell is learned the game's own lesson plays. Lessons wait their turn: three spells from one book play one after another, and one learned during a cutscene or with a menu open plays once things are quiet.
 
 This is what makes school *matter*. A first year really can't cast Stupefy until someone teaches them.
 
 ## Spell names
 
 Spells are named the way the game names them: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, and so on. Use the same names in `subjects.json`, in `starterSpells` and in code.
+
+Staff commands don't care about capitals, so `/teachspell 3 accio` teaches the same Accio the Charms lesson does, and nobody ends up knowing a spell twice.
 
 ## Config
 

@@ -84,6 +84,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 
 A negative amount takes money instead. It returns `false` if it can't be done (no such character, no such account, or not enough in there).
 
+If that character is in the middle of being saved (they've just logged out), `addOffline` waits for the save to finish before it writes, so the payment can't be lost under it. That's usually a few milliseconds.
+
 For a proper vault-to-vault transfer with the goblins' fee and a note on both statements, use [`sb-gringotts`](/modules/sb-gringotts) instead.
 
 ## Reacting to money

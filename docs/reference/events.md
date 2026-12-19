@@ -93,7 +93,7 @@ Fired by [`sb-auror`](/modules/sb-auror).
 | `auror:charged` | `record` | A case file was written. `record` is an [`AurorCase`](/api/auror#cases). |
 | `auror:custody` | `custody` | Someone went into a holding cell or Azkaban. |
 | `auror:freed` | `citizenId, kind, early` | Someone came out. `kind` is `'cell'` or `'azkaban'`, `early` is true for a pardon or staff. |
-| `auror:warrant` | `warrant` | A warrant was issued, or closed (`closedAt` is set). |
+| `auror:warrant` | `warrant` | A warrant was issued, or closed (`closedAt` is set). Filing a case that serves a warrant and `/clearrecord` both fire it for each warrant they close. |
 | `auror:backup` | `officer, at` | An officer called for backup at `{ x, y, z }`. |
 
 ## Admin
@@ -111,7 +111,7 @@ Fired by [`sb-billboards`](/modules/sb-billboards).
 
 | Event | Arguments | When |
 | --- | --- | --- |
-| `billboards:placed` | `board, by` | A board went up, moved or changed. `by` is the staff member's source, or `0` for a resource. |
+| `billboards:placed` | `board, by` | A board went up, moved or changed, including staff undoing a change. `by` is the staff member's source, or `0` for a resource. |
 | `billboards:removed` | `id, by` | A board came down. |
 
 ## Shops

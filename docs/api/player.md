@@ -290,7 +290,7 @@ if (look) player.appearance.set({ ...look, presets: { ...look.presets, hairColou
 notify(message: string, kind?: 'info' | 'success' | 'error'): void
 ```
 
-A toast on their screen, drawn by `sb-ui`.
+A toast on their screen, drawn by `sb-ui`. sb-ui also draws a `'warning'` toast (`'warn'` works too) in its own amber colour with a warning glyph. The SDK's type only lists the three kinds above for now, so cast the kind if TypeScript complains (`'warning' as 'info'`).
 
 ### `player.ui.menu`
 

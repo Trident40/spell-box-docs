@@ -76,7 +76,7 @@ The underlying web view id, or `-1` if it couldn't be made or has been destroyed
 emit(event: string, payload?: unknown): void
 ```
 
-Sends an event to the page. Anything sent before the page has said `ready` is queued and delivered in order.
+Sends an event to the page. Anything sent before the page has said `ready` is queued and delivered in order. For events listed in `replay` only the latest one waits in the queue (a HUD pushed fifty times while its page loads sends one message, not fifty). The queue holds 500 messages at most; past that the oldest are dropped, with one warning in the client console.
 
 #### `view.on`
 

@@ -23,14 +23,14 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
-| `/job` | Your job and wages. | sb-jobs |
-| `/jobs` | The Ministry job board. | sb-jobs |
+| `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
+| `/jobs` | The Ministry job board, with what you're missing for each job. Opens a page. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
-| `/level` | Your level page: level, title, time played, titles, Hall of Fame. | sb-leveling |
+| `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
-| `/timetable` | The time at Hogwarts, your section and your next classes. | sb-school |
+| `/timetable` | The time at Hogwarts, your section and your next classes. The slot that's on now is marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
 | `/housepoints` | The House Cup standings. | sb-school |
 | `/housecup` | This term's standings and past winners. | sb-school |
@@ -52,7 +52,7 @@ These work before you've picked a character. So do `/help`, `/id`, `/language`, 
 
 | Command | Does |
 | --- | --- |
-| `/school` | Your school record. |
+| `/school` | Your school record, and how many classes you've done this year. |
 | `/subjects` | Classes you can take this year. |
 | `/enroll <subject>` | Join an elective. |
 | `/attend [subject]` | Take your seat in a class that's on (you're seated automatically when you walk in). |
@@ -77,24 +77,24 @@ Students with a prefect school role.
 
 | Command | Does | From |
 | --- | --- | --- |
-| `/duty` | Go on or off duty. | sb-jobs |
+| `/duty` | Go on or off duty. Refused if you don't have a post. | sb-jobs |
 | `/applyjob <job>` | Sign up for a job on the board. | sb-jobs |
-| `/gringotts` | The bank counter. | sb-gringotts |
+| `/gringotts [send\|statement]` | The bank counter, optionally on the Transfer or Statement tab. | sb-gringotts |
 | `/deposit <amount>` | Purse to vault. | sb-gringotts |
 | `/withdraw <amount>` | Vault to purse. | sb-gringotts |
-| `/transfer <citizen id> <amount>` | Send money to someone's vault. | sb-gringotts |
+| `/transfer <citizen id> <amount> [note]` | Send money to someone's vault. Anything after the amount is the note, like `/transfer AB12CD34 10g rent for May`. | sb-gringotts |
 | `/statement` | Your last few vault transactions. | sb-gringotts |
 
 ### Bosses
 
-The top grade of a job.
+The top grade of a job, and any grade marked `isBoss`.
 
 | Command | Does |
 | --- | --- |
-| `/boss` | A menu to manage your staff. |
-| `/hire <id>` | Offer someone a job. |
-| `/promote <id> <grade>` | Move someone to another grade below your own. |
-| `/fire <id>` | Let someone go. |
+| `/boss` | The staff page: your whole team, in town or not. |
+| `/hire <id>` | Offer someone in town a job. They're checked against the job's requirements first. |
+| `/promote <id or citizen id> <grade>` | Move someone to another grade below your own. With a citizen id it reaches staff who are away: it lands when they next play. |
+| `/fire <id or citizen id>` | Let someone go. Same as above for staff who are away. |
 
 ### Auror Office
 
@@ -102,7 +102,7 @@ Aurors and the Magical Law Enforcement Patrol, on duty. What each grade can do i
 
 | Command | Does |
 | --- | --- |
-| `/auror` (or **F5**) | Open the Auror Office. |
+| `/auror` (or **F5**) | Open the Auror Office. Heads of a force also get its Personnel page. |
 | `/incarcerous <id>` | Tie someone up. |
 | `/relashio <id>` | Untie them. |
 | `/escort <id>` | Lead someone who's tied up, or let go. |
@@ -198,7 +198,8 @@ Typed into the server's own console, no slash.
 
 | Command | Does | From |
 | --- | --- | --- |
-| `spellbox save` | Save every character in play, right now. | sb-core |
+| `spellbox save` | Save every character in play with unsaved changes, right now. Says how many and how long it took. | sb-core |
+| `spellbox stats` | Characters in play, save and money-log queues, rate-limit buckets and memory. | sb-core |
 | `spellbox players` | List who's in play. | sb-core |
 | `sbaccount info <who>` | Online or not, locked or not, linked PCs. | sb-core |
 | `sbaccount unlock <who>` | Clear a lockout. | sb-core |
@@ -229,14 +230,18 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | Key | Does | Change it |
 | --- | --- | --- |
 | **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
-| **I** | Open the satchel. | Controls |
-| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). | Controls, or `key` in `auror.json` |
+| **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
+| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
-| **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
+| **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Inside, 1 to 6 switch tabs and `/` finds a player. Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
 | **F8** | Staff: toggle noclip. | Controls |
 | **Backspace** | Staff: stop spectating. | |
-| **F10** | Open the [error log](/core/error-box). | Controls |
+| **F10** | Open the [error log](/core/error-box). Inside, ↑ ↓ Home End move, Enter copies, → ← show or hide details. | Controls |
 | **F7** | In the character creator: the camera tuning panel. | |
 | `Q` / `E` | In the looking glass: turn your character round. | |
+| Ctrl+Z | In the looking glass: undo the last change. In the billboards panel: undo your last board change. | |
+| Number keys, Home/End, Delete | On character select: pick a character, or arm a deletion (press again before the fuse burns down). | |
+| Tab / Shift+Tab, Home/End | In the 3rd eye menu: move through the options. | |
+| `1` to `6`, `/`, Esc | At a shop counter: switch tabs, search the shelves, close. | |
 | Mouse wheel, `Q` `E`, `Z` `X`, `R` `F`, `G`, `T`, Alt | While placing a board: turn, size, raise and lower, snap, reset, walk. See [sb-billboards](/modules/sb-billboards#controls-while-placing). | |

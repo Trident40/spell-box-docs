@@ -30,7 +30,7 @@ The game's own clock follows along. ArcaneMP lets the server run the sun, so mor
 Adults out in Hogsmeade see the same sun as the students. If you'd rather run your own day and night, set `day.syncGameClock` to `false`.
 :::
 
-On the HUD, students see what's on under their purse with a countdown: the lesson and its room ("starts in", then "left"), then Lunch, Free time or Curfew. Everyone sees the castle clock next to where they are. Both come from `sb-school`, through [`player.ui.track`](/api/player#player-ui-track) and sb-ui's clock.
+On the HUD, students see what's on under their purse with a countdown: the lesson and its room ("starts in", then "left"), then Lunch, Free time or Curfew. The card always answers "where should I be?": "Head to the Charms Classroom" until they're in the room, then "In your seat" with the lesson being taught. In a free period or free time it says what's next and at what time on the castle clock ("Next: Potions at 14:00"). Everyone sees the castle clock next to where they are. Both come from `sb-school`, through [`player.ui.track`](/api/player#player-ui-track) and sb-ui's clock.
 
 ### Sections
 
@@ -38,7 +38,7 @@ Hundreds of students can't all fit in one Charms classroom, so each year is spli
 
 Every class slot, the timetable rotates each year through its subjects. A classroom holds one year at a time, and by default both halves of a year share it (`day.sectionsPerRoom: 2`), just like the books. If a year has nothing free, that section gets a free period: a good time for the library.
 
-`/timetable` shows a student their section, the in-game time, and their next few classes.
+`/timetable` shows a student their section, the in-game time, and their next few classes, with the slot that's on right now marked with ».
 
 ### Lessons run themselves
 
@@ -62,7 +62,7 @@ Every subject has a **place**: a classroom, Greenhouse Three, the Quidditch pitc
 
 At lunch, students are pointed at the Great Hall. At curfew they're sent back to their own common room. Five minutes in (`curfew.graceMinutes`), anyone still wandering the corridors is **out of bed**. Prefects and staff can see who with `/outofbed`, and it's up to them what happens next. Set `curfew.autoPoints` if you'd rather the castle docked points on its own.
 
-Astronomy is the exception: it meets at night, at the start of curfew, one year a night in turn.
+Astronomy is the exception: it meets at night, at the start of curfew, one year a night in turn. When it's dismissed, students get the curfew grace and the route back to their common room before they count as out of bed.
 
 ## Finding your way to class
 
@@ -142,7 +142,7 @@ Turn practice off with `learning.practice: false` and the theory alone teaches t
 
 ## Moving through the years
 
-With `progression.mode: "auto"` (the default), a student moves up a year after attending 4 classes in it (`progression.classesPerYear`). Then:
+With `progression.mode: "auto"` (the default), a student moves up a year after attending 4 classes in it (`progression.classesPerYear`). After each class they're told how far along they are ("2 of 4 classes done in year 3"), and `/school` shows the same. Then:
 
 - At the end of **year 5** they sit their **O.W.L.s**, and at the end of **year 7** their **N.E.W.T.s**, in every subject they take. The grade comes from how much of that subject they've mastered: 90% of its lessons is an O, 70% an E, 50% an A, and so on down to T. A grade a professor already gave with `/exam` is kept. Results arrive by owl. (`progression.autoExams`)
 - After year 7 they **graduate** automatically, as long as they meet the `graduation` rules (`progression.autoGraduate`).
@@ -175,7 +175,7 @@ Every character carries their Hogwarts record for life: house, how far they got,
 
 ## The hourglasses
 
-The four giant hourglasses in the Reception Hall fill to the server's house points, the same for everyone. When the game tries to hand out points of its own (a single-player quest, say), it's refused by default, so only Spell-Box's points count. Set `hourglasses.gameAwards` to `"count"` to let those through as well.
+The four giant hourglasses in the Reception Hall fill to the server's house points, the same for everyone. Points given in a burst (forty students dismissed from a lesson at once) turn the hourglasses once and reach the database as one write per house. When the game tries to hand out points of its own (a single-player quest, say), it's refused by default, so only Spell-Box's points count. Set `hourglasses.gameAwards` to `"count"` to let those through as well.
 
 When a term ends with a clear winner, their banners go up in the Great Hall.
 

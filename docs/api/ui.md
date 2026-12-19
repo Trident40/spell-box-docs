@@ -26,6 +26,8 @@ ui?.notify('Purchase complete.', 'success');
 ui?.notify("You can't do that here.", 'error');
 ```
 
+sb-ui also draws a `'warning'` toast (`'warn'` works too) in its own amber colour with a warning glyph. The SDK's type only lists the three kinds above for now, so cast the kind if TypeScript complains (`'warning' as 'info'`). Sending the same message again while its toast is still up bumps a ×2, ×3 count on that toast instead of stacking another one.
+
 ## `menu`
 
 ```ts

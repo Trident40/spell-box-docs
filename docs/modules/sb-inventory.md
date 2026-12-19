@@ -26,6 +26,14 @@ Under the mirror is the **hotbar**: the first five satchel slots, bound to **5 6
 | Ctrl + click | Quick move to the other side (satchel ↔ stash, or put it on). |
 | Double-click | Use it, wear it, take it off, or pick it up. |
 | Right-click | Everything else: use, wear, split, give, drop, or vanish it for good (*Evanesco*). |
+| Hotbar key (5 to 9) | With the satchel open: over an item, put it on that hotbar slot. Anywhere else, use what's there. |
+| `/` or Ctrl + F | Jump to the search box (it looks at names, kinds and descriptions). Esc clears it. |
+
+**Tidy** (next to the search box) joins matching stacks and sorts the satchel by kind and name. The hotbar slots stay exactly as you set them. The side panel has its own buttons: **Take all** (everything that fits, and part of a stack when the whole one is too heavy), **Tidy**, and for trunks and chests **Stow matching**, which puts everything you carry that the trunk already has a stack of onto that stack.
+
+While you drag, the weight bar shows what the drop would add: "Room for 2 kg more", or "Too heavy by 300 g" in red. Sockets that won't take the item and drops that are too heavy light up red before you let go. Splitting or giving asks how many, with quick **1**, **Half** and **All** buttons.
+
+If someone else is looking into the same chest, or at the same things on the ground, they see your changes as you make them, and something handed to you shows up in your open satchel straight away.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Right-click on a cloak in the satchel" loading="lazy">
@@ -75,7 +83,7 @@ Stand where you want one and type:
 
 `personal` means everyone gets their own private trunk at that spot. `shared` is one chest everyone can reach into. `job=` and `house=` lock it to a job or a house, and `stage=student` or `stage=adult` to students or to people who've left Hogwarts (so dorm trunks stay at school and grown-up storage is for grown-ups). Mix them as you like. The name is whatever you type at the end, nothing is added for you. `/stash list` shows them, `/stash remove <id>` takes one away (what's inside is kept, so putting it back with the same id brings it all back).
 
-Stashes are saved in the database (`sb_stashes` and `sb_stash_items`). Things on the ground aren't: they vanish after `ground.minutes` untouched, or when the server restarts.
+Stashes are saved in the database (`sb_stashes` and `sb_stash_items`). The first change to a trunk is written straight away, and quick changes after it are gathered into one write about 750 ms later, so emptying a trunk slot by slot doesn't mean a write per slot. Everything still waiting is written when the resource stops, and a character's own trunks are written and let go from memory when they log off. Things on the ground aren't saved: they vanish after `ground.minutes` untouched, or when the server restarts.
 
 ## Item pictures {#item-pictures}
 
@@ -138,4 +146,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` is for when your resource changes what someone carries in a way the satchel can't see coming: if they have it open, it updates. `flush()` writes every trunk change still waiting in the batch, handy before you read `sb_stash_items` yourself.
+
+### If you're building your own satchel screen
+
+The page talks to the server through callbacks: `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy` and `side`, and now `sort`, `takeAll`, `stow` and `close`. A screen that opens with `{ diff: true }` gets only what changed after each action (`delta`) instead of the whole view, and the server pushes `inventory:delta` while it's open (another player reaching into the same chest, money arriving). Without that flag every reply carries the whole `view`, just like before, so older screens keep working. Send `close` when your screen shuts so the server stops sending updates.
