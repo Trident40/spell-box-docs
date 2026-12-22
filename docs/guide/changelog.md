@@ -4,7 +4,7 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ## 0.2.36
 
-A fix for text boxes that froze the player.
+Two fixes: text boxes that froze the player, and the satchel's close-up views.
 
 ### Fixes
 
@@ -13,6 +13,10 @@ A fix for text boxes that froze the player.
 - Typing in a text box (giving coin through the 3rd Eye, an item amount, a house points reason, naming a shop or setting a deed price) no longer freezes the player. Before, every key press quietly opened a fresh, empty box over the one being typed in, so nothing appeared, Enter and Esc answered the wrong box, and the mouse cursor stayed on screen with no way to move until the game was closed.
 - A menu or text box that ends up answered without knowing which question it was now just closes and gives the mouse and keyboard back, instead of waiting forever.
 - A text box lets go of the keyboard before its screen gives input back to the game, not after.
+
+**[sb-inventory](/modules/sb-inventory)**
+
+- The satchel's Waist and Face close-ups stay inside the Looking Glass. Before, the closer views spilled past the glass and over the room behind the satchel. Full length is unchanged.
 
 **For resource authors**
 
