@@ -2,6 +2,27 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## 0.2.36
+
+A fix for text boxes that froze the player.
+
+### Fixes
+
+**[sb-ui](/modules/sb-ui)**
+
+- Typing in a text box (giving coin through the 3rd Eye, an item amount, a house points reason, naming a shop or setting a deed price) no longer freezes the player. Before, every key press quietly opened a fresh, empty box over the one being typed in, so nothing appeared, Enter and Esc answered the wrong box, and the mouse cursor stayed on screen with no way to move until the game was closed.
+- A menu or text box that ends up answered without knowing which question it was now just closes and gives the mouse and keyboard back, instead of waiting forever.
+- A text box lets go of the keyboard before its screen gives input back to the game, not after.
+
+**For resource authors**
+
+- `on()` from `@spellbox/ui-kit` now ignores the browser's own events that share a name with a message from the client (`input`, `reset`, `error` and so on). If you wrote your own `on()` for a page, see [Client and UI](/build/client-and-ui#the-page) for the one-line check to add.
+
+### Updating from 0.2.35
+
+1. Copy `dist/` and `package.json` into every `sb-*` folder.
+2. No config or database changes.
+
 ## 0.2.35
 
 Every module, faster, nicer to look at and easier to use. Gringotts and jobs get proper pages.

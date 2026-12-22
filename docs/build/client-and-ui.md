@@ -138,8 +138,13 @@ A page talks to its client script with two functions. The game gives every web v
 declare function callEvent(name: string, payloadJson: string): void;
 
 const send = (name: string, payload: unknown = {}) => callEvent(name, JSON.stringify(payload));
+// Only messages from the client. Some names you'll want ('input', 'reset', 'error') are also the
+// browser's own events, and those bubble up to window: typing in a text box fires 'input' on every key.
 const on = (name: string, fn: (detail: any) => void) =>
-  window.addEventListener(name, (e) => fn((e as CustomEvent).detail));
+  window.addEventListener(name, (e) => {
+    if (e instanceof UIEvent || (e.target instanceof Node && e.target !== document)) return;
+    fn((e as CustomEvent).detail);
+  });
 
 const shop = document.querySelector<HTMLElement>('#shop')!;
 
