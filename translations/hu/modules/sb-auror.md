@@ -20,7 +20,7 @@ Alapból két munka a `jobs.json`-ból bűnüldözés. Minden jogkör egy rangt�
 | Elfogatóparancs kiadása | Rangidős auror (2) | Járőrkapitány (2) |
 | Ügy megkegyelmezése | Az Auror Parancsnokság vezetője (3) | soha |
 
-A tiszteknek szolgálatban kell lenniük (`/duty`), hacsak ki nem kapcsolod a `dutyRequired` beállítást. Minden testületet a legmagasabb rangú tag vezet. A [vezetői oldalon](/modules/sb-jobs#running-a-workplace) (`/boss`) vagy az Auror Főparancsnokság **Személyzet** lapján vehet fel, bocsáthat el és léptethet elő embereket.
+A tiszteknek szolgálatban kell lenniük (`/duty`), hacsak ki nem kapcsolod a `dutyRequired` beállítást. Minden testületet a legmagasabb rangú tag vezet. A [vezetői oldalon](/modules/sb-jobs#running-a-workplace) (`/boss`) vagy az Auror Parancsnokság **Személyzet** lapján vehet fel, bocsáthat el és léptethet elő embereket.
 
 ## Az utcán
 

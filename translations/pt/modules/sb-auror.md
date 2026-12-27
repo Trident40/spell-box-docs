@@ -20,7 +20,7 @@ Por padrão dois empregos do `jobs.json` são de execução da lei. Cada poder �
 | Expedir mandados | Auror sênior (2) | Capitão da patrulha (2) |
 | Perdoar um processo | Chefe da Seção de Aurores (3) | nunca |
 
-Os agentes precisam estar de serviço (`/duty`), a menos que você desative `dutyRequired`. Quem ocupa o posto mais alto de cada corporação contrata, demite e promove pela [página de chefia](/modules/sb-jobs#running-a-workplace) (`/boss`) ou pela aba **Pessoal** do Escritório dos Aurores.
+Os agentes precisam estar de serviço (`/duty`), a menos que você desative `dutyRequired`. Quem ocupa o posto mais alto de cada corporação contrata, demite e promove pela [página de chefia](/modules/sb-jobs#running-a-workplace) (`/boss`) ou pela aba **Pessoal** da Seção de Aurores.
 
 ## Na rua
 
@@ -39,9 +39,9 @@ Também tem comandos, para quando o olho não estiver à mão: `/incarcerous <id
 
 ## A Seção de Aurores
 
-**F5** (ou `/auror`) abre o Escritório para os agentes. Você pode mudar a tecla nos controles do jogo. De **1** a **5** você troca de página, **/** leva à busca, **Enter** confirma a caixa de diálogo e **Esc** fecha.
+**F5** (ou `/auror`) abre a Seção para os agentes. Você pode mudar a tecla nos controles do jogo. De **1** a **5** você troca de página, **/** leva à busca, **Enter** confirma a caixa de diálogo e **Esc** fecha.
 
-- **Processo**. Escolha um suspeito na cidade ou informe o ID de cidadão ou o número do processo de alguém ausente. Marque as acusações, adicione observações e escolha advertência, multa, cela ou Azkaban. A multa e os dois tempos de prisão são somados a cada marcação. O registro só acontece depois de conferir a **folha de sentença**. Mesmo para ausentes, a multa sai primeiro da bolsa e depois do cofre, usando ambos se necessário. A dívida fica registrada. Você pode advertir ou multar quem está fora. No lugar da prisão, o Escritório oferece **Emitir um mandado em vez disso**.
+- **Processo**. Escolha um suspeito na cidade ou informe o ID de cidadão ou o número do processo de alguém ausente. Marque as acusações, adicione observações e escolha advertência, multa, cela ou Azkaban. A multa e os dois tempos de prisão são somados a cada marcação. O registro só acontece depois de conferir a **folha de sentença**. Mesmo para ausentes, a multa sai primeiro da bolsa e depois do cofre, usando ambos se necessário. A dívida fica registrada. Você pode advertir ou multar quem está fora. No lugar da prisão, a Seção oferece **Emitir um mandado em vez disso**.
 - **Procurados**: mandados em aberto como cartazes de pergaminho. Expeça um novo com um motivo e uma recompensa opcional, ou retire um. Abrir um processo contra alguém cumpre os mandados dessa pessoa.
 - **Fichas**. Busque até quem está fora pelo nome, ID de cidadão ou número do processo ou mandado. A ficha mostra todos os processos e mandados com totais de multas, dívidas e condenações a Azkaban. A chefia pode conceder perdão. O processo continua na ficha com essa indicação e quem ainda estiver preso é solto.
 - **Custódia**: todo mundo numa cela ou em Azkaban, quanto tempo falta e um botão para soltar antes.
@@ -98,6 +98,6 @@ O `config/auror.json` é escrito na primeira vez que o servidor inicia. As parte
 
 Outros resources acessam tudo isso pelo [`getAuror()`](/api/auror): conferir se alguém está amarrado, abrir um processo, expedir um mandado, ler uma ficha. Os [eventos](/reference/events#auror) avisam quando alguém é amarrado, acusado, preso ou solto.
 
-O Escritório usa callbacks do servidor. A versão 0.2.35 adiciona `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` e `sb-auror:recruit`, além de `online` e `totals` na ficha. Duas migrações rodam sozinhas. A `006_lookups` cria índices para a busca de fichas e a lista de procurados, e a `007_pending` registra quem foi solto durante a ausência.
+A Seção usa callbacks do servidor. A versão 0.2.35 adiciona `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` e `sb-auror:recruit`, além de `online` e `totals` na ficha. Duas migrações rodam sozinhas. A `006_lookups` cria índices para a busca de fichas e a lista de procurados, e a `007_pending` registra quem foi solto durante a ausência.
 
 Toda ação de oficial também vai para o log de atividades do [sb-admin](/modules/sb-admin), pelo [`getAdmin().log()`](/api/admin#log).

@@ -20,7 +20,7 @@ Standaard zijn twee banen uit `jobs.json` wetshandhaving. Elke bevoegdheid gaat 
 | Arrestatiebevelen uitvaardigen | Senior Schouwer (2) | Patrouillekapitein (2) |
 | Een zaak gratie verlenen | Hoofd van het Schouwersbureau (3) | nooit |
 
-Agenten moeten dienst hebben (`/duty`), tenzij je `dutyRequired` uitzet. De hoogste rang van elk korps geeft leiding en kan mensen aannemen, ontslaan en bevorderen via de gewone [baaspagina](/modules/sb-jobs#running-a-workplace) (`/boss`) of **Personeel** op het Schouwershoofdkwartier.
+Agenten moeten dienst hebben (`/duty`), tenzij je `dutyRequired` uitzet. De hoogste rang van elk korps geeft leiding en kan mensen aannemen, ontslaan en bevorderen via de gewone [baaspagina](/modules/sb-jobs#running-a-workplace) (`/boss`) of **Personeel** op het Schouwersbureau.
 
 ## Op straat
 

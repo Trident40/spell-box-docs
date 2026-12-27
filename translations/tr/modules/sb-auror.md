@@ -20,7 +20,7 @@ Varsayılan olarak `jobs.json`'daki iki meslek kolluk kuvvetidir. Her yetki bir 
 | Arama emri çıkarmak | Kıdemli Seherbaz (2) | Devriye Kaptanı (2) |
 | Bir dosyayı affetmek | Seherbaz Ofisi Başkanı (3) | asla |
 
-`/duty` ile göreve çıkmak zorunludur, ancak `dutyRequired` ayarını kapatırsan şart kalkar. Her birimin en üst rütbesindeki amir, [yönetim sayfasından](/modules/sb-jobs#running-a-workplace) (`/boss`) veya Seherbaz Bürosundaki **Personel** sekmesinden işe alır, işten çıkarır ve terfi verir.
+`/duty` ile göreve çıkmak zorunludur, ancak `dutyRequired` ayarını kapatırsan şart kalkar. Her birimin en üst rütbesindeki amir, [yönetim sayfasından](/modules/sb-jobs#running-a-workplace) (`/boss`) veya Seherbaz Ofisindeki **Personel** sekmesinden işe alır, işten çıkarır ve terfi verir.
 
 ## Sokakta
 
