@@ -34,7 +34,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/work` | Do the task at the stop you're standing at. **H** does the same. | sb-jobs |
 | `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
-| `/yield` (or **H**) | Put your hands up, or down again. Adults only. | sb-crime |
+| `/yield` (or **Y**) | Put your hands up, or down again. Adults only. | sb-crime |
 | `/tie <id>` | Tie someone up with a binding rope. They're asked first unless their hands are up. | sb-crime |
 | `/untie <id>` | Cut someone's rope. | sb-crime |
 | `/rob <id>` | Go through the satchel of someone who's roped. | sb-crime |
@@ -44,7 +44,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/smuggle` | Take a crate from a fence, or hand it over at the drop. | sb-crime |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
-| `/school [timetable\|cup\|record\|staff]` (or **F3**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
+| `/school [timetable\|cup\|record\|staff]` (or **O**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
 | `/timetable` | The planner's timetable. Without the screen: the time at Hogwarts, your section and your next classes in chat, with the slot that's on now marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
 | `/housepoints` | The House Cup standings (the planner's House Cup page, or chat). | sb-school |
@@ -256,14 +256,12 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | --- | --- | --- |
 | **Left Alt** (hold, or tap twice to keep it open) | Open the [3rd eye](/modules/sb-3rdeye). 1 to 9 pick from the list, a click opens its menu (or runs the only option). | Controls, or `key` in `3rdeye.json` |
 | **L** | Open and close your [level page](/modules/sb-leveling). | Controls |
-| **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
 | **F6** | Open the [quick menu](/modules/sb-menu). Inside, arrows move, Enter opens, typing filters, Esc closes. | Controls, or `key` in `menu.json` |
 | **B** | Open the [spellbook](/modules/sb-spells#the-spellbook). Inside, ↑ ↓ change chapter, ← → filter, typing searches. | Controls, or `key` in `spells.json` |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
-| **F3** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
-| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
+| **O** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 6 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
-| **H** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
+| **Y** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
 | **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Inside, 1 to 6 switch tabs and `/` finds a player. Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |

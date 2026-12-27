@@ -147,7 +147,10 @@ Placed points are kept in the database (`sb_jobs_points`) and merged with the fi
 
 ### Servers set up before 0.2.37
 
-`sb-core` only writes its `config/jobs.json` on a first start, so a server that already has one doesn't get the seven jobs by itself. `sb-jobs` says so in the console at start-up and writes them, ready to paste, to `sb-jobs/config/jobs-to-add.json`. Copy the entries into `sb-core/config/jobs.json` and restart.
+You get the seven jobs without doing anything. `sb-core` never rewrites your `config/jobs.json`, so `sb-jobs` adds the ones your file doesn't have when it starts, and says so in the console.
+
+- **Don't want one?** List it in `hideJobs` in `sb-jobs/config/jobs.json`: `"hideJobs": ["window_cleaner"]`.
+- **Want to change wages, grades or names?** `sb-jobs` writes the added jobs to `sb-jobs/config/jobs-to-add.json`. Copy the one you want into `sb-core/config/jobs.json`, change it there and restart. Whatever is in your `jobs.json` always wins.
 
 ### The books
 
@@ -186,6 +189,7 @@ Students aren't paid wages. They get [pocket money](/modules/sb-school#config) f
 | `students.payPercent` | `50` | Their share of the piece work. |
 | `students.duringClass` | `false` | Allowed while a lesson is on. |
 | `students.duringCurfew` | `false` | Allowed after curfew. |
+| `hideJobs` | `[]` | Working jobs that come with sb-jobs but you don't want, by id: `["window_cleaner"]`. |
 
 The routes are in `config/routes.json`, [above](#routes).
 

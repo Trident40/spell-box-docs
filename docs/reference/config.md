@@ -355,6 +355,7 @@ The full list, with what each one does, is on the [sb-school page](/modules/sb-s
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| `school` | `"auto"` | Who runs the school. `auto`: the settings below are used as written (out of the box, a school that runs itself). `staff`: professors and staff run it. Classes only happen when someone teaches them, and years, exams and graduation wait for staff. It switches `day.autoLessons` off, `progression.mode` to `staff`, and `progression.autoExams` and `autoGraduate` off, whatever those four say. |
 | `sorting` | `"random"` | `random`, `quiz`, `choice` or `staff`. |
 | `sortingQuiz.questions` | `6` | With `quiz`: questions asked per character, drawn from [`sorting.json`](#sorting-json). `0` is all of them. |
 | `progression.classesPerYear` | `4` | Classes before a student moves up a year. All seven years take about 8 to 10 hours of play. |
@@ -370,7 +371,7 @@ The full list, with what each one does, is on the [sb-school page](/modules/sb-s
 | `curfew.autoPoints` | `0` | Points the castle takes for being out of bed. |
 | `hourglasses.gameAwards` | `"refuse"` | Whether the game's own point awards count. |
 | `planner.enabled` | `true` | The [school planner](/modules/sb-school#the-school-planner) screen. Off: the commands answer in chat. |
-| `planner.key` | `"f3"` | The default key for it. Players can move it under Controls. |
+| `planner.key` | `"o"` | The default key for it. Players can move it under Controls. |
 | `transcripts.readers` | `["auror", "mlep", "ministry"]` | Jobs that can pull Hogwarts records on duty. |
 | `timetable` | `[]` | Extra classes at fixed times. See below. |
 
@@ -517,6 +518,7 @@ Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
 | `students.payPercent` | `50` | Their share of the piece work. |
 | `students.duringClass` | `false` | Allowed while a lesson is on (needs sb-school). |
 | `students.duringCurfew` | `false` | Allowed after curfew (needs sb-school). |
+| `hideJobs` | `[]` | Working jobs that come with sb-jobs but you don't want, by id: `["window_cleaner"]`. |
 
 Everything but `paycheckMinutes` is new in 0.2.37. An older file keeps working: whatever is missing takes its default.
 
@@ -790,7 +792,7 @@ The places (Azkaban, the release point and holding cells) aren't in this file. S
 | `restraint.protectMinutes` | `30` | After a rope comes off, how long before anyone can tie them again. |
 | `restraint.consentSeconds` | `20` | How long the other character has to answer. No answer is a no. |
 | `restraint.yieldSeconds` | `120` | How long hands stay up. |
-| `restraint.yieldKey` | `"h"` | The hands-up key. Players can move it in Controls. |
+| `restraint.yieldKey` | `"y"` | The hands-up key. Players can move it in Controls. |
 | `restraint.allowForce` | `false` | `true` ties anyone without asking. |
 | `robbery.enabled` | `true` | Roped characters can be robbed. |
 | `robbery.ms` | `3000` | How long rummaging takes before the menu opens, in ms. |

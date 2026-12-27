@@ -46,7 +46,7 @@ A few things worth knowing:
 - A character made without the creator (`/newchar` in chat) skips the questions and the Hat decides on its own.
 ## The school planner
 
-Press **F3** (or type `/school`) and the school planner opens. It's one screen for everything players used to read out of the chat, with four pages:
+Press **O** (or type `/school`) and the school planner opens. It's one screen for everything players used to read out of the chat, with four pages:
 
 | Page | What's on it |
 | --- | --- |
@@ -82,7 +82,7 @@ Every chat command is still there. The ones that only printed information now op
 
 ### The key
 
-F3 is the default. Players can move it in the game's Controls, under your server's name. `planner.key` in `school.json` sets a different default for your server (the game keeps `escape`, `f9` and `f12` for itself). Set `planner.enabled` to `false` and there's no screen and no key: the commands answer in chat the way they did before 0.2.37.
+O is the default. Players can move it in the game's Controls, under your server's name. `planner.key` in `school.json` sets a different default for your server (the game keeps `escape`, `f9` and `f12` for itself). Set `planner.enabled` to `false` and there's no screen and no key: the commands answer in chat the way they did before 0.2.37.
 
 The planner needs [sb-ui](/modules/sb-ui), like the other screens.
 
@@ -132,6 +132,18 @@ Every class slot, the timetable rotates each year through its subjects. A classr
 When the bell goes, every student with a lesson gets told where it is and is shown the way. The first 3 minutes are for walking (`day.walkMinutes`). Then the lesson starts, the professor's lines come up as it goes (`theory` in `subjects.json`), and at the end everyone who stayed gets their house points and the lesson.
 
 Nobody has to be online to teach. When a professor *is* online, they can take over any class (see [Professors](#professors)).
+
+### A school run by staff
+
+Want professors in charge of everything? One setting does it:
+
+```json
+"school": "staff"
+```
+
+Classes then only happen when a professor teaches them, students move up a year when staff say so (`/advanceyear`), and O.W.L.s, N.E.W.T.s and graduation wait for staff too. The staff page of the [school planner](#the-school-planner) has all of it on buttons.
+
+`"school": "auto"` (the default) uses the four settings underneath exactly as you wrote them, so that's where you mix and match: `day.autoLessons`, `progression.mode`, `progression.autoExams` and `progression.autoGraduate`.
 
 Turn self-run lessons off with `day.autoLessons: false` if you only want classes when staff run them. Turn the whole school day off with `day.enabled: false` and you're back to staff-run classes plus the fixed `timetable` extras.
 
@@ -316,6 +328,7 @@ The subject ids are the ones jobs use in their requirements, so `"newts": { "def
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| `school` | `"auto"` | Who runs the school. `auto`: the settings below are used as written (out of the box, a school that runs itself). `staff`: professors and staff run it. Classes only happen when someone teaches them, and years, exams and graduation wait for staff. It switches `day.autoLessons` off, `progression.mode` to `staff`, and `progression.autoExams` and `autoGraduate` off, whatever those four say. |
 | `sorting` | `"random"` | `random`: the Hat decides on creation. `quiz`: the Hat asks [its questions](#the-sorting-hat-s-questions) in the creator and decides from the answers. `choice`: players pick in the creator. `staff`: a professor sorts them with `/sortplayer`. |
 | `sortingQuiz.questions` | `6` | With `quiz`: how many questions each new character gets, drawn at random from `sorting.json`. `0` asks all of them. |
 | `sortingQuiz.shuffle` | `true` | With `quiz`: a different order every time, answers too. |
@@ -362,7 +375,7 @@ The subject ids are the ones jobs use in their requirements, so `"newts": { "def
 | `prefects.roles` | `["prefect", "head_student"]` | School roles that count as prefects. |
 | `prefects.maxPoints` | `5` | Most points a prefect can give or take at once. |
 | `planner.enabled` | `true` | The [school planner](#the-school-planner) screen and its key. Off: the commands answer in chat. |
-| `planner.key` | `"f3"` | The default key that opens it. Players can move it under Controls. Not `escape`, `f9` or `f12`. |
+| `planner.key` | `"o"` | The default key that opens it. Players can move it under Controls. Not `escape`, `f9` or `f12`. |
 
 A fixed timetable extra looks like this. Add `years` for a class only some years take:
 
@@ -376,7 +389,7 @@ A fixed timetable extra looks like this. Add `years` for a class only some years
 
 | Command | Who |
 | --- | --- |
-| `/school [timetable\|cup\|record\|staff]` (or **F3**) | Anyone: the [school planner](#the-school-planner). Without the screen, students get their record in chat. |
+| `/school [timetable\|cup\|record\|staff]` (or **O**) | Anyone: the [school planner](#the-school-planner). Without the screen, students get their record in chat. |
 | `/timetable` | The time at Hogwarts, your section and your next classes. |
 | `/nextclass [off\|on\|<place>]` | Students: the gold route to your next class (or a place). |
 | `/pointme` | Students: which way to your next class. |

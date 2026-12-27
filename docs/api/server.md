@@ -351,6 +351,14 @@ characters.lookup(citizenId: string): Promise<{ citizenId: string; name: string;
 
 Who a citizen id belongs to, in play or not.
 
+### `sb.characters.findByName`
+
+```ts
+characters.findByName(name: string): Promise<{ citizenId: string; name: string; stage: LifeStage }[]>
+```
+
+Characters by name, in play or not: `"Ada Lovegood"`, or just a first or last name (or the start of one). Case doesn't matter. Exact full-name matches come first and at most 20 come back. Names aren't unique, so when there's more than one, show the list and let the player pick.
+
 ### `sb.characters.max`
 
 ```ts
@@ -373,11 +381,11 @@ Settings the character creator should know about. `sb-school` sets `sorting` and
 ### `sb.money.history`
 
 ```ts
-money.history(citizenId: string, limit?: number):
+money.history(citizenId: string, limit?: number, account?: string):
   Promise<{ account: string; delta: number; balance: number; reason: string; at: string }[]>
 ```
 
-Recent entries from the money log, newest first. `limit` is 10 by default and 100 at most.
+Recent entries from the money log, newest first. `limit` is 10 by default and 100 at most. Name an `account` (`"gringotts"`, `"purse"`) to get only that account's lines: they're picked out before the limit, so a busy purse can't crowd the vault out of the answer.
 
 ### `sb.money.addOffline`
 
@@ -438,10 +446,21 @@ items.all(): Record<string, ItemDefinition>
 ```ts
 jobs.get(name: string): JobDefinition | undefined
 jobs.all(): Record<string, JobDefinition>
+jobs.define(name: string, job: JobDefinition): boolean
 readonly jobs.default: string
 ```
 
 The job list from `jobs.json`. `default` is the job everyone starts with and goes back to when they quit or are fired.
+
+`define` adds a job that isn't in `jobs.json`, for a resource that ships its own workplace. It returns `false` when the name is taken or the definition is wrong, so whatever the owner wrote in `jobs.json` always wins. The top grade becomes the boss if you didn't mark one.
+
+```ts
+sb.jobs.define('honeydukes_staff', {
+  label: 'Honeydukes',
+  open: true,
+  grades: { '0': { label: 'Counter Hand', pay: '5g' }, '1': { label: 'Confectioner', pay: '9g', isBoss: true } },
+});
+```
 
 ### `sb.gangs`
 

@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box is sixteen resources. One is the core, and the other fifteen sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box is eighteen resources. One is the core, and the other seventeen sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>

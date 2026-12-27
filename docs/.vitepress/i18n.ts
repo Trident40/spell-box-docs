@@ -58,6 +58,7 @@ const en: SiteStrings = {
     '/guide/what-is-spell-box': 'What is Spell-Box?',
     '/guide/installation': 'Installing',
     '/guide/first-hour': 'First hour on your server',
+    '/guide/setting-up-locations': 'Setting up locations',
     '/guide/updating': 'Updating',
     '/guide/changelog': 'Changelog',
     '/guide/troubleshooting': 'Something broke',
