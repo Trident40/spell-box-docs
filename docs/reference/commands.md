@@ -161,7 +161,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/note <id> <text>` | `admin.notes` | sb-admin |
 | `/dm <id> <message>` | `admin.dm` | sb-admin |
 | `/announce <message>` | `admin.announce` | sb-admin |
-| `/goto <id>`, `/bring <id>`, `/sendback <id>` | `admin.teleport` | sb-admin |
+| `/goto <id>`, `/return`, `/bring <id>`, `/sendback <id>` | `admin.teleport` | sb-admin |
 | `/tp <x> <y> <z>`, `/tpm` | `admin.teleport` | sb-admin |
 | `/spectate [id]` | `admin.spectate` | sb-admin |
 | `/freeze <id>` | `admin.freeze` | sb-admin |
@@ -232,6 +232,8 @@ Typed into the server's own console, no slash.
 | `sbadmin announce <text>` | An announcement to everyone. | sb-admin |
 | `sbadmin restart <minutes>\|cancel` | Schedule a restart, or call it off. | sb-admin |
 | `sbadmin web` | A one-time web panel login code with full access. | sb-admin |
+| `sbadmin web sessions` | Who's signed in to the web panel. | sb-admin |
+| `sbadmin web signout [who]` | Sign one person out of the web panel, or everyone. | sb-admin |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
 | `sbbillboards list` | Every board with its id. | sb-billboards |

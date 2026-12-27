@@ -640,6 +640,10 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `web.host` | `"0.0.0.0"` | The address it listens on. `"127.0.0.1"` keeps it to the box itself, for a reverse proxy. |
 | `web.publicUrl` | `""` | The address staff open, like `https://staff.myserver.net`, if it's behind a proxy. Login links use it. |
 | `web.sessionHours` | `12` | How long a web panel login lasts. |
+| `web.idleMinutes` | `120` | A login that does nothing for this long is signed out. `0` turns that off. |
+| `web.maxSessions` | `5` | How many browsers one staff member can be signed in from. One more signs the oldest out. |
+| `audit.keepDays` | `180` | How long the staff activity log is kept. `0` keeps it for good. |
+| `players.pageSize` | `50` | Players on one page of the list, in the menu and the web panel (10 to 200). |
 
 ## sb-leveling
 

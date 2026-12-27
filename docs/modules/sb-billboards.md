@@ -81,7 +81,7 @@ The outline is gold on a good spot, red when there's nothing to stick to, and vi
 ### Changing boards that are already up
 
 - **Edit** (or look at a board and type `/billboard`) changes what it shows, its name and its size. **Adjust where it hangs** turns it 15° either way, turns it round, or raises and lowers it 10 cm, right where it is, without picking it up.
-- **Move** picks it up with the placing tool. **Copy** places another board just like it.
+- **Move** picks it up with the placing tool. **Copy** places another board just like it. A move only sends where the board goes, so a board keeps what it shows even when that kind of content (picture links, say) has been switched off in the config since it went up.
 - **Undo** (the button at the top, or Ctrl+Z in the panel) steps back through your own last changes: putting up, editing, moving, taking down. A board you took down comes back with the same id. Each staff member has their own list, `undoSteps` long, and it's forgotten when they leave or the server restarts.
 - The form checks what you type as you go, and a half-filled board isn't lost when the panel redraws or you switch tabs.
 - Picture links are checked as you paste them: the panel loads the picture, says whether it works and how big it is, picks the matching picture shape for you, and warns about links that won't last (Discord) or aren't the picture itself (Google search results, Pinterest pages, Drive pages).
@@ -101,6 +101,16 @@ The `admin` role already has `admin.*`, so admins have it.
 Each player's game gets the list of boards once when they join, then only the boards that change. It paints them in by distance: nearest first, a few at a time so walking into a busy street doesn't hitch. Server images go out to `drawDistance`, live boards to `webRange`, and it never paints more than `clientBudget` boards or runs more than `maxLivePages` live ones at once. A board already painted keeps a little extra range before it's dropped, so it doesn't flicker at the edge.
 
 Moving or resizing a board slides the mesh where it is, so players keep the picture they already have. Only a turn or a new map respawns it.
+
+While a player stands still and no board changed, their game skips its distance pass altogether, so hundreds of boards on the server cost nothing between steps.
+
+## Languages
+
+The panel, the placing tool, every message, and the words printed on the designs ("Wanted", "By order of the Ministry of Magic", the Daily Prophet masthead, the House Cup heading) come in all 12 Spell-Box languages. Each player reads a board in their own language, so the same wanted poster says *Gesucht* for one player and *Recherché* for the next. Long words shrink to stay on the sheet.
+
+What staff type into a design (a headline, a name, the text) is shown as typed, and House names on the House Cup board stay as they are.
+
+The lines live in `resources/sb-billboards/locales/` under `billboards.*`. When the server refuses something, the answer carries a `key` and `vars` next to the English `reason`, so your own tools can translate it too.
 
 ## Config
 
