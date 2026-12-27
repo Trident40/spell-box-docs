@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Embaixo do espelho fica a **barra rápida**: os cinco primeiros espaços da bols
 | Ctrl + clique | Movimento rápido para o outro lado (bolsa ↔ baú, ou vestir). |
 | Clique duplo | Usa, veste, tira ou pega. |
 | Clique direito | Todo o resto: usar, vestir, dividir, dar, largar ou sumir com o item para sempre (*Evanesco*). |
+| Tecla da barra rápida (5 a 9) | Com a bolsa aberta, aponte para um item para atribuí-lo a esse espaço. Fora dele, use o item que já está lá. |
+| `/` ou Ctrl + F | Busca por nome, tipo ou descrição. Esc limpa o campo. |
+
+**Arrumar**, ao lado da busca, junta pilhas iguais e organiza a bolsa por tipo e nome sem alterar a barra rápida. O painel lateral tem **Pegar tudo** para pegar tudo que couber, até parte de uma pilha pesada demais, e **Arrumar**. Em baús e arcas, **Guardar iguais** acrescenta seus itens às pilhas correspondentes já guardadas.
+
+Ao arrastar, a barra de peso antecipa o resultado (“Cabem mais 2 kg” ou “Pesado demais em 300 g” em vermelho). Encaixes incompatíveis e destinos com excesso de peso ficam vermelhos antes de soltar. Ao dividir ou dar, escolha a quantidade com **1**, **Metade** e **Tudo**.
+
+Quem olha a mesma arca ou os mesmos objetos no chão vê as alterações na hora. O que você recebe aparece imediatamente na bolsa aberta.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Clique direito numa capa na bolsa" loading="lazy">
@@ -79,7 +87,7 @@ Fique onde quer um e digite:
 
 `personal` quer dizer que cada um ganha o próprio baú privado naquele lugar. `shared` é uma arca só em que todo mundo pode mexer. `job=` e `house=` restringem a um emprego ou a uma casa, e `stage=student` ou `stage=adult` a alunos ou a quem já saiu de Hogwarts (assim os baús do dormitório ficam na escola e o armazenamento de adulto é para adultos). Combine como quiser. O nome é o que você digitar no fim, nada é acrescentado por você. `/stash list` mostra todos, `/stash remove <id>` tira um (o que está dentro é guardado, então colocar de volta com o mesmo id traz tudo de volta).
 
-Os baús ficam salvos no banco de dados (`sb_stashes` e `sb_stash_items`). As coisas no chão não: elas somem depois de `ground.minutes` sem ninguém mexer, ou quando o servidor reinicia.
+Os depósitos ficam no banco de dados (`sb_stashes` e `sb_stash_items`). A primeira alteração no baú é gravada na hora. As seguintes são agrupadas cerca de 750 ms depois para evitar uma gravação por espaço. Ao parar, o recurso grava tudo que falta. Quando você sai, seus baús são salvos e liberados da memória. Objetos no chão somem após `ground.minutes` minutos sem interação ou ao reiniciar o servidor.
 
 ## Imagens dos itens {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` atualiza a bolsa aberta quando seu recurso muda o conteúdo sem que ela perceba. `flush()` grava as alterações pendentes antes que você leia `sb_stash_items` diretamente.
+
+### Se você criar sua própria tela de bolsa
+
+A página usa os callbacks `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Se abrir com `{ diff: true }`, cada ação retorna só as mudanças (`delta`). Enquanto a tela estiver aberta, o servidor também envia `inventory:delta` quando alguém mexe na mesma arca ou chega dinheiro. Sem essa opção, cada resposta traz a `view` completa para manter as telas antigas funcionando. Envie `close` ao fechar para parar as atualizações.

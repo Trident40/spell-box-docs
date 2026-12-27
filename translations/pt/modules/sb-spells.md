@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Por padrão, os personagens só conseguem lançar o que realmente aprenderam. O `sb-spells` usa os bloqueios de feitiço do próprio jogo para isso, então um feitiço que você não conhece simplesmente não está lá, igual ao começo do jogo single-player.
 
-Tire um feitiço e ele volta a ficar bloqueado e sai dos conjuntos de feitiços do personagem.
+Revogar um feitiço volta a bloqueá-lo e o remove dos conjuntos do personagem. O jogador vê “Accio apagou-se da tua memória.” Ao trocar de personagem, os feitiços que só o anterior conhecia ficam bloqueados. Se o jogo ainda estiver carregando, os bloqueios entram assim que ele estiver pronto.
+
+Aprender um feitiço inicia a lição do próprio jogo. Três feitiços de um livro passam em sequência. Durante uma cena ou com um menu aberto, a lição espera até o fim.
 
 É isso que faz a escola *importar*. Um aluno do primeiro ano realmente não consegue lançar um Estupefaça até alguém ensinar.
 
 ## Nomes dos feitiços
 
 Os feitiços têm os nomes que o jogo usa: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco` e assim por diante. Use os mesmos nomes no `subjects.json`, no `starterSpells` e no código.
+
+Os comandos da equipe ignoram maiúsculas e minúsculas. `/teachspell 3 accio` ensina o mesmo Accio da aula de Feitiços, sem duplicatas.
 
 ## Config
 

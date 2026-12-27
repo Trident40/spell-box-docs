@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Na borda de baixo da tela tem uma barrinha dourada de XP com seu nível à esque
 
 `/level` abre sua página: seu nível e título, o próximo título e quando ele chega, quanto falta para o próximo nível, XP total, tempo jogado, o que você ganhou nesta visita, a escada de títulos e uma Galeria da Fama com os dez melhores do servidor.
 
+A página se atualiza enquanto está aberta. Troque de aba com `1` `2` `3` ou as setas e feche com `Esc`. A Galeria da Fama exibe os títulos de todos, coroa os três primeiros e mostra sua posição abaixo se você estiver fora dos dez primeiros. A lista de XP recente indica quando você ganhou cada parcela (“há 2 min”). Após uma ausência, aparece “Bem-vindo de volta”. Avisos de XP em sequência rápida se juntam.
+
 <figure>
   <img src="/img/level-page.jpg" alt="A página do /level" loading="lazy">
   <figcaption>A página do /level.</figcaption>
@@ -46,12 +48,14 @@ Na borda de baixo da tela tem uma barrinha dourada de XP com seu nível à esque
 
 Cada minuto é avaliado por dois tipos de sinal:
 
-- **Sinais reais.** Falar no voice, uma linha no chat, um comando, lançar um feitiço, um atalho do Spell-Box, usar um item, abrir uma porta, saquear, uma aula, uma luta. Um mouse jiggler não consegue fingir isso.
+- **Ações reais.** Falar por voz, escrever no chat, usar comandos, lançar feitiços, usar itens, abrir portas ou baús, pegar saques, fazer gestos, preparar poções, cuidar de ervas, ler cartas, assistir a aulas, lutar e digitar ou clicar em qualquer tela do Spell-Box (bolsa, loja, menu). Um simulador de movimento do mouse não consegue imitar essas ações.
 - **Sinais leves.** Andar por aí (o servidor confere sua posição sozinho) e olhar em volta (a câmera girando).
 
 Um minuto com um sinal real sempre conta. Um minuto só com sinais leves conta desde que você tenha feito algo real nos últimos 15 minutos (`afk.proofMinutes`). Quem está voando por aí explorando continua ganhando. Andar automático contra uma parede, correr em círculos, uma tecla presa com peso ou um jiggler param de render depois de alguns minutos.
 
 Três minutos parado (`afk.awayAfterMinutes`) e você fica marcado como **ausente**. Faça qualquer coisa real e você volta na hora.
+
+A voz tem uma exceção. Um microfone aberto perto de uma TV ou de música transmite sem parar. Após `afk.proofMinutes` minutos seguidos sem outra atividade, a voz deixa de contar até você fazer outra coisa. Conversas normais com pausas sempre contam.
 
 ::: details O que impede alguém de fingir pelo cliente?
 O cliente manda um pequeno relatório por minuto (quanto tempo a câmera girou, quanto tempo você se moveu, voice, ações). O movimento só conta se o servidor também viu você se mover, todo número tem limite, os relatórios têm limite de frequência e só o mais recente é usado. Comandos, uso de itens, aulas e os eventos do próprio jogo (portas, saques, feitiços, lutas) são vistos direto pelo servidor, então não dá para inventar.
@@ -124,3 +128,5 @@ Qualquer emprego ou gangue pode pedir um nível com `requires.level`. Veja [empr
 A [API de níveis](/api/leveling) dá XP, altera o XP no caminho, se conecta às subidas de nível e lê o nível de qualquer um, online ou não. Eventos: `player:xpGained`, `player:levelChanged` e `player:awayChanged`.
 
 O nível fica guardado no personagem, nos metadados (`leveling`: `{ level, xp, minutes }`), e a tabela `sb_leveling` mantém uma cópia para consultas e para a Galeria da Fama.
+
+Para aliviar a verificação a cada minuto, o XP por tempo entra no personagem a cada cinco minutos. Mudanças de nível, XP de `addXp` e alterações da equipe valem na hora, mantendo `level` nos metadados atualizado para os requisitos dos empregos. Ao sair, sua linha no ranking é salva. Ao voltar, vale a cópia mais avançada, sem perdas entre lotes. A Galeria da Fama fica em cache por 30 segundos. Consulte o XP por `getLeveling().get(player)`, nunca diretamente nos metadados.

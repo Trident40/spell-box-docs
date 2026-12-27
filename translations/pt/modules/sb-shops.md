@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Balcões onde os jogadores chegam e gastam seus galeões. São três tipos:
 
 - **Lojas abastecidas pelo Ministério.** A staff monta e enche as prateleiras a partir de uma lista de preços. O estoque nunca acaba e o dinheiro sai da economia, então servem bem para o básico: doces, pergaminho, uma ou duas Wiggenweld.
-- **Lojas de ofício.** Tocadas por um emprego do `jobs.json` (o Boticário, o Três Vassouras, o Fabricante de varinhas). Qualquer um nesse emprego abastece as prateleiras com o que tem na bolsa, os cargos mais altos definem os preços e o chefe fica com o faturamento. A contratação para essas lojas passa pelo próprio menu `/boss` do emprego no sb-jobs.
+- **Lojas de ofício.** Tocadas por um emprego do `jobs.json` (o Boticário, o Três Vassouras, o Fabricante de varinhas). Qualquer um nesse emprego abastece as prateleiras com o que tem na bolsa, os cargos mais altos definem os preços e o chefe fica com o faturamento. Pela aba **Equipe** do balcão, o chefe contrata, promove, rebaixa e demite pelas mesmas regras da página `/boss` do sb-jobs.
 - **Lojas com escritura.** Pontos vazios com uma escritura à venda. Quem compra vira o **Proprietário**: abastece, define os preços, contrata a própria equipe e fica com o caixa. Pode passar a escritura adiante para outra pessoa por um preço, ou vender de volta para o Ministério.
 
 Toda venda numa loja de ofício ou com escritura vai para o caixa da própria loja, descontada a taxa comercial do Ministério (5% por padrão). O caixa tem um livro de registros, então o dono vê quem vendeu o quê e quem tirou dinheiro.
@@ -26,6 +26,12 @@ Segure Alt esquerdo e olhe para o balcão (sb-3rdeye), ou fique ali e digite `/s
 | Ler a escritura | Todo mundo, em pontos que estão à venda |
 
 A página do balcão tem abas para tudo que você pode fazer: **Prateleiras** (uma cesta, pagando com a bolsa de moedas ou com o seu cofre no Gringotes), **Compramos**, **Fundos** (mercadoria da sua bolsa, preços, a lista do "compramos", a placa de Aberto/Fechado), **Caixa**, **Equipe** e **Escritura**.
+
+Os preços aparecem em galeões de ouro, sicles de prata e nuques de bronze. O campo mostra o valor digitado (“5 galeões, 3 sicles”) antes de salvar.
+
+Clique num produto para pôr um no carrinho, use Shift e clique para cinco ou clique com o botão direito para devolver um. Cada linha tem **−** / **+** e um campo de quantidade. O carrinho indica quanto vai sobrar ou faltar. A aba **Compramos** tem o mesmo seletor com **Tudo** e o botão de venda mostra quanto você vai receber.
+
+De `1` a `6` você troca de aba, `/` pesquisa nas prateleiras e `Esc` fecha o balcão. Todos com o balcão aberto veem na hora as mudanças de compras, vendas e reposições.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="O balcão: prateleiras e uma cesta" loading="lazy">
@@ -44,12 +50,14 @@ A página do balcão tem abas para tudo que você pode fazer: **Prateleiras** (u
 | Colocar mercadoria nas prateleiras e tirar de volta | ✓ | ✓ | ✓ | ✓ |
 | Definir preços e a lista do "compramos", virar a placa | | ✓ | ✓ | ✓ |
 | Ver o caixa e o livro de registros, colocar dinheiro | | | ✓ | ✓ |
-| Contratar, promover, rebaixar, dispensar (abaixo do próprio cargo) | | | ✓ | ✓ |
+| Contratar, promover, rebaixar e demitir (cargos inferiores) | | | ✓ | ✓ (chefes de ofício pelo sb-jobs) |
 | Tirar dinheiro do caixa, passar adiante ou vender a escritura | | | | ✓ |
 
 Nas lojas de ofício os cargos vêm do emprego: o cargo 0 é ajudante, os cargos mais altos são lojistas e o cargo `isBoss` do emprego é o chefe. A staff com `admin.shops` pode cuidar das prateleiras e da equipe de qualquer loja, mas não pode esvaziar o caixa de ninguém.
 
-Funcionários novos sempre começam como Ajudante e precisam aceitar a oferta. Qualquer um pode pedir demissão pela aba Equipe.
+Novos funcionários começam como Ajudante e precisam aceitar a oferta. Todos podem pedir demissão na aba Equipe. Nas lojas de ofício, ajudantes podem apenas consultar a lista e usar o próprio botão de demissão.
+
+Cada venda, pagamento e alteração de escritura fica no banco junto com seu lançamento em uma única transação. Assim o caixa sempre bate com o histórico. Só pode haver uma oferta aberta por escritura.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="O caixa e o livro de registros" loading="lazy">
@@ -102,3 +110,5 @@ As listas de preços iniciais vendem algumas coisas que o `items.json` do sb-cor
 ## Para desenvolvedores
 
 Outros resources podem abastecer prateleiras, colocar dinheiro no caixa, impedir uma venda ou mudar um preço. Veja a [API de lojas](/api/shops) para o export `shops` e a [referência de eventos](/reference/events#shops) para `shop:purchased`, `shop:sold` e `shop:deedChanged`.
+
+Se criar seu próprio balcão, o servidor envia `shops:refresh` com a vista atualizada a todos com a loja aberta sempre que mudam as prateleiras, o caixa ou a equipe.

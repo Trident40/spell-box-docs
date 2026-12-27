@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Tudo que você vê enquanto joga: o HUD, as notificações, o menu lateral, a ca
 
 **Canto superior direito**
 
-- **Onde e quando.** Castelo de Hogwarts (e qual andar), Hogsmeade ou as Terras Altas, lidos do minimapa do jogo. Ao lado, o relógio do castelo, quando o [`sb-school`](/modules/sb-school#the-school-day) controla o horário do jogo, com um sol de dia e uma lua à noite.
+- **Local e hora.** O minimapa indica o castelo de Hogwarts e o andar, Hogsmeade ou as Terras Altas. Quando [`sb-school`](/modules/sb-school#the-school-day) controla o tempo, o relógio do castelo aparece ao lado com sol ou lua, que se alternam ao amanhecer e ao anoitecer.
 - **O cartão com nome.** O brasão da casa (a arte de brasões do próprio Spell-Box, que você troca com [`crests`](#config)), o nome, o número de sessão (aquele que as pessoas digitam nos comandos), depois casa e ano, ou, para os adultos, o emprego e uma etiqueta **Em serviço**.
-- **A bolsa de moedas.** Galeões, sicles e nuques. Dinheiro entrando brilha e sobe flutuando como "+ 3S"; dinheiro saindo faz o mesmo em vermelho. Os adultos veem o cofre no Gringotes logo abaixo.
-- **O rastreador.** Linhas que outros resources mantêm na tela com uma contagem regressiva. O `sb-school` coloca ali a aula atual, depois o almoço, o tempo livre e o toque de recolher. O seu resource também pode, veja [abaixo](#putting-things-on-the-tracker).
+- **Bolsa de moedas.** Galeões, Sicles e Nuques. Ao receber, o contador sobe e a diferença flutua como “+ 3S”. Ao gastar, ele desce e a diferença aparece em vermelho. Adultos veem abaixo o cofre de Gringotes.
+- **Rastreador.** Outros recursos exibem linhas com contagem regressiva. `sb-school` mostra aula, almoço, tempo livre e toque de recolher. As linhas deslizam ao entrar e sair. Veja [abaixo](#putting-things-on-the-tracker) como incluir as suas.
 
 **Embaixo, no meio**, longe do minimapa do jogo
 
@@ -34,7 +34,11 @@ Tudo que você vê enquanto joga: o HUD, as notificações, o menu lateral, a ca
   <figcaption>Um auror de patrulha, numa vassoura.</figcaption>
 </figure>
 
-Cair escurece a tela e mostra **Gravemente ferido** até você levantar. O HUD inteiro some enquanto o menu de pausa do jogo está aberto, enquanto a tela de personagens está aparecendo e enquanto a tela de outro resource está aberta (a bolsa, uma loja: qualquer coisa que tome a tela com `createManagedView`), e ele se ajusta à altura da tela.
+Ao cair, a tela escurece e mostra **Gravemente ferido** até você se levantar. O cartão perde destaque e só a vida fica visível. Fôlego, vassoura e montaria somem. O HUD desaparece na pausa, na seleção de personagem ou quando outra tela, como a bolsa ou uma loja, usa `createManagedView`. O menu lateral desloca o cartão e o campo de texto escurece o HUD. A escala acompanha a altura da tela e, em telas estreitas, a largura também.
+
+A pé, com vida e fôlego cheios e sem novidades na bolsa de moedas ou no rastreador, os medidores e o cartão ficam discretos após `fadeWhenIdle` segundos. Voltam ao primeiro sinal de mudança.
+
+A barra de progresso fica acima dos medidores e sobe junto com eles na montaria. Uma notificação idêntica ainda visível ganha um contador (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Pouca vida, sem fôlego, montando um testrálio" loading="lazy">
@@ -58,7 +62,8 @@ Cair escurece a tela e mostra **Gravemente ferido** até você levantar. O HUD i
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Algumas que vale conhecer:
 - `vitals: "bottom-left"` leva os medidores para o canto, caso seus jogadores desliguem o minimapa.
 - `crests` é de onde vêm os brasões das casas, com `{house}` no meio. O padrão são os quatro brasões que vêm em `dist/ui/crests/` do sb-ui (a seleção e a criação de personagem usam a mesma arte). Coloque seus próprios arquivos por cima, ou aponte para um endereço. Se uma imagem não carregar, aparece um escudo desenhado.
 - `hideGameHud` esconde partes do HUD do próprio jogo enquanto você joga. Quando um personagem carrega, o console do cliente lista os nomes que o jogo conhece.
+- `fadeWhenIdle` define quantos segundos de calma antecedem a redução de intensidade (0 a 600). Com `0`, medidores e cartão ficam sempre nítidos.
+
+### Como manter o HUD leve
+
+O HUD consulta o jogo dez vezes por segundo ao correr, recuperar o fôlego, montar ou logo após um golpe. Fora disso, cinco vezes e ainda menos na pausa. O fôlego segue o tempo real entre leituras, independentemente da taxa de quadros.
+
+A página recebe só as mudanças e atualiza os elementos existentes. As animações alteram posição e opacidade, sem desfocar o fundo do cartão. Se a página for recriada, recebe de imediato medidores, ajustes e rastreador.
 
 ## Como usar
 
@@ -116,8 +128,8 @@ Mesma chave, mesma linha: mandar de novo substitui. Com `startsInMs` ele conta a
 | Peça | Para que serve |
 | --- | --- |
 | HUD | Quem você é, sua bolsa de moedas, vida, fôlego, onde você está, a hora e o que está rolando. Se atualiza sozinho. |
-| Notificações | Toasts em três sabores: `info`, `success` e `error`. |
-| Menu | Uma lista com título. O jogador escolhe uma opção ou fecha. |
+| Notificações | Quatro tipos, `info`, `success`, `warning` (ou `warn`) e `error`. Mensagens repetidas enquanto visíveis mostram ×2, ×3. |
+| Menu | Lista com título. Escolha com mouse, setas, Home/End e Enter ou feche a lista. |
 | Input | Uma linha de texto com um rótulo. |
 | Barra de progresso | Uma barra com tempo que o jogador pode cancelar. |
 
