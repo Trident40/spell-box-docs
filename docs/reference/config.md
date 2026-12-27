@@ -557,10 +557,13 @@ One entry per job that has rounds of work: `about`, `pools` and `rounds`. Writte
 | `ground.reach` | `250` | How close a pile has to be to see it, in cm. |
 | `ground.minutes` | `30` | Untouched piles vanish after this long. |
 | `ground.slots` | `30` | How much fits in one pile. |
+| `ground.persist` | `true` | Keep what's on the ground through a restart (saved in `sb_ground_piles`). `false`: a restart clears it. |
+| `ground.maxPiles` | `400` | Most piles on the ground at once, server-wide. Past that a new pile is refused; adding to one that's there still works. |
+| `thirdEye` | `true` | Add "Open" to placed trunks and chests and "Look through what's lying here" to the ground, when sb-3rdeye is running. |
 
 ### wardrobe.json
 
-Everything that can be worn, by item name. Written with a starter set the first time the server starts. `slot` is `head`, `face`, `neck`, `hands`, `back`, `outfit` or `wand`; `id` is the game's GearID (find it with `/wardrobe worn` or `/gearids`).
+Everything that can be worn, by item name. Written with a starter set the first time the server starts. `slot` is `head`, `face`, `neck`, `hands`, `back`, `outfit` or `wand`; `id` is the game's GearID (find it in the satchel's Keeper's tools under Wardrobe, or with `/wardrobe worn` or `/gearids`).
 
 ```json
 {
