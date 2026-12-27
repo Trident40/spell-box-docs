@@ -93,7 +93,8 @@ Shops, job routes in Hogsmeade, job desks, fences, cauldrons, Gringotts tellers 
 ### Updating from 0.2.36
 
 1. Copy `dist/` and `package.json` into every `sb-*` folder, and add the new `sb-menu`, `sb-crime` and `sb-owlpost` folders.
-2. **No config needs changing.** Every new setting has a default and your files are left as they are. New database tables are made on the first start.
+2. **No config needs changing.** Every 0.2.36 config file loads as it is, every new setting has a default and your files are left as they are. New database tables are made on the first start. `sb-school` has a screen now, so it needs `sb-ui` running.
+   - Edited the Honeydukes or Three Broomsticks price lists in `shops.json`? Yours are kept. `/shopadmin restock <id>` adds the new food and drink to a shop that's already open.
 3. Existing servers get the seven jobs by themselves. To leave one out, list it in `hideJobs` in `sb-jobs/config/jobs.json`.
 4. The game's health bar and spell diamond are now hidden. To keep them: `"hideGameHud": { "health": false, "spells": false }` in `sb-ui/config/hud.json`.
 5. **Place your locations.** Shops, Hogsmeade job routes, job desks, fences, tellers and post offices are yours to set: [Setting up locations](/guide/setting-up-locations).
