@@ -1,10 +1,10 @@
 ---
-source: 926eda9169
+source: 340095309d
 ---
 
 # De modules
 
-Spell-Box bestaat uit vijftien resources. Eén is de kern, en de andere veertien zitten daarbovenop. Draai ze allemaal voor de volledige ervaring, of kies zelf wat je wilt.
+Spell-Box bestaat uit zestien resources. Eén is de kern, en de andere vijftien zitten daarbovenop. Draai ze allemaal voor de volledige ervaring, of kies zelf wat je wilt.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>Het hart ervan. Accounts, personages, geld, de database en de API. Verplicht.</span></a>
@@ -18,6 +18,7 @@ Spell-Box bestaat uit vijftien resources. Eén is de kern, en de andere veertien
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>De tas: voorwerpen, kleding, een snelbalk, hutkoffers en kisten.</span></a>
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Levels 1 tot 100 door tijd die je echt speelt, met een fatsoenlijk level-up-moment.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Borden, posters en live borden overal in de wereld, door het team geplaatst met een spookcontour.</span></a>
+  <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Schrijf overal brieven en verstuur pakjes vanuit een uilenpostkantoor.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Toonbanken om aan te kopen en verkopen: winkels van het Ministerie, winkels van een baan, en panden die spelers kopen met een akte.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hou linker-Alt ingedrukt, kijk naar iemand of iets, kies wat je wilt doen. Inclusief interacties tussen spelers.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Schouwers en de Patrouille: Incarcerous, fouilleren, cellen, Azkaban, boetes, arrestatiebevelen en strafbladen.</span></a>
@@ -40,6 +41,7 @@ Alles behalve `sb-core` is optioneel, en de andere modules zijn zo geschreven da
 | `sb-inventory` | Het tasscherm, kleding, opslag en `/give`. | Voorwerpen bestaan nog steeds en kunnen via de API gebruikt worden. |
 | `sb-leveling` | Levels, de XP-balk, `/level` en het level-up-moment. | Iedereen telt als level 1, dus banen die een hogere `requires.level` vragen, zijn onbereikbaar. |
 | `sb-billboards` | Borden in de wereld en `/billboard`. | Niets anders gebruikt het. Borden die al hangen, blijven bewaard voor als het terug is. |
+| `sb-owlpost` | Brieven en pakjes ophalen. | Bewaarde brieven en pakjes wachten tot de module weer draait. |
 | `sb-shops` | Toonbanken, kassa's, aktes en `/shop`. | Niets anders heeft het nodig. Winkels, voorraad en kassa's blijven bewaard voor als het terug is. |
 | `sb-3rdeye` | Het oog, en de ingebouwde spelersopties (voorstellen, papieren, geld, voorwerpen, baanaanbiedingen, afdelingspunten). | `/give`, `/hire`, `/prefect` en de andere commando's doen nog steeds hetzelfde werk. Resources die opties aan het oog toevoegen, slaan die over als `getThirdEye()` `undefined` is. |
 | `sb-auror` | Wetshandhaving: vastbinden, het Schouwersbureau, cellen, Azkaban, boetes, arrestatiebevelen en strafbladen. | De banen Schouwer en Patrouille bestaan nog steeds en worden betaald, ze kunnen alleen niemand arresteren. Andere resources checken eerst `getAuror()`. |

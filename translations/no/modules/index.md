@@ -1,10 +1,10 @@
 ---
-source: 926eda9169
+source: 340095309d
 ---
 
 # Modulene
 
-Spell-Box er femten ressurser. Én er kjernen, og de andre fjorten ligger oppå den. Kjør alle for den fulle opplevelsen, eller velg og vrak.
+Spell-Box er seksten ressurser. Én er kjernen, og de andre femten ligger oppå den. Kjør alle for den fulle opplevelsen, eller velg og vrak.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>Hjertet i det hele. Kontoer, karakterer, penger, databasen og API-et. Påkrevd.</span></a>
@@ -18,6 +18,7 @@ Spell-Box er femten ressurser. Én er kjernen, og de andre fjorten ligger oppå 
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>Vesken: gjenstander, klær, en hurtiglinje, kofferter og kister.</span></a>
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Nivå 1 til 100 fra tid du faktisk har spilt, med et skikkelig nivåopprykk.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Skilt, plakater og direktetavler hvor som helst i verden, satt opp av staben med et spøkelsesomriss.</span></a>
+  <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Skriv brev hvor som helst og send pakker fra et uglepostkontor.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Disker å kjøpe og selge ved: Departementets butikker, butikker drevet av en jobb, og lokaler spillere kjøper med et skjøte.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold inne venstre Alt, se på noen eller noe, velg hva du vil gjøre. Samhandling mellom spillere er med.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurorer og Patruljen: Incarcerous, ransakinger, celler, Azkaban, bøter, arrestordrer og rulleblad.</span></a>
@@ -40,6 +41,7 @@ Alt bortsett fra `sb-core` er valgfritt, og de andre er skrevet for å klare seg
 | `sb-inventory` | Veskeskjermen, klær, lagre og `/give`. | Gjenstander finnes fortsatt og kan brukes gjennom API-et. |
 | `sb-leveling` | Nivåer, XP-linjen, `/level` og nivåopprykket. | Alle regnes som nivå 1, så jobber som krever en høyere `requires.level` er utenfor rekkevidde. |
 | `sb-billboards` | Tavler i verden og `/billboard`. | Ingenting annet bruker den. Tavler som allerede er satt opp forblir lagret til den er tilbake. |
+| `sb-owlpost` | Brev og henting av pakker. | Lagrede brev og pakker venter til modulen starter igjen. |
 | `sb-shops` | Butikkdisker, kasser, skjøter og `/shop`. | Ingenting annet trenger den. Butikker, varer og kasser forblir lagret til den er tilbake. |
 | `sb-3rdeye` | Øyet, og de innebygde spillervalgene (presentere deg, papirer, mynter, gjenstander, jobbtilbud, huspoeng). | `/give`, `/hire`, `/prefect` og de andre kommandoene gjør fortsatt den samme jobben. Ressurser som legger til valg i øyet hopper over dem når `getThirdEye()` er `undefined`. |
 | `sb-auror` | Lovhåndhevelse: pågripelser, Aurorkontoret, celler, Azkaban, bøter, arrestordrer og rulleblad. | Auror- og patruljejobbene finnes fortsatt og får lønn, de kan bare ikke arrestere noen. Andre ressurser sjekker `getAuror()` først. |
