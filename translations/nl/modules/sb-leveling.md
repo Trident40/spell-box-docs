@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Langs de onderrand van het scherm loopt een dunne gouden XP-balk met je level li
 
 `/level` opent je pagina: je level en titel, de volgende titel en wanneer die komt, hoe lang het nog duurt tot het volgende level, totaal XP, speeltijd, wat je dit bezoek verdiend hebt, de titelladder en een Eregalerij met de top tien van de server.
 
+De open pagina blijft actueel. Met `1` `2` `3` of de pijltjes wissel je van tabblad, met `Esc` sluit je de pagina. De Eregalerij toont alle titels en kroont de eerste drie. Val je buiten de top tien, dan zie je je plek eronder. Bij recente XP staat de tijd (‘2 min. geleden’). Na afwezigheid zie je ‘Welkom terug’. Snel opeenvolgende XP-meldingen worden samengevoegd.
+
 <figure>
   <img src="/img/level-page.jpg" alt="De /level-pagina" loading="lazy">
   <figcaption>De /level-pagina.</figcaption>
@@ -46,12 +48,14 @@ Langs de onderrand van het scherm loopt een dunne gouden XP-balk met je level li
 
 Elke minuut wordt beoordeeld op twee soorten signalen:
 
-- **Echte.** Praten via voice, een chatregel, een commando, een spreuk, een Spell-Box-toets, een voorwerp gebruiken, een deur openen, iets oprapen, een les, een gevecht. Een muisjiggler kan die niet nadoen.
+- **Echte acties.** Praten via de microfoon, chatberichten, opdrachten, toveren, voorwerpen gebruiken, deuren of kisten openen, buit verzamelen, emotes, brouwen, kruiden verzorgen, brieven lezen, lessen, gevechten en typen of klikken in elk Spell-Box-scherm (tas, winkel, menu). Een automatische muisbeweger kan dit niet nabootsen.
 - **Lichte.** Rondlopen (de server checkt zelf je positie) en rondkijken (de camera die draait).
 
 Een minuut met een echt signaal telt altijd. Een minuut met alleen lichte signalen telt zolang je in de laatste 15 minuten iets echts gedaan hebt (`afk.proofMinutes`). Wie rondvliegt om te verkennen, blijft verdienen. Automatisch tegen een muur oplopen, rondjes rennen, een verzwaarde toets of een jiggler levert na een paar minuten niets meer op.
 
 Drie stille minuten (`afk.awayAfterMinutes`) en je wordt als **afwezig** gemarkeerd. Doe iets echts en je bent meteen terug.
+
+Voor spraak geldt één uitzondering. Een open microfoon bij muziek of tv zendt elke minuut onafgebroken uit. Gebeurt er `afk.proofMinutes` minuten lang niets anders, dan telt spraak pas weer zodra je iets anders doet. Gewone gesprekken met pauzes tellen altijd.
 
 ::: details Wat houdt iemand tegen om het vanaf zijn client te faken?
 De client stuurt één klein rapport per minuut (hoe lang de camera draaide, hoe lang je bewoog, voice, acties). Beweging telt alleen als de server je ook heeft zien bewegen, elk getal wordt begrensd, rapporten zijn rate-limited en alleen het nieuwste telt. Commando's, voorwerpen gebruiken, lessen en de eigen events van het spel (deuren, buit, spreuken, gevechten) ziet de server rechtstreeks, dus die kun je niet verzinnen.
@@ -124,3 +128,5 @@ Elke baan of bende kan een level eisen met `requires.level`. Zie [banen en bende
 De [leveling-API](/api/leveling) geeft XP, past XP aan voordat het binnenkomt, haakt in op level-ups en leest het level van iedereen, online of niet. Events: `player:xpGained`, `player:levelChanged` en `player:awayChanged`.
 
 Het level staat op het personage in de metadata (`leveling`: `{ level, xp, minutes }`), en de tabel `sb_leveling` houdt een kopie bij voor opzoekwerk en de Eregalerij.
+
+Om de minuutcontrole licht te houden krijgt je personage tijd-XP elke vijf minuten. Niveauwisselingen, XP uit `addXp` en aanpassingen door het team gelden meteen, zodat `level` in de metadata klopt voor baaneisen. Bij vertrek wordt je ranglijstregel opgeslagen. Bij het laden telt de hoogste stand, dus tussentijds uitloggen kost niets. De Eregalerij blijft 30 seconden in de cache. Lees XP altijd via `getLeveling().get(player)`, nooit direct uit metadata.

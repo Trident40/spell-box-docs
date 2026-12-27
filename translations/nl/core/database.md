@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # De database
@@ -21,18 +21,32 @@ Het opzetten staat in de [installatiegids](/guide/installation#_2-make-a-databas
 
 - **Elke minuut** wordt elk personage in het spel dat veranderd is, in één batch opgeslagen.
 - **Als een personage het spel verlaat** (hij verbreekt de verbinding of doet `/logout`), wordt hij meteen opgeslagen.
-- **Als de server stopt**, wordt iedereen opgeslagen.
-- **Geld wordt gelogd op het moment dat het verschuift**, los van het opslaan van het personage.
+- **Als de server stopt**, wordt iedereen opgeslagen. sb-core wacht tot alle schrijfacties klaar zijn voor het de databaseverbinding sluit.
+- **Geldstromen worden meteen gelogd**, los van het opslaan van personages. Regels die kort na elkaar binnenkomen gaan in één keer de database in.
 
-Door de batches blijft het snel: 300 personages slaan op in ruim minder dan een tiende seconde op een standaard MariaDB.
+Bundelen houdt het snel. Elke transactie verwerkt tot 50 personages en er lopen er drie tegelijk. Per personage gaan alleen gewijzigde kolommen mee. Zonder wijzigingen is er geen query nodig. Duurt de opslag die elke minuut draait te lang, dan meldt de console dat.
 
-Je kunt een opslag afdwingen vanuit de console met `spellbox save`, en vanuit code met `await player.save()`.
+Met `spellbox save` in de console forceer je een opslag en zie je hoeveel personages zijn opgeslagen en hoelang dat duurde. In code gebruik je `await player.save()`. `spellbox stats` toont de wachtrijen voor opslag en geldtransacties.
+
+### Uitloggen en meteen weer inloggen
+
+Tijdens het opslaan zit een personage op slot. Een personage kiezen (`characters.select`) of iemand offline betalen (`money.addOffline`) wacht tot de opslag klaar is, meestal enkele milliseconden. Zo laad je bij snel terugkomen geen oude versie en overschrijft het uitloggen geen betaling.
+
+## Trage query's
+
+Duurt een query langer dan `database.slowQueryMs` (standaard 1000 ms), dan toont de console een waarschuwing met de duur en het begin van de query. Je krijgt er hooguit één per 10 seconden met het aantal overgeslagen waarschuwingen. Zo zie je databaseproblemen zonder de rest te missen. Zet de waarde op `0` om dit uit te schakelen.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migraties
 
 Je draait nooit met de hand SQL om Spell-Box te installeren of bij te werken. De kern en elke module hebben hun eigen migraties: kleine genummerde stappen die elk precies één keer draaien.
 
 De migraties van elke eigenaar worden apart bijgehouden in de database, dus `sb-school` kan een tabel toevoegen zonder dat `sb-core` het weet of er iets om geeft, en jouw resource kan dat ook.
+
+Mislukt een migratie, dan toont de console de naam en de fout van de database. Alles erna wacht. Verhelp de oorzaak en start opnieuw om daar verder te gaan.
 
 ## De tabellen
 

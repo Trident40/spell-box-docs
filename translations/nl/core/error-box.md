@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # Het foutvak
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Het staat in een codeblok, dus het plakt netjes in Discord. **Alles kopiëren** kopieert elke fout in het logboek, **Details** toont de stack, en **Esc** (of nog een keer F10) sluit het. Spelers kunnen de toets verzetten onder Besturing, in het gedeelte met de naam van je server. Zolang het logboek open is, blijft het pauzemenu van het spel zelf dicht, dus Esc sluit alleen het logboek.
+Het codeblok kun je zo in Discord plakken. **Alles kopiëren** kopieert alle fouten in het logboek, **Details** toont de stack en **Esc** of nogmaals F10 sluit het logboek.
+
+Met **↑** en **↓** wissel je tussen fouten, met **Home** en **End** ga je naar de eerste en laatste. **Enter** kopieert de huidige fout en **→** en **←** tonen of verbergen details. Spelers kunnen de toets wijzigen bij Besturing onder je servernaam. Het pauzemenu blijft dicht zolang het logboek open is, dus Esc sluit alleen het logboek.
 
 ## Wat er wordt opgevangen
 

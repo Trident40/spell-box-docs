@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Onder de spiegel zit de **sneltoetsbalk**: de eerste vijf vakken van je tas, sta
 | Ctrl + klik | Snel naar de andere kant (tas ↔ opslag, of aantrekken). |
 | Dubbelklik | Gebruiken, aantrekken, uittrekken of oppakken. |
 | Rechtsklik | Al het andere: gebruiken, dragen, splitsen, geven, laten vallen of voorgoed laten verdwijnen (*Evanesco*). |
+| Sneltoets (5 t/m 9) | Met de tas open wijs je een voorwerp aan om het aan dat vak te koppelen. Elders gebruik je wat erin zit. |
+| `/` of Ctrl + F | Zoek op naam, soort of beschrijving. Esc wist het veld. |
+
+**Opruimen** naast het zoekveld voegt gelijke stapels samen en sorteert je tas op soort en naam. De snelbalk blijft intact. Het zijpaneel heeft **Alles pakken** voor alles wat past, ook delen van te zware stapels, en **Opruimen**. Bij hutkoffers en kisten voegt **Gelijke opbergen** alle passende spullen uit je tas toe aan bestaande stapels.
+
+Tijdens het slepen toont de gewichtsbalk het resultaat, bijvoorbeeld ‘Ruimte voor nog 2 kg’ of ‘300 g te zwaar’ in rood. Ongeschikte vakken en te zware bestemmingen kleuren rood vóór je loslaat. Bij splitsen of geven kies je een aantal met onder meer **1**, **Helft** en **Alles**.
+
+Wie dezelfde kist of spullen op de grond bekijkt, ziet wijzigingen meteen. Wat je krijgt verschijnt direct in je open tas.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Rechtsklik op een mantel in de tas" loading="lazy">
@@ -79,7 +87,7 @@ Ga staan waar je er een wilt en typ:
 
 `personal` betekent dat iedereen op die plek zijn eigen privékoffer krijgt. `shared` is één kist waar iedereen bij kan. `job=` en `house=` beperken hem tot een baan of een afdeling, en `stage=student` of `stage=adult` tot leerlingen of mensen die Zweinstein verlaten hebben (zo blijven slaapzaalkoffers op school en is opslag voor volwassenen voor volwassenen). Combineer ze zoals je wilt. De naam is wat je aan het eind typt, er wordt niets voor je toegevoegd. `/stash list` toont ze, `/stash remove <id>` haalt er een weg (wat erin zit blijft bewaard, dus zet je hem terug met hetzelfde id, dan komt alles terug).
 
-Opslag wordt bewaard in de database (`sb_stashes` en `sb_stash_items`). Dingen op de grond niet: die verdwijnen na `ground.minutes` zonder dat iemand ze aanraakt, of als de server herstart.
+Opslag staat in de database (`sb_stashes` en `sb_stash_items`). De eerste wijziging aan een koffer wordt meteen opgeslagen. Snelle vervolgwijzigingen worden na ongeveer 750 ms samen weggeschreven, ook als je vak voor vak leegt. Bij stoppen bewaart de module alles wat nog wacht. Bij uitloggen worden je eigen koffers opgeslagen en uit het geheugen gehaald. Spullen op de grond verdwijnen na `ground.minutes` minuten zonder aanraking of bij een serverherstart.
 
 ## Afbeeldingen van voorwerpen
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+Met `refresh(player)` vernieuw je een open tas als je module de inhoud buiten de tas om verandert. `flush()` schrijft alle wachtende wijzigingen weg voordat je bijvoorbeeld zelf `sb_stash_items` leest.
+
+### Een eigen tasscherm bouwen
+
+De pagina gebruikt de servercallbacks `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Open met `{ diff: true }` om na elke actie alleen wijzigingen (`delta`) te ontvangen. Zolang het scherm open is stuurt de server ook `inventory:delta` bij een gedeelde kist of ontvangen geld. Zonder die optie bevat elk antwoord nog de hele `view`, zodat oudere schermen blijven werken. Stuur `close` bij sluiten om updates te stoppen.

@@ -1,5 +1,5 @@
 ---
-source: 949093c7b4
+source: 5e14fec721
 ---
 
 # sb-login
@@ -16,13 +16,17 @@ De kasteelpoort. Een inlogpagina over het hele scherm die over het spel heen lig
 ## Wat spelers zien
 
 - **Eerste bezoek:** "Het Boek der Toelating". Kies een accountnaam en een wachtwoord, daarna een pincode (twee keer getypt).
-- **Terugkomen op dezelfde pc:** zijn naam en een pincodepaneel. Muis of cijfertoetsen, allebei werkt.
+- **Terug op dezelfde pc.** Je ziet je naam en een pincodetoetsenbord. Gebruik de muis of cijfertoetsen of plak je pincode.
 - **Op een nieuwe pc:** inloggen met naam en wachtwoord. Die pc wordt onthouden.
 - **Pincode vergeten:** wachtwoord, en dan een nieuwe pincode.
 - **Het team heeft zijn account gereset, of je hebt de login net aangezet:** hij houdt zijn account en personages en kiest alleen een wachtwoord en pincode.
 - **Taal:** een taalkiezer (het wereldbolletje) zet het hele scherm (en de rest van Spell-Box) in een andere taal. Zijn keuze wordt op het account bewaard. Zie [Talen](/core/languages).
 
-Bij een fout antwoord schudt de kaart en staat er hoeveel pogingen er nog over zijn voordat het account vergrendeld wordt. Zijn sessienummer en Spell-Box-id staan in de hoek onderaan, en er is een link *Server verlaten*.
+Bij een fout schudt de kaart en zie je hoeveel pogingen je nog hebt voordat je account vergrendelt. Meldingen staan onder het juiste veld (ongeldige naam, kort wachtwoord, verschillende wachtwoorden). Het bevestigingsveld waarschuwt voor Caps Lock. Weigert sb-core je naam bij de pincode, dan keer je terug naar stap één met alle invoer intact.
+
+Gebruik cijfers, Backspace en Delete (alles wissen) voor de pincode. Enter verstuurt, Tab wisselt tussen velden en links, Escape gaat een stap terug. Na enkele fouten telt het scherm kort af tussen pogingen, zodat gewone spelers de snelheidswaarschuwing van de server vermijden. Onderaan in de hoek staan je sessienummer en Spell-Box-ID. Er is ook een link *Server verlaten*.
+
+De pagina is minder dan half zo groot als vroeger en bevat geen wapenschilden meer. Daardoor verschijnt de toegang snel terwijl het spel laadt.
 
 <figure>
   <img src="/img/login-register.jpg" alt="Het Boek der Toelating" loading="lazy">
@@ -60,10 +64,12 @@ Je pagina antwoordt door `spellbox:auth` naar de server te sturen:
 En `sb-core` antwoordt op `spellbox:authr`:
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` is al geschreven voor de speler, en `field` zegt over welk vak het gaat.
+`error` bevat de melding voor de speler, `field` wijst het veld aan. Met `retryAfter` (optioneel, seconden) telt de pagina af tot de volgende poging.
+
+De pagina kan elk `auth`-verzoek aan het eigen clientscript nummeren met `rid`. Het bijbehorende `authResult` geeft dezelfde `rid` terug om late antwoorden te herkennen. Het script verstuurt één verzoek tegelijk. Een tweede tijdens het wachten krijgt een lege foutmelding.
 
 ::: tip Bekijk een scherm zonder het spel te starten
 Open `dist/ui/index.html?screen=pin` in een gewone browser. De schermen zijn `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` en `opening`.

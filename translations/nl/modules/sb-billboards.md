@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Je kunt modellen ook in `config/billboards.json` zetten als je ze in versiebehee
 
 Je personage beweegt niet en spreekt geen spreuken uit terwijl je plaatst (de camera wel), dus klikken schieten geen spreuken op de muur af.
 
+De omtrek is goud op een goede plek, rood zonder houvast en paars als je vastklikken zelf hebt uitgezet. Bij verplaatsen wijst een dunne lijn naar de huidige plek.
+
 ## Het paneel
 
-`/billboard` opent het. **Boards** toont alles wat er hangt, dichtstbijzijnde eerst, met Edit, Move en Take down. Bij **New board** vul je er een in en zie je het live voordat het opgehangen wordt. **Models** is de lijst met meshes die borden kunnen gebruiken.
+`/billboard` opent het paneel. **Boards** toont alle borden op afstand, het dichtstbijzijnde eerst, met Edit, Move, Copy en Take down. Zoek met `/` op naam, inhoud, model, ID en kaart. Bij **New board** vul je de gegevens in en zie je het resultaat voor plaatsing. **Models** toont de beschikbare meshes.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Het borden-paneel" loading="lazy">
@@ -80,6 +82,14 @@ Je personage beweegt niet en spreekt geen spreuken uit terwijl je plaatst (de ca
   <figcaption>Een bord bewerken, met een live voorbeeld rechts.</figcaption>
 </figure>
 
+### Borden aanpassen die al hangen
+
+- **Edit** (of kijk naar het bord en typ `/billboard`) wijzigt inhoud, naam en grootte. Met **Adjust where it hangs** draai je het ter plekke 15° naar links of rechts, keer je het om of schuif je het 10 cm omhoog of omlaag.
+- **Move** pakt het bord op met het plaatsingsgereedschap. **Copy** plaatst een kopie.
+- **Undo** (bovenaan of Ctrl+Z in het paneel) draait je wijzigingen stap voor stap terug, ook ophangen, bewerken, verplaatsen en weghalen. Een teruggezet bord behoudt zijn ID. Elk teamlid heeft een eigen lijst van `undoSteps` stappen die vervalt bij vertrek of een serverherstart.
+- Het formulier controleert meteen wat je typt en bewaart je concept bij verversen of wisselen van tabblad.
+- Plak een afbeeldingslink en het paneel laadt de afbeelding, meldt of ze werkt en hoe groot ze is en kiest de juiste vorm. Het waarschuwt bij tijdelijke links (Discord) en indirecte links (Google-resultaten, Pinterest, Drive).
+
 ## Commando's
 
 | Commando | Wie | Wat |
@@ -89,6 +99,12 @@ Je personage beweegt niet en spreekt geen spreuken uit terwijl je plaatst (de ca
 | `sbbillboards remove <id>` | serverconsole | Haalt er een weg |
 
 De rol `admin` heeft al `admin.*`, dus admins hebben het.
+
+## Hoe spelers de borden zien
+
+Bij binnenkomst krijgt het spel alle borden, daarna alleen wijzigingen. Het tekent ze in kleine groepen van dichtbij naar veraf zodat drukke straten niet haperen. Serverafbeeldingen reiken tot `drawDistance`, liveborden tot `webRange`. Er zijn hoogstens `clientBudget` borden zichtbaar en `maxLivePages` livepagina’s actief. Zichtbare borden blijven iets langer staan om flikkeren aan de rand te voorkomen.
+
+Bij verplaatsen en schalen verschuift de bestaande mesh en blijft het beeld behouden. Alleen draaien of een andere kaart maakt de mesh opnieuw aan.
 
 ## Config
 
@@ -105,6 +121,9 @@ De rol `admin` heeft al `admin.*`, dus admins hebben het.
 | `collision` | `true` | Spelers botsen tegen borden. |
 | `ghostMesh` | `true` | Laat degene die plaatst tijdens het richten de echte mesh zien, niet alleen de omtrek. |
 | `houseCupSeconds` | `60` | Hoe vaak borden van de Afdelingsbeker de stand checken. `0` zet het uit. |
+| `clientBudget` | `200` | Maximaal aantal zichtbare borden per speler, dichtstbijzijnde eerst. Laat ruimte voor andere resources, samen mogen ze 256 eigen texturen per speler gebruiken. |
+| `maxLivePages` | `24` | Maximaal aantal actieve liveborden (ontwerpen, afbeeldingslinks, webpagina’s) per speler, dichtstbijzijnde eerst. |
+| `undoSteps` | `20` | Hoeveel eigen wijzigingen elk teamlid kan terugdraaien. `0` schakelt dit uit. |
 | `models` | `{}` | Bordmodellen op naam: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Borden en modellen die in het spel gekozen zijn, staan in de database (`sb_billboards`, `sb_billboard_models`). De volledige config-naslag staat op [de configpagina](/reference/config#billboards-json).

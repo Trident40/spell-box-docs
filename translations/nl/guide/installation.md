@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Installeren
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Hernoem de mappen niet
-De modules vinden `sb-core` op naam, en het is zo ingesteld dat het vóór alles start. Hernoem je het, dan kan niets het meer vinden.
+Modules vinden `sb-core` op naam. Het start als eerste. Verander je de naam, dan kan niets het vinden. Dat geldt ook voor `sb-ui`. `sb-jobs`, `sb-gringotts` en `sb-shops` starten pas daarna en kunnen niet zonder.
 :::
 
 Je hoeft ze niet alle vijftien te draaien. Alleen `sb-core` is verplicht. Bij [de modules](/modules/) staat wat er gebeurt als je er een weglaat.

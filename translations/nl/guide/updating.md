@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Bijwerken
@@ -12,7 +12,7 @@ Nieuwe releases komen op [GitHub Releases](https://github.com/Trident40/spell-bo
 
 1. Stop de server.
 2. Maak een back-up van je database. (Dat zou je toch al moeten doen. `mysqldump spellbox > backup.sql` duurt een paar seconden.)
-3. Vervang in elke `sb-*`-map de `dist/`-map en `package.json` door die uit de `resources`-map van de nieuwe release.
+3. Vervang in elke map `sb-*` zowel de map `dist/` als `package.json` door de versies uit de map `resources` van de nieuwe release. Doe dat altijd in elke map, want via `package.json` vertelt een resource de server ook welke scripts en pagina's hij heeft.
 4. **Houd je `config/`-mappen.** Kopieer er niet overheen.
 5. Start de server.
 
@@ -45,6 +45,12 @@ Nieuwe instellingen krijgen automatisch hun standaardwaarde, ook al staan ze nog
 ## Herstart de server, niet alleen de resource
 
 Herstart na het bijwerken de hele server en laat spelers opnieuw joinen. Losse resources herstarten terwijl mensen verbonden zijn kan ervoor zorgen dat hun client nog de oude scripts draait.
+
+## Als een module een pagina krijgt
+
+Soms krijgt een servermodule een eigen clientscript en pagina. In 0.2.35 geldt dat voor sb-gringotts en sb-jobs. De nieuwe bestanden zitten al in `dist/` en staan in de nieuwe `package.json`. Kopieer je alleen `dist/` en houd je de oude `package.json`, dan laadt de server de pagina nooit. Bij `/gringotts` of `/job` verschijnt er dan niets, ook geen foutmelding.
+
+Deze pagina's hebben `sb-ui` nodig, dus laat die draaien.
 
 ## Nieuwe resources in een release
 

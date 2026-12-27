@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Druk op **F7** of typ `/admin`. Links opent een paneel met zes tabbladen. De tea
 
 | Tabblad | Wat erop staat |
 | --- | --- |
-| **Main** | Schakelaars voor noclip, onzichtbaar, god mode en sessienummers boven hoofden. Jezelf genezen, teleporteren naar je kaartmarkering, je positie kopiëren. |
+| **Start** | Schakel Noclip, Onzichtbaar, Godmodus en sessienummers boven hoofden in of uit. Genees jezelf, teleporteer naar je kaartmarkering of kopieer je positie. **Wachtende meldingen** toont de drie nieuwste open meldingen, elk met de knop *Oppakken*. |
 | **Players** | Iedereen die online is, met ping en baan. Klik op iemand om zijn kaart te openen. |
-| **Reports** | Wat spelers stuurden met `/report`. Neem er een, zodat de rest van het team weet dat jij hem oppakt, en sluit hem dan met een notitie. De speler krijgt het te horen. |
+| **Meldingen** | Wat spelers via `/report` stuurden. Pak een melding op zodat je team en de speler weten dat je ermee bezig bent. Sluit ze met een notitie en de speler krijgt opnieuw bericht. |
 | **History** | Elke ban, waarschuwing, kick, notitie en personagewijziging, doorzoekbaar. Er is een filter voor bans die nog gelden. |
 | **Log** | Wat de rest van het team deed, live. |
 | **Server** | Mededelingen, geplande herstarts, tijd en weer in het spel. |
+
+Met `1` t/m `6` wissel je van tabblad en met `/` ga je naar de spelerszoekfunctie. **Esc** verlaat eerst het actieve tekstvak en sluit daarna het menu. Het menu schaalt goed op 1440p en 4K.
 
 De spelerskaart staat naast het menu. Bovenaan zitten de knoppen: bericht, ernaartoe gaan, hierheen halen, terugsturen, meekijken, bevriezen en genezen, dan alles voor [het personage bewerken](#editing-a-character), en dan waarschuwen, kicken, bannen en notitie. Daaronder staan de gegevens (Spell-Box-id, ping, kaart, personage, geld, schooldossier, level, spreuken, IP en positie) en de hele geschiedenis.
 
@@ -73,7 +75,23 @@ Het webpaneel draait binnen sb-admin zelf. Je hoeft niets anders te installeren.
 | **Staff roles** | Wie welke rol heeft. Deel rollen uit of neem ze af (vraagt `admin.roles`). |
 | **Server** | Mededelingen doen, over een paar minuten herstarten, iedereen kicken, tijd en weer in het spel. |
 
-Een sessie duurt `web.sessionHours` (12). Elke 15 seconden checkt het paneel of de persoon nog `admin.panel` heeft, dus neem je iemands rol af, dan ligt hij er meteen uit. Inlogpogingen zijn rate-limited per IP. IP's en hardware-id's zijn alleen zichtbaar voor mensen met `admin.ban`.
+Het dashboard, de meldingenteller en de liveconsole krijgen wijzigingen rechtstreeks in de browser, de dashboardcijfers elke 10 seconden. Herhaald opvragen is overbodig.
+
+De **liveconsole** filtert op niveau en tekst, vult opdrachten aan met **Tab** en bewaart je opdrachtgeschiedenis bij herladen. Scrol je omhoog, dan verschijnt een knop voor nieuwe regels zonder dat je terug omlaag springt. In het hele paneel ga je met `/` naar het zoekvak en wissel je met **Alt+1** t/m **Alt+8** van pagina.
+
+Een sessie duurt `web.sessionHours` uur (12). Elke 15 seconden controleert het paneel `admin.panel`. Neem je iemands rol af, dan stopt de toegang bij de volgende controle en sluiten alle bijbehorende livestreams meteen, net als bij afmelden. Inlogpogingen zijn per IP beperkt. Alleen met `admin.ban` zie je IP-adressen en hardware-ID's.
+
+### Hoe het paneel zichzelf beveiligt
+
+- Het paneel controleert `Origin` en `Sec-Fetch-Site` en weigert verzoeken van andere websites, zodat die de sessie van je teamlid niet kunnen gebruiken.
+- Stuur wijzigingen als JSON (anders `415`). Boven 64 KB krijg je `413`. Per sessie mag je 120 wijzigingen per minuut doen, daarna krijg je `429` met `Retry-After`.
+- Elk antwoord heeft strengere beveiligingsheaders. Begint `web.publicUrl` met `https://`, dan krijgt de sessiecookie het kenmerk `Secure` en stuurt het paneel HSTS.
+- Het paneel vertrouwt `X-Forwarded-For` alleen als `web.publicUrl` is ingesteld en het verzoek van dezelfde computer komt (je reverse proxy). Anders gebruikt het het adres dat het zelf ziet.
+- De bestanden van het paneel worden met een ETag gecachet en gecomprimeerd verstuurd (Brotli of gzip). Zo opent het ook bij een trage verbinding snel.
+
+::: details Voor wie met de API van het paneel werkt
+De livestream stuurt bij verbinding `hello`, daarna `logs` (meerdere consoleregels in plaats van één met `log`), `stats` (dashboardcijfers elke 10 seconden) en `counts` (open meldingen). `GET /api/counts` geeft dezelfde aantallen terug en `GET /api/dashboard?points=N` voegt de laatste `N` punten van de spelersgrafiek toe. In het spel bevatten de callbacks `sb-admin:open` en `sb-admin:refresh` nu ook `latestReports`.
+:::
 
 ## Een personage bewerken
 
@@ -126,7 +144,7 @@ Elke speler kan typen:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Begint het met een getal, dan wijst dat de speler aan. Teamleden die online zijn krijgen het meteen in allebei de panelen. Is er niemand, dan wordt het opgeslagen en wacht het in het tabblad Reports. Er zit een cooldown op (`reports.cooldownSeconds`), zodat niemand het kan spammen.
+Een nummer vooraan wijst de speler aan. Online teamleden zien de melding meteen in beide panelen. Is er niemand online, dan wordt ze bewaard onder Meldingen en op Start onder **Wachtende meldingen**. De speler hoort wanneer iemand ze oppakt. Een gesloten melding kan niet opnieuw worden gesloten, ook niet door een tweede teamlid. Een wachttijd (`reports.cooldownSeconds`) voorkomt spam.
 
 ## Herstarts
 

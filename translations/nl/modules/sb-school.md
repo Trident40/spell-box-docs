@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ De eigen klok van het spel loopt mee. Met ArcaneMP kan de server de zon besturen
 Volwassenen in Zweinsveld zien dezelfde zon als de leerlingen. Wil je liever je eigen dag en nacht, zet `day.syncGameClock` dan op `false`.
 :::
 
-Op de HUD zien leerlingen onder hun beurs wat er bezig is, met een aftelling: de les en het lokaal ("begint over", daarna "nog"), en dan Lunch, Vrije tijd of Avondklok. Iedereen ziet de kasteelklok naast waar hij is. Allebei komen ze van `sb-school`, via [`player.ui.track`](/api/player#player-ui-track) en de klok van sb-ui.
+Onder de beurs zien leerlingen op de HUD wat er gaande is met een afteller. Eerst les en lokaal (‘begint over’, dan ‘nog’), daarna Lunch, Vrije tijd of Avondklok. De kaart toont ‘Ga naar het lokaal voor Bezweringen’ en eenmaal binnen ‘Op je plek’ met het lesonderwerp. In een tussenuur of vrije tijd staat er wat volgt volgens de kasteelklok (‘Hierna: Toverdranken om 14:00’). Iedereen ziet die klok naast de locatie. Beide komen van `sb-school` via [`player.ui.track`](/api/player#player-ui-track) en de klok van sb-ui.
 
 ### Groepen
 
@@ -42,7 +42,7 @@ Honderden leerlingen passen niet allemaal in één lokaal voor Bezweringen, dus 
 
 Bij elk lesuur draait het rooster elk jaar door zijn vakken heen. Een lokaal heeft één jaar tegelijk, en standaard delen beide helften van een jaar het (`day.sectionsPerRoom: 2`), precies zoals in de boeken. Is er voor een jaar niets vrij, dan krijgt die groep een tussenuur: een goed moment voor de bibliotheek.
 
-`/timetable` laat een leerling zijn groep zien, de tijd in het spel en zijn volgende paar lessen.
+`/timetable` toont je groep, de speltijd en de komende lessen. » markeert het huidige tijdvak.
 
 ### Lessen lopen vanzelf
 
@@ -66,7 +66,7 @@ Elk vak heeft een **plek**: een lokaal, Kas Drie, het Zwerkbalveld voor Vliegles
 
 Bij de lunch worden leerlingen naar de Grote Zaal gewezen. Bij de avondklok worden ze teruggestuurd naar hun eigen leerlingenkamer. Na vijf minuten (`curfew.graceMinutes`) is iedereen die nog door de gangen zwerft **uit bed**. Klassenoudsten en het team zien wie dat zijn met `/outofbed`, en het is aan hen wat er dan gebeurt. Zet `curfew.autoPoints` als je liever hebt dat het kasteel zelf punten aftrekt.
 
-Astronomie is de uitzondering: die les is 's nachts, aan het begin van de avondklok, elke nacht een ander jaar.
+Astronomie begint bij de avondklok, elke nacht een ander leerjaar. Na afloop krijgen leerlingen de gebruikelijke uitlooptijd en de route naar hun afdelingskamer voordat ze als ongeoorloofd uit bed gelden.
 
 ## De weg naar je les vinden
 
@@ -146,7 +146,7 @@ Zet oefenen uit met `learning.practice: false`, dan leert de theorie alleen al d
 
 ## Door de jaren heen
 
-Met `progression.mode: "auto"` (de standaard) gaat een leerling een jaar omhoog nadat hij er 4 lessen in heeft bijgewoond (`progression.classesPerYear`). Daarna:
+Met `progression.mode: "auto"` (standaard) ga je na 4 gevolgde lessen in je jaar over (`progression.classesPerYear`). Na elke les en via `/school` zie je de voortgang (‘2 van 4 lessen gedaan in jaar 3.’). Daarna gaat het zo.
 
 - Aan het eind van **jaar 5** doet hij zijn **SLIJMBALlen**, en aan het eind van **jaar 7** zijn **PUISTen**, in elk vak dat hij volgt. Het cijfer hangt af van hoeveel van dat vak hij beheerst: 90% van de lessen is een O, 70% een E, 50% een A, en zo verder omlaag tot T. Een cijfer dat een professor al gaf met `/exam` blijft staan. De uitslagen komen per uil. (`progression.autoExams`)
 - Na jaar 7 **studeert** hij automatisch **af**, zolang hij aan de regels van `graduation` voldoet (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Elk personage draagt zijn hele leven zijn Zweinstein-dossier bij zich: afdeling,
 
 ## De zandlopers
 
-De vier enorme zandlopers in de Ontvangsthal vullen zich met de afdelingspunten van de server, voor iedereen hetzelfde. Probeert het spel zelf punten uit te delen (een singleplayerquest, bijvoorbeeld), dan wordt dat standaard geweigerd, zodat alleen de punten van Spell-Box tellen. Zet `hourglasses.gameAwards` op `"count"` om die ook door te laten.
+De vier reusachtige zandlopers in de Entreehal tonen iedereen dezelfde afdelingspunten van de server. Bij veel punten tegelijk (veertig leerlingen klaar met de les) bewegen ze één keer en schrijft de database één keer per afdeling. Standaard tellen alleen Spell-Box-punten. Zet `hourglasses.gameAwards` op `"count"` om ook punten van het spel zelf, bijvoorbeeld uit een solo-opdracht, mee te tellen.
 
 Eindigt een periode met een duidelijke winnaar, dan gaan hun vaandels omhoog in de Grote Zaal.
 

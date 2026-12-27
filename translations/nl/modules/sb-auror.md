@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Standaard zijn twee banen uit `jobs.json` wetshandhaving. Elke bevoegdheid gaat 
 | Arrestatiebevelen uitvaardigen | Senior Schouwer (2) | Patrouillekapitein (2) |
 | Een zaak gratie verlenen | Hoofd van het Schouwersbureau (3) | nooit |
 
-Agenten moeten in dienst zijn (`/duty`), tenzij je `dutyRequired` uitzet. De hoogste rang van elke dienst is de baas, dus die neemt aan, ontslaat en promoveert via het gewone [baasmenu](/modules/sb-jobs#running-a-workplace).
+Agenten moeten dienst hebben (`/duty`), tenzij je `dutyRequired` uitzet. De hoogste rang van elk korps geeft leiding en kan mensen aannemen, ontslaan en bevorderen via de gewone [baaspagina](/modules/sb-jobs#running-a-workplace) (`/boss`) of **Personeel** op het Schouwershoofdkwartier.
 
 ## Op straat
 
@@ -39,16 +39,17 @@ Er zijn ook commando's, voor als het oog niet handig is: `/incarcerous <id>`, `/
 
 ## Het Schouwersbureau
 
-**F5** (of `/auror`) opent het voor agenten. Spelers kunnen de toets verplaatsen onder Besturing in het spel.
+**F5** (of `/auror`) opent het voor agenten. Je kunt de toets bij de spelbesturing wijzigen. Met **1** tot **5** wissel je van pagina, met **/** zoek je, met **Enter** bevestig je een dialoog en met **Esc** sluit je die.
 
-- **Dossier**: kies de verdachte (iedereen in de stad, of een citizen-id voor iemand die er niet is), vink de aanklachten aan, voeg notities toe en kies: waarschuwing, boete, cel of Azkaban. De boete en de tijd worden opgeteld uit de aanklachten. Boetes gaan eerst uit de beurs en daarna uit de kluis. Wat ze niet kunnen betalen, wordt bij de zaak genoteerd.
+- **Dossier**. Kies een verdachte in de stad of vul voor iemand die er niet is een burger-ID of zaaknummer in. Vink aanklachten aan, maak aantekeningen en kies een waarschuwing, boete, cel of Azkaban. De boete en beide celstraffen tellen mee bij elk vinkje. Pas na controle van het **strafblad met de uitspraak** leg je de zaak vast. Ook bij afwezigheid gaat de boete eerst uit de beurs, dan uit de kluis, zo nodig uit beide. De restschuld komt in het dossier. Afwezigen kun je waarschuwen of beboeten. Voor opsluiting krijg je de optie **Geef in plaats daarvan een arrestatiebevel uit**.
 - **Gezocht**: open arrestatiebevelen als perkamenten posters. Vaardig een nieuw bevel uit met een reden en eventueel een beloning, of trek er een in. Een zaak tegen iemand indienen voert zijn arrestatiebevelen uit.
-- **Strafbladen**: elke zaak en elk arrestatiebevel van een persoon, met het totaal aan boetes en straffen in Azkaban. Hoofden van het bureau kunnen hier gratie verlenen voor een zaak: die blijft in het dossier, gemarkeerd als gratie verleend, en laat de persoon vrij als hij nog vastzit.
+- **Strafbladen**. Zoek ook afwezigen op naam, burger-ID, zaaknummer of nummer van het arrestatiebevel. Je ziet alle zaken en bevelen met totalen voor boetes, openstaande bedragen en straffen in Azkaban. De leiding kan gratie verlenen. De zaak blijft als zodanig gemarkeerd staan en wie nog vastzit komt vrij.
 - **Hechtenis**: iedereen in een cel of in Azkaban, hoe lang ze nog hebben, en een knop om ze eerder vrij te laten.
+- **Personeel** (alleen de korpschef). Je ziet wie er in de stad is met rang en dienststatus. Wijzig de rang van ondergeschikten, ontsla ze of bied iemand ter plaatse de laagste rang aan. Die antwoordt op het eigen scherm. De gewone functie-eisen gelden en [sb-jobs](/modules/sb-jobs) moet draaien.
 
 ## Cellen en Azkaban
 
-De tijd loopt alleen af terwijl de gevangene in de stad is, dus niemand zit zijn straf uit door uit te loggen. Wie te ver wegdwaalt, wordt teruggehaald. Als de tijd om is, worden ze vrijgelaten bij het vrijlatingspunt.
+De straftijd loopt alleen in de stad, dus uitloggen helpt niet. Wie te ver afdwaalt wordt teruggehaald en krijgt bericht. Na afloop kom je op het vrijlatingspunt. Bij vervroegde vrijlating tijdens afwezigheid (gratie, **Hechtenis**, `/release`) kom je daar bij terugkeer met je toverstok.
 
 Het team stelt de plekken in het spel in. Ga staan waar je het wilt hebben en typ:
 
@@ -96,5 +97,7 @@ Draait sb-billboards, dan toont elk bord met `wanted` in de naam de open arresta
 ## Voor ontwikkelaars
 
 Andere resources komen bij dit alles via [`getAuror()`](/api/auror): checken of iemand vastgebonden is, een zaak indienen, een arrestatiebevel uitvaardigen, een strafblad lezen. De [events](/reference/events#auror) vertellen je wanneer iemand vastgebonden, aangeklaagd, opgesloten of vrijgelaten wordt.
+
+Het kantoor gebruikt servercallbacks. Versie 0.2.35 voegt `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` en `sb-auror:recruit` toe en geeft bij een strafblad ook `online` en `totals` terug. Twee migraties draaien automatisch. `006_lookups` indexeert de zoekfunctie en opsporingslijst, `007_pending` onthoudt vrijlatingen bij afwezigheid.
 
 Elke actie van een agent komt ook in het activiteitenlog van [sb-admin](/modules/sb-admin) terecht, via [`getAdmin().log()`](/api/admin#log).

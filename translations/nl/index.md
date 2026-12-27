@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: Het roleplay-framework voor ArcaneMP
@@ -9,8 +9,8 @@ hero:
   text: Het roleplay-framework voor ArcaneMP
   tagline: Elk personage begint als leerling op Zweinstein. Word ingedeeld, ga naar de les, leer je spreuken, haal je PUISTen en stap daarna de toverwereld in.
   image:
-    src: /icon.svg
-    alt: Het Spell-Box-teken, een open gouden kistje waar een vonk uit komt
+    src: /spell-box-approved.webp
+    alt: "Sierlijk gouden Spell-Box-woordmerk en betoverde kist met paars toverlicht"
   actions:
     - theme: brand
       text: Aan de slag

@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Standaard kunnen personages alleen uitspreken wat ze echt geleerd hebben. `sb-spells` gebruikt hiervoor de eigen spreukvergrendelingen van het spel, dus een spreuk die je niet kent is er gewoon niet, net als vroeg in het singleplayerspel.
 
-Trek je een spreuk in, dan zit hij weer op slot en wordt hij uit de spreukensets van het personage gehaald.
+Een ingetrokken spreuk wordt weer vergrendeld en uit de spreukensets gehaald. De speler ziet ‘Accio is uit je geheugen verdwenen.’ Bij een personagewissel worden spreuken die alleen de vorige kende vergrendeld, zo nodig direct na het laden.
+
+Bij het leren speelt de les van het spel. Drie spreuken uit één boek komen na elkaar. Tijdens een filmpje of bij een open menu wacht de les tot daarna.
 
 Hierdoor *doet* school er echt toe. Een eerstejaars kan echt geen Stupefy uitspreken tot iemand het hem leert.
 
 ## Spreuknamen
 
 Spreuken heten zoals het spel ze noemt: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, enzovoort. Gebruik dezelfde namen in `subjects.json`, in `starterSpells` en in code.
+
+Teamopdrachten negeren hoofdletters. `/teachspell 3 accio` leert dezelfde Accio als Bezweringen, dus niemand kent een spreuk dubbel.
 
 ## Config
 
