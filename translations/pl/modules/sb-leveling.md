@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Wzdłuż dolnej krawędzi ekranu biegnie cienki złoty pasek PD z twoim poziomem
 
 `/level` otwiera twoją stronę: poziom i tytuł, następny tytuł i kiedy go dostaniesz, ile zostało do następnego poziomu, łączne PD, czas gry, co zdobyłeś podczas tej wizyty, drabinę tytułów i Galerię sław z dziesiątką najlepszych na serwerze.
 
+Otwarta strona odświeża się sama. Zmieniaj karty klawiszami `1` `2` `3` lub strzałkami, zamknij przez `Esc`. Galeria sław pokazuje wszystkie tytuły, koronuje pierwszą trójkę i podaje pod listą twoje miejsce, jeśli jesteś poza pierwszą dziesiątką. Lista ostatnich PD pokazuje czas zdobycia („2 min temu”). Po nieobecności zobaczysz „Witaj z powrotem”. Szybkie powiadomienia o PD łączą się w jedno.
+
 <figure>
   <img src="/img/level-page.jpg" alt="Strona /level" loading="lazy">
   <figcaption>Strona /level.</figcaption>
@@ -46,12 +48,14 @@ Wzdłuż dolnej krawędzi ekranu biegnie cienki złoty pasek PD z twoim poziomem
 
 Każda minuta jest oceniana na podstawie dwóch rodzajów sygnałów:
 
-- **Prawdziwych.** Mówienie na głosowym, linijka na czacie, komenda, rzucanie zaklęć, skrót klawiszowy Spell-Box, użycie przedmiotu, otwarcie drzwi, zbieranie łupu, lekcja, walka. Tego nie podrobi żaden „mouse jiggler”.
+- **Prawdziwe działania.** Rozmowa głosowa, wpis na czacie, komenda, zaklęcie, użycie przedmiotu, otwarcie drzwi lub skrzyni, zbieranie łupów, gesty, warzenie, pielęgnacja ziół, czytanie listu, lekcja, walka oraz pisanie lub klikanie na ekranach Spell-Box (torba, sklep, menu). Automatyczne poruszanie myszą ich nie zastąpi.
 - **Lekkich.** Chodzenie (serwer sam sprawdza twoją pozycję) i rozglądanie się (obracanie kamery).
 
 Minuta z prawdziwym sygnałem zawsze się liczy. Minuta z samymi lekkimi sygnałami liczy się, jeśli w ciągu ostatnich 15 minut zrobiłeś coś prawdziwego (`afk.proofMinutes`). Ktoś, kto lata i zwiedza, dalej zarabia. Automatyczne chodzenie w ścianę, bieganie w kółko, obciążony klawisz albo jiggler przestają się opłacać po kilku minutach.
 
 Trzy ciche minuty (`afk.awayAfterMinutes`) i jesteś oznaczony jako **nieobecny**. Zrób cokolwiek prawdziwego i od razu wracasz.
+
+Dla głosu jest wyjątek. Mikrofon włączony przy telewizorze lub muzyce nadaje bez przerwy. Po `afk.proofMinutes` kolejnych minutach bez innych działań głos przestaje się liczyć, aż zrobisz coś innego. Zwykłe rozmowy z przerwami zawsze się liczą.
 
 ::: details Co powstrzymuje kogoś przed oszukiwaniem ze swojego klienta?
 Klient wysyła raz na minutę jeden mały raport (jak długo obracała się kamera, jak długo się ruszałeś, głos, akcje). Ruch liczy się tylko wtedy, gdy serwer też widział, że się ruszasz, każda liczba jest przycinana do limitu, raporty mają limit częstotliwości i używany jest tylko najnowszy. Komendy, użycie przedmiotów, lekcje i eventy samej gry (drzwi, łup, zaklęcia, walki) serwer widzi bezpośrednio, więc nie da się ich zmyślić.
@@ -124,3 +128,5 @@ Każda praca albo gang może wymagać poziomu przez `requires.level`. Zobacz [pr
 [API poziomów](/api/leveling) daje PD, zmienia PD w locie, podpina się pod awanse i odczytuje poziom każdego, online czy nie. Eventy: `player:xpGained`, `player:levelChanged` i `player:awayChanged`.
 
 Poziom jest trzymany na postaci w metadanych (`leveling`: `{ level, xp, minutes }`), a tabela `sb_leveling` trzyma kopię do wyszukiwania i Galerii sław.
+
+By odciążyć kontrolę co minutę, PD za czas trafiają do postaci co pięć minut. Zmiany poziomu, PD z `addXp` i korekty administracji obowiązują od razu, więc `level` w metadanych jest aktualny przy sprawdzaniu wymagań pracy. Przy wyjściu zapisuje się wiersz rankingu. Przy powrocie liczy się bardziej zaawansowana kopia, więc między zapisami nic nie tracisz. Galeria sław pozostaje w pamięci podręcznej 30 sekund. PD odczytuj przez `getLeveling().get(player)`, nigdy wprost z metadanych.

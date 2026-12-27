@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Domyślnie postacie mogą rzucać tylko to, czego naprawdę się nauczyły. `sb-spells` używa do tego blokad zaklęć z samej gry, więc zaklęcia, którego nie znasz, po prostu nie ma, tak samo jak na początku gry dla jednego gracza.
 
-Odbierz zaklęcie, a znowu zostanie zablokowane i zdjęte z zestawów zaklęć postaci.
+Odebrane zaklęcie znów jest zablokowane i znika z zestawów postaci. Gracz widzi „Accio uleciało ci z pamięci.” Przy zmianie postaci blokują się zaklęcia znane tylko poprzedniej. Jeśli gra jeszcze się ładuje, blokady wchodzą w życie zaraz potem.
+
+Nauka zaklęcia uruchamia lekcję z gry. Trzy zaklęcia z jednej książki odtwarzają się kolejno. Podczas scenki lub przy otwartym menu lekcja czeka do końca.
 
 To dzięki temu szkoła *ma znaczenie*. Pierwszoroczny naprawdę nie rzuci Drętwoty, dopóki ktoś go jej nie nauczy.
 
 ## Nazwy zaklęć
 
 Zaklęcia nazywają się tak, jak nazywa je gra: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco` i tak dalej. Używaj tych samych nazw w `subjects.json`, w `starterSpells` i w kodzie.
+
+Komendy administracji ignorują wielkość liter. `/teachspell 3 accio` uczy tego samego Accio co lekcja Zaklęć, bez duplikatów.
 
 ## Config
 

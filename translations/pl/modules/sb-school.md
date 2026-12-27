@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ Zegar samej gry idzie razem z nim. ArcaneMP pozwala serwerowi sterować słońce
 Dorośli w Hogsmeade widzą to samo słońce co uczniowie. Jeśli wolisz własny dzień i noc, ustaw `day.syncGameClock` na `false`.
 :::
 
-Na HUD-zie uczniowie widzą pod sakiewką, co się teraz dzieje, z odliczaniem: lekcję i jej salę („zaczyna się za”, potem „zostało”), a potem Obiad, Czas wolny albo Ciszę nocną. Wszyscy widzą zegar zamkowy obok tego, gdzie są. Oba pochodzą z `sb-school`, przez [`player.ui.track`](/api/player#player-ui-track) i zegar sb-ui.
+Pod sakiewką na HUD uczniowie widzą bieżące zajęcia z odliczaniem. Najpierw lekcję i salę („zaczyna się za”, potem „zostało”), następnie Obiad, Czas wolny lub Ciszę nocną. Karta pokazuje „Idź do: sala zaklęć”, a na miejscu „Na swoim miejscu” z tematem. W okienku lub w czasie wolnym podaje kolejną lekcję według zamkowego zegara („Następnie: Eliksiry o 14:00”). Każdy widzi zegar obok lokalizacji. Obie informacje pochodzą z `sb-school` przez [`player.ui.track`](/api/player#player-ui-track) i zegar sb-ui.
 
 ### Grupy
 
@@ -42,7 +42,7 @@ Setki uczniów nie zmieszczą się w jednej sali zaklęć, więc każdy rok jest
 
 W każdym okienku na lekcję plan zajęć przechodzi po kolei przez przedmioty danego roku. Sala mieści naraz jeden rok, a domyślnie obie połowy roku dzielą ją między siebie (`day.sectionsPerRoom: 2`), dokładnie jak w książkach. Jeśli dla danego roku nie ma wolnej sali, ta grupa ma okienko: dobry moment na bibliotekę.
 
-`/timetable` pokazuje uczniowi jego grupę, czas w grze i kilka najbliższych lekcji.
+`/timetable` pokazuje grupę, czas w grze i kolejne lekcje. Znak » wyróżnia bieżący przedział.
 
 ### Lekcje prowadzą się same
 
@@ -66,7 +66,7 @@ Każdy przedmiot ma swoje **miejsce**: salę, Szklarnię numer trzy, boisko do q
 
 W porze obiadu uczniowie są kierowani do Wielkiej Sali. W ciszy nocnej są odsyłani do swojego pokoju wspólnego. Po pięciu minutach (`curfew.graceMinutes`) każdy, kto dalej kręci się po korytarzach, jest **poza łóżkiem**. Prefekci i administracja widzą, kto to, przez `/outofbed`, a co dalej, zależy od nich. Ustaw `curfew.autoPoints`, jeśli wolisz, żeby zamek sam odejmował punkty.
 
-Wyjątkiem jest Astronomia: zbiera się w nocy, na początku ciszy nocnej, po kolei jeden rok na noc.
+Astronomia odbywa się nocą na początku ciszy nocnej, co noc kolejny rocznik. Po zajęciach uczniowie dostają czas na powrót i trasę do pokoju wspólnego, zanim zostaną uznani za osoby poza łóżkiem.
 
 ## Droga na lekcję
 
@@ -146,7 +146,7 @@ Wyłącz ćwiczenia przez `learning.practice: false`, a do nauki zaklęcia wysta
 
 ## Kolejne lata
 
-Przy `progression.mode: "auto"` (domyślnie) uczeń przechodzi na następny rok po 4 lekcjach na danym roku (`progression.classesPerYear`). Potem:
+Przy domyślnym `progression.mode: "auto"` przechodzisz na następny rok po 4 lekcjach w danym roku (`progression.classesPerYear`). Po każdej lekcji i przez `/school` sprawdzisz postęp („Ukończone lekcje na 3. roku: 2 z 4.”). Dalej wygląda to tak.
 
 - Na koniec **piątego roku** zdaje **SUM-y**, a na koniec **siódmego roku** **OWUTEM-y**, ze wszystkich przedmiotów, na które chodzi. Ocena zależy od tego, ile z danego przedmiotu opanował: 90% lekcji to O, 70% to E, 50% to A i tak dalej aż do T. Ocena, którą profesor już wystawił przez `/exam`, zostaje. Wyniki przylatują sową. (`progression.autoExams`)
 - Po siódmym roku uczeń automatycznie **kończy szkołę**, o ile spełnia zasady z `graduation` (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Każda postać nosi swoje akta Hogwartu przez całe życie: dom, jak daleko dosz
 
 ## Klepsydry
 
-Cztery wielkie klepsydry w Sali Recepcyjnej napełniają się według punktów domów na serwerze, tak samo dla wszystkich. Gdy gra próbuje przyznać punkty sama od siebie (na przykład za zadanie z gry dla jednego gracza), domyślnie jest to odrzucane, więc liczą się tylko punkty Spell-Box. Ustaw `hourglasses.gameAwards` na `"count"`, żeby je też przepuszczać.
+Cztery wielkie klepsydry w Sali Wejściowej pokazują wszystkim te same punkty domów z serwera. Seria przyznań (czterdziestu uczniów kończy lekcję) porusza klepsydry raz i daje jeden zapis na dom. Domyślnie liczą się tylko punkty Spell-Box. Ustaw `hourglasses.gameAwards` na `"count"`, by zaliczać też punkty gry, np. z zadań jednoosobowych.
 
 Gdy semestr kończy się wyraźnym zwycięzcą, w Wielkiej Sali zawisają jego sztandary.
 

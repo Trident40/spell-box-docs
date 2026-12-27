@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Od razu po instalacji potrafi całkiem sporo, więc serwer ma coś już pierwsze
 | **Przyznaj / Odbierz punkty domowi** | Prefekci (do 5) i administracja z `school.points` (do 50) | Wybierz ile, podaj powód, gotowe. Trafia do rejestru Pucharu Domów. Wymaga sb-school. |
 | **Kto to? (administracja)** | Administracja z `admin.lookup` | Numer sesji, identyfikator Spell-Box, citizen id, rok albo praca, sakiewka. Działa z większej odległości. |
 
-Przedstawianie się i dokumenty mają krótki cooldown dla każdej pary graczy, więc nikt nie zaspamuje komuś ekranu. Każdą opcję można wyłączyć w configu, albo wszystkie naraz, jeśli wolisz przynieść własne.
+Przedstawianie się i okazywanie dokumentów mają krótką przerwę dla każdej pary graczy, żeby nie zasypywać ekranu drugiej osoby. Opcja pozostaje szara z podpisem „Poczekaj chwilę”. W konfiguracji wyłączysz każdą opcję osobno lub wszystkie naraz, jeśli wolisz własne.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Otwarte menu trzeciego oka z ponumerowanymi opcjami" loading="lazy">
@@ -43,8 +43,12 @@ Przedstawianie się i dokumenty mają krótki cooldown dla każdej pary graczy, 
 | --- | --- |
 | Otwórz oko | Przytrzymaj **lewy Alt**. Gracze mogą to zmienić w ustawieniach sterowania w grze, pod nazwą twojego serwera. |
 | Otwórz menu | **Lewy przycisk myszy** |
-| Wybierz | Kliknij opcję, albo **od 1 do 9**, albo **↑/↓** (lub W/S), a potem **Enter** |
+| Wybór | Kliknij, naciśnij **1 do 9** albo użyj **↑/↓** (także W/S, Tab i Shift+Tab), a potem **Enter**. **Home** i **End** prowadzą do pierwszej i ostatniej pozycji. Strzałki zapętlają listę i pomijają szare opcje. |
 | Zamknij | Puść Alt, **Esc**, **prawy przycisk myszy** albo kliknij gdziekolwiek indziej |
+
+Gdy patrzysz na zbyt odległy cel z opcjami, oko uchyla się, pokazując **Podejdź bliżej** i przybliżoną odległość w metrach. Pod spodem widzisz opis celu. Jeśli przy otwartym menu oddalisz się od kogoś, opcje poza zasięgiem staną się szare, dopóki nie wrócisz.
+
+Niektóre opcje pozostają szare z wyjaśnieniem poniżej („Poczekaj chwilę”, „Za mało pieniędzy”). Wybierzesz je dopiero po ustaniu przyczyny.
 
 Gdy oko jest otwarte, blokowane jest tylko rzucanie zaklęć, więc kliknięcie nie wystrzeli przy okazji czaru. Dalej możesz chodzić i się rozglądać. Oko się nie otwiera, gdy klawiaturę zajmuje torba, menu albo czat, ani zanim postać wejdzie do gry.
 
@@ -59,6 +63,8 @@ Gdy oko jest otwarte, blokowane jest tylko rzucanie zaklęć, więc kliknięcie 
 | `selectKey` | `"mouse1"` | Otwiera menu. |
 | `rayLength` | `1500` | Jak daleko widzi oko, w cm. |
 | `defaultDistance` | `300` | Jak blisko musisz być dla opcji, która nie podaje własnej odległości, w cm. |
+| `traceIntervalMs` | `50` | Odstęp w ms między kontrolami oka przy ruchomej kamerze. |
+| `idleTraceMs` | `250` | Odstęp w ms między kontrolami przy nieruchomej kamerze. |
 | `freezeMovement` | `false` | Blokuje chodzenie, gdy oko jest otwarte. |
 | `interactions` | | Wbudowane opcje dla graczy: każda włączona lub wyłączona, zasięg, limit pieniędzy, limity punktów, cooldown. |
 
@@ -76,10 +82,11 @@ Te same dwie działają w konsoli serwera jako `3rdeye list` i `3rdeye debug`.
 - W konsoli serwera powinno być `[sb-3rdeye] ready`.
 - Sprawdź, czy nic innego na komputerze gracza nie używa lewego Alta. Albo ustaw `key` na coś innego (`"g"`, `"mouse4"`), albo `mode` na `"toggle"`.
 - Oko się nie otwiera, gdy klawiaturę zajmuje czat, torba albo dowolne menu Spell-Box.
+- Oko pyta serwer tylko o typy celów z zarejestrowanymi opcjami (gracze, NPC, obiekty poziomu, strefy itp.). To normalne, że patrząc na pustą podłogę bez opcji, nic nie wysyłasz.
 - Nic nie pojawia się na danej osobie? Włącz `/3rdeye debug`, spójrz na nią i obserwuj konsolę. `0 option(s)` znaczy, że nic nie pasowało: jesteś za daleko albo każde `canInteract` powiedziało nie.
 
 ## Dla twórców
 
-[API trzeciego oka](/api/thirdeye) pozwala dodać własne opcje na graczy, NPC, zwierzęta, propy, obiekty mapy i strefy. Każda opcja może wykonać się na serwerze, wywołać event albo kazać klientowi gracza otworzyć twój własny ekran. Przekaż `{ resource: 'your-resource' }`, a twoje opcje same po sobie posprzątają, gdy twój zasób się zatrzyma.
+[API trzeciego oka](/api/thirdeye) pozwala dodawać opcje graczom, NPC, stworzeniom, rekwizytom, obiektom mapy i strefom. Każda opcja może działać na serwerze, wywołać zdarzenie lub otworzyć twój ekran u gracza. Przekaż `{ resource: 'your-resource' }`, aby po zatrzymaniu zasobu opcje zniknęły automatycznie. Zamiast ukrywać opcję, możesz ją [wyszarzyć i podać powód](/api/thirdeye#greyed-out-options).
 
 Event: `3rdeye:selected`.

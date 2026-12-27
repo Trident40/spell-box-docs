@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Wszystko, co widzisz podczas gry: HUD, powiadomienia, menu boczne, wpisywanie te
 
 **Prawy górny róg**
 
-- **Gdzie i kiedy.** Zamek Hogwart (i które piętro), Hogsmeade albo Wyżyny, odczytane z minimapy gry. Obok zegar zamkowy, gdy [`sb-school`](/modules/sb-school#the-school-day) steruje czasem gry, ze słońcem w dzień i księżycem w nocy.
+- **Miejsce i czas.** Minimapa wskazuje zamek Hogwart i piętro, Hogsmeade lub wyżyny. Gdy [`sb-school`](/modules/sb-school#the-school-day) steruje czasem gry, obok widać zamkowy zegar ze słońcem lub księżycem. Ikony zmieniają się o świcie i zmierzchu.
 - **Karta z imieniem.** Herb domu (własna grafika herbów Spell-Box, do podmiany przez [`crests`](#config)), imię, numer sesji (ten, który ludzie wpisują w komendach), a pod tym dom i rok albo, u dorosłych, praca i oznaczenie **Na służbie**.
-- **Sakiewka.** Galeony, sykle i knuty. Pieniądze, które wpływają, błyskają i odpływają w górę jako „+ 3S”; pieniądze, które wypływają, robią to samo na czerwono. Dorośli widzą pod spodem swoją skrytkę u Gringotta.
-- **Tracker.** Linijki z odliczaniem, które inne zasoby trzymają na ekranie. `sb-school` wrzuca tam trwającą lekcję, potem obiad, czas wolny i ciszę nocną. Twój zasób też może, zobacz [niżej](#putting-things-on-the-tracker).
+- **Sakiewka.** Galeony, sykle i knuty. Przy wpływie licznik rośnie, a różnica unosi się jako „+ 3S”. Przy wydatku odlicza w dół na czerwono. Dorośli widzą niżej skrytkę w banku Gringotta.
+- **Śledzenie.** Inne zasoby wyświetlają wiersze z odliczaniem. `sb-school` pokazuje lekcję, obiad, czas wolny i ciszę nocną. Wiersze wsuwają się i wysuwają. Własne dodasz według [poniższej instrukcji](#putting-things-on-the-tracker).
 
 **Na dole pośrodku**, z dala od minimapy gry
 
@@ -34,7 +34,11 @@ Wszystko, co widzisz podczas gry: HUD, powiadomienia, menu boczne, wpisywanie te
   <figcaption>Auror na patrolu, na miotle.</figcaption>
 </figure>
 
-Gdy padniesz, ekran ciemnieje i pokazuje **Ciężko ranny**, dopóki nie wstaniesz. Cały HUD znika, gdy otwarte jest menu pauzy gry, gdy widać ekran postaci i gdy na wierzchu jest ekran innego zasobu (torba, sklep: cokolwiek, co zajmuje ekran przez `createManagedView`), a do tego skaluje się z wysokością ekranu.
+Po upadku ekran ciemnieje i widzisz **Ciężko ranny**, aż wstaniesz. Karta blednie, zostaje tylko zdrowie. Znikają wskaźniki oddechu, miotły i wierzchowca. HUD znika podczas pauzy, wyboru postaci i na ekranach używających `createManagedView`, takich jak torba czy sklep. Boczne menu przesuwa kartę, a pole tekstowe przyciemnia HUD. Skala zależy od wysokości ekranu, a na wąskich ekranach również od szerokości.
+
+Gdy idziesz pieszo z pełnym zdrowiem i oddechem, bez zmian w sakiewce i śledzeniu, wskaźniki i karta bledną po `fadeWhenIdle` sekundach. Wracają przy pierwszej zmianie.
+
+Pasek postępu pozostaje nad wskaźnikami i podnosi się z nimi podczas jazdy. Powtórzenie widocznego powiadomienia zwiększa jego licznik (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Mało zdrowia, zadyszka, jazda na testralu" loading="lazy">
@@ -58,7 +62,8 @@ Gdy padniesz, ekran ciemnieje i pokazuje **Ciężko ranny**, dopóki nie wstanie
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Kilka, które warto znać:
 - `vitals: "bottom-left"` przenosi wskaźniki do rogu, jeśli twoi gracze wyłączają minimapę.
 - `crests` mówi, skąd biorą się herby domów, z `{house}` w środku. Domyślnie to cztery herby dostarczane w `dist/ui/crests/` sb-ui (wybór i tworzenie postaci używają tej samej grafiki). Nadpisz je własnymi plikami albo wskaż adres. Jeśli obrazek się nie wczyta, pokazuje się narysowana tarcza.
 - `hideGameHud` ukrywa elementy HUD-u samej gry podczas rozgrywki. Gdy postać się wczytuje, konsola klienta wypisuje nazwy, które zna gra.
+- `fadeWhenIdle` określa czas do przygaszenia karty i wskaźników (0-600 sekund). Przy `0` pozostają w pełni widoczne.
+
+### Małe obciążenie
+
+HUD odczytuje stan gry dziesięć razy na sekundę podczas sprintu, łapania oddechu, jazdy lub tuż po trafieniu. Zwykle pięć razy, a w pauzie rzadziej. Oddech zależy od rzeczywistego czasu między odczytami, niezależnie od liczby klatek.
+
+Strona dostaje tylko zmiany i aktualizuje istniejące elementy. Animacje zmieniają jedynie pozycję i przezroczystość, bez rozmycia tła. Po odbudowie strona od razu odzyskuje wskaźniki, ustawienia i śledzenie.
 
 ## Jak tego używać
 
@@ -116,8 +128,8 @@ Ten sam klucz, ta sama linijka: wysłanie go ponownie ją zastępuje. Z `startsI
 | Element | Do czego służy |
 | --- | --- |
 | HUD | Kim jesteś, twoja sakiewka, zdrowie, oddech, gdzie jesteś, godzina i co się teraz dzieje. Aktualizuje się sam. |
-| Powiadomienia | Dymki w trzech odmianach: `info`, `success` i `error`. |
-| Menu | Lista z tytułem. Gracz wybiera jedną pozycję albo je zamyka. |
+| Powiadomienia | Cztery rodzaje, `info`, `success`, `warning` (lub `warn`) i `error`. Kolejne identyczne wiadomości podczas wyświetlania dostają licznik ×2, ×3. |
+| Menu | Lista z tytułem. Wybierz myszą, strzałkami, Home/End i Enter lub zamknij listę. |
 | Wpisywanie tekstu | Jedna linijka tekstu z etykietą. |
 | Pasek postępu | Pasek z czasem, który gracz może anulować. |
 

@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Pieniądze
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Ujemna kwota zamiast tego zabiera pieniądze. Zwraca `false`, jeśli się nie da (nie ma takiej postaci, nie ma takiego konta albo jest na nim za mało).
+
+Jeśli po wylogowaniu trwa jeszcze zapis postaci, `addOffline` czeka na jego zakończenie przed zapisaniem płatności. Dzięki temu płatność nie przepada. Zwykle trwa to kilka milisekund.
 
 Do porządnego przelewu ze skrytki do skrytki, z opłatą goblinów i notatką na obu wyciągach, użyj zamiast tego [`sb-gringotts`](/modules/sb-gringotts).
 

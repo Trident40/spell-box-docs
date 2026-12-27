@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Lady sklepowe, do których gracze podchodzą i wydają galeony. Są trzy rodzaje:
 
 - **Sklepy Ministerstwa.** Stawia je administracja i zapełnia półki z cennika. Towar nigdy się nie kończy, a monety znikają z ekonomii, więc nadają się do podstaw: słodyczy, pergaminu, jednego czy dwóch Eliksirów Wiggenweld.
-- **Sklepy branżowe.** Prowadzi je praca z `jobs.json` (Apteka, Pod Trzema Miotłami, Wytwórca różdżek). Każdy w tej pracy wystawia towar ze swojej torby, wyższe stopnie ustalają ceny, a szef zgarnia utarg. Zatrudnianie do nich idzie przez menu `/boss` danej pracy w sb-jobs.
+- **Sklepy branżowe.** Prowadzi je praca z `jobs.json` (Apteka, Pod Trzema Miotłami, Wytwórca różdżek). Każdy w tej pracy wystawia towar ze swojej torby, wyższe stopnie ustalają ceny, a szef zgarnia utarg. Na karcie **Personel** przy ladzie szef zatrudnia, awansuje, degraduje i zwalnia na tych samych zasadach co na stronie `/boss` w sb-jobs.
 - **Sklepy z aktem własności.** Puste lokale z aktem własności na sprzedaż. Kto go kupi, zostaje **Właścicielem**: wystawia towar, ustala ceny, zatrudnia własny personel i trzyma kasę. Może przekazać akt komuś innemu za opłatą albo odsprzedać go Ministerstwu.
 
 Każda sprzedaż w sklepie branżowym albo z aktem trafia do kasy sklepu, pomniejszona o opłatę handlową Ministerstwa (domyślnie 5%). Kasa ma swój rejestr, więc właściciel widzi, kto co sprzedał i kto wyjął pieniądze.
@@ -26,6 +26,12 @@ Przytrzymaj lewy Alt i spójrz na ladę (sb-3rdeye) albo stań przy niej i wpisz
 | Przeczytaj akt | Wszyscy, w lokalach na sprzedaż |
 
 Strona lady ma zakładki na wszystko, co wolno ci robić: **Półki** (koszyk, płatność z sakiewki albo ze skrytki u Gringotta), **Skupujemy**, **Zaplecze** (towar z torby, ceny, lista „skupujemy”, tabliczka Otwarte/Zamknięte), **Kasa**, **Personel** i **Akt**.
+
+Ceny widać w złotych galeonach, srebrnych syklach i brązowych knutach. Pole ceny pokazuje wpisaną kwotę („5 galeonów, 3 sykle”) przed zapisem.
+
+Kliknij towar, by dodać sztukę do koszyka, z Shift dodasz pięć, prawym przyciskiem odłożysz jedną. Każdy wiersz ma **−** / **+** i pole ilości. Koszyk pokazuje, ile zostanie lub zabraknie. Karta **Skupujemy** ma taki sam wybór z przyciskiem **Wszystko**, a przycisk sprzedaży pokazuje wypłatę.
+
+Klawisze od `1` do `6` zmieniają karty, `/` przeszukuje półki, a `Esc` zamyka ladę. Wszyscy przy ladzie od razu widzą zmiany po zakupach, sprzedaży i dostawach.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="Lada: półki i koszyk" loading="lazy">
@@ -44,12 +50,14 @@ Strona lady ma zakładki na wszystko, co wolno ci robić: **Półki** (koszyk, p
 | Wystawiać towar na półki i go zdejmować | ✓ | ✓ | ✓ | ✓ |
 | Ustalać ceny i listę „skupujemy”, przekręcać tabliczkę | | ✓ | ✓ | ✓ |
 | Widzieć kasę i jej rejestr, wpłacać pieniądze | | | ✓ | ✓ |
-| Zatrudniać, awansować, degradować, zwalniać (poniżej własnego stopnia) | | | ✓ | ✓ |
+| Zatrudnianie, awans, degradacja, zwolnienie (niższe stopnie) | | | ✓ | ✓ (szefowie branżowi przez sb-jobs) |
 | Wyjmować pieniądze z kasy, przekazywać albo sprzedawać akt | | | | ✓ |
 
 W sklepach branżowych stopnie pochodzą z pracy: stopień 0 to pomocnik, wyższe stopnie to sklepikarze, a stopień z `isBoss` to szef. Administracja z `admin.shops` może zarządzać półkami i personelem każdego sklepu, ale nie może nikomu opróżnić kasy.
 
-Nowy personel zawsze zaczyna jako Pomocnik i musi przyjąć ofertę. Każdy może złożyć wypowiedzenie w zakładce Personel.
+Nowi zaczynają na stopniu Pomocnik i muszą przyjąć ofertę. Każdy może złożyć wypowiedzenie na karcie Personel. W sklepach branżowych pomocnicy widzą listę tylko do odczytu i własny przycisk rezygnacji.
+
+Każda sprzedaż, wypłata i zmiana aktu własności zapisuje się z wpisem księgowym w jednej transakcji. Kasa i historia są zgodne. Na akt może być otwarta jedna oferta.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="Kasa i jej rejestr" loading="lazy">
@@ -93,7 +101,7 @@ Wszystkie komendy `/shopadmin` wymagają uprawnienia `admin.shops`.
 | `maxListings` | `40` | Liczba pozycji na półkach sklepu (i na jego liście „skupujemy”). |
 | `defaultDeedPrice` | `"500g"` | Ile kosztuje nowy akt, gdy administracja nie poda ceny. |
 | `catalogues` | Miodowe Królestwo, Pod Trzema Miotłami, Scrivenshaft's, Eliksiry J. Pippina | Cenniki dla sklepów Ministerstwa: `{ "label": "...", "items": { "chocolate_frog": "7s" } }`. |
-| `shops` | `[]` | Sklepy wpisane do configu zamiast postawionych w grze: `{ "id", "label", "kind", "spot": { "area", "x", "y", "z" }, "catalogue" \| "job" \| "deedPrice", "reach" }`. Użyj `/getloc` przy ladzie, żeby dostać `spot`. |
+| `shops` | `[]` | Sklepy wpisane do configu zamiast postawionych w grze: `{ "id", "label", "kind", "spot": { "area", "x", "y", "z" }, "catalogue" \| "job" \| "deedPrice", "reach" }`. Użyj `/getloc` przy ladzie, żeby uzyskać położenie. |
 
 Ceny przyjmują galeony, sykle i knuty: `"1g 2s 10k"`, `"7s"` albo zwykłą liczbę galeonów.
 
@@ -102,3 +110,5 @@ Startowe cenniki sprzedają kilka rzeczy, których nie ma w `items.json` z sb-co
 ## Dla twórców
 
 Inne zasoby mogą zapełniać półki, wpłacać do kas, blokować sprzedaż albo zmieniać ceny. Zobacz [API sklepów](/api/shops), gdzie jest eksport `shops`, oraz [dokumentację eventów](/reference/events#shops), gdzie są `shop:purchased`, `shop:sold` i `shop:deedChanged`.
+
+Jeśli tworzysz własną stronę lady, serwer wysyła `shops:refresh` z aktualnym widokiem wszystkim z otwartym sklepem po każdej zmianie półek, kasy lub personelu.

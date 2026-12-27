@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # Moduły
@@ -30,13 +30,13 @@ Wszystko poza `sb-core` jest opcjonalne, a pozostałe moduły są napisane tak, 
 
 | Bez | Tracisz | Warto wiedzieć |
 | --- | --- | --- |
-| `sb-ui` | HUD (zdrowie, oddech, sakiewka, zegar, tracker), dymki z powiadomieniami, menu, wpisywanie tekstu i paski postępu. | Wszystko, co otwiera menu, po dwóch minutach dostaje z powrotem `null`. Zastąp go własnym UI z tym samym eksportem. |
+| `sb-ui` | HUD (zdrowie, oddech, sakiewka, zegar, śledzenie), powiadomienia, menu, pola tekstowe i paski postępu. | Wywołanie otwierające menu zwróci `null` po dwóch minutach. Moduły `sb-jobs`, `sb-gringotts` i `sb-shops` wymagają zasobu o nazwie `sb-ui` i bez niego nie wystartują. Przy własnym interfejsie zachowaj nazwę i eksport. |
 | `sb-login` | Stronę logowania. | Ustaw też `accounts.login` na `false` w `core.json`, bo inaczej gracze nie będą mieli czym się zalogować. |
 | `sb-characters` | Wybór postaci i kreator. | Potrzebujesz *czegoś* do wyboru postaci. Napisz własny na `sb.characters`. |
 | `sb-school` | Wszystko, co związane z Hogwartem. | Ustaw `characters.startingStage` na `"graduate"` na serwerze tylko dla dorosłych. |
 | `sb-spells` | Śledzenie i blokowanie zaklęć. | Każdy może rzucać wszystko, a lekcje przestają uczyć zaklęć. |
 | `sb-jobs` | Służbę, pensje, tablicę ogłoszeń, narzędzia szefa. | Prace dalej istnieją jako dane w rdzeniu, więc `player.setJob` dalej działa. |
-| `sb-gringotts` | Komendy i menu banku. | Salda skrytek dalej istnieją, tylko nie ma okienka, do którego można podejść. |
+| `sb-gringotts` | Polecenia bankowe i strona okienka. | Salda skrytek pozostają, ale nie ma okienka. |
 | `sb-inventory` | Ekran torby, ubrania, schowki i `/give`. | Przedmioty dalej istnieją i można ich używać przez API. |
 | `sb-leveling` | Poziomy, pasek XP, `/level` i moment awansu. | Każdy liczy się jako poziom 1, więc prace wymagające wyższego `requires.level` są poza zasięgiem. |
 | `sb-billboards` | Tablice w świecie i `/billboard`. | Nic innego z niego nie korzysta. Postawione tablice zostają zapisane na czas, gdy wróci. |
@@ -50,6 +50,7 @@ Wszystko poza `sb-core` jest opcjonalne, a pozostałe moduły są napisane tak, 
 Każdy moduł zależy od `sb-core`. Poza tym:
 
 - Wszystko, co otwiera menu albo pasek postępu, chce, żeby rysował je `sb-ui`.
+- Moduły `sb-jobs`, `sb-gringotts` i `sb-shops` mają własne strony w stylu Spell-Box. Wymagają działającego `sb-ui` i uruchamiają się po nim automatycznie.
 - `sb-school` uczy zaklęć przez `sb-spells`, gdy jest dostępny.
 - Opcje dla graczy w `sb-3rdeye` opierają się na `sb-inventory`, `sb-jobs` i `sb-school`, a każda pokazuje się tylko wtedy, gdy działa potrzebny jej moduł.
 - `sb-jobs` wpłaca pensje do skrytki niezależnie od tego, czy działa `sb-gringotts`.

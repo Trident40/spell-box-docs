@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Cztery pliki w `sb-core/config/`. Wszystkie szczegóły są w [dokumentacji conf
 
 | Komenda | Co robi |
 | --- | --- |
-| `spellbox save` | Zapisuje od razu każdą postać w grze. |
+| `spellbox save` | Natychmiast zapisuje aktywne postacie z niezapisanymi zmianami i podaje ich liczbę oraz czas zapisu. |
+| `spellbox stats` | Aktywni gracze, kolejki zapisu i rejestru pieniędzy, liczniki limitów częstotliwości i zużycie pamięci. |
 | `spellbox players` | Pokazuje, kto jest w grze, z numerami sesji. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Te same narzędzia kont co w grze. |
 | `sbcheck [session]` | Pyta gry graczy, [co trzyma ich mysz i klawiaturę](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | Ostatnie [błędy](/core/error-box) albo jeden w całości. |
+
+## Co zobaczysz w konsoli
+
+Oprócz błędów sb-core krótko rejestruje zdarzenia na serwerze.
+
+- Która postać się wczytuje i dla kogo, kiedy gracz wychodzi i ile grał.
+- Ostrzeżenie przy opóźnieniu zapisu co minutę i przy [każdym wolnym zapytaniu](/core/database#slow-queries).
+- Liczba postaci zapisanych przy wyłączaniu.
+- Dokładna przyczyna, gdy [brakuje połączenia z MySQL](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) lub nie powiedzie się migracja.
+
+Wywołanie zwrotne odrzuca nieprawidłowe dane z krótkim ostrzeżeniem w konsoli, bez czerwonego okna błędu.
 
 ## Co eksportuje
 

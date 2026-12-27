@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Instalacja
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Nie zmieniaj nazw folderów
-Moduły znajdują `sb-core` po nazwie, a on jest ustawiony tak, żeby startował przed wszystkim innym. Zmienisz nazwę i nic go nie znajdzie.
+Moduły znajdują `sb-core` po nazwie. Ten zasób uruchamia się pierwszy. Jeśli zmienisz nazwę, nic go nie znajdzie. To samo dotyczy `sb-ui`. Moduły `sb-jobs`, `sb-gringotts` i `sb-shops` uruchamiają się po nim i bez niego nie wystartują.
 :::
 
 Nie musisz uruchamiać wszystkich piętnastu. Wymagany jest tylko `sb-core`. Na stronie [moduły](/modules/) zobaczysz, co się dzieje, gdy któryś pominiesz.

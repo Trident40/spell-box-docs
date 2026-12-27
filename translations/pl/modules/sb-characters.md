@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Serwer</span><span class="tag client">Klient</span></div>
 
-Wybór i tworzenie postaci. Kiedy ktoś wchodzi na serwer (albo wpisze `/logout`), dostaje pełnoekranową stronę ze swoimi postaciami w formie kart. Może wybrać jedną, usunąć jedną (pyta dwa razy) albo stworzyć nową w czterech krokach: kim jest, jak wygląda, Ceremonia Przydziału i list z Hogwartu. Albo list z Ministerstwa, jeśli twój serwer pozwala dorosłym postaciom pominąć szkołę.
+Wybór i tworzenie postaci. Po wejściu lub wpisaniu `/logout` widzisz karty postaci na pełnym ekranie z zaznaczoną ostatnio używaną. Wybierz strzałkami, cyframi, Home/End lub myszą. Aby usunąć postać, naciśnij ✕ lub `Delete` i powtórz w ciągu czterech sekund. Tworzenie ma cztery etapy. Po danych, wyglądzie i Przydziale przychodzi list z Hogwartu albo z Ministerstwa, jeśli serwer pozwala starszym uczniom pominąć szkołę.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Wybór postaci" loading="lazy">
@@ -15,7 +15,7 @@ Wybór i tworzenie postaci. Kiedy ktoś wchodzi na serwer (albo wpisze `/logout`
 
 ## Lustro
 
-Krok z wyglądem zamienia środek ekranu w stojące lustro i kieruje kamerę gry na postać gracza, więc każdy wybór od razu widać na niej na żywo. Przeciągnij (albo przytrzymaj `Q` / `E`), żeby ją obrócić, przewiń kółkiem, żeby przejść od całej sylwetki do zbliżenia twarzy, albo kliknij *Zaskocz mnie*.
+Na etapie **Twój wygląd** środek ekranu staje się dużym lustrem. Kamera pokazuje każdą zmianę na postaci na żywo. Przeciągnij lub przytrzymaj `Q` / `E`, aby ją obrócić, przewiń od całej sylwetki do zbliżenia twarzy albo wybierz *Zaskocz mnie*. Przycisk *Cofnij* (lub `Ctrl+Z`) cofa do 40 zmian. *Zacznij od nowa* przywraca pierwotny wygląd.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="Lustro, wybór fryzury" loading="lazy">
@@ -40,7 +40,7 @@ Gotowy wygląd jest wysyłany razem z nową postacią i zapisywany przez `sb-cor
   <figcaption>Ceremonia Przydziału.</figcaption>
 </figure>
 
-To, co pokazuje krok Przydziału, zależy od `sorting` w [`school.json`](/reference/config#school-json): decyzja Tiary, wybór jednego z czterech domów albo informacja, że profesor przydzieli gracza osobiście. Potem przychodzi list i gracz jest w środku.
+Zależnie od `sorting` w [`school.json`](/reference/config#school-json), **Ceremonia Przydziału** pokazuje decyzję Tiary Przydziału, cztery domy do wyboru lub informację o osobistym przydziale przez profesora. Potem przychodzi list. *Przyjmij i zacznij* prowadzi prosto do wyboru miejsca pobudki bez ponownego kliknięcia karty.
 
 <figure>
   <img src="/img/letter.jpg" alt="List z Hogwartu" loading="lazy">
@@ -66,7 +66,7 @@ Po wybraniu postaci gracze decydują, gdzie się obudzą.
 - **Twój pokój wspólny**, dla uczniów, którzy przeszli już Przydział.
 - **Dowolne miejsce, które ustawisz**: Płomień Fiuu po nazwie albo dokładne miejsce. Od razu po instalacji jest to Hogsmeade dla wszystkich i Wielka Sala dla uczniów.
 
-Jeśli jest tylko jeden wybór, ten ekran jest pomijany. Ktoś trzymany w celi albo w Azkabanie przez [sb-auror](/modules/sb-auror) też go pomija, bo wraca do swojej celi. Miejsce z Płomieniem Fiuu pokazuje się tylko wtedy, gdy gra gracza potrafi znaleźć ten Płomień Fiuu na swojej mapie.
+Dla każdej postaci zaznaczone jest ostatnie miejsce pobudki. Cyfry wybierają od razu, Backspace lub Esc wraca do postaci. Przy jednej możliwości ekran jest pomijany. Osoby przetrzymywane przez [sb-auror](/modules/sb-auror) w celi lub Azkabanie wracają prosto do celi. Widać tylko płomienie Fiuu, które gra odnajdzie na mapie.
 
 Z czatu `/play <slot>` budzi postać tam, gdzie skończyła, a `/play <slot> <where>` wybiera inne miejsce po jego id: `last`, `common_room` albo jedno z twoich, które nie jest Płomieniem Fiuu.
 
@@ -111,4 +111,8 @@ Wszystkie poza `/logout` i `/spawnspot` działają, zanim wybierzesz postać.
 
 ## Podmiana na własny
 
-Zasady (sloty, sprawdzanie imion, dom, zapisywanie) siedzą w `sb-core` i `sb-school`. Ten zasób tylko pokazuje ekrany i przekazuje wybory dalej, więc świetnie nadaje się do przepisania, jeśli chcesz inny wygląd. Poradnik jest w [Podmiana wbudowanego modułu](/build/replacing-a-module).
+`sb-core` i `sb-school` odpowiadają za miejsca, sprawdzanie imion, dom i zapis. Ten zasób tylko pokazuje ekrany i przekazuje wybory, więc łatwo go przepisać, jeśli chcesz zmienić wygląd.
+
+Jeśli zostawiasz skrypt klienta i wymieniasz tylko stronę, lustro korzysta z trzech dodatkowych komunikatów. Strona wysyła `creatorUndo` i `creatorReset`. Klient odpowiada `creatorHistory` (`{ undo, changed }` określa liczbę zmian do cofnięcia i to, czy wygląd się zmienił), żeby można było włączyć przyciski.
+
+Lista postaci pozostaje w pamięci podręcznej na tym ekranie przez 30 sekund i znika przy każdej zmianie. Miejsca pobudki są pobierane raz, więc wybór nie wymaga trzykrotnego odczytu tych samych wierszy. Zobacz [Zastępowanie wbudowanego modułu](/build/replacing-a-module).
