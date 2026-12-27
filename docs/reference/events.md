@@ -102,7 +102,7 @@ Fired by [`sb-admin`](/modules/sb-admin). More on the [admin API page](/api/admi
 
 | Event | Arguments | When |
 | --- | --- | --- |
-| `admin:action` | `activity` | Staff did something: a ban, a teleport, a weather change. `activity` is `{ at, by, via, action, target, detail }`, the same line the staff log shows. `via` is `game`, `web` or `console`. |
+| `admin:action` | `activity` | Staff did something: a ban, a teleport, a weather change. `activity` is `{ at, by, via, code, action, target, detail }`, the same line the staff log shows. `code` names the translated line (`admin.log.ban`), or is `null` for lines other resources add. `via` is `game`, `web` or `console`. |
 | `admin:report` | `report` | A player sent a `/report`. `{ ref, reporterId, reporterName, targetId, targetName, message, status, createdAt }`. |
 
 ## Billboards

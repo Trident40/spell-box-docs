@@ -113,7 +113,7 @@ Listen with [`sb.on`](/api/server#sb-on):
 
 ```ts
 sb.on('admin:action', (a) => {
-  // a = { at, by, via: 'game' | 'web' | 'console', action, target, detail }
+  // a = { at, by, via: 'game' | 'web' | 'console', code, action, target, detail }
   postToDiscord(`${a.by} ${a.action} ${a.target ?? ''} ${a.detail}`);
 });
 

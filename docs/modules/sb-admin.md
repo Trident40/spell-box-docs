@@ -11,17 +11,25 @@ Press **F7** or type `/admin`. A panel opens on the left with six tabs:
 | Tab | What's on it |
 | --- | --- |
 | **Main** | Toggles for noclip, invisible, god mode and session numbers over heads. Heal yourself, teleport to your map marker, copy your position. **Waiting reports** shows the newest three open reports, each with a *Take it* button. |
-| **Players** | Everyone online with their ping and job. Click one to open their card. |
+| **Players** | Everyone online with their ping and job, a page at a time (`players.pageSize`, 50). The search box also finds people who are offline, by name or Spell-Box id, so you can note, warn or ban them without waiting for them to join. Click one to open their card. |
 | **Reports** | What players sent with `/report`. Take one so the rest of the team knows you've got it (the player's told someone's on it), then close it with a note (and they're told again). |
-| **History** | Every ban, warn, kick, note and character edit, searchable. There's a filter for bans still in force. |
-| **Log** | What the rest of the staff did, live. |
+| **History** | Every ban, warn, kick, note and character edit, searchable. There's a filter for bans still in force. A ban has a **Change** button for a new length and an appeal note, and a note can be removed again. |
+| **Log** | What the rest of the staff did, live. It's saved, so it survives a restart. Search it by name, action or any word, and filter by where it came from: game, web panel or console. |
 | **Server** | Announcements, scheduled restarts, game time and weather. |
 
 Keys `1` to `6` switch tabs and `/` jumps to the player search. With a text box focused, **Esc** leaves the box first, and a second press closes the menu. The menu scales up properly on 1440p and 4K screens.
 
 The player card sits next to the menu. Up top are the buttons: message, go to, bring, send back, spectate, freeze and heal, then everything for [editing their character](#editing-a-character), then warn, kick, ban and note. Below that are their details (Spell-Box id, ping, map, character, money, school record, level, spells, IP and position) and their whole history.
 
-Buttons only show for what your role allows. A moderator doesn't see Ban, for example.
+Buttons only show for what your role allows. A moderator doesn't see Ban, for example. Nobody can act on a staff member whose role ranks above their own, and IPs, hardware ids and linked devices are only sent to people with `admin.ban`.
+
+After a **Go to**, a **Return** button appears on Main (or type `/return`). It puts you back where you stood before you left.
+
+Every button answers with what happened ("Banned Ada Pennyfeather for 3 days, B-7KQ2MX") or why it didn't, in the staff member's own language.
+
+### With a full server
+
+The menu and the web panel don't get the whole player list pushed at them. They ask for one page, the server does the searching, and the list only refreshes when someone actually joined, left or changed. With 300 players on, opening the menu sends 50 rows, not 300.
 
 ### What the player sees
 
@@ -63,11 +71,11 @@ The web panel runs inside sb-admin itself. There's nothing else to install.
 | Page | What's on it |
 | --- | --- |
 | **Dashboard** | Players online, a 24 hour player chart, the peak, memory, CPU, open reports, bans in force and the latest staff actions. |
-| **Players** | Everyone online. Click one for the same card as in game. Search finds offline accounts too, so you can ban or note someone who isn't on. |
+| **Players** | Everyone online, a page at a time. Click one for the same card as in game. Search finds offline accounts too, so you can ban or note someone who isn't on. |
 | **Reports** | The same as in game, with a live badge in the sidebar. |
 | **History** | Every ban, warn, kick, note and character edit. |
 | **Live console** | The server log as it happens, and a box to run console commands in (needs `admin.console`). |
-| **Staff activity** | Who did what, from the game, the panel or the console. |
+| **Staff activity** | Who did what, from the game, the panel or the console. Saved for `audit.keepDays` (180), searchable, with a filter for where it came from. Web panel logins and console commands run from the panel are in here too. Needs `admin.history`. |
 | **Staff roles** | Who has which role. Hand roles out or take them away (needs `admin.roles`). |
 | **Server** | Announce, restart in a few minutes, kick everyone, game time and weather. |
 
@@ -75,10 +83,14 @@ The dashboard, the report badge and the live console are pushed to the browser a
 
 The **Live console** filters by level and by text, completes commands with **Tab**, keeps your command history across a page reload, and shows a "new lines" button when you've scrolled up instead of yanking you back down. Anywhere in the panel, `/` jumps to the search box and **Alt+1** to **Alt+8** switch pages.
 
-A session lasts `web.sessionHours` (12). Every 15 seconds the panel checks the person still has `admin.panel`, so take someone's role away and they're out straight away, and their live streams close the moment that happens (or when anyone signs out). Login attempts are rate limited per IP. IPs and hardware ids only show to people with `admin.ban`.
+**Languages:** the panel comes in the same 12 languages as the rest of Spell-Box. It opens in your browser's language, or the server's default if that one isn't there. The picker in the top corner changes it and remembers your choice in that browser.
+
+A session lasts `web.sessionHours` (12) and ends after `web.idleMinutes` (120) of doing nothing. One person can be signed in from `web.maxSessions` (5) browsers; one more signs the oldest out. Asking for a new login link cancels the links you didn't use. Every 15 seconds the panel checks the person still has `admin.panel`, so take someone's role away and they're out straight away, and their live streams close the moment that happens (or when anyone signs out). Login attempts are rate limited per IP. IPs and hardware ids only show to people with `admin.ban`.
 
 ### How the panel keeps itself safe
 
+- `admin.console` can run any console command, which makes it as strong as owning the server. Only give it to people you'd give the console to.
+- `sbadmin web sessions` in the server console lists who's signed in, from where and since when. `sbadmin web signout <who>` signs one person out everywhere, and `sbadmin web signout` on its own signs everyone out.
 - Requests from other websites are turned away (the panel checks `Origin` and `Sec-Fetch-Site`), so a page somewhere else can't act with your staff member's session.
 - Every change has to be sent as JSON (anything else gets `415`), bodies over 64 KB get `413`, and each session can make 120 changes a minute (then `429` with `Retry-After`).
 - Stricter security headers on every answer. When `web.publicUrl` starts with `https://`, the session cookie is marked `Secure` and the panel sends HSTS.
@@ -86,6 +98,8 @@ A session lasts `web.sessionHours` (12). Every 15 seconds the panel checks the p
 - The panel's own files are cached with an ETag and sent compressed (brotli or gzip), so it opens quickly even over a slow connection.
 
 ::: details For anyone poking at the panel's API
+`GET /api/hello` (no login needed) gives the languages the panel has and the server's default. Send `X-Spellbox-Lang` with a request and the answers come back in that language. `GET /api/players?q=&offset=&limit=` returns `{ rows, total, online, rev }`, and `GET /api/activity?q=&via=&offset=` returns a page of the saved log. The live stream's `players` message is now just `{ online, rev }`: fetch the page again when `rev` changes. In game, `sb-admin:players` does the same for the menu.
+
 The live stream now sends `hello` when it connects, `logs` (a batch of console lines, which replaces the old one-line `log`), `stats` (dashboard numbers, every 10 seconds) and `counts` (open reports). `GET /api/counts` returns the same counts, and `GET /api/dashboard?points=N` adds the last `N` points of the player chart. In game, the `sb-admin:open` and `sb-admin:refresh` callbacks now include `latestReports`.
 :::
 
@@ -128,6 +142,10 @@ Times are `30m`, `6h`, `3d`, `2w`, `1mo` or `perm`. You can ban someone who's of
 Every ban, warn, kick, note and character edit gets a short id: `B-` for bans, `W-` warns, `K-` kicks, `N-` notes, `E-` edits. Players quote it when they appeal, and `/unban` takes it.
 
 Bans stick to the Spell-Box account. With `bans.matchHardware` on (the default) they also stick to the PC's hardware id, so a fresh account doesn't get round them. If a banned player turns up on a new account, that account gets added to the ban. `bans.matchIp` does the same with IP addresses. It's off by default, because people share houses, uni networks and phone carriers.
+
+### Changing a ban
+
+A ban doesn't have to be lifted and set again to change it. **Change** on the ban (History, or the player's card) takes a new length, counted from now, or keeps the one it has, and an **appeal note**: what the player said and what you decided. The note stays with the ban and shows wherever the ban does. The player sees the new end time the next time they try to join.
 
 The server owner can't be kicked, banned or frozen by anyone else.
 
@@ -172,7 +190,7 @@ Every permission sb-admin uses is on the [permissions page](/reference/permissio
 | `/note <id> <text>` | `admin.notes` |
 | `/dm <id> <message>` | `admin.dm` |
 | `/announce <message>` | `admin.announce` |
-| `/goto <id>`, `/bring <id>`, `/sendback <id>` | `admin.teleport` |
+| `/goto <id>`, `/return`, `/bring <id>`, `/sendback <id>` | `admin.teleport` |
 | `/tp <x> <y> <z>`, `/tpm` (your map marker) | `admin.teleport` |
 | `/spectate [id]` | `admin.spectate` |
 | `/freeze <id>` | `admin.freeze` |
@@ -225,6 +243,8 @@ sbadmin bans
 sbadmin announce <text>
 sbadmin restart <minutes>|cancel
 sbadmin web
+sbadmin web sessions
+sbadmin web signout [who]
 sbadmin role add <who> <role>
 sbadmin role remove <who> <role>
 ```
