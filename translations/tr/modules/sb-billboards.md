@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Sürüm kontrolünde olsunlar istersen modelleri `config/billboards.json`'a da k
 
 Yerleştirirken karakterin hareket etmez ve büyü yapmaz (kamera hareket eder), böylece tıklamaların duvara büyü fırlatmaz.
 
+Çerçeve uygun yerde altın sarısı, tutunacak yüzey yoksa kırmızı, yapışmayı kendin kapattıysan mor olur. Panoyu taşırken ince bir çizgi mevcut konumunu gösterir.
+
 ## Panel
 
-`/billboard` onu açar. **Boards** asılı olan her şeyi, en yakından başlayarak, Edit, Move ve Take down ile listeler. **New board** bir panoyu doldurup asılmadan önce canlı gördüğün yerdir. **Models** panoların kullanabileceği modellerin listesidir.
+`/billboard` paneli açar. **Boards** tüm panoları en yakından başlayarak Edit, Move, Copy ve Take down seçenekleriyle listeler. Arama kutusu (`/`) ad, içerik, model, kimlik ve haritaya bakar. **New board** bölümünde bilgileri doldurup asmadan önce canlı önizlemeyi görürsün. **Models** kullanılabilen yüzey ağlarını listeler.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Pano paneli" loading="lazy">
@@ -80,6 +82,14 @@ Yerleştirirken karakterin hareket etmez ve büyü yapmaz (kamera hareket eder),
   <figcaption>Bir panoyu düzenlemek, sağda canlı önizlemeyle.</figcaption>
 </figure>
 
+### Asılı panoları değiştirme
+
+- **Edit** (veya panoya bakıp `/billboard` yaz) içeriği, adı ve boyutu değiştirir. **Adjust where it hangs** panoyu indirmeden iki yöne 15° döndürür, arkasını çevirir ya da 10 cm yukarı veya aşağı kaydırır.
+- **Move** yerleştirme aracıyla panoyu alır. **Copy** aynısından bir tane daha yerleştirir.
+- **Undo** (üstteki düğme veya panelde Ctrl+Z) kendi asma, düzenleme, taşıma ve kaldırma işlemlerini sırayla geri alır. Geri gelen pano aynı kimliği taşır. Her ekip üyesinin `undoSteps` adımlık geçmişi çıkışta veya sunucu yeniden başladığında silinir.
+- Form yazarken bilgileri denetler. Panel yeniden çizilse veya sekme değiştirsen bile taslak korunur.
+- Resim bağlantısını yapıştırınca panel resmi yükler, çalışıp çalışmadığını ve boyutunu bildirir, uygun biçimi seçer. Geçici (Discord) veya dolaylı bağlantılar (Google sonuçları, Pinterest, Drive) için uyarır.
+
 ## Komutlar
 
 | Komut | Kim | Ne yapar |
@@ -89,6 +99,12 @@ Yerleştirirken karakterin hareket etmez ve büyü yapmaz (kamera hareket eder),
 | `sbbillboards remove <id>` | sunucu konsolu | Birini kaldırır |
 
 `admin` rolünde zaten `admin.*` var, yani adminlerde bu izin var.
+
+## Panolar oyunculara nasıl ulaşır?
+
+Oyun girişte tüm panoları, sonra yalnızca değişenleri alır. Kalabalık sokaklarda takılmamak için en yakından başlayarak küçük gruplar halinde çizer. Sunucu resimlerinin menzili `drawDistance`, canlı panolarınki `webRange` olur. Aynı anda en fazla `clientBudget` pano çizilir ve `maxLivePages` canlı sayfa çalışır. Çizilmiş panolara menzil sınırında titrememeleri için biraz ek mesafe tanınır.
+
+Taşıma veya boyut değiştirme mevcut yüzey ağını kaydırır, resim korunur. Yalnızca döndürme veya harita değişikliği ağı yeniden oluşturur.
 
 ## Config
 
@@ -105,6 +121,9 @@ Yerleştirirken karakterin hareket etmez ve büyü yapmaz (kamera hareket eder),
 | `collision` | `true` | Oyuncular panolara çarpar. |
 | `ghostMesh` | `true` | Yerleştirene nişan alırken sadece çerçeveyi değil, gerçek modeli de gösterir. |
 | `houseCupSeconds` | `60` | House Cup panolarının puan durumunu ne sıklıkla kontrol ettiği. `0` kapatır. |
+| `clientBudget` | `200` | En yakından başlayarak oyuncu başına aynı anda çizilecek en fazla pano sayısı. Tüm kaynaklar oyuncu başına 256 özel doku hakkını paylaşır, biraz yer bırak. |
+| `maxLivePages` | `24` | En yakından başlayarak oyuncu başına eşzamanlı canlı pano (tasarım, resim bağlantısı, web sayfası) sınırı. |
+| `undoSteps` | `20` | Ekip üyelerinin kendi değişikliklerinden kaçını geri alabileceği. `0` özelliği kapatır. |
 | `models` | `{}` | Ada göre pano modelleri: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Oyunda seçilen panolar ve modeller veritabanında durur (`sb_billboards`, `sb_billboard_models`). Tam config başvurusu [config sayfasında](/reference/config#billboards-json).

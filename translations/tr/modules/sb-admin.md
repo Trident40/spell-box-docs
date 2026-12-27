@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Ekibinin ihtiyaç duyduğu her şey, iki yerde: oyunda bir menü (**F7**) ve tar
 
 | Sekme | Neler var |
 | --- | --- |
-| **Main** | Noclip, görünmezlik, ölümsüzlük ve kafaların üstünde oturum numaraları için açma kapama düğmeleri. Kendini iyileştir, harita işaretine ışınlan, konumunu kopyala. |
+| **Ana sayfa** | Noclip, Görünmez, Ölümsüzlük ve başların üzerindeki oturum numaralarını açıp kapat. Kendini iyileştir, harita işaretine ışınlan veya konumunu kopyala. **Bekleyen raporlar** en yeni üç açık raporu ve her biri için *Üstlen* düğmesini gösterir. |
 | **Players** | Ping'leri ve meslekleriyle çevrimiçi herkes. Kartını açmak için birine tıkla. |
-| **Reports** | Oyuncuların `/report` ile gönderdikleri. Ekibin geri kalanı ilgilendiğini bilsin diye birini üstlen, sonra bir notla kapat. Oyuncuya haber verilir. |
+| **Raporlar** | Oyuncuların `/report` ile gönderdikleri. Birini üstlendiğinde ekibin ve oyuncu haberdar olur. Bir notla kapattığında oyuncuya tekrar bildirim gider. |
 | **History** | Her ban, uyarı, atma, not ve karakter düzenlemesi, aranabilir. Hâlâ geçerli banlar için bir filtre var. |
 | **Log** | Ekibin geri kalanının ne yaptığı, canlı. |
 | **Server** | Duyurular, planlı yeniden başlatmalar, oyun saati ve hava durumu. |
+
+`1` ile `6` arasındaki tuşlar sekme değiştirir, `/` oyuncu aramasına gider. **Esc** önce etkin metin alanından çıkar, ikinci basışta menüyü kapatır. Menü 1440p ve 4K ekranlara uyum sağlar.
 
 Oyuncu kartı menünün yanında durur. En üstte düğmeler var: mesaj, yanına git, yanına getir, geri gönder, izle, dondur ve iyileştir, sonra [karakterini düzenlemek](#editing-a-character) için her şey, ardından uyarı, atma, ban ve not. Onların altında bilgileri (Spell-Box kimliği, ping, harita, karakter, para, okul sicili, seviye, büyüler, IP ve konum) ve bütün geçmişi var.
 
@@ -73,7 +75,23 @@ Web paneli doğrudan sb-admin'in içinde çalışır. Kurulacak başka bir şey 
 | **Staff roles** | Kimin hangi rolü olduğu. Rol dağıt ya da geri al (`admin.roles` gerekir). |
 | **Server** | Duyuru yap, birkaç dakika içinde yeniden başlat, herkesi at, oyun saati ve hava durumu. |
 
-Bir oturum `web.sessionHours` (12) sürer. Panel her 15 saniyede kişinin hâlâ `admin.panel` iznine sahip olup olmadığını kontrol eder, yani birinin rolünü alırsan anında dışarıda kalır. Giriş denemeleri IP başına hız sınırına tabidir. IP'ler ve donanım kimlikleri yalnızca `admin.ban` iznine sahip olanlara görünür.
+Tarayıcı, gösterge panelindeki, rapor sayacındaki ve canlı konsoldaki değişiklikleri doğrudan alır. Paneldeki sayılar 10 saniyede bir gelir. Sürekli sorgulamaya gerek kalmaz.
+
+**Canlı konsol** düzey ve metne göre filtreler, **Tab** ile komutları tamamlar ve sayfa yenilendiğinde komut geçmişini korur. Yukarı kaydırdığında seni aşağı çekmek yerine yeni satırlar için bir düğme gösterir. Panelin her yerinde `/` arama kutusuna gider, **Alt+1** ile **Alt+8** arasında sayfa değiştirirsin.
+
+Oturum `web.sessionHours` saat sürer (12). Panel 15 saniyede bir `admin.panel` yetkisini kontrol eder. Rolü kaldırırsan sonraki kontrolde erişim biter ve canlı akışlar tıpkı oturum kapatıldığında olduğu gibi hemen kapanır. Giriş denemeleri IP başına sınırlıdır. IP adreslerini ve donanım kimliklerini yalnızca `admin.ban` yetkisi olanlar görür.
+
+### Panel kendini nasıl korur?
+
+- Panel `Origin` ve `Sec-Fetch-Site` değerlerini kontrol eder, diğer sitelerin ekip üyelerinin oturumunu kullanmasını önlemek için bu sitelerden gelen istekleri reddeder.
+- Değişiklikleri JSON olarak gönder, aksi halde `415` alırsın. İstek gövdesi 64 KB'ı aşarsa `413` döner. Oturum başına dakikada 120 değişiklik yapılabilir, ardından `429` ile `Retry-After` başlığı gelir.
+- Her yanıtta daha sıkı güvenlik başlıkları bulunur. `web.publicUrl` değeri `https://` ile başlarsa oturum çerezi `Secure` olarak işaretlenir ve panel HSTS gönderir.
+- Panel `X-Forwarded-For` başlığına yalnızca `web.publicUrl` ayarlıysa ve istek aynı makineden (ters vekil sunucundan) geliyorsa güvenir. Aksi halde doğrudan gördüğü adresi kullanır.
+- Panel dosyaları ETag ile önbelleğe alınır ve Brotli veya gzip ile sıkıştırılarak gönderilir. Böylece yavaş bağlantıda bile hızla açılır.
+
+::: details Panel API'sini kullanıyorsan
+Canlı akış bağlanınca `hello`, ardından `logs` (tek satırlık `log` yerine bir grup konsol satırı), `stats` (10 saniyede bir panel verileri) ve `counts` (açık raporlar) gönderir. `GET /api/counts` aynı sayıları döndürür, `GET /api/dashboard?points=N` oyuncu grafiğinin son `N` noktasını ekler. Oyunda `sb-admin:open` ve `sb-admin:refresh` geri çağrıları artık `latestReports` alanını da içerir.
+:::
 
 ## Bir karakteri düzenlemek
 
@@ -126,7 +144,7 @@ Herhangi bir oyuncu şunu yazabilir:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Başta bir sayı varsa o oyuncuyu belirtir. Çevrimiçi ekip bunu iki panelde de anında alır. Kimse yoksa kaydedilir ve Reports sekmesinde bekler. Kimse spam yapamasın diye bir bekleme süresi (`reports.cooldownSeconds`) var.
+Baştaki sayı oyuncuyu belirtir. Çevrimiçi ekip üyeleri raporu iki panelde de hemen görür. Kimse yoksa rapor kaydedilir ve Raporlar sekmesiyle Ana sayfa sekmesindeki **Bekleyen raporlar** bölümünde bekler. Biri üstlendiğinde oyuncuya bildirim gider. Kapatılmış bir rapor tekrar kapatılamaz, böylece iki görevli aynı raporu iki kez kapatamaz. Bekleme süresi (`reports.cooldownSeconds`) ileti yağmurunu önler.
 
 ## Yeniden başlatmalar
 

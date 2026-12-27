@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Oyuncuların yanına gidip Galleon'larını harcadığı tezgâhlar. Üç türü var:
 
 - **Bakanlık dükkânları.** Ekip kurar ve rafları bir fiyat listesinden doldurur. Stok asla bitmez ve para ekonomiden çıkar, bu yüzden temel şeyler için iyidirler: şekerlemeler, parşömen, bir iki Wiggenweld İksiri.
-- **Meslek dükkânları.** `jobs.json`'daki bir meslek tarafından işletilir (Eczacı, Üç Süpürge, Asa Yapımcısı). O meslekteki herkes rafları çantasından doldurur, üst rütbeler fiyatları belirler ve hasılatı patron alır. Bunlara eleman alımı sb-jobs'taki mesleğin kendi `/boss` menüsünden yapılır.
+- **Meslek dükkânları.** `jobs.json`'daki bir meslek tarafından işletilir (Eczacı, Üç Süpürge, Asa Yapımcısı). O meslekteki herkes rafları çantasından doldurur, üst rütbeler fiyatları belirler ve hasılatı patron alır. Patron tezgâhtaki **Çalışanlar** sekmesinden sb-jobs içindeki `/boss` sayfasıyla aynı kurallara göre işe alır, terfi verir, rütbe düşürür ve işten çıkarır.
 - **Tapulu dükkânlar.** Tapusu satılık boş dükkânlar. Tapuyu alan **Dükkân Sahibi** olur: stoklar, fiyatları belirler, kendi çalışanlarını alır ve kasayı elinde tutar. Tapuyu bir bedel karşılığında başkasına devredebilir ya da Bakanlığa geri satabilir.
 
 Meslek ya da tapulu bir dükkândaki her satış, Bakanlığın ticaret vergisi (varsayılan %5) düşüldükten sonra dükkânın kendi kasasına gider. Kasanın bir defteri var, böylece sahibi kimin ne sattığını ve kimin para çektiğini görebilir.
@@ -26,6 +26,12 @@ Sol Alt'a basılı tut ve tezgâha bak (sb-3rdeye), ya da orada dur ve `/shop` y
 | Tapuyu oku | Herkes, satılık dükkânlarda |
 
 Tezgâh sayfasında yapmana izin verilen her şey için sekmeler var: **Raflar** (bir sepet, kesenden ya da Gringotts kasandan ödeme), **Alıyoruz**, **Arka oda** (çantandan stok, fiyatlar, "alıyoruz" listesi, Açık/Kapalı tabelası), **Kasa**, **Çalışanlar** ve **Tapu**.
+
+Fiyatlar altın Galleon, gümüş Sickle ve bronz Knut olarak görünür. Fiyat kutusu kaydetmeden önce girdiğin tutarı gösterir (“5 Galleon, 3 Sickle”).
+
+Raftaki ürüne tıklayınca sepete bir tane, Shift ile tıklayınca beş tane eklenir. Sağ tıkla bir tane geri koyarsın. Her satırda **−** / **+** ve miktar kutusu vardır. Sepet ne kadar kalacağını veya eksik olduğunu gösterir. **Alıyoruz** sekmesinde aynı seçici ve **Tümü** düğmesi bulunur. Satış düğmesi alacağın tutarı gösterir.
+
+`1` ile `6` arasındaki tuşlar sekme değiştirir, `/` raflarda arar, `Esc` tezgâhı kapatır. Tezgâhı açık olan herkes alış, satış ve stok yenilemelerini raflarda hemen görür.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="Tezgâh: raflar ve bir sepet" loading="lazy">
@@ -44,12 +50,14 @@ Tezgâh sayfasında yapmana izin verilen her şey için sekmeler var: **Raflar**
 | Raflara stok koymak, geri almak | ✓ | ✓ | ✓ | ✓ |
 | Fiyatları ve "alıyoruz" listesini belirlemek, tabelayı çevirmek | | ✓ | ✓ | ✓ |
 | Kasayı ve defterini görmek, para yatırmak | | | ✓ | ✓ |
-| Birini işe almak, terfi ettirmek, rütbesini düşürmek, işten çıkarmak (kendi rütbesinin altındakiler) | | | ✓ | ✓ |
+| İşe alma, terfi, rütbe düşürme, işten çıkarma (kendi rütbesinin altı) | | | ✓ | ✓ (meslek patronları sb-jobs üzerinden) |
 | Kasadan para çekmek, tapuyu devretmek ya da satmak | | | | ✓ |
 
 Meslek dükkânlarında rütbeler meslekten gelir: 0. rütbe tezgâhtardır, üst rütbeler dükkâncıdır, mesleğin `isBoss` rütbesi de patrondur. `admin.shops` yetkisi olan ekip her dükkânın raflarını ve çalışanlarını yönetebilir, ama kimsenin kasasını boşaltamaz.
 
-Yeni çalışanlar her zaman Tezgâhtar olarak başlar ve teklifi kabul etmeleri gerekir. Herkes Çalışanlar sekmesinden işten ayrılabilir.
+Yeni çalışanlar Tezgâhtar olarak başlar ve teklifi kabul etmelidir. Herkes Çalışanlar sekmesinden istifa edebilir. Meslek dükkânlarında tezgâhtarlar listeyi yalnızca okuyabilir ve kendi istifa düğmelerini kullanabilir.
+
+Her satış, ödeme ve tapu değişikliği defter satırıyla tek işlemde veritabanına yazılır. Böylece kasa ve geçmişi hep uyuşur. Tapu başına bir açık teklif olabilir.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="Kasa ve defteri" loading="lazy">
@@ -102,3 +110,5 @@ Başlangıç fiyat listeleri sb-core'un `items.json` dosyasında olmayan birkaç
 ## Geliştiriciler için
 
 Diğer resource'lar rafları doldurabilir, kasalara para yatırabilir, bir satışı durdurabilir ya da bir fiyatı değiştirebilir. `shops` export'u için [dükkânlar API'sine](/api/shops), `shop:purchased`, `shop:sold` ve `shop:deedChanged` için de [olaylar başvurusuna](/reference/events#shops) bak.
+
+Kendi tezgâh sayfanı yazarsan raflar, kasa veya çalışanlar değiştiğinde sunucu dükkânı açık olan herkese `shops:refresh` ile güncel görünümü gönderir.

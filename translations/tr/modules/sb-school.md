@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ Oyunun kendi saati de buna uyar. ArcaneMP güneşi sunucunun yönetmesine izin v
 Hogsmeade'deki yetişkinler de öğrencilerle aynı güneşi görür. Kendi gece ve gündüzünü yönetmeyi tercih edersen `day.syncGameClock`'u `false` yap.
 :::
 
-HUD'da öğrenciler kesenin altında neyin devam ettiğini geri sayımla görür: ders ve sınıfı ("başlıyor", sonra "kaldı"), ardından Öğle yemeği, Serbest zaman ya da Yat saati. Herkes bulunduğu yerin yanında şato saatini görür. İkisi de [`player.ui.track`](/api/player#player-ui-track) ve sb-ui'ın saati aracılığıyla `sb-school`'dan gelir.
+Öğrenciler HUD’da kesenin altında etkinliği geri sayımla görür. Önce ders ve sınıf (“sonra başlıyor”, ardından “kaldı”), sonra Öğle yemeği, Serbest zaman veya Yat saati görünür. Kart “Tılsım sınıfı yolunu tut”, sınıfa girince de “Yerindesin” ve dersin konusunu gösterir. Boş derste veya serbest zamanda şato saatine göre sonraki dersi bildirir (“Sıradaki: İksir, saat 14:00”). Herkes konumunun yanında şato saatini görür. İkisi de `sb-school` üzerinden [`player.ui.track`](/api/player#player-ui-track) ve sb-ui saatiyle gelir.
 
 ### Gruplar
 
@@ -42,7 +42,7 @@ Yüzlerce öğrenci tek bir Tılsım sınıfına sığamaz, bu yüzden her sın�
 
 Her ders saatinde ders programı her sınıfı kendi dersleri arasında döndürür. Bir sınıf odası aynı anda tek bir sınıf düzeyini alır, ve varsayılan olarak bir sınıfın iki yarısı odayı paylaşır (`day.sectionsPerRoom: 2`), tıpkı kitaplardaki gibi. Bir sınıf için boş oda yoksa o grup boş ders alır: kütüphane için iyi bir zaman.
 
-`/timetable` öğrenciye grubunu, oyun içi saati ve sıradaki birkaç dersini gösterir.
+`/timetable` şubeni, oyun saatini ve sıradaki birkaç dersi gösterir. » geçerli zaman dilimini işaretler.
 
 ### Dersler kendi kendine işler
 
@@ -66,7 +66,7 @@ Her dersin bir **yeri** var: bir sınıf, Üç Numaralı Sera, Uçuş için Quid
 
 Öğle yemeğinde öğrenciler Büyük Salon'a yönlendirilir. Yat saatinde kendi ortak salonlarına geri gönderilirler. Beş dakika sonra (`curfew.graceMinutes`) hâlâ koridorlarda dolaşan herkes **yatağın dışında** sayılır. Sınıf başkanları ve ekip kimin olduğunu `/outofbed` ile görebilir, sonra ne olacağı onlara kalmış. Şatonun puanları kendi kendine düşmesini tercih edersen `curfew.autoPoints`'i ayarla.
 
-Astronomi bunun istisnası: gece, yat saatinin başında, her gece sırayla bir sınıf düzeyi için yapılır.
+Astronomi istisnadır. Gece yat saatinin başında her gece sırayla bir sınıf katılır. Ders bitince öğrencilere ortak salonlarına dönüş rotası ve yatak dışında sayılmadan önce ek süre verilir.
 
 ## Derse giden yolu bulmak
 
@@ -146,7 +146,7 @@ Pratiği `learning.practice: false` ile kapatırsan büyüyü yalnızca teori ö
 
 ## Sınıf atlamak
 
-`progression.mode: "auto"` ile (varsayılan) bir öğrenci o yıl 4 derse girdikten sonra bir üst sınıfa geçer (`progression.classesPerYear`). Sonra:
+Varsayılan `progression.mode: "auto"` ayarında o yıl 4 derse katılınca sınıf atlarsın (`progression.classesPerYear`). Her dersten sonra ve `/school` ile ilerlemeni görürsün (“3. yılda 4 dersin 2 tanesi tamam.”). Ardından şunlar olur.
 
 - **5. sınıfın** sonunda **S.B.D.** sınavlarına, **7. sınıfın** sonunda da **F.B.S.** sınavlarına aldığı her dersten girer. Not, o dersin ne kadarında ustalaştığından gelir: konularının %90'ı O, %70'i E, %50'si A, ve böyle T'ye kadar iner. Bir profesörün `/exam` ile zaten verdiği not korunur. Sonuçlar baykuşla gelir. (`progression.autoExams`)
 - 7. sınıftan sonra, `graduation` kurallarını karşıladıkları sürece otomatik olarak **mezun olurlar** (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Her karakter Hogwarts sicilini ömür boyu taşır: binası, ne kadar ilerlediğ
 
 ## Kum saatleri
 
-Karşılama Salonu'ndaki dört dev kum saati sunucunun bina puanlarına göre dolar, herkes için aynı. Oyun kendi puanlarını dağıtmaya çalıştığında (örneğin tek oyunculu bir görevde) bu varsayılan olarak reddedilir, böylece yalnızca Spell-Box'ın puanları sayılır. Onların da geçmesine izin vermek için `hourglasses.gameAwards`'ı `"count"` yap.
+Karşılama Salonu’ndaki dört dev kum saati herkese sunucudaki aynı bina puanlarını gösterir. Aynı anda çok puan verilirse (kırk öğrenci dersten birlikte çıkarsa) kum saatleri bir kez hareket eder ve bina başına tek kayıt yapılır. Varsayılan olarak yalnızca Spell-Box puanları sayılır. Tek kişilik görevler gibi oyunun kendi puanlarını da saymak için `hourglasses.gameAwards` değerini `"count"` yap.
 
 Bir dönem açık bir kazananla biterse, onların sancakları Büyük Salon'a asılır.
 

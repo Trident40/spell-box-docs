@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: ArcaneMP için roleplay framework’ü
@@ -9,8 +9,8 @@ hero:
   text: ArcaneMP için roleplay framework’ü
   tagline: Her karakter Hogwarts öğrencisi olarak başlar. Seçmen Şapka’nın önüne çık, derslere gir, büyülerini öğren, F.B.S. sınavlarını ver, sonra büyücülük dünyasına adım at.
   image:
-    src: /icon.svg
-    alt: Spell-Box simgesi, içinden bir kıvılcım çıkan açık altın bir kutu
+    src: /spell-box-approved.webp
+    alt: "Süslü altın Spell-Box yazısı ve mor büyü ışığı saçan efsunlu sandık"
   actions:
     - theme: brand
       text: Başla

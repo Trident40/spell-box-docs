@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Kutudan çıktığı gibi epey şey yapıyor, böylece sunucunda ilk günden bir
 | **Bina puanı ver / düş** | Sınıf başkanları (en fazla 5) ve `school.points` yetkisi olan ekip (en fazla 50) | Kaç puan olduğunu seç, sebebini yaz, bitti. Binalar Kupası kaydına geçer. sb-school gerekir. |
 | **Bu kim? (ekip)** | `admin.lookup` yetkisi olan ekip | Oturum numarası, Spell-Box kimliği, vatandaş kimliği, sınıf ya da meslek, kese. Daha uzaktan da çalışır. |
 
-Kendini tanıtma ve belge gösterme her ikili için kısa bir bekleme süresine sahip, böylece kimse birinin ekranını spam'leyemez. Her seçeneği config'ten kapatabilirsin, kendi seçeneklerini getirmek istersen hepsini birden de.
+Kimsenin ekranı mesajlarla dolmasın diye tanışma ve belge gösterme işlemlerinde her oyuncu çifti için kısa bir bekleme süresi vardır. Bu sırada seçenek gri görünür, altında “Biraz bekle” yazar. Ayarlarda seçenekleri tek tek kapatabilir ya da kendi seçeneklerini kullanmak için hepsini kapatabilirsin.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Numaralı seçenekleriyle açık üçüncü göz menüsü" loading="lazy">
@@ -43,8 +43,12 @@ Kendini tanıtma ve belge gösterme her ikili için kısa bir bekleme süresine 
 | --- | --- |
 | Gözü aç | **Sol Alt**'a basılı tut. Oyuncular bunu oyunun Kontroller menüsünde, sunucunun adı altında değiştirebilir. |
 | Menüyü aç | **Sol tık** |
-| Seç | Üzerine tıkla, ya da **1 ile 9**, ya da **↑/↓** (veya W/S) sonra **Enter** |
+| Seç | Tıkla, **1 ile 9** arasında bir tuşa bas veya **↑/↓** (W/S, Tab ve Shift+Tab da olur) ile ilerleyip **Enter** tuşuna bas. **Home** ve **End** ilk ve son seçeneğe gider. Oklar listeyi döngü halinde dolaşır ve gri seçenekleri atlar. |
 | Kapat | Alt'ı bırak, **Esc**, **sağ tık** ya da başka bir yere tıkla |
+
+Seçenekleri olan ama çok uzaktaki bir hedefe bakarsan göz yarı açılır, **Yaklaş** yazar ve yaklaşık mesafeyi metre olarak gösterir. Gözün altında neye baktığın yazar. Menü açıkken birinden uzaklaşırsan erişim dışındaki seçenekler geri dönene kadar gri olur.
+
+Bazı seçenekler menüde gri kalır ve altlarında nedeni yazar (“Biraz bekle”, “Para yetmiyor”). Neden ortadan kalkana kadar seçemezsin.
 
 Göz açıkken yalnızca büyü yapmak durdurulur, böylece tıklaman aynı anda bir büyü de fırlatmaz. Yürümeye ve etrafa bakmaya devam edebilirsin. Çanta, bir menü ya da sohbet klavyeyi tutarken ve henüz bir karakterle oyuna girilmemişken göz kapalı kalır.
 
@@ -59,6 +63,8 @@ Göz açıkken yalnızca büyü yapmak durdurulur, böylece tıklaman aynı anda
 | `selectKey` | `"mouse1"` | Menüyü açar. |
 | `rayLength` | `1500` | Gözün ne kadar uzağı gördüğü, cm cinsinden. |
 | `defaultDistance` | `300` | Mesafe belirtmeyen bir seçenek için ne kadar yakın olman gerektiği, cm cinsinden. |
+| `traceIntervalMs` | `50` | Kamera hareket ederken gözün kontrolleri arasındaki süre (ms). |
+| `idleTraceMs` | `250` | Kamera sabitken kontroller arasındaki süre (ms). |
 | `freezeMovement` | `false` | Göz açıkken oyuncunun yürümesini durdurur. |
 | `interactions` | | Yerleşik oyuncu seçenekleri: her biri açık ya da kapalı, erişim mesafesi, para sınırı, puan sınırları, bekleme süresi. |
 
@@ -76,10 +82,11 @@ Aynı ikisi sunucu konsolunda `3rdeye list` ve `3rdeye debug` olarak çalışır
 - Sunucu konsolunda `[sb-3rdeye] ready` yazmalı.
 - Oyuncunun bilgisayarında Sol Alt'ı başka bir şeyin kullanmadığından emin ol. Ya da `key`'i başka bir şeye (`"g"`, `"mouse4"`) veya `mode`'u `"toggle"` yap.
 - Sohbet, çanta ya da herhangi bir Spell-Box menüsü klavyeyi tutarken göz kapalı kalır.
+- Göz sunucuya yalnızca kayıtlı seçenekleri olan hedef türlerini sorar (oyuncular, NPC'ler, bölüm nesneleri, bölgeler vb.). Kayıtlı seçenek olmayan boş zeminde gezinirken hiçbir şey göndermemesi normaldir.
 - Birinin üzerinde hiçbir şey çıkmıyor mu? `/3rdeye debug`'ı aç, ona bak ve konsolu izle. `0 option(s)` hiçbir şeyin eşleşmediği anlamına gelir: ya çok uzaktasın ya da her `canInteract` hayır dedi.
 
 ## Geliştiriciler için
 
-[Üçüncü göz API'si](/api/thirdeye) kendi seçeneklerini oyunculara, NPC'lere, yaratıklara, objelere, haritanın nesnelerine ve bölgelere koymanı sağlar. Her seçenek sunucuda çalışabilir, bir olay tetikleyebilir ya da oyuncunun istemcisine kendi ekranını açmasını söyleyebilir. `{ resource: 'your-resource' }` geçersen, resource'un durduğunda seçeneklerin kendiliğinden toplanır.
+[Üçüncü göz API'si](/api/thirdeye) ile oyunculara, NPC'lere, yaratıklara, dekorlara, harita nesnelerine ve bölgelere kendi seçeneklerini ekle. Seçenekler sunucuda çalışabilir, olay tetikleyebilir veya istemciden senin ekranını açmasını isteyebilir. `{ resource: 'your-resource' }` iletirsen kaynak durduğunda seçeneklerin otomatik kaldırılır. Seçeneği gizlemek yerine [nedeniyle birlikte gri gösterebilirsin](/api/thirdeye#greyed-out-options).
 
 Olay: `3rdeye:selected`.

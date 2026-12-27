@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Para
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Negatif bir tutar onun yerine para alır. Yapılamıyorsa (böyle bir karakter yok, böyle bir hesap yok ya da içinde yeterli para yok) `false` döndürür.
+
+Karakter yeni çıkmış ve hâlâ kaydediliyorsa `addOffline` yazmadan önce kaydın bitmesini bekler. Böylece ödeme kaybolmaz. Bu genellikle birkaç milisaniye sürer.
 
 Goblinlerin ücreti ve iki hesap dökümünde de bir notla düzgün bir kasadan kasaya havale için onun yerine [`sb-gringotts`](/modules/sb-gringotts) kullan.
 

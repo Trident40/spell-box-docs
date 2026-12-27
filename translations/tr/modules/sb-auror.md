@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Varsayılan olarak `jobs.json`'daki iki meslek kolluk kuvvetidir. Her yetki bir 
 | Arama emri çıkarmak | Kıdemli Seherbaz (2) | Devriye Kaptanı (2) |
 | Bir dosyayı affetmek | Seherbaz Ofisi Başkanı (3) | asla |
 
-`dutyRequired`'ı kapatmadığın sürece memurların görevde (`/duty`) olması gerekir. Her gücün en üst rütbesi onun patronudur, yani alışılmış [patron menüsünden](/modules/sb-jobs#running-a-workplace) işe alır, kovar ve terfi ettirirler.
+`/duty` ile göreve çıkmak zorunludur, ancak `dutyRequired` ayarını kapatırsan şart kalkar. Her birimin en üst rütbesindeki amir, [yönetim sayfasından](/modules/sb-jobs#running-a-workplace) (`/boss`) veya Seherbaz Bürosundaki **Personel** sekmesinden işe alır, işten çıkarır ve terfi verir.
 
 ## Sokakta
 
@@ -39,16 +39,17 @@ Göz el altında değilken komutlar da var: `/incarcerous <id>`, `/relashio <id>
 
 ## Seherbaz Ofisi
 
-**F5** (ya da `/auror`) memurlar için onu açar. Oyuncular tuşu oyunun Kontroller menüsünden değiştirebilir.
+Görevliler büroyu **F5** (veya `/auror`) ile açar. Tuşu oyunun kontrollerinden değiştirebilirsin. **1** ile **5** arası tuşlar sayfa değiştirir, **/** aramaya geçer, **Enter** iletişim kutusunu onaylar ve **Esc** kapatır.
 
-- **Dosya**: şüpheliyi seç (şehirdeki herhangi biri, ya da orada olmayan biri için bir vatandaş kimliği), suçlamaları işaretle, not ekle ve seç: uyarı, para cezası, nezarethane ya da Azkaban. Para cezası ve süre suçlamalardan toplanır. Para cezaları önce keseden, sonra kasadan çıkar. Ödeyemedikleri her şey dosyaya not edilir.
+- **Dosya**. Şehirden bir şüpheli seç veya şehir dışındakinin vatandaş kimliğini ya da dosya numarasını gir. Suçlamaları işaretle, not ekle ve uyarı, para cezası, nezarethane veya Azkaban seçeneklerinden birini seç. İşaretledikçe para cezası ve iki ayrı hapis süresi toplanır. **Ceza cetvelini** kontrol etmeden kayıt yapılmaz. Kişi şehirde olmasa bile önce keseden, sonra kasadan, gerekirse ikisinden birden tahsil edilir. Kalan borç dosyaya yazılır. Şehir dışındakini uyarabilir veya para cezası verebilirsin. Hapse atmak yerine büro **Bunun yerine tutuklama emri çıkar** seçeneğini sunar.
 - **Arananlar**: açık arama emirleri parşömen afişler olarak. Bir sebep ve isteğe bağlı bir ödülle yenisini çıkar ya da birini geri çek. Birine dosya açmak onun arama emirlerini de yerine getirir.
-- **Siciller**: bir kişinin her dosyası ve arama emri, toplam para cezaları ve Azkaban cezalarıyla. Ofis başkanları burada bir dosyayı affedebilir: dosya kayıtta affedildi olarak kalır ve hâlâ içerideyse kişiyi salıverir.
+- **Siciller**. Şehir dışındakiler dahil herkesi ad, vatandaş kimliği, dosya veya tutuklama emri numarasıyla ara. Sicilde tüm dosyalar ve emirler, toplam para cezası, borç ve Azkaban mahkûmiyeti sayısı görünür. Büro amirleri af verebilir. Dosya af işaretiyle kalır ve hâlâ içeride olan kişi serbest bırakılır.
 - **Gözaltı**: hücrede ya da Azkaban'da olan herkes, ne kadar süreleri kaldığı ve onları erken salıvermek için bir düğme.
+- **Personel** (yalnızca birim amiri). Şehirdeki birim üyelerini rütbe ve görev durumlarıyla gör. Astlarının rütbesini değiştirebilir, onları işten çıkarabilir veya şehirden birine en düşük rütbeyi teklif edebilirsin. Kişi kendi ekranında yanıt verir ve olağan iş şartları geçerlidir. Bunun için [sb-jobs](/modules/sb-jobs) çalışmalıdır.
 
 ## Hücreler ve Azkaban
 
-Süre yalnızca mahkûm şehirdeyken işler, yani kimse cezasını oyundan çıkarak bekleyip geçiremez. Fazla uzaklaşan geri çekilir. Süre dolunca salıverme noktasında serbest bırakılırlar.
+Ceza süresi yalnızca şehirde geçer, oyundan çıkmak işe yaramaz. Fazla uzaklaşanlar geri çekilir ve bilgilendirilir. Süre dolunca kişi tahliye noktasına çıkar. Şehir dışındayken erken tahliye edilenler (af, **Gözaltı**, `/release`) döndüklerinde asalarıyla birlikte tahliye noktasına götürülür.
 
 Yerleri ekip oyunda kurar. İstediğin yerde dur ve yaz:
 
@@ -96,5 +97,7 @@ sb-billboards çalışıyorsa, adında `wanted` geçen her pano açık arama emi
 ## Geliştiriciler için
 
 Diğer resource'lar bunların hepsine [`getAuror()`](/api/auror) üzerinden ulaşır: birinin bağlı olup olmadığını kontrol etmek, dosya açmak, arama emri çıkarmak, sicil okumak. [Olaylar](/reference/events#auror) biri bağlandığında, suçlandığında, hapsedildiğinde ya da salıverildiğinde haber verir.
+
+Büro sunucuyla geri çağrılar üzerinden konuşur. 0.2.35 sürümü `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` ve `sb-auror:recruit` çağrılarını ekler. Sicille birlikte `online` ve `totals` de döner. İki geçiş otomatik çalışır. `006_lookups` sicil araması ve arananlar listesi için dizinler oluşturur, `007_pending` yokluğunda tahliye edilenleri kaydeder.
 
 Her memur eylemi ayrıca [`getAdmin().log()`](/api/admin#log) aracılığıyla [sb-admin](/modules/sb-admin) etkinlik günlüğüne düşer.

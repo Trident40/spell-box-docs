@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # Hata kutusu
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Bir kod bloğuna sarılı olduğu için Discord'a temiz yapışır. **Tümünü kopyala** kayıttaki her hatayı kopyalar, **Ayrıntılar** stack'i gösterir, **Esc** (ya da yeniden F10) kapatır. Oyuncular tuşu Kontroller altında, sunucunun adını taşıyan bölümde değiştirebilir. Kayıt açıkken oyunun kendi duraklatma menüsü kapalı tutulur, yani Esc yalnızca kaydı kapatır.
+Kod bloğu sayesinde Discord'a düzgünce yapıştırabilirsin. **Tümünü kopyala** günlükteki tüm hataları kopyalar, **Ayrıntılar** çağrı yığınını gösterir. **Esc** veya tekrar F10 günlüğü kapatır.
+
+**↑** ve **↓** ile hatalar arasında dolaş, **Home** ve **End** ile ilk veya son hataya git. **Enter** seçili hatayı kopyalar, **→** ve **←** ayrıntıları gösterir veya gizler. Oyuncular tuşu Kontroller altında sunucunun adını taşıyan bölümden değiştirebilir. Günlük açıkken duraklatma menüsü devre dışı kalır, yani Esc yalnızca günlüğü kapatır.
 
 ## Neler yakalanır
 
