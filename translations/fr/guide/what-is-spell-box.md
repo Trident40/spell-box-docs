@@ -1,5 +1,5 @@
 ---
-source: 2b03b55741
+source: 71355b862c
 ---
 
 # C’est quoi, Spell-Box ?
@@ -55,5 +55,5 @@ Aucune ne touche au code d’une autre. Elles ne parlent à `sb-core` qu’à tr
 - **Tu crées une ressource.** Va directement à [Ta première ressource](/build/your-first-resource). La [section API](/api/) liste tout ce que tu peux appeler.
 
 ::: tip Ce qu’il te faut
-Un serveur ArcaneMP de la branche 1.18, Node 22.5 ou plus récent pour les scripts du serveur, et MySQL 8+ ou MariaDB 10.6+. C’est tout.
+Un serveur ArcaneMP en version 1.18.2 ou plus récente, Node 22.5 ou plus récent pour les scripts du serveur, et MySQL 8+ ou MariaDB 10.6+. C’est tout.
 :::

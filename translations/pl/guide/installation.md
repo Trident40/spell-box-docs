@@ -1,5 +1,5 @@
 ---
-source: a3684ba098
+source: 6ec718063b
 ---
 
 # Instalacja
@@ -8,7 +8,7 @@ To zajmuje jakieś dziesięć minut, a większość z tego to zakładanie bazy d
 
 ## Czego potrzebujesz
 
-- **Serwera ArcaneMP** z linii 1.18.
+- **Serwera ArcaneMP** w wersji 1.18.2 lub nowszej (sprawdzone na 1.20.0).
 - **Node 22.5 lub nowszego** na tym, co uruchamia skrypty serwera. (Node 22 to minimum; 22.5+, jeśli chcesz opcję SQLite, która używa wbudowanego w Node `node:sqlite`.)
 - **MySQL 8+ lub MariaDB 10.6+.**
 

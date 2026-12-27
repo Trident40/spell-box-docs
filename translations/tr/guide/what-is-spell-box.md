@@ -1,5 +1,5 @@
 ---
-source: 2b03b55741
+source: 71355b862c
 ---
 
 # Spell-Box nedir?
@@ -55,5 +55,5 @@ Kim olduğuna bağlı:
 - **Bir resource yapıyorsun.** Doğrudan [İlk resource'un](/build/your-first-resource) sayfasına git. [API bölümü](/api/) çağırabileceğin her şeyin tam listesi.
 
 ::: tip Neye ihtiyacın var
-1.18 serisinden bir ArcaneMP sunucusu, sunucu betikleri için Node 22.5 veya daha yenisi ve MySQL 8+ ya da MariaDB 10.6+. Bu kadar.
+1.18.2 veya daha yeni sürümde bir ArcaneMP sunucusu, sunucu betikleri için Node 22.5 veya daha yenisi ve MySQL 8+ ya da MariaDB 10.6+. Bu kadar.
 :::

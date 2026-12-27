@@ -51,5 +51,5 @@ Depends who you are:
 - **You're building a resource.** Go straight to [Your first resource](/build/your-first-resource). The [API section](/api/) is the full list of everything you can call.
 
 ::: tip What you'll need
-An ArcaneMP server on the 1.18 line, Node 22.5 or newer for the server's scripts, and MySQL 8+ or MariaDB 10.6+. That's it.
+An ArcaneMP server on 1.18.2 or newer, Node 22.5 or newer for the server's scripts, and MySQL 8+ or MariaDB 10.6+. That's it.
 :::

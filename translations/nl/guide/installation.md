@@ -1,5 +1,5 @@
 ---
-source: a3684ba098
+source: 6ec718063b
 ---
 
 # Installeren
@@ -8,7 +8,7 @@ Dit duurt ongeveer tien minuten, en het meeste daarvan is een database aanmaken.
 
 ## Wat je nodig hebt
 
-- **Een ArcaneMP-server** uit de 1.18-reeks.
+- **Een ArcaneMP-server**, versie 1.18.2 of nieuwer (gecontroleerd met 1.20.0).
 - **Node 22.5 of nieuwer** op de machine die de serverscripts draait. (Node 22 is het minimum; 22.5+ als je de SQLite-optie wilt, die Node's ingebouwde `node:sqlite` gebruikt.)
 - **MySQL 8+ of MariaDB 10.6+.**
 

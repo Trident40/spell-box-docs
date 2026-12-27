@@ -4,7 +4,7 @@ This takes about ten minutes, and most of that is making a database. There's not
 
 ## What you need
 
-- **An ArcaneMP server** on the 1.18 line.
+- **An ArcaneMP server**, version 1.18.2 or newer (checked against 1.20.0).
 - **Node 22.5 or newer** on whatever runs the server's scripts. (Node 22 is the minimum; 22.5+ if you want the SQLite option, which uses Node's built-in `node:sqlite`.)
 - **MySQL 8+ or MariaDB 10.6+.**
 
