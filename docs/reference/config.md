@@ -156,6 +156,7 @@ The [server count](/core/server-count).
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `economy.accounts` | `["purse", "gringotts"]` | The money accounts every character has. Add your own. |
+| `economy.moneyLogDays` | `0` | Days of [money history](/core/database#the-money-log) to keep in `sb_money_log`. `0` keeps everything. With `90`, rows older than three months are deleted once an hour, a few thousand at a time. |
 | `jobs.default` | `"unemployed"` | The job everyone starts with, and goes back to when they quit. Must exist in `jobs.json`. |
 | `jobs.defaultGang` | `"none"` | Same, for gangs. |
 

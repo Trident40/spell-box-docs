@@ -22,6 +22,8 @@ Wrong answers shake the card and say how many tries are left before the account 
 
 On the keyboard: number keys, Backspace and Delete work the PIN pad (Delete clears it), Enter submits, Tab moves between the boxes and links, and Escape goes back a step. After a few wrong guesses the pad waits a moment between tries, with a countdown, so an honest player never runs into the server's "slow down". Their session number and Spell-Box id sit in the bottom corner, and there's a *Leave the server* link.
 
+When the server is busy the screen says so and doesn't just spin: the first card changes to "The gatekeeper is taking a while" if looking the account up takes more than a few seconds, and a sign-in that's slow to come back gets a quiet "Still checking" line under the boxes. A locked account or PC shows the time left counting down (the server sends it), and the message clears by itself when the wait is over. If the server can't look an account up at all, the player is asked to join again in a minute.
+
 The page is light, too: less than half the size it was, and the crest pictures no longer ship with it, so the gate is up quickly while the game loads.
 
 <figure>

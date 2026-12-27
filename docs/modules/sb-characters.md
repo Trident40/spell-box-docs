@@ -9,6 +9,8 @@ Character select and creation. When someone joins (or types `/logout`) they get 
   <figcaption>Character select.</figcaption>
 </figure>
 
+If the server is slow to hand over the list (a busy database), the screen opens anyway after a couple of seconds with "Fetching your characters from the castle records..." and asks again by itself. If it still doesn't come, it says the records aren't answering, that their characters are safe, and offers a *Try again* button, so nobody is left standing in the world with no way on. A pick or a new character that takes too long says the castle is slow to answer, not just that something went wrong.
+
 ## The looking glass
 
 The look step turns the middle of the screen into a standing mirror and points the game camera at the player's own character, so every pick shows up on them live. Drag (or hold `Q` / `E`) to turn them round, scroll to go from full length to a close-up of the face, or hit *Surprise me*. Every change can be taken back with the undo button (or `Ctrl+Z`, up to 40 steps), and *Start over* puts back the look they started with.
