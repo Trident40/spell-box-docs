@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Os resultados dos exames ficam com o personagem no [histórico de Hogwarts](#hog
 ::: tip Seu servidor não tem escola?
 Deixe este resource de fora e coloque `characters.startingStage` como `"graduate"` no `core.json` do `sb-core`. Todo mundo começa adulto.
 :::
+
+## As perguntas do Chapéu Seletor
+
+Por padrão, o Chapéu decide sozinho (`"sorting": "random"`). Defina `"sorting": "quiz"` em `school.json` para ele fazer algumas perguntas no criador de personagem. Só depois de ouvir as respostas o Chapéu anuncia a casa. Até lá, ninguém sabe o resultado.
+
+O arquivo `config/sorting.json` é criado na primeira inicialização com oito perguntas. Veja um exemplo.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` é um nome curto e único que você escolhe. Use letras minúsculas, números e `_`.
+- `answers` aceita de 2 a 6 respostas. Em `houses`, defina quantos pontos cada casa recebe pela resposta. Uma resposta pode favorecer duas casas, por exemplo `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Vence a casa com mais pontos. Se duas empatarem em primeiro lugar, o Chapéu escolhe entre elas.
+
+`sortingQuiz.questions` em `school.json` define quantas perguntas cada personagem novo recebe (6 por padrão). Com o sorteio padrão, é raro duas pessoas receberem o mesmo conjunto na mesma ordem. Escreva quantas quiser.
+
+Alguns detalhes importantes
+
+- A pontuação fica no servidor. A página só recebe as perguntas e as respostas, sem indicar qual casa cada opção favorece. O personagem entra na casa anunciada pelo Chapéu.
+- Se nenhuma resposta der pontos a uma das casas, o sb-school avisa qual é e não inicia. Assim nenhuma casa fica sem alunos por engano.
+- As perguntas originais vêm nos doze idiomas. As que você reescrever aparecem como você escreveu.
+- Quem começa como formado com `allowMatureStudents` também responde. É assim que o Chapéu se lembra da casa em que a pessoa estudou.
+- Se criar o personagem fora do criador (`/newchar` no chat), você pula as perguntas e o Chapéu decide sozinho.
 
 ## O dia escolar
 
@@ -231,7 +264,9 @@ Os ids das matérias são os mesmos que os empregos usam nos requisitos, então 
 
 | Configuração | Padrão | O que faz |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: o Chapéu decide na criação. `choice`: os jogadores escolhem no criador. `staff`: um professor faz a seleção com `/sortplayer`. |
+| `sorting` | `"random"` | `random`: o Chapéu decide na criação. `quiz` faz [as perguntas do Chapéu](#the-sorting-hat-s-questions) no criador e usa as respostas para escolher a casa. `choice`: os jogadores escolhem no criador. `staff`: um professor faz a seleção com `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | Com `quiz`, quantas perguntas de `sorting.json` são sorteadas para cada personagem novo. `0` usa todas. |
+| `sortingQuiz.shuffle` | `true` | Com `quiz`, embaralha as perguntas e as respostas a cada tentativa. |
 | `allowMatureStudents` | `false` | Deixa personagens novos pularem a escola e começarem formados. |
 | `studentAllowance` | `"5s"` | Mesada para os alunos... |
 | `allowanceMinutes` | `15` | ...paga com esta frequência. |

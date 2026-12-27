@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Az első óra a szervereden
@@ -13,8 +13,11 @@ Nyisd meg a `sb-school/config/school.json` fájlt. A `sorting` beállítás a le
 | Érték | Mi történik |
 | --- | --- |
 | `"random"` | A Süveg dönt, amikor a karakter elkészül. Ez az alapértelmezés. |
+| `"quiz"` | A Süveg feltesz néhány kérdést a karakterszerkesztőben, és a válaszok alapján osztja be a karaktert. Senki sem tudja, melyik házba kerül, amíg a Süveg ki nem mondja a nevét. |
 | `"choice"` | A játékosok maguk választanak házat a szerkesztőben. |
 | `"staff"` | Az új diákok beosztás nélkül érkeznek, és egy professzor személyesen osztja be őket a `/sortplayer` paranccsal. Gyönyörű egy igazi ceremóniához. |
+
+A `"quiz"` beállításnál a `sb-school/config/sorting.json` fájlban átírhatod a kérdéseket. Lásd [A Teszlek Süveg kérdései](/modules/sb-school#the-sorting-hat-s-questions).
 
 Ha már ott vagy: az `allowMatureStudents` engedi, hogy az új karakterek kihagyják az iskolát, és végzettként kezdjenek. Alapból ki van kapcsolva.
 

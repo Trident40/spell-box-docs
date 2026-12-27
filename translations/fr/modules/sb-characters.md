@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ L’apparence finale est envoyée avec le nouveau personnage et sauvegardée par
   <figcaption>La Répartition.</figcaption>
 </figure>
 
-Selon `sorting` dans [`school.json`](/reference/config#school-json), **La Répartition** affiche la décision du Choixpeau, quatre maisons au choix ou un message indiquant qu’un professeur te répartira en personne. La lettre arrive ensuite. *Accepter et commencer* mène directement au choix du lieu de réveil sans recliquer sur la carte.
+Selon `sorting` dans [`school.json`](/reference/config#school-json), **La Répartition** affiche la décision du Choixpeau, ses questions, quatre maisons au choix ou un message indiquant qu’un professeur te répartira en personne. La lettre arrive ensuite. *Accepter et commencer* mène directement au choix du lieu de réveil sans recliquer sur la carte.
+
+Avec `"sorting": "quiz"`, le Choixpeau pose ses questions une à une. Clique sur une réponse ou appuie sur la touche correspondant à son numéro. *Retour* te ramène à la question précédente. Après ta dernière réponse, le Choixpeau réfléchit un instant puis annonce ta maison. Si tu veux réessayer avant de recevoir la lettre, choisis *Remettre le Choixpeau*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Une des questions du Choixpeau" loading="lazy">
+  <figcaption>Le Choixpeau a quelques questions.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="Le Choixpeau annonce une maison" loading="lazy">
+  <figcaption>Il vaut mieux…</figcaption>
+</figure>
+
+Dans [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions), tu définis les questions et la maison que favorise chaque réponse.
 
 <figure>
   <img src="/img/letter.jpg" alt="La lettre de Poudlard" loading="lazy">
@@ -67,6 +81,8 @@ Après avoir choisi un personnage, les joueurs choisissent où ils se réveillen
 - **N’importe quel endroit que tu as configuré** : une Flamme de Cheminette par son nom, ou un endroit précis. D’origine, c’est Pré-au-Lard pour tout le monde et la Grande Salle pour les élèves.
 
 Le dernier lieu de réveil de chaque personnage est présélectionné. Les chiffres valident immédiatement, Retour arrière ou Échap revient aux personnages. Avec un seul choix, cet écran est ignoré. Les détenus de [sb-auror](/modules/sb-auror) en cellule ou à Azkaban regagnent directement leur cellule. Seules les flammes de cheminette que le jeu trouve sur la carte apparaissent.
+
+Les joueurs sont déposés sur le sol juste sous le point de réveil choisi. Le jeu les y maintient le temps que la pièce se charge. Les lieux en hauteur dans le château fonctionnent donc aussi, qu’il s’agisse d’un dortoir, d’une tour ou d’une salle commune. Si tu t’es déconnecté sur un balai, tu retombes au sol sans subir de dégâts de chute.
 
 Depuis le chat, `/play <slot>` le réveille là où il s’était arrêté, et `/play <slot> <where>` choisit un autre endroit par son identifiant : `last`, `common_room`, ou l’un des tiens qui n’est pas une Cheminette.
 

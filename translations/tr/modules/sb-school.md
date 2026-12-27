@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Sınav sonuçları karakterin [Hogwarts sicili](#hogwarts-records) olarak onunla
 ::: tip Sunucunda okul yok mu?
 Bu resource'u dışarıda bırak ve `sb-core`'un `core.json` dosyasında `characters.startingStage`'i `"graduate"` yap. Herkes yetişkin olarak başlar.
 :::
+
+## Seçmen Şapka'nın soruları
+
+Varsayılan ayarda Şapka kararı kendi verir (`"sorting": "random"`). `"sorting": "quiz"` ayarını `school.json` dosyasında seçersen Şapka karakter oluşturulurken önce birkaç soru sorar, sonra cevapların işaret ettiği binanın adını söyler. O ana kadar kimse binasını göremez.
+
+Sorular `config/sorting.json` dosyasında bulunur. İlk açılışta dosya sekiz örnek soruyla oluşturulur. Her soru şu biçimdedir.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` senin belirlediğin kısa ve benzersiz bir addır. Küçük harf, rakam ve `_` kullanabilirsin.
+- `answers` alanına 2 ile 6 arasında cevap yazabilirsin. `houses` her cevabın hangi binaya kaç puan kazandırdığını belirtir. Aynı cevap iki binaya birden puan verebilir, örneğin `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Sonunda en çok puanı toplayan bina kazanır. İki bina birinciliği paylaşırsa Şapka bu ikisinden birini seçer.
+
+`sortingQuiz.questions` ayarı `school.json` dosyasında her yeni karaktere kaç soru sorulacağını belirler (varsayılan 6). Sorular dosyadan rastgele çekildiği için iki oyuncuya aynı soruların gelmesi nadirdir. İstediğin kadar soru yazabilirsin.
+
+Bilmen gereken birkaç ayrıntı var.
+
+- Puanları sunucu hesaplar. Sayfaya yalnızca sorular ve cevaplar gider. Hangi cevabın hangi binaya puan verdiği gönderilmez. Karakter, Şapka'nın açıkladığı binaya yerleşir.
+- Dosyada bir binaya puan veren hiçbir cevap yoksa sb-school başlamaz ve hangi binanın eksik olduğunu bildirir. Böylece bir binaya hiç öğrenci seçilmemesi gözünden kaçmaz.
+- Hazır sorular on iki dilde sunulur. Yeniden yazdığın sorular aynen yazdığın gibi görünür.
+- `allowMatureStudents` ile mezun olarak oluşturulan karakterler de soruları cevaplar. Şapka eskiden hangi binada olduklarını böyle hatırlar.
+- Karakter oluşturma ekranını kullanmadan (sohbette `/newchar` ile) oluşturulan karakterler soruları atlar. Şapka kararı kendi verir.
 
 ## Okul günü
 
@@ -231,7 +264,9 @@ Ders kimlikleri, mesleklerin gereksinimlerinde kullandıklarıyla aynıdır, yan
 
 | Ayar | Varsayılan | Ne yapar |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: oluşturma sırasında Şapka karar verir. `choice`: oyuncular oluşturucuda seçer. `staff`: bir profesör onları `/sortplayer` ile seçer. |
+| `sorting` | `"random"` | `random` ile karakter oluşturulurken Şapka karar verir. `quiz` ile Şapka oluşturma ekranında [sorularını](#the-sorting-hat-s-questions) sorar ve cevaplara göre karar verir. `choice` ile oyuncular aynı ekranda kendileri seçer. `staff` ile bir profesör `/sortplayer` kullanarak öğrencileri binalara yerleştirir. |
+| `sortingQuiz.questions` | `6` | `quiz` seçeneğinde her yeni karakter için `sorting.json` dosyasından rastgele kaç soru çekileceğini belirler. `0` ile tüm sorular sorulur. |
+| `sortingQuiz.shuffle` | `true` | `quiz` seçeneğinde her seferinde hem soruların hem de cevapların sırasını karıştırır. |
 | `allowMatureStudents` | `false` | Yeni karakterlerin okulu atlayıp mezun olarak başlamasına izin verir. |
 | `studentAllowance` | `"5s"` | Öğrenciler için harçlık... |
 | `allowanceMinutes` | `15` | ...bu sıklıkla ödenir. |

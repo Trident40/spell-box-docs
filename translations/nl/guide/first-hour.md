@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Het eerste uur op je server
@@ -13,8 +13,11 @@ Open `sb-school/config/school.json`. De instelling `sorting` is de grote:
 | Waarde | Wat er gebeurt |
 | --- | --- |
 | `"random"` | De Hoed beslist als het personage wordt gemaakt. Dit is de standaard. |
+| `"quiz"` | De Sorteerhoed stelt in de editor een paar vragen en deelt spelers in op basis van hun antwoorden. Pas als de Hoed de afdeling omroept, weten ze waar ze terechtkomen. |
 | `"choice"` | Spelers kiezen zelf hun afdeling in de editor. |
 | `"staff"` | Nieuwe leerlingen komen ongesorteerd binnen en een professor deelt ze persoonlijk in met `/sortplayer`. Heerlijk voor een echte ceremonie. |
+
+Bij `"quiz"` kun je de vragen herschrijven in `sb-school/config/sorting.json`. Zie [de vragen van de Sorteerhoed](/modules/sb-school#the-sorting-hat-s-questions).
 
 Nu je daar toch bent: met `allowMatureStudents` kunnen nieuwe personages school overslaan en als afgestudeerde beginnen. Standaard staat het uit.
 

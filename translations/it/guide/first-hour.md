@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # La prima ora sul tuo server
@@ -13,8 +13,11 @@ Apri `sb-school/config/school.json`. L’impostazione `sorting` è quella grossa
 | Valore | Cosa succede |
 | --- | --- |
 | `"random"` | Il Cappello decide quando il personaggio viene creato. È il valore predefinito. |
+| `"quiz"` | Il Cappello fa qualche domanda nell’editor e assegna la casa in base alle risposte. Nessuno sa in quale casa finirà finché il Cappello non lo annuncia. |
 | `"choice"` | I giocatori scelgono la loro casa nell’editor. |
 | `"staff"` | I nuovi studenti arrivano senza casa e un professore li smista di persona con `/sortplayer`. Bellissimo per una vera cerimonia. |
+
+Con `"quiz"` puoi riscrivere le domande in `sb-school/config/sorting.json`. Vedi [Le domande del Cappello Parlante](/modules/sb-school#the-sorting-hat-s-questions).
 
 Già che sei lì, `allowMatureStudents` permette ai nuovi personaggi di saltare la scuola e partire già diplomati. È disattivato di default.
 

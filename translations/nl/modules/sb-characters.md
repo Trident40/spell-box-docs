@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ Het afgewerkte uiterlijk wordt met het nieuwe personage meegestuurd en door `sb-
   <figcaption>De Sorteerceremonie.</figcaption>
 </figure>
 
-Afhankelijk van `sorting` in [`school.json`](/reference/config#school-json) toont **De Sorteerceremonie** de beslissing van de Sorteerhoed, vier afdelingen om uit te kiezen of een melding dat een docent je persoonlijk indeelt. Daarna komt de brief. *Accepteren en beginnen* gaat direct naar de keuze van je ontwaakplek, zonder extra klik op de kaart.
+Afhankelijk van `sorting` in [`school.json`](/reference/config#school-json) toont **De Sorteerceremonie** de beslissing van de Sorteerhoed, zijn vragen, vier afdelingen om uit te kiezen of een melding dat een docent je persoonlijk indeelt. Daarna komt de brief. *Accepteren en beginnen* gaat direct naar de keuze van je ontwaakplek, zonder extra klik op de kaart.
+
+Met `"sorting": "quiz"` stelt de Hoed de vragen een voor een. Klik op een antwoord of druk op de bijbehorende cijfertoets. Met *Terug* ga je naar de vorige vraag. Na het laatste antwoord denkt de Hoed even na en roept hij je afdeling om. Wil je het vóór de brief nog eens proberen? Kies dan *De Hoed nog eens opzetten*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Een van de vragen van de Sorteerhoed" loading="lazy">
+  <figcaption>De Hoed heeft een paar vragen.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="De Sorteerhoed roept een afdeling om" loading="lazy">
+  <figcaption>Dan wordt het…</figcaption>
+</figure>
+
+In [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) stel je de vragen in en bepaal je bij welke afdeling elk antwoord past.
 
 <figure>
   <img src="/img/letter.jpg" alt="De brief van Zweinstein" loading="lazy">
@@ -67,6 +81,8 @@ Na het kiezen van een personage kiezen spelers waar ze wakker worden.
 - **Elke plek die je zelf instelt**: een Floo Flame op naam, of een precieze plek. Standaard is dat Zweinsveld voor iedereen en de Grote Zaal voor leerlingen.
 
 De vorige ontwaakplek is per personage voorgeselecteerd. Cijfers kiezen meteen, Backspace of Esc brengt je terug. Bij één optie vervalt het scherm. Gevangenen van [sb-auror](/modules/sb-auror) in een cel of Azkaban keren direct naar hun cel terug. Een Floo-plek verschijnt alleen als het spel de bijbehorende vlam op de kaart vindt.
+
+Spelers komen op de vloer direct onder hun ontwaakplek terecht. Het spel houdt ze daar tot het vertrek geladen is. Zo werken ook plekken hoog in het kasteel, zoals een slaapzaal, een toren of een leerlingenkamer. Wie op een bezem uitlogde, valt naar de grond zonder valschade.
 
 Vanuit de chat laat `/play <slot>` hem wakker worden waar hij gebleven was, en kiest `/play <slot> <where>` een andere plek op id: `last`, `common_room` of een van jouw plekken die geen Floo is.
 

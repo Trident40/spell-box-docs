@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ A aparência final é enviada junto com o personagem novo e salva pelo `sb-core`
   <figcaption>A Seleção.</figcaption>
 </figure>
 
-Conforme `sorting` em [`school.json`](/reference/config#school-json), **A Seleção** mostra a decisão do Chapéu Seletor, quatro casas para escolher ou um aviso de que um professor fará a seleção pessoalmente. Depois chega a carta. *Aceitar e começar* leva direto à escolha do local de despertar, sem outro clique no cartão.
+Conforme `sorting` em [`school.json`](/reference/config#school-json), **A Seleção** mostra a decisão do Chapéu Seletor, as perguntas dele, quatro casas para escolher ou um aviso de que um professor fará a seleção pessoalmente. Depois chega a carta. *Aceitar e começar* leva direto à escolha do local de despertar, sem outro clique no cartão.
+
+Com `"sorting": "quiz"`, o Chapéu faz uma pergunta por vez. Clique na resposta ou pressione o número dela. *Voltar* leva à pergunta anterior. Depois da última, o Chapéu pensa um pouco e anuncia a casa. Se quiser tentar outra vez antes de receber a carta, escolha *Colocar o Chapéu de novo*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Uma das perguntas do Chapéu Seletor" loading="lazy">
+  <figcaption>O Chapéu tem algumas perguntas.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="O Chapéu Seletor anuncia uma casa" loading="lazy">
+  <figcaption>Melhor que seja…</figcaption>
+</figure>
+
+Em [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions), você define as perguntas e as casas que recebem pontos por cada resposta.
 
 <figure>
   <img src="/img/letter.jpg" alt="A carta de Hogwarts" loading="lazy">
@@ -67,6 +81,8 @@ Depois de escolher um personagem, os jogadores escolhem onde acordar.
 - **Qualquer ponto que você configurar**: uma Chama de Flu pelo nome, ou um lugar exato. De fábrica é Hogsmeade para todo mundo e o Salão Principal para alunos.
 
 O último local de despertar fica pré-selecionado por personagem. Os números escolhem na hora e Backspace ou Esc volta aos personagens. Com uma só opção, a tela é pulada. Quem está preso pelo [sb-auror](/modules/sb-auror) em uma cela ou em Azkaban volta direto à cela. Só aparecem as Chamas de Flu que o jogo encontra no mapa.
+
+O jogo coloca cada personagem no piso logo abaixo do ponto escolhido e o mantém ali até o ambiente carregar. Isso vale até no alto do castelo, como em dormitórios, torres e salões comunais. Quem saiu do jogo numa vassoura cai até o chão sem sofrer dano de queda.
 
 Pelo chat, `/play <slot>` acorda o personagem onde ele parou, e `/play <slot> <where>` escolhe outro ponto pelo id: `last`, `common_room` ou um dos seus que não seja de Flu.
 

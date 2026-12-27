@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Las notas de los exámenes se quedan con el personaje en su [expediente de Hogwa
 ::: tip ¿Tu servidor no tiene colegio?
 Deja fuera este recurso y pon `characters.startingStage` a `"graduate"` en el `core.json` de `sb-core`. Todo el mundo empieza como adulto.
 :::
+
+## Las preguntas del Sombrero Seleccionador
+
+Por defecto, el Sombrero decide por su cuenta (`"sorting": "random"`). Si pones `"sorting": "quiz"` en `school.json`, primero hace unas preguntas en el creador de personajes. Luego anuncia la casa que mejor encaja con las respuestas. Hasta ese momento nadie ve su casa.
+
+Las preguntas están en `config/sorting.json`, que se crea al arrancar por primera vez con ocho preguntas para empezar. Aquí tienes una de ellas.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` es un nombre corto que eliges tú. Debe ser único y solo admite letras minúsculas, números y `_`.
+- `answers` admite entre 2 y 6 respuestas. En `houses` indicas cuántos puntos da cada respuesta a cada casa. Una respuesta puede favorecer a dos casas, por ejemplo `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Gana la casa que más puntos tenga al final. Si dos casas empatan en el primer puesto, el Sombrero elige entre ellas.
+
+Con `sortingQuiz.questions` en `school.json` decides cuántas preguntas recibe cada personaje nuevo (6 por defecto). Se eligen al azar del archivo, así que es raro que a dos jugadores les toque el mismo cuestionario. Escribe tantas como quieras.
+
+Hay algunos detalles que conviene tener en cuenta.
+
+- El servidor calcula los puntos. La página solo recibe las preguntas y las respuestas, nunca la casa a la que favorece cada respuesta. Al personaje se le asigna la casa que anunció el Sombrero.
+- Si ninguna respuesta del archivo da puntos a una casa, sb-school no arranca y te dice de qué casa se trata. Así no se queda vacía sin que te des cuenta.
+- Las preguntas incluidas están en los doce idiomas. Si reescribes una, se muestra tal como la has escrito.
+- Los graduados que crees con `allowMatureStudents` también responden a las preguntas. Así recuerda el Sombrero a qué casa pertenecían.
+- Si creas un personaje sin pasar por el creador (con `/newchar` en el chat), se omiten las preguntas y el Sombrero decide por su cuenta.
 
 ## La jornada escolar
 
@@ -231,7 +264,9 @@ Los ids de asignatura son los que usan los trabajos en sus requisitos, así que 
 
 | Ajuste | Por defecto | Qué hace |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: el Sombrero decide al crear el personaje. `choice`: los jugadores eligen en el creador. `staff`: un profesor los selecciona con `/sortplayer`. |
+| `sorting` | `"random"` | `random`: el Sombrero decide al crear el personaje. `quiz`: el Sombrero hace [sus preguntas](#the-sorting-hat-s-questions) en el creador y decide según las respuestas. `choice`: los jugadores eligen en el creador. `staff`: un profesor los selecciona con `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | Con `quiz`, indica cuántas preguntas se eligen al azar de `sorting.json` para cada personaje nuevo. Con `0` se hacen todas. |
+| `sortingQuiz.shuffle` | `true` | Con `quiz`, se cambia el orden de las preguntas y las respuestas cada vez. |
 | `allowMatureStudents` | `false` | Deja que los personajes nuevos se salten el colegio y empiecen como graduados. |
 | `studentAllowance` | `"5s"` | Paga para los alumnos... |
 | `allowanceMinutes` | `15` | ...que se cobra con esta frecuencia. |

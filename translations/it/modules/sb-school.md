@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ I risultati degli esami restano al personaggio come suo [registro di Hogwarts](#
 ::: tip Niente scuola sul tuo server?
 Lascia fuori questa risorsa e imposta `characters.startingStage` a `"graduate"` in `core.json` di `sb-core`. Tutti partono da adulti.
 :::
+
+## Le domande del Cappello Parlante
+
+Di solito il Cappello decide da solo (`"sorting": "random"`). Imposta `"sorting": "quiz"` in `school.json` perché faccia prima qualche domanda nell’editor del personaggio. Poi annuncia la casa indicata dalle risposte. Fino a quel momento nessuno vede la propria casa.
+
+Le domande si trovano in `config/sorting.json`. Al primo avvio il file viene creato con otto domande di partenza. Ecco un esempio.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` è un nome breve a tua scelta, composto da lettere minuscole, numeri e `_`. Deve essere univoco.
+- `answers` accetta da 2 a 6 risposte. `houses` indica quanti punti vale una risposta per ogni casa. La stessa risposta può favorire due case, per esempio `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Vince la casa che alla fine ha più punti. Se due case sono prime a pari merito, il Cappello sceglie fra le due.
+
+`sortingQuiz.questions` in `school.json` stabilisce quante domande riceve ogni nuovo personaggio (6 di default). Vengono estratte a caso dal file, quindi raramente due giocatori ricevono le stesse domande. Scrivine quante ne vuoi.
+
+Ecco cosa conviene sapere.
+
+- Il server calcola il punteggio. La pagina riceve solo domande e risposte, senza sapere quali case favoriscano. Il personaggio entra nella casa annunciata dal Cappello.
+- Se nel file nessuna risposta assegna punti a una casa, sb-school non si avvia e ti dice quale casa manca. Così non rischi di escluderla senza accorgertene.
+- Le domande incluse sono disponibili in tutte e dodici le lingue. Quelle che riscrivi appaiono così come le hai scritte.
+- Anche i diplomati creati con `allowMatureStudents` rispondono alle domande. È così che il Cappello ricorda a quale casa appartenevano.
+- Se crei un personaggio senza l’editor (con `/newchar` in chat), salti le domande e il Cappello decide da solo.
 
 ## La giornata scolastica
 
@@ -231,7 +264,9 @@ Gli id delle materie sono quelli che i lavori usano nei loro requisiti, quindi `
 
 | Impostazione | Predefinito | Cosa fa |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: decide il Cappello alla creazione. `choice`: i giocatori scelgono nell’editor. `staff`: un professore li smista con `/sortplayer`. |
+| `sorting` | `"random"` | `random`: decide il Cappello alla creazione. `quiz`: il Cappello pone [le sue domande](#the-sorting-hat-s-questions) nell’editor e decide in base alle risposte. `choice`: i giocatori scelgono nell’editor. `staff`: un professore li smista con `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | Con `quiz`, numero di domande per ogni nuovo personaggio, estratte a caso da `sorting.json`. Con `0` vengono poste tutte. |
+| `sortingQuiz.shuffle` | `true` | Con `quiz`, cambia ogni volta l’ordine sia delle domande sia delle risposte. |
 | `allowMatureStudents` | `false` | Permette ai nuovi personaggi di saltare la scuola e partire già diplomati. |
 | `studentAllowance` | `"5s"` | Paghetta per gli studenti... |
 | `allowanceMinutes` | `15` | ...pagata con questa frequenza. |

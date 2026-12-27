@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ A vizsgaeredmények a karakternél maradnak a [roxforti nyilvántartásában](#h
 ::: tip Nincs iskola a szervereden?
 Hagyd ki ezt az erőforrást, és állítsd a `characters.startingStage` értékét `"graduate"`-re a `sb-core` `core.json` fájljában. Mindenki felnőttként kezd.
 :::
+
+## A Teszlek Süveg kérdései
+
+Alapból a Süveg maga dönt (`"sorting": "random"`). Ha a `"sorting": "quiz"` beállítást választod a `school.json` fájlban, előbb feltesz néhány kérdést a karakterszerkesztőben. Ezután kihirdeti, melyik házba kerül a karakter a válaszai alapján. A játékos csak ekkor látja meg a házát.
+
+A kérdéseket a `config/sorting.json` fájlban találod. Az első indításkor a fájl nyolc kérdéssel jön létre. Így néz ki egy kérdés.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- Az `id` egy rövid, egyedi név, amelyet te adsz meg. Kisbetűket, számokat és `_` jelet használhatsz.
+- Az `answers` mezőben legalább 2, legfeljebb 6 válasz adható meg. A `houses` határozza meg, hány pontot ér a válasz az egyes házaknak. Egy válasz két háznak is kedvezhet, például `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- A végén a legtöbb pontot szerző ház nyer. Ha két ház azonos pontszámmal áll az élen, a Süveg közülük választ.
+
+A `sortingQuiz.questions` értéke a `school.json` fájlban adja meg, hány kérdést kap egy új karakter (alapból 6-ot). A kérdések véletlenszerűen kerülnek ki a fájlból, így két játékos ritkán kapja ugyanazt a kérdéssort. Annyi kérdést írhatsz, amennyit szeretnél.
+
+Néhány fontos tudnivaló.
+
+- A pontokat a szerver számolja. Az oldal csak a kérdéseket és a válaszokat kapja meg, azt nem, hogy melyik válasz melyik háznak kedvez. A karakter abba a házba kerül, amelyet a Süveg kihirdetett.
+- Ha a fájlban valamelyik háznak egyetlen válasz sem ad pontot, az sb-school nem indul el, és megnevezi az érintett házat. Így nem maradhat ki észrevétlenül egy ház a beosztásból.
+- A gyári kérdések mind a tizenkét nyelven elérhetők. Ha egy kérdést átírsz, pontosan úgy jelenik meg, ahogy megadtad.
+- Az `allowMatureStudents` beállítással létrehozott végzett karakterek is válaszolnak a kérdésekre. A Süveg így emlékszik vissza, melyik házba jártak.
+- Ha a szerkesztő nélkül hozol létre karaktert (a chaten a `/newchar` paranccsal), a kérdések kimaradnak, és a Süveg önállóan dönt.
 
 ## Az iskolai nap
 
@@ -231,7 +264,9 @@ A tantárgyak azonosítói ugyanazok, amiket a munkák a követelményeikben has
 
 | Beállítás | Alapérték | Mit csinál |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: a Süveg dönt a karakter létrehozásakor. `choice`: a játékosok a szerkesztőben választanak. `staff`: egy professzor osztja be őket a `/sortplayer` paranccsal. |
+| `sorting` | `"random"` | `random`: a Süveg dönt a karakter létrehozásakor. `quiz`: a Süveg felteszi [a kérdéseit](#the-sorting-hat-s-questions) a szerkesztőben, és a válaszok alapján dönt. `choice`: a játékosok a szerkesztőben választanak. `staff`: egy professzor osztja be őket a `/sortplayer` paranccsal. |
+| `sortingQuiz.questions` | `6` | A `quiz` módban ennyi kérdést sorsol ki a játék a `sorting.json` fájlból minden új karakternek. A `0` az összes kérdést jelenti. |
+| `sortingQuiz.shuffle` | `true` | A `quiz` módban minden alkalommal más sorrendben jelennek meg a kérdések és a válaszok is. |
 | `allowMatureStudents` | `false` | Az új karakterek kihagyhatják az iskolát, és végzettként kezdhetnek. |
 | `studentAllowance` | `"5s"` | Zsebpénz a diákoknak... |
 | `allowanceMinutes` | `15` | ...ilyen gyakran fizetve. |

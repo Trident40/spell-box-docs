@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ Det ferdige utseendet sendes med den nye karakteren og lagres av `sb-core`. Se [
   <figcaption>Sorteringen.</figcaption>
 </figure>
 
-Avhengig av `sorting` i [`school.json`](/reference/config#school-json) viser **Fordelingen** valget til Valghatten, fire hus å velge mellom eller en beskjed om at en professor fordeler deg personlig. Så kommer brevet. *Godta og begynn* tar deg rett til valget av oppvåkningssted uten et nytt klikk på kortet.
+Avhengig av `sorting` i [`school.json`](/reference/config#school-json) viser **Fordelingen** valget til Valghatten, spørsmålene fra Hatten, fire hus å velge mellom eller en beskjed om at en professor fordeler deg personlig. Så kommer brevet. *Godta og begynn* tar deg rett til valget av oppvåkningssted uten et nytt klikk på det nye kortet.
+
+Med `"sorting": "quiz"` stiller Hatten ett spørsmål om gangen. Klikk på et svar eller trykk på tallet som står ved det. *Tilbake* tar deg til forrige spørsmål. Etter det siste spørsmålet tenker Hatten seg om og roper ut navnet på huset. Vil du prøve igjen før brevet kommer, velger du *Ta på Hatten en gang til*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Et av spørsmålene fra Valghatten" loading="lazy">
+  <figcaption>Hatten har noen spørsmål.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="Valghatten roper ut navnet på et hus" loading="lazy">
+  <figcaption>Da får det bli…</figcaption>
+</figure>
+
+I [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) bestemmer du hvilke spørsmål Hatten stiller, og hvilke hus hvert svar gir poeng til.
 
 <figure>
   <img src="/img/letter.jpg" alt="Brevet fra Galtvort" loading="lazy">
@@ -67,6 +81,8 @@ Etter å ha valgt en karakter velger spillerne hvor de våkner.
 - **Et hvilket som helst sted du setter opp**: en Floo-flamme etter navnet, eller et nøyaktig sted. Rett ut av boksen er det Galtvang for alle og Storsalen for elever.
 
 Hver karakter har forrige oppvåkningssted forhåndsvalgt. Tall velger straks, mens Backspace eller Esc tar deg tilbake til karakterene. Ved bare ett valg hopper du over skjermen. Fanger i en celle eller i Azkaban via [sb-auror](/modules/sb-auror) går rett tilbake til cellen. Et Floo-sted vises bare når spillet finner Floo-flammen på kartet.
+
+Spillet setter spilleren på gulvet rett under det valgte punktet og holder spilleren der til rommet er ferdig lastet. Dermed fungerer også steder høyt oppe i slottet, som en sovesal, et tårn eller et oppholdsrom. Den som logget av på en sopelime, faller ned på bakken uten å ta skade.
 
 Fra chatten vekker `/play <slot>` dem der de slapp, og `/play <slot> <where>` velger et annet sted etter ID-en: `last`, `common_room`, eller et av dine egne som ikke er en Floo.
 

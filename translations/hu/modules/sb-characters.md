@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ A kész kinézet az új karakterrel együtt megy el, és a `sb-core` menti. A [k
   <figcaption>A Beosztás.</figcaption>
 </figure>
 
-A `sorting` értékétől függően a [`school.json`](/reference/config#school-json) fájlban az „**A Beosztás**” lépés a Teszlek Süveg döntését, négy választható házat vagy a személyes tanári beosztásról szóló üzenetet mutatja. Ezután jön a levél. Az *Elfogadás és kezdés* közvetlenül az ébredés helyéhez visz, nem kell újra a kártyára kattintani.
+A `sorting` beállítás értéke a [`school.json`](/reference/config#school-json) fájlban határozza meg, mit látsz az „**A Beosztás**” lépésben. Megjelenhet a Teszlek Süveg döntése, a Süveg kérdései, a négy választható ház vagy egy üzenet arról, hogy egy professzor személyesen oszt majd be. Ezután jön a levél. Az *Elfogadás és kezdés* rögtön az ébredési hely kiválasztásához visz, nem kell újra a kártyára kattintanod.
+
+A `"sorting": "quiz"` beállításnál a Süveg egyenként teszi fel a kérdéseit. Kattints egy válaszra, vagy nyomd meg a hozzá tartozó számot. A *Vissza* gombbal az előző kérdéshez léphetsz. Az utolsó válasz után a Süveg elgondolkodik, majd kihirdeti a házat. Ha a levél előtt még egyszer megpróbálnád, válaszd az *Újra a Süveg alá ülök* gombot.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="A Teszlek Süveg egyik kérdése" loading="lazy">
+  <figcaption>A Süvegnek van néhány kérdése.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="A Teszlek Süveg kihirdeti a házat" loading="lazy">
+  <figcaption>Akkor legyen…</figcaption>
+</figure>
+
+A [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) fájlban állíthatod be a kérdéseket és azt, hogy az egyes válaszok melyik háznak kedveznek.
 
 <figure>
   <img src="/img/letter.jpg" alt="A roxforti levél" loading="lazy">
@@ -67,6 +81,8 @@ Miután kiválasztották a karaktert, a játékosok eldöntik, hol ébrednek fel
 - **Bármelyik hely, amit beállítasz**: egy Hop-láng a neve alapján, vagy egy pontos hely. Alapból ez Roxmorts mindenkinek, és a Nagyterem a diákoknak.
 
 Minden karakternél a legutóbbi ébredési hely van kijelölve. A számok azonnal választanak, a Backspace vagy az Esc visszavisz a karakterekhez. Egyetlen lehetőségnél kimarad ez a képernyő. Az [sb-auror](/modules/sb-auror) fogdájában vagy Azkabanban lévők egyből a cellájukba kerülnek. Csak a térképen megtalált hopp-hálózati lángok jelennek meg.
+
+A játék a kiválasztott pont alatti padlóra teszi a karaktert, és ott tartja, amíg a helyiség be nem töltődik. Így a kastély magasabban fekvő részei, például a hálótermek, tornyok és klubhelyiségek is használhatók. Aki seprűn ülve lépett ki, sérülés nélkül esik a földre.
 
 A chatből a `/play <slot>` ott ébreszti fel őket, ahol abbahagyták, a `/play <slot> <where>` pedig egy másik helyet választ az azonosítója alapján: `last`, `common_room`, vagy egy saját helyed, ami nem Hop-láng.
 

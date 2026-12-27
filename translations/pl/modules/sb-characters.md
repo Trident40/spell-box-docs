@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ Gotowy wygląd jest wysyłany razem z nową postacią i zapisywany przez `sb-cor
   <figcaption>Ceremonia Przydziału.</figcaption>
 </figure>
 
-Zależnie od `sorting` w [`school.json`](/reference/config#school-json), **Ceremonia Przydziału** pokazuje decyzję Tiary Przydziału, cztery domy do wyboru lub informację o osobistym przydziale przez profesora. Potem przychodzi list. *Przyjmij i zacznij* prowadzi prosto do wyboru miejsca pobudki bez ponownego kliknięcia karty.
+Zależnie od ustawienia `sorting` w [`school.json`](/reference/config#school-json) na etapie **Ceremonia Przydziału** zobaczysz decyzję Tiary Przydziału, jej pytania, cztery domy do wyboru lub informację, że profesor osobiście przydzieli cię do domu. Potem przychodzi list. *Przyjmij i zacznij* prowadzi prosto do wyboru miejsca pobudki bez ponownego kliknięcia karty.
+
+Przy ustawieniu `"sorting": "quiz"` Tiara zadaje po jednym pytaniu. Kliknij odpowiedź lub naciśnij klawisz z jej numerem. Przycisk *Wstecz* przenosi do poprzedniego pytania. Po ostatniej odpowiedzi Tiara chwilę się zastanawia i ogłasza nazwę domu. Jeśli chcesz spróbować ponownie przed otrzymaniem listu, wybierz *Załóż Tiarę jeszcze raz*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Jedno z pytań Tiary Przydziału" loading="lazy">
+  <figcaption>Tiara ma kilka pytań.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="Tiara Przydziału ogłasza nazwę domu" loading="lazy">
+  <figcaption>Niech będzie…</figcaption>
+</figure>
+
+W [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) ustalasz pytania i wskazujesz, którym domom sprzyja każda odpowiedź.
 
 <figure>
   <img src="/img/letter.jpg" alt="List z Hogwartu" loading="lazy">
@@ -67,6 +81,8 @@ Po wybraniu postaci gracze decydują, gdzie się obudzą.
 - **Dowolne miejsce, które ustawisz**: Płomień Fiuu po nazwie albo dokładne miejsce. Od razu po instalacji jest to Hogsmeade dla wszystkich i Wielka Sala dla uczniów.
 
 Dla każdej postaci zaznaczone jest ostatnie miejsce pobudki. Cyfry wybierają od razu, Backspace lub Esc wraca do postaci. Przy jednej możliwości ekran jest pomijany. Osoby przetrzymywane przez [sb-auror](/modules/sb-auror) w celi lub Azkabanie wracają prosto do celi. Widać tylko płomienie Fiuu, które gra odnajdzie na mapie.
+
+Gra ustawia postać na podłodze tuż pod wybranym punktem i przytrzymuje ją tam do wczytania pomieszczenia. Dzięki temu działają też miejsca wysoko w zamku, na przykład w dormitorium, wieży czy pokoju wspólnym. Kto wylogował się na miotle, spada na ziemię bez obrażeń.
 
 Z czatu `/play <slot>` budzi postać tam, gdzie skończyła, a `/play <slot> <where>` wybiera inne miejsce po jego id: `last`, `common_room` albo jedno z twoich, które nie jest Płomieniem Fiuu.
 

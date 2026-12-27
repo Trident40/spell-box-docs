@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Die erste Stunde auf deinem Server
@@ -13,8 +13,11 @@ Du hast installiert und bist Besitzer. Das hier würde ich als Nächstes machen,
 | Wert | Was passiert |
 | --- | --- |
 | `"random"` | Der Hut entscheidet, wenn der Charakter erstellt wird. Das ist der Standard. |
+| `"quiz"` | Der Sprechende Hut stellt im Charaktereditor ein paar Fragen und teilt die Spieler anhand ihrer Antworten ein. Erst wenn er das Haus ausruft, erfahren sie, wohin sie gehören. |
 | `"choice"` | Spieler wählen ihr Haus im Editor selbst. |
 | `"staff"` | Neue Schüler kommen uneingeteilt an, und ein Professor teilt sie persönlich mit `/sortplayer` ein. Wunderbar für eine richtige Zeremonie. |
+
+Mit `"quiz"` kannst du die Fragen in `sb-school/config/sorting.json` umschreiben. Mehr dazu unter [Die Fragen des Sprechenden Huts](/modules/sb-school#the-sorting-hat-s-questions).
 
 Wenn du schon dabei bist: `allowMatureStudents` lässt neue Charaktere die Schule überspringen und als Absolventen starten. Standardmäßig ist es aus.
 

@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Sunucundaki ilk saat
@@ -13,8 +13,11 @@ Kurulum tamam ve sahip sensin. Ben sırada şunları yapardım, kabaca bu sıray
 | Değer | Ne olur |
 | --- | --- |
 | `"random"` | Karakter oluşturulurken Şapka karar verir. Varsayılan budur. |
+| `"quiz"` | Şapka karakter oluşturulurken birkaç soru sorar ve cevaplara göre bir bina seçer. Şapka açıklayana kadar kimse hangi binaya gireceğini bilmez. |
 | `"choice"` | Oyuncular binalarını oluşturucuda kendileri seçer. |
 | `"staff"` | Yeni öğrenciler binasız gelir ve bir profesör onları `/sortplayer` ile bizzat binalara ayırır. Gerçek bir tören için harika. |
+
+`"quiz"` seçeneğini kullanırsan soruları `sb-school/config/sorting.json` dosyasında yeniden yazabilirsin. [Seçmen Şapka'nın sorularına](/modules/sb-school#the-sorting-hat-s-questions) göz at.
 
 Hazır oradayken, `allowMatureStudents` yeni karakterlerin okulu atlayıp mezun olarak başlamasına izin verir. Varsayılan olarak kapalı.
 
