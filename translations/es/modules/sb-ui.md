@@ -1,12 +1,12 @@
 ---
-source: 10e220210e
+source: 124a6b6adf
 ---
 
 # sb-ui
 
 <div class="api-meta"><span class="tag client">Cliente</span><span class="tag">Servidor</span></div>
 
-Todo lo que ves mientras juegas: el HUD, las notificaciones, el menú lateral, la entrada de texto y la barra de progreso. Una sola vista web con el estilo de medianoche y oro de Spell-Box. `sb-core` le dice qué mostrar y ella le devuelve las respuestas. Su mitad de servidor solo lee `config/hud.json` y se lo pasa al HUD de cada jugador.
+Todo lo que ves mientras juegas: el HUD, las notificaciones, el menú lateral, la entrada de texto y la barra de progreso. Una sola vista web con el estilo de medianoche y oro de Spell-Box. `sb-core` le dice qué mostrar y ella le devuelve las respuestas. El servidor envía a cada jugador sus ajustes del HUD y filtra la lista de quienes hablan cerca.
 
 <figure>
   <img src="/img/hud.jpg" alt="El HUD de Spell-Box en una alumna: ubicación, reloj, tarjeta con el nombre, monedero, la clase en curso, salud y aliento" loading="lazy">
@@ -18,12 +18,13 @@ Todo lo que ves mientras juegas: el HUD, las notificaciones, el menú lateral, l
 **Arriba a la derecha**
 
 - **Lugar y hora.** El minimapa indica el castillo de Hogwarts y la planta, Hogsmeade o las Tierras Altas. Si [`sb-school`](/modules/sb-school#the-school-day) controla el tiempo, al lado aparece el reloj del castillo con un sol o una luna que cambian al amanecer y al anochecer.
-- **La tarjeta con el nombre.** El escudo de la casa (el arte de escudos propio de Spell-Box, que puedes cambiar con [`crests`](#config)), el nombre, su número de sesión (el que la gente escribe en los comandos) y luego casa y curso, o para los adultos su trabajo y una etiqueta de **De servicio**.
+- **La tarjeta con el nombre.** Debajo del nombre y del número de sesión (el que escribes en los comandos) aparece una línea discreta. Para los alumnos muestra la casa y el curso («Ravenclaw · Curso 3») y para los adultos, el trabajo y la etiqueta **De servicio**. ¿Quieres recuperar el escudo? Con [`house.style`](#the-house-line) aparece uno pequeño junto a esa línea.
 - **El monedero.** Galeones, sickles y knuts. Al cobrar, el contador sube y la diferencia flota como «+ 3S». Al pagar baja y aparece en rojo. Los adultos ven debajo su cámara de Gringotts.
 - **Seguimiento.** Otros recursos muestran líneas con cuenta atrás. `sb-school` indica clase, almuerzo, tiempo libre y toque de queda. Las líneas entran y salen deslizándose. Puedes añadir las tuyas como se explica [más abajo](#putting-things-on-the-tracker).
 
 **Abajo en el centro**, lejos del minimapa del juego
 
+- **Tus hechizos.** Los cuatro hechizos equipados aparecen en una pequeña fila sobre la barra de salud, con el conjunto de hechizos (del I al IV) al lado. Mientras un hechizo se recarga, se atenúa y una barra muy fina se va llenando debajo. Esta fila sustituye al rombo de hechizos del juego, que [se oculta de forma predeterminada](#the-game-s-own-hud).
 - **Salud**, directa del juego. Un golpe deja un rastro pálido que se vacía al momento, curarse brilla, y a un cuarto o menos el corazón late y los bordes de la pantalla laten en rojo.
 - **Aliento** (aguante). Es cosa de Spell-Box: correr, saltar y esquivar lo gastan, y vuelve en cuanto paras. Si lo agotas te quedas **sin aliento**, y no puedes correr hasta que recuperas más o menos un tercio. Se esconde solo cuando está lleno.
 - **Escoba y montura.** El medidor de impulso de la escoba mientras vuelas, y la salud de tu hipogrifo o thestral mientras montas.
@@ -45,6 +46,12 @@ La barra de progreso sube con los indicadores al montar para no taparlos. Las no
   <figcaption>Con poca salud y sin aliento, a lomos de un thestral.</figcaption>
 </figure>
 
+## Chat de voz
+
+Cuando hablas, aparece una onda sonora dorada debajo de la tarjeta con tu nombre. Si el juego indica el alcance de tu voz, también verás «Susurro», «Voz normal» o «Grito». La lista de debajo muestra hasta cuatro personas que hablan cerca de ti, empezando por la más cercana. Solo verás a los personajes de tu zona y tu mundo virtual que estén dentro del alcance y a los que puedas oír. Los personajes silenciados no aparecen en la lista.
+
+Ambos ajustes están activados de forma predeterminada, incluso si usas una versión anterior de `config/hud.json`. Pon `voice.nearby` en `false` para ocultar los nombres o `voice.show` en `false` para ocultar todo el indicador. Estos ajustes solo afectan al HUD.
+
 ## Config
 
 `config/hud.json`, que se escribe con los valores por defecto en el primer arranque. Todos los ajustes están en la [referencia de config](/reference/config#hud-json).
@@ -62,7 +69,10 @@ La barra de progreso sube con los indicadores al montar para no taparlos. Las no
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": [],
+  "house": { "style": "text" },
+  "spells": "auto",
+  "voice": { "show": true, "nearby": true },
+  "hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false },
   "fadeWhenIdle": 12
 }
 ```
@@ -72,9 +82,54 @@ Algunos que conviene conocer:
 - `brand.text` es donde va el nombre de tu servidor.
 - `stamina.enabled: false` quita el medidor de aliento y le devuelve el correr al juego.
 - `vitals: "bottom-left"` mueve los medidores a la esquina, por si tus jugadores quitan el minimapa.
-- `crests` es de donde salen los escudos de las casas, con `{house}` dentro. Por defecto son los cuatro escudos que vienen en `dist/ui/crests/` de sb-ui (la selección y la creación de personajes usan el mismo arte). Pon tus propios archivos encima, o apúntalo a una dirección. Si una imagen no carga, se muestra un escudo dibujado.
-- `hideGameHud` oculta partes del HUD propio del juego mientras juegas. Cuando se carga un personaje, la consola del cliente lista los nombres que conoce el juego.
+- `house.style` determina cómo se muestra la casa de cada alumno. Puedes elegir entre `"text"`, `"crest"` y `"off"`. Consulta [la línea de la casa](#the-house-line).
+- `crests` indica la ruta de los escudos de las casas para `house.style: "crest"` e incluye `{house}`. Por defecto se usan los cuatro escudos que vienen en `dist/ui/crests/` de sb-ui. Son los mismos que ves al elegir o crear un personaje. Sustitúyelos por tus propios archivos o indica una dirección web. Si una imagen no se carga, aparece un escudo dibujado.
+- `hideGameHud` oculta la barra de salud y el rombo de hechizos del juego porque ya tienes los medidores y la fila de hechizos de Spell-Box. Consulta [el HUD propio del juego](#the-game-s-own-hud).
+- `spells` controla nuestra fila de hechizos equipados. Con `"auto"` aparece cuando se ocultan los hechizos del juego. Con `true` se muestra siempre y con `false` no se muestra nunca.
 - `fadeWhenIdle` fija los segundos de inactividad antes de atenuar los indicadores y la tarjeta (0 a 600). Con `0` conservan todo el brillo.
+
+### La línea de la casa
+
+A quienes probaron el HUD les pareció que el escudo grande destacaba demasiado en la tarjeta. Por eso ahora la casa aparece en una sola línea bajo el nombre.
+
+| `house.style` | Lo que ve el alumno |
+| --- | --- |
+| `"text"` (por defecto) | `Ravenclaw · Year 3` y una franja fina del color de la casa a lo largo del borde de la tarjeta. |
+| `"crest"` | La misma línea con un escudo pequeño al lado. |
+| `"off"` | Solo `Year 3`, sin mencionar la casa. |
+
+Antes de la Selección aparece `Year 1 · awaiting the Sorting`. Los adultos ya han terminado sus estudios. Sea cual sea el estilo, en esa línea aparece su trabajo (o «Entre trabajos»), nunca su casa.
+
+<figure>
+  <img src="/img/hud-house.png" alt="La tarjeta con el nombre y la casa en una línea de texto, sin escudo y con un escudo pequeño al lado" loading="lazy">
+  <figcaption>«text» a la izquierda y «crest» a la derecha.</figcaption>
+</figure>
+
+### El HUD propio del juego
+
+Nuestros medidores y la fila de hechizos sustituyen a la barra de salud y al rombo de hechizos del juego, que se ocultan de forma predeterminada.
+
+```json
+"hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false }
+```
+
+- `health` y `spells` se controlan por separado. Si desactivas `spells`, vuelve a aparecer el rombo del juego. Con `"spells": "auto"`, nuestra fila se oculta para que no veas los hechizos por duplicado.
+- Con `groups` puedes ocultar otros elementos por el nombre exacto que les da el juego.
+- `useGameSettings` es una alternativa que viene desactivada por defecto. Más abajo te explicamos cómo funciona.
+
+El juego dibuja el HUD en grupos con nombre y decide qué grupos existen. sb-ui pide la lista al juego y oculta los grupos cuyo nombre parece corresponder a la barra de salud o al rombo de hechizos. Deja intactos los que parecen corresponder a la barra de un enemigo, la clase de hechizos, la rueda de herramientas o el minimapa. sb-ui oculta los grupos de forma temporal sin cambiar los ajustes del HUD del jugador. El juego anula ese efecto cuando el jugador se desconecta.
+
+Al cargar un personaje, la consola del cliente indica qué grupos ha encontrado sb-ui y cuáles ha ocultado.
+
+```
+[sb-ui] the game's HUD groups: Minimap, PlayerHealth, SpellLoadout, ... Hidden: PlayerHealth, SpellLoadout.
+```
+
+Si ningún nombre de la lista parece corresponder a la barra de salud o a los hechizos, la misma línea lo indica. Elige los nombres correctos de la lista y añádelos a `groups`. Si de verdad no existe un grupo para esos elementos, `"useGameSettings": true` los desactiva a través de los ajustes del HUD del jugador y restablece esos ajustes cuando el personaje sale del juego. Esta opción viene desactivada por defecto porque el juego puede guardar los ajustes mientras están modificados.
+
+::: tip Si actualizas desde la versión 0.2.36 o una anterior
+En tu archivo `hud.json` figura `"hideGameHud": []`. Esa lista vacía era el valor predeterminado anterior. Ahora aplica el nuevo valor predeterminado y oculta la barra de salud y los hechizos del juego. Si habías añadido nombres de grupos a la lista, se siguen ocultando solo esos grupos. Para que el HUD del juego se quede tal cual, usa `"hideGameHud": { "health": false, "spells": false }`.
+:::
 
 ### Cómo se reduce la carga
 

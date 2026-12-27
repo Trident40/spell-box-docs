@@ -1,12 +1,12 @@
 ---
-source: 10e220210e
+source: 124a6b6adf
 ---
 
 # sb-ui
 
 <div class="api-meta"><span class="tag client">Cliente</span><span class="tag">Servidor</span></div>
 
-Tudo que você vê enquanto joga: o HUD, as notificações, o menu lateral, a caixa de texto e a barra de progresso. Uma web view só, no visual meia-noite e ouro do Spell-Box. O `sb-core` diz o que mostrar e ela devolve as respostas. A metade do servidor só lê o `config/hud.json` e entrega para o HUD de cada jogador.
+Tudo que você vê enquanto joga: o HUD, as notificações, o menu lateral, a caixa de texto e a barra de progresso. Uma web view só, no visual meia-noite e ouro do Spell-Box. O `sb-core` diz o que mostrar e ela devolve as respostas. O servidor envia a cada jogador as configurações do seu HUD e filtra a lista de pessoas que estão falando por perto.
 
 <figure>
   <img src="/img/hud.jpg" alt="O HUD do Spell-Box numa aluna: local, relógio, cartão com nome, bolsa de moedas, a aula atual, vida e fôlego" loading="lazy">
@@ -18,12 +18,13 @@ Tudo que você vê enquanto joga: o HUD, as notificações, o menu lateral, a ca
 **Canto superior direito**
 
 - **Local e hora.** O minimapa indica o castelo de Hogwarts e o andar, Hogsmeade ou as Terras Altas. Quando [`sb-school`](/modules/sb-school#the-school-day) controla o tempo, o relógio do castelo aparece ao lado com sol ou lua, que se alternam ao amanhecer e ao anoitecer.
-- **O cartão com nome.** O brasão da casa (a arte de brasões do próprio Spell-Box, que você troca com [`crests`](#config)), o nome, o número de sessão (aquele que as pessoas digitam nos comandos), depois casa e ano, ou, para os adultos, o emprego e uma etiqueta **Em serviço**.
+- **O cartão com nome.** Abaixo do nome e do número da sessão (aquele que você digita nos comandos), aparece uma linha discreta. Para os alunos, ela mostra a casa e o ano (“Corvinal · 3º ano”). Para os adultos, mostra o emprego e a etiqueta **Em serviço**. Quer o brasão de volta? Com [`house.style`](#the-house-line), você pode colocar um brasão pequeno ao lado dessa linha.
 - **Bolsa de moedas.** Galeões, Sicles e Nuques. Ao receber, o contador sobe e a diferença flutua como “+ 3S”. Ao gastar, ele desce e a diferença aparece em vermelho. Adultos veem abaixo o cofre de Gringotes.
 - **Rastreador.** Outros recursos exibem linhas com contagem regressiva. `sb-school` mostra aula, almoço, tempo livre e toque de recolher. As linhas deslizam ao entrar e sair. Veja [abaixo](#putting-things-on-the-tracker) como incluir as suas.
 
 **Embaixo, no meio**, longe do minimapa do jogo
 
+- **Seus feitiços.** Os quatro feitiços equipados aparecem em uma fileira compacta acima da barra de vida, com o número do conjunto ao lado (de I a IV). Enquanto um feitiço recarrega, o ícone fica mais escuro e uma barra fina abaixo dele volta a se encher. Essa fileira substitui o losango de feitiços do jogo, que fica [oculto por padrão](#the-game-s-own-hud).
 - **Vida**, direto do jogo. Um golpe deixa um rastro claro que se esvazia logo depois, a cura brilha, e com um quarto ou menos o coração bate e as bordas da tela pulsam em vermelho.
 - **Fôlego** (stamina). É do próprio Spell-Box: correr, pular e esquivar gastam fôlego, e ele volta quando você para. Se zerar, você fica **sem fôlego** e não corre até recuperar mais ou menos um terço. Ele se esconde quando está cheio.
 - **Vassoura e montaria.** O medidor de impulso da vassoura enquanto você voa, e a vida do seu hipogrifo ou testrálio enquanto você monta.
@@ -45,6 +46,12 @@ A barra de progresso fica acima dos medidores e sobe junto com eles na montaria.
   <figcaption>Com pouca vida e sem fôlego, num testrálio.</figcaption>
 </figure>
 
+## Chat de voz
+
+Quando você fala, uma onda sonora dourada aparece abaixo do cartão do seu personagem. Se o jogo informar o alcance da sua voz, você também verá a indicação Sussurro, Voz normal ou Grito. A lista logo abaixo mostra até quatro pessoas que estão falando por perto, começando pela mais próxima. Só aparecem personagens da mesma área e do mesmo mundo virtual que você. Você também precisa estar no alcance da voz deles e conseguir ouvi-los. Quem você silenciou fica fora da lista.
+
+As duas opções vêm ativadas por padrão, mesmo com uma versão antiga de `config/hud.json`. Defina `voice.nearby` como `false` para ocultar os nomes ou `voice.show` como `false` para ocultar o indicador inteiro. Essas configurações afetam apenas o HUD.
+
 ## Config
 
 `config/hud.json`, escrito com os padrões na primeira inicialização. Todas as configurações estão na [referência de config](/reference/config#hud-json).
@@ -62,7 +69,10 @@ A barra de progresso fica acima dos medidores e sobe junto com eles na montaria.
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": [],
+  "house": { "style": "text" },
+  "spells": "auto",
+  "voice": { "show": true, "nearby": true },
+  "hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false },
   "fadeWhenIdle": 12
 }
 ```
@@ -72,9 +82,54 @@ Algumas que vale conhecer:
 - `brand.text` é onde vai o nome do seu servidor.
 - `stamina.enabled: false` tira o medidor de fôlego e devolve a corrida para o jogo.
 - `vitals: "bottom-left"` leva os medidores para o canto, caso seus jogadores desliguem o minimapa.
-- `crests` é de onde vêm os brasões das casas, com `{house}` no meio. O padrão são os quatro brasões que vêm em `dist/ui/crests/` do sb-ui (a seleção e a criação de personagem usam a mesma arte). Coloque seus próprios arquivos por cima, ou aponte para um endereço. Se uma imagem não carregar, aparece um escudo desenhado.
-- `hideGameHud` esconde partes do HUD do próprio jogo enquanto você joga. Quando um personagem carrega, o console do cliente lista os nomes que o jogo conhece.
+- `house.style` define como a casa do aluno aparece. Escolha entre `"text"`, `"crest"` e `"off"`. Veja [a linha da casa](#the-house-line).
+- `crests` indica o caminho dos brasões das casas quando você usa `house.style: "crest"`. O caminho deve incluir `{house}`. Por padrão, o sb-ui usa os quatro brasões da pasta `dist/ui/crests/`, os mesmos da seleção e da criação de personagem. Substitua os arquivos pelos seus ou indique um endereço. Se uma imagem não carregar, aparece o desenho de um escudo.
+- `hideGameHud` oculta a barra de vida e o losango de feitiços do jogo porque o Spell-Box já os substitui. Veja [o HUD original do jogo](#the-game-s-own-hud).
+- `spells` controla a fileira de feitiços equipados. Com `"auto"`, ela aparece sempre que o losango de feitiços do jogo estiver oculto. Com `true`, ela fica sempre visível e, com `false`, sempre oculta.
 - `fadeWhenIdle` define quantos segundos de calma antecedem a redução de intensidade (0 a 600). Com `0`, medidores e cartão ficam sempre nítidos.
+
+### A linha da casa
+
+Quem testou achou que o brasão grande chamava atenção demais no cartão. Agora a casa ocupa uma única linha abaixo do nome.
+
+| `house.style` | O que o aluno vê |
+| --- | --- |
+| `"text"` (padrão) | `Ravenclaw · Year 3` e uma faixa fina na cor da casa ao longo da borda do cartão. |
+| `"crest"` | A mesma linha com um brasão pequeno ao lado. |
+| `"off"` | Apenas `Year 3`, sem nenhuma indicação da casa. |
+
+Antes da Seleção, aparece `Year 1 · awaiting the Sorting`. Os adultos já saíram da escola. Para eles, a linha mostra o emprego ou “Entre empregos”, nunca a casa, seja qual for o estilo.
+
+<figure>
+  <img src="/img/hud-house.png" alt="Cartão com a casa em uma linha abaixo do nome e a versão com um brasão pequeno ao lado da linha" loading="lazy">
+  <figcaption>"text" à esquerda, "crest" à direita.</figcaption>
+</figure>
+
+### O HUD original do jogo
+
+Os medidores e a fileira de feitiços do Spell-Box substituem a barra de vida e o losango de feitiços do jogo. Por isso, os elementos originais ficam ocultos por padrão.
+
+```json
+"hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false }
+```
+
+- `health` e `spells` são opções independentes. Desative `spells` para trazer de volta o losango do jogo. Com `"spells": "auto"`, a fileira do Spell-Box desaparece nesse caso, para que você nunca veja os dois ao mesmo tempo.
+- `groups` oculta outros elementos se você informar os nomes exatos que o jogo usa.
+- `useGameSettings` é uma alternativa para quando os grupos não funcionam. Vem desativada por padrão. Veja os detalhes abaixo.
+
+O jogo desenha o HUD em grupos com nomes próprios e define quais grupos existem. O sb-ui pede a lista ao jogo e oculta os grupos cujos nomes indicam a barra de vida ou o losango de feitiços. Deixa intactos os que parecem corresponder à barra de um inimigo, à aula de feitiços, à roda de ferramentas ou ao minimapa. O próprio sb-ui oculta os grupos sem alterar as opções do HUD do jogador. Quando o jogador se desconecta, o jogo desfaz essa alteração.
+
+Quando o personagem carrega, o console do cliente informa quais grupos encontrou e quais ocultou.
+
+```
+[sb-ui] the game's HUD groups: Minimap, PlayerHealth, SpellLoadout, ... Hidden: PlayerHealth, SpellLoadout.
+```
+
+Se nenhum nome da lista parecer corresponder à barra de vida ou aos feitiços, o aviso aparece nessa mesma linha. Escolha os nomes certos na lista e coloque-os em `groups`. Se o jogo realmente não tiver grupos para esses elementos, `"useGameSettings": true` os desativa nas próprias opções do HUD do jogador e restaura as opções quando o personagem sai. Esse recurso vem desativado por padrão porque o jogo pode salvar as opções enquanto elas estão alteradas.
+
+::: tip Atualização a partir da versão 0.2.36 ou anterior
+Seu arquivo `hud.json` contém `"hideGameHud": []`. A lista vazia era o padrão antigo e agora equivale ao novo padrão. A barra de vida e os feitiços do jogo ficam ocultos. Se você colocou nomes de grupos na lista, só esses grupos continuam ocultos. Para manter o HUD do jogo como está, use `"hideGameHud": { "health": false, "spells": false }`.
+:::
 
 ### Como manter o HUD leve
 

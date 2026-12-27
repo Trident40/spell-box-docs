@@ -1,12 +1,12 @@
 ---
-source: 10e220210e
+source: 124a6b6adf
 ---
 
 # sb-ui
 
 <div class="api-meta"><span class="tag client">Client</span><span class="tag">Server</span></div>
 
-Alles wat je ziet terwijl je speelt: de HUD, de meldingen, het zijmenu, de tekstinvoer en de voortgangsbalk. Eén webview in de middernacht-en-goud-stijl van Spell-Box. `sb-core` vertelt hem wat hij moet laten zien en hij stuurt de antwoorden terug. De serverkant leest alleen `config/hud.json` en geeft dat door aan de HUD van elke speler.
+Alles wat je ziet terwijl je speelt: de HUD, de meldingen, het zijmenu, de tekstinvoer en de voortgangsbalk. Eén webview in de middernacht-en-goud-stijl van Spell-Box. `sb-core` vertelt hem wat hij moet laten zien en hij stuurt de antwoorden terug. De server stuurt elke speler de eigen HUD-instellingen en filtert de lijst met sprekers in de buurt.
 
 <figure>
   <img src="/img/hud.jpg" alt="De Spell-Box-HUD bij een leerling: locatie, klok, naamkaart, beurs, de les die bezig is, gezondheid en adem" loading="lazy">
@@ -18,12 +18,13 @@ Alles wat je ziet terwijl je speelt: de HUD, de meldingen, het zijmenu, de tekst
 **Rechtsboven**
 
 - **Plaats en tijd.** De minikaart toont kasteel Zweinstein met verdieping, Zweinsveld of de Hooglanden. Als [`sb-school`](/modules/sb-school#the-school-day) de speltijd regelt, zie je daarnaast de kasteelklok met zon of maan. Ze wisselen bij zonsopgang en zonsondergang.
-- **De naamkaart.** Het afdelingswapen (de eigen wapens van Spell-Box, te vervangen met [`crests`](#config)), de naam, het sessienummer (het nummer dat mensen in commando's typen), en dan afdeling en jaar, of voor volwassenen hun baan en een label **In dienst**.
+- **De naamkaart.** Onder de naam en het sessienummer (dat je in commando’s typt) staat één subtiele regel. Bij leerlingen zie je de afdeling en het jaar (‘Ravenklauw · Jaar 3’), bij volwassenen hun beroep en het label **In dienst**. Wil je het wapen terug? Met [`house.style`](#the-house-line) verschijnt er een klein wapen naast de regel.
 - **De beurs.** Galjoenen, Sikkels en Knoeten. Bij inkomsten loopt de teller op en zweeft het verschil weg als ‘+ 3S’. Bij uitgaven telt hij af in rood. Volwassenen zien daaronder hun kluis bij Goudgrijp.
 - **De tracker.** Andere modules tonen regels met een afteller. `sb-school` toont de les, lunch, vrije tijd en avondklok. Regels schuiven in en uit. [Hieronder](#putting-things-on-the-tracker) lees je hoe je eigen regels toevoegt.
 
 **Midden onder**, uit de buurt van de minimap van het spel
 
+- **Je spreuken.** De vier geselecteerde spreuken staan in een klein rijtje boven de gezondheidsbalk, met de spreukenset (I tot IV) ernaast. Terwijl een spreuk afkoelt, wordt die donkerder en loopt er een dun balkje onder vol. Dit rijtje vervangt de spreukenruit van het spel, die [standaard verborgen is](#the-game-s-own-hud).
 - **Gezondheid**, rechtstreeks uit het spel. Een klap laat een bleek spoor achter dat na een tel wegzakt, genezen gloeit op, en op een kwart of minder klopt het hart en pulseren de randen van het scherm rood.
 - **Adem** (uithoudingsvermogen). Van Spell-Box zelf: sprinten, springen en ontwijken kosten adem, en die komt terug zodra je stopt. Raakt hij op, dan ben je **buiten adem** en kun je niet sprinten tot er ongeveer een derde terug is. Hij verdwijnt vanzelf als hij vol is.
 - **Bezem en rijdier.** De boostmeter van de bezem terwijl je vliegt, en de gezondheid van je Hippogrief of Terzieler terwijl je rijdt.
@@ -45,6 +46,12 @@ De voortgangsbalk staat boven de meters en schuift mee omhoog tijdens het rijden
   <figcaption>Bijna geen gezondheid meer en buiten adem, op een Terzieler.</figcaption>
 </figure>
 
+## Spraakchat
+
+Als je praat, verschijnt er een gouden geluidsgolf onder je naamkaart. Als het spel doorgeeft hoe ver je stem reikt, zie je ook ‘Fluisteren’, ‘Gewone stem’ of ‘Roepen’. In de lijst eronder zie je maximaal vier sprekers in de buurt. Wie het dichtst bij je staat, staat bovenaan. Je ziet alleen personages in jouw gebied en virtuele wereld die binnen bereik zijn en die je kunt horen. Sprekers die je hebt gedempt, verschijnen niet in de lijst.
+
+Beide instellingen staan standaard aan, ook met een oudere versie van `config/hud.json`. Zet `voice.nearby` op `false` om de namen te verbergen of `voice.show` op `false` om de hele indicator te verbergen. Deze instellingen hebben alleen invloed op de HUD.
+
 ## Config
 
 `config/hud.json`, bij de eerste start geschreven met de standaardwaarden. Elke instelling staat in de [config-naslag](/reference/config#hud-json).
@@ -62,7 +69,10 @@ De voortgangsbalk staat boven de meters en schuift mee omhoog tijdens het rijden
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": [],
+  "house": { "style": "text" },
+  "spells": "auto",
+  "voice": { "show": true, "nearby": true },
+  "hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false },
   "fadeWhenIdle": 12
 }
 ```
@@ -72,9 +82,54 @@ Een paar die handig zijn om te weten:
 - In `brand.text` zet je de naam van je server.
 - `stamina.enabled: false` haalt de ademmeter weg en geeft het sprinten terug aan het spel.
 - `vitals: "bottom-left"` zet de meters in de hoek, voor als je spelers de minimap uitzetten.
-- `crests` is waar de afdelingswapens vandaan komen, met `{house}` erin. Standaard zijn dat de vier wapens die in `dist/ui/crests/` van sb-ui zitten (personagekeuze en de editor gebruiken dezelfde afbeeldingen). Zet je eigen bestanden eroverheen, of laat het naar een webadres wijzen. Laadt een afbeelding niet, dan verschijnt er een getekend schild.
-- `hideGameHud` verbergt onderdelen van de eigen HUD van het spel tijdens het spelen. Als een personage laadt, somt de clientconsole de namen op die het spel kent.
+- `house.style` bepaalt hoe de afdeling van een leerling wordt weergegeven. Kies uit `"text"`, `"crest"` of `"off"`. Zie [de afdelingsregel](#the-house-line).
+- `crests` geeft het pad naar de afdelingswapens aan voor `house.style: "crest"`. In dat pad staat `{house}`. Standaard gebruikt sb-ui de vier wapens uit `dist/ui/crests/`. Bij het kiezen en maken van je personage zie je dezelfde afbeeldingen. Vervang de bestanden door je eigen afbeeldingen of geef een webadres op. Als een afbeelding niet laadt, verschijnt er een getekend schild.
+- `hideGameHud` verbergt de gezondheidsbalk en de spreukenruit van het spel omdat onze eigen meters en spreuken die vervangen. Zie [de eigen HUD van het spel](#the-game-s-own-hud).
+- `spells` regelt ons rijtje geselecteerde spreuken. Met `"auto"` verschijnt het zodra de spreuken van het spel verborgen zijn. Met `true` zie je het altijd en met `false` nooit.
 - `fadeWhenIdle` bepaalt na hoeveel rustige seconden de meters en kaart vervagen (0 tot 600). Met `0` blijven ze volledig zichtbaar.
+
+### De afdelingsregel
+
+Testers vonden het grote wapen op de naamkaart wat te opvallend. Daarom staat de afdeling nu op één regel onder de naam.
+
+| `house.style` | Wat een leerling ziet |
+| --- | --- |
+| `"text"` (standaard) | `Ravenclaw · Year 3` en een dunne strook in de afdelingskleur langs de rand van de kaart. |
+| `"crest"` | Dezelfde regel met een klein wapen ernaast. |
+| `"off"` | Alleen `Year 3`, zonder de afdeling. |
+
+Voor de Sorteerceremonie staat er `Year 1 · awaiting the Sorting`. Volwassenen zijn van school af. Welke stijl je ook kiest, op hun kaart staat hun beroep (of ‘Tussen twee banen’) en nooit hun afdeling.
+
+<figure>
+  <img src="/img/hud-house.png" alt="De naamkaart met de afdeling als tekstregel en met een klein wapen ernaast" loading="lazy">
+  <figcaption>Links ‘text’, rechts ‘crest’.</figcaption>
+</figure>
+
+### De eigen HUD van het spel
+
+Onze meters en het rijtje spreuken vervangen de gezondheidsbalk en de spreukenruit van het spel. Daarom zijn die standaard verborgen.
+
+```json
+"hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false }
+```
+
+- Je kunt `health` en `spells` afzonderlijk instellen. Zet je `spells` uit, dan komt de spreukenruit van het spel terug. Met `"spells": "auto"` verdwijnt ons rijtje dan vanzelf, zodat je de spreuken maar één keer ziet.
+- Met `groups` verberg je andere onderdelen. Gebruik de exacte groepsnamen uit het spel.
+- `useGameSettings` is een alternatief dat standaard uitstaat. Hieronder lees je er meer over.
+
+Het spel tekent de HUD in groepen met een naam en bepaalt zelf welke groepen er zijn. sb-ui vraagt de lijst op en verbergt groepen waarvan de naam naar de gezondheidsbalk of de spreukenruit verwijst. Groepen waarvan de naam duidt op een gezondheidsbalk van een vijand, een spreukenles, het gereedschapswiel of de minikaart blijven ongemoeid. sb-ui verbergt de groepen tijdelijk zonder de HUD-instellingen van de speler te wijzigen. Het spel heft dit op zodra de verbinding wordt verbroken.
+
+Bij het laden van een personage laat de clientconsole zien welke groepen sb-ui heeft gevonden en verborgen.
+
+```
+[sb-ui] the game's HUD groups: Minimap, PlayerHealth, SpellLoadout, ... Hidden: PlayerHealth, SpellLoadout.
+```
+
+Als geen enkele naam in de lijst op de gezondheidsbalk of de spreuken wijst, staat dat op dezelfde regel. Kies de juiste namen uit de lijst en zet ze in `groups`. Heeft het spel er echt geen groep voor, dan schakelt `"useGameSettings": true` de onderdelen uit via de HUD-instellingen van de speler. Zodra het personage vertrekt, worden de instellingen hersteld. Deze optie staat standaard uit omdat het spel de tijdelijk gewijzigde instellingen kan opslaan.
+
+::: tip Updaten vanaf 0.2.36 of eerder
+In je `hud.json` staat `"hideGameHud": []`. Die lege lijst was de oude standaard en volgt nu de nieuwe standaard. De gezondheidsbalk en de spreuken van het spel zijn dus verborgen. Had je zelf groepsnamen ingevuld, dan blijven alleen die groepen verborgen. Wil je de HUD van het spel precies zo laten als hij is? Gebruik dan `"hideGameHud": { "health": false, "spells": false }`.
+:::
 
 ### Licht en snel
 
