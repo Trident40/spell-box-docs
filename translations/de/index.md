@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: Das Roleplay-Framework für ArcaneMP
@@ -9,8 +9,8 @@ hero:
   text: Das Roleplay-Framework für ArcaneMP
   tagline: Jeder Charakter fängt als Hogwarts-Schüler an. Lass dich einteilen, geh zum Unterricht, lerne deine Zauber, leg deine UTZ ab und starte danach ins Leben in der Zaubererwelt.
   image:
-    src: /icon.svg
-    alt: Das Spell-Box-Zeichen, eine offene goldene Schatulle, aus der ein Funke steigt
+    src: /spell-box-approved.webp
+    alt: "Verzierter goldener Spell-Box-Schriftzug und verzauberte Truhe mit violettem Zauberlicht"
   actions:
     - theme: brand
       text: Los geht's

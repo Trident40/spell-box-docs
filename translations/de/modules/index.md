@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # Die Module
@@ -30,13 +30,13 @@ Alles außer `sb-core` ist optional, und die anderen sind so geschrieben, dass s
 
 | Ohne | Verlierst du | Gut zu wissen |
 | --- | --- | --- |
-| `sb-ui` | Das HUD (Gesundheit, Atem, Geldbeutel, Uhr, Tracker), Toasts, Menüs, Eingabe und Fortschrittsbalken. | Alles, was ein Menü öffnet, bekommt nach zwei Minuten `null` zurück. Ersetz es durch deine eigene UI und behalte denselben Export. |
+| `sb-ui` | HUD (Gesundheit, Atem, Geldbeutel, Uhr, Tracker), Hinweise, Menüs, Eingaben und Fortschrittsbalken. | Wer ein Menü öffnet, bekommt nach zwei Minuten `null` zurück. `sb-jobs`, `sb-gringotts` und `sb-shops` benötigen eine Ressource namens `sb-ui` zum Starten. Behalte bei einer eigenen Oberfläche Namen und Export bei. |
 | `sb-login` | Die Anmeldeseite. | Setz auch `accounts.login` in `core.json` auf `false`, sonst haben Spieler nichts, womit sie sich anmelden können. |
 | `sb-characters` | Charakterauswahl und den Editor. | Du brauchst *irgendetwas*, um einen Charakter zu wählen. Schreib dein eigenes gegen `sb.characters`. |
 | `sb-school` | Alles rund um Hogwarts. | Setz `characters.startingStage` auf `"graduate"` für einen Server nur für Erwachsene. |
 | `sb-spells` | Das Verfolgen und Sperren von Zaubern. | Jeder kann alles zaubern, und der Unterricht bringt keine Zauber mehr bei. |
 | `sb-jobs` | Dienst, Lohn, die Jobbörse, Chef-Werkzeuge. | Jobs gibt es als Daten weiterhin im Kern, `player.setJob` funktioniert also noch. |
-| `sb-gringotts` | Die Bankbefehle und das Menü. | Verlies-Kontostände gibt es weiterhin, nur keinen Schalter, an den man gehen kann. |
+| `sb-gringotts` | Bankbefehle und Schalterseite. | Die Guthaben in den Verliesen bleiben erhalten, nur der Schalter fehlt. |
 | `sb-inventory` | Den Ranzen-Bildschirm, Kleidung, Verstecke und `/give`. | Gegenstände gibt es weiterhin, und sie lassen sich über die API benutzen. |
 | `sb-leveling` | Level, die XP-Leiste, `/level` und den Level-up-Moment. | Jeder zählt als Level 1, Jobs mit einem höheren `requires.level` sind also unerreichbar. |
 | `sb-billboards` | Tafeln in der Welt und `/billboard`. | Sonst nutzt es nichts. Aufgestellte Tafeln bleiben gespeichert, bis es wieder da ist. |
@@ -50,6 +50,7 @@ Alles außer `sb-core` ist optional, und die anderen sind so geschrieben, dass s
 Jedes Modul hängt von `sb-core` ab. Darüber hinaus:
 
 - Alles, was ein Menü oder einen Fortschrittsbalken öffnet, will `sb-ui` zum Zeichnen.
+- `sb-jobs`, `sb-gringotts` und `sb-shops` haben eigene Seiten im Spell-Box-Stil und brauchen `sb-ui`. Sie starten automatisch danach.
 - `sb-school` bringt Zauber über `sb-spells` bei, wenn es da ist.
 - Die Spieleroptionen von `sb-3rdeye` stützen sich auf `sb-inventory`, `sb-jobs` und `sb-school`, und jede taucht nur auf, wenn das Modul läuft, das sie braucht.
 - `sb-jobs` zahlt Löhne ins Verlies, egal ob `sb-gringotts` läuft oder nicht.

@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Charakterauswahl und -erstellung. Wenn jemand beitritt (oder `/logout` tippt), bekommt er eine Vollbildseite mit seinen Charakteren als Karten. Er kann einen wählen, einen löschen (es wird zweimal nachgefragt) oder in vier Schritten einen neuen erstellen: wer er ist, sein Aussehen, die Einteilung und sein Hogwarts-Brief. Oder ein Brief vom Ministerium, wenn dein Server erwachsene Schüler die Schule überspringen lässt.
+Charakterauswahl und -erstellung. Beim Beitritt oder nach `/logout` erscheinen die Charaktere als Karten im Vollbild. Der zuletzt gespielte ist vorausgewählt. Wähl mit Pfeilen, Ziffern, Pos1/Ende oder Maus. Zum Löschen drück ✕ oder `Delete` und bestätige innerhalb von vier Sekunden noch einmal. Neue Charaktere entstehen in vier Schritten. Auf die Personalien folgen das Aussehen, die Einteilung und der Brief aus Hogwarts. Dürfen ältere Schüler die Schule überspringen, kommt ihr Brief vom Ministerium.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Charakterauswahl" loading="lazy">
@@ -15,7 +15,7 @@ Charakterauswahl und -erstellung. Wenn jemand beitritt (oder `/logout` tippt), b
 
 ## Der Spiegel
 
-Beim Aussehen wird die Mitte des Bildschirms zu einem Standspiegel, und die Spielkamera zeigt auf den eigenen Charakter des Spielers, damit jede Auswahl live an ihm zu sehen ist. Zieh (oder halte `Q` / `E`), um ihn zu drehen, scroll, um von Ganzkörper bis zur Nahaufnahme des Gesichts zu wechseln, oder klick auf *Überrasch mich*.
+Bei **Dein Aussehen** wird die Bildschirmmitte zum Standspiegel. Die Kamera zeigt jede Änderung direkt am Charakter. Dreh ihn durch Ziehen oder mit gedrücktem `Q` / `E`, zoome durch Scrollen von der Ganzansicht zum Gesicht oder wähl *Überrasch mich*. Mit *Rückgängig* (oder `Ctrl+Z`, bis zu 40 Schritte) nimmst du Änderungen zurück. *Von vorn beginnen* stellt das ursprüngliche Aussehen wieder her.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="Der Spiegel, beim Aussuchen einer Frisur" loading="lazy">
@@ -40,7 +40,7 @@ Das fertige Aussehen wird mit dem neuen Charakter geschickt und von `sb-core` ge
   <figcaption>Die Einteilung.</figcaption>
 </figure>
 
-Was der Schritt der Einteilung zeigt, hängt von `sorting` in der [`school.json`](/reference/config#school-json) ab: die Entscheidung des Sprechenden Huts, eine Auswahl aus vier Häusern oder einen Hinweis, dass ein Professor persönlich einteilen wird. Dann kommt der Brief, und man ist drin.
+Je nach `sorting` in [`school.json`](/reference/config#school-json) zeigt **Die Einteilung** die Entscheidung des Sprechenden Huts, vier Häuser zur Auswahl oder einen Hinweis auf die persönliche Einteilung durch einen Professor. Danach kommt der Brief. *Annehmen & beginnen* führt direkt zur Wahl des Aufwachorts, ohne erneuten Klick auf die neue Karte.
 
 <figure>
   <img src="/img/letter.jpg" alt="Der Hogwarts-Brief" loading="lazy">
@@ -66,7 +66,7 @@ Nach der Wahl eines Charakters entscheiden Spieler, wo sie aufwachen.
 - **Dein Gemeinschaftsraum**, für Schüler, die schon eingeteilt sind.
 - **Jeder Ort, den du einrichtest**: ein Flohfeuer über seinen Namen oder eine genaue Stelle. Ab Werk sind das Hogsmeade für alle und die Große Halle für Schüler.
 
-Gibt es nur eine Wahl, wird der Bildschirm übersprungen. Wer von [sb-auror](/modules/sb-auror) in einer Zelle oder in Askaban festgehalten wird, überspringt ihn auch, denn er geht zurück in seine Zelle. Ein Flohfeuer-Ort erscheint nur, wenn das Spiel des Spielers dieses Flohfeuer auf seiner Karte finden kann.
+Der letzte Aufwachort ist für jeden Charakter vorausgewählt. Zifferntasten wählen sofort, Rücktaste oder Esc führt zur Charakterauswahl zurück. Bei nur einem Ort entfällt der Bildschirm. Wer über [sb-auror](/modules/sb-auror) in einer Zelle oder in Askaban sitzt, kehrt direkt in die Zelle zurück. Flohflammen erscheinen nur, wenn das Spiel sie auf der Karte findet.
 
 Im Chat lässt `/play <slot>` ihn dort aufwachen, wo er aufgehört hat, und `/play <slot> <where>` wählt einen anderen Ort über seine ID: `last`, `common_room` oder einen von deinen, der kein Flohfeuer ist.
 
@@ -111,4 +111,8 @@ Alle außer `/logout` und `/spawnspot` funktionieren, bevor du einen Charakter g
 
 ## Austauschen
 
-Die Regeln (Plätze, Namensprüfungen, das Haus, das Speichern) liegen alle in `sb-core` und `sb-school`. Diese Ressource zeigt nur die Bildschirme und reicht die Auswahl weiter, sie ist also ein guter Kandidat zum Neuschreiben, wenn du einen anderen Look willst. Eine Anleitung gibt es unter [Ein eingebautes Modul ersetzen](/build/replacing-a-module).
+Plätze, Namensprüfung, Haus und Speichern regeln `sb-core` und `sb-school`. Diese Ressource zeigt nur die Seiten und reicht die Auswahl weiter. Du kannst sie also leicht für ein anderes Erscheinungsbild umschreiben.
+
+Behältst du das Clientskript und ersetzt nur die Seite, gibt es drei weitere Nachrichten für den Spiegel. Die Seite sendet `creatorUndo` und `creatorReset`. Der Client antwortet mit `creatorHistory` (`{ undo, changed }` gibt an, wie viele Schritte rückgängig gemacht werden können und ob sich das Aussehen geändert hat). So kannst du deine Schaltflächen aktivieren.
+
+Die Charakterliste bleibt auf diesem Bildschirm 30 Sekunden im Cache und verfällt bei jeder Änderung sofort. Aufwachorte werden einmal abgefragt, sodass die Auswahl dieselben Zeilen nicht mehr dreimal liest. Siehe [Ein eingebautes Modul ersetzen](/build/replacing-a-module).

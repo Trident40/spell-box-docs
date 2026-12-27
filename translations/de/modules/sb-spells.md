@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Standardmäßig können Charaktere nur zaubern, was sie wirklich gelernt haben. `sb-spells` nutzt dafür die Zaubersperren des Spiels selbst, ein Zauber, den du nicht kennst, ist also einfach nicht da, genau wie am Anfang des Einzelspielers.
 
-Entziehst du einen Zauber, ist er wieder gesperrt und wird aus den Zaubersets des Charakters entfernt.
+Entziehst du einen Zauber, wird er wieder gesperrt und aus den Zaubersets entfernt. Der Spieler sieht „Accio ist dir entfallen.“ Beim Charakterwechsel werden Zauber gesperrt, die nur der vorige Charakter kannte. Lädt das Spiel noch, greifen die Sperren, sobald es bereit ist.
+
+Beim Erlernen läuft die Lektion des Spiels. Drei Zauber aus einem Buch kommen nacheinander dran. Während einer Zwischensequenz oder bei offenem Menü wartet die Lektion bis danach.
 
 Genau das macht die Schule *wichtig*. Ein Erstklässler kann Stupor wirklich nicht zaubern, bis es ihm jemand beibringt.
 
 ## Zaubernamen
 
 Zauber heißen so, wie das Spiel sie nennt: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco` und so weiter. Nimm dieselben Namen in `subjects.json`, in `starterSpells` und im Code.
+
+Bei Teambefehlen spielt die Großschreibung keine Rolle. `/teachspell 3 accio` lehrt dasselbe Accio wie Zauberkunst, niemand lernt es doppelt.
 
 ## Config
 

@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Unter dem Spiegel liegt die **Schnellleiste**: die ersten fünf Ranzenplätze, s
 | Strg + Klick | Schnell auf die andere Seite verschieben (Ranzen ↔ Lager, oder anziehen). |
 | Doppelklick | Benutzen, anziehen, ausziehen oder aufheben. |
 | Rechtsklick | Alles andere: benutzen, anziehen, teilen, geben, ablegen oder für immer verschwinden lassen (*Evanesco*). |
+| Schnellzugriff (5 bis 9) | Bei offenem Ranzen legst du den Gegenstand unter dem Mauszeiger auf diesen Platz. Anderswo benutzt du, was dort liegt. |
+| `/` oder Strg + F | Springt zur Suche nach Namen, Arten und Beschreibungen. Esc leert das Feld. |
+
+**Ordnen** neben der Suche vereint passende Stapel und sortiert den Ranzen nach Art und Namen. Der Schnellzugriff bleibt unverändert. Seitlich findest du **Alles nehmen** für alles, was hineinpasst, auch Teile zu schwerer Stapel, und **Ordnen**. Bei Truhen und Kisten ergänzt **Passendes verstauen** vorhandene Stapel um alles Passende aus deinem Ranzen.
+
+Beim Ziehen zeigt die Gewichtsleiste „Platz für 2 kg mehr“ oder rot „300 g zu schwer“ an. Ungeeignete Plätze und zu schwere Ziele leuchten vor dem Loslassen rot. Beim Teilen oder Weitergeben wählst du die Menge, auch per **1**, **Hälfte** oder **Alle**.
+
+Wer dieselbe Truhe oder dieselben Sachen am Boden betrachtet, sieht deine Änderungen sofort. Überreichte Gegenstände erscheinen direkt im offenen Ranzen.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Rechtsklick auf einen Umhang im Ranzen" loading="lazy">
@@ -79,7 +87,7 @@ Stell dich dorthin, wo eines hin soll, und tipp:
 
 `personal` heißt, jeder bekommt an dieser Stelle seinen eigenen privaten Koffer. `shared` ist eine Kiste, in die alle greifen können. `job=` und `house=` beschränken es auf einen Job oder ein Haus, und `stage=student` oder `stage=adult` auf Schüler oder auf Leute, die Hogwarts verlassen haben (so bleiben Schlafsaalkoffer in der Schule und Lager für Erwachsene sind für Erwachsene). Kombinier das, wie du willst. Der Name ist das, was du am Ende tippst, es wird nichts für dich ergänzt. `/stash list` zeigt sie, `/stash remove <id>` entfernt eines (der Inhalt bleibt erhalten, stellst du es mit derselben ID wieder auf, ist alles wieder da).
 
-Lager werden in der Datenbank gespeichert (`sb_stashes` und `sb_stash_items`). Sachen auf dem Boden nicht: Sie verschwinden nach `ground.minutes` ohne Berührung oder beim Serverneustart.
+Lager liegen in der Datenbank (`sb_stashes` und `sb_stash_items`). Die erste Änderung an einer Truhe wird sofort gespeichert, rasche Folgeänderungen nach rund 750 ms gemeinsam. So braucht das Leeren nicht für jeden Platz einen Schreibvorgang. Beim Ressourcenstopp wird alles Ausstehende gespeichert, beim Ausloggen werden eigene Truhen gespeichert und aus dem Speicher entfernt. Gegenstände am Boden verschwinden nach `ground.minutes` Minuten ohne Berührung oder beim Serverneustart.
 
 ## Gegenstandsbilder {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` aktualisiert den offenen Ranzen, wenn deine Ressource den Inhalt unbemerkt ändert. `flush()` schreibt alle ausstehenden Truhenänderungen, praktisch vor dem eigenen Lesen von `sb_stash_items`.
+
+### Wenn du einen eigenen Ranzenbildschirm baust
+
+Die Seite nutzt die Server-Callbacks `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy` und `side` sowie neuerdings `sort`, `takeAll`, `stow` und `close`. Öffnest du mit `{ diff: true }`, bekommst du nach jeder Aktion nur Änderungen (`delta`). Solange die Seite offen ist, sendet der Server `inventory:delta` auch bei fremden Zugriffen auf dieselbe Truhe oder Geldeingängen. Ohne die Option enthält jede Antwort wie bisher die ganze `view`. So funktionieren ältere Seiten weiter. Sende beim Schließen `close`, damit keine weiteren Updates kommen.

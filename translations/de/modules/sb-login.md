@@ -1,5 +1,5 @@
 ---
-source: 949093c7b4
+source: 5e14fec721
 ---
 
 # sb-login
@@ -16,13 +16,17 @@ Das Schlosstor. Eine Anmeldeseite im Vollbild, die über dem Spiel liegt, bis de
 ## Was Spieler sehen
 
 - **Erster Besuch:** „Das Buch der Aufnahme“. Kontoname und Passwort wählen, dann eine PIN (zweimal eingegeben).
-- **Zurück am selben PC:** sein Name und ein PIN-Feld. Maus oder Zifferntasten, beides geht.
+- **Wieder am selben PC.** Name und PIN-Feld erscheinen. Maus, Zahlentasten und Einfügen funktionieren.
 - **An einem neuen PC:** mit Name und Passwort anmelden. Dieser PC wird ab dann wiedererkannt.
 - **PIN vergessen:** Passwort, dann eine neue PIN.
 - **Das Team hat sein Konto zurückgesetzt, oder du hast das Login gerade eingeschaltet:** Er behält Konto und Charaktere und wählt einfach Passwort und PIN.
 - **Sprache:** Eine Sprachauswahl (der kleine Globus) stellt den ganzen Bildschirm (und den Rest von Spell-Box) auf eine andere Sprache um. Die Wahl wird im Konto gespeichert. Siehe [Sprachen](/core/languages).
 
-Falsche Eingaben lassen die Karte wackeln und sagen, wie viele Versuche noch bleiben, bevor das Konto gesperrt wird. Seine Sitzungsnummer und Spell-Box-ID stehen in der unteren Ecke, und es gibt einen Link *Server verlassen*.
+Bei Fehlern wackelt die Karte und zeigt die Versuche bis zur Kontosperre. Hinweise stehen unter dem jeweiligen Feld (unzulässiger Name, zu kurzes Passwort, abweichende Passwörter). Das Bestätigungsfeld warnt vor der Feststelltaste. Lehnt sb-core den Namen bei der PIN-Eingabe ab, geht es mit allen Eingaben zurück zum ersten Schritt.
+
+Zahlentasten, Rücktaste und Entf bedienen das PIN-Feld (Entf leert es). Eingabe sendet ab, Tab wechselt zwischen Feldern und Links, Escape geht einen Schritt zurück. Nach mehreren Fehlern sorgt ein kurzer Countdown zwischen Versuchen dafür, dass normale Spieler nie die Tempowarnung des Servers sehen. Unten in der Ecke stehen Sitzungsnummer und Spell-Box-ID. Außerdem gibt es den Link *Server verlassen*.
+
+Die Seite ist weniger als halb so groß wie zuvor und liefert keine Wappenbilder mehr mit. So erscheint der Zugang schon früh beim Laden des Spiels.
 
 <figure>
   <img src="/img/login-register.jpg" alt="Das Buch der Aufnahme" loading="lazy">
@@ -60,10 +64,12 @@ Deine Seite antwortet, indem sie `spellbox:auth` an den Server schickt:
 Und `sb-core` antwortet auf `spellbox:authr`:
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` ist schon für den Spieler formuliert, und `field` sagt, um welches Feld es geht.
+`error` enthält die fertige Spielermeldung, `field` nennt das Feld. Das optionale `retryAfter` gibt den Countdown in Sekunden bis zum nächsten Versuch vor.
+
+Die Seite kann jede `auth`-Anfrage an ihr Clientskript mit `rid` nummerieren. Das passende `authResult` liefert dieselbe `rid` zurück, damit verspätete Antworten eindeutig bleiben. Das Clientskript sendet jeweils nur eine Anfrage. Eine weitere während der Wartezeit erhält einen leeren Fehler.
 
 ::: tip Einen Bildschirm ansehen, ohne das Spiel zu starten
 Öffne `dist/ui/index.html?screen=pin` in einem normalen Browser. Die Bildschirme sind `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` und `opening`.

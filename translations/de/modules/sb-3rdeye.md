@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Ab Werk kann es schon einiges, damit ein Server vom ersten Tag an etwas hat. Sch
 | **Hauspunkte vergeben / abziehen** | Vertrauensschüler (bis zu 5) und Team mit `school.points` (bis zu 50) | Anzahl wählen, Grund nennen, fertig. Kommt in die Wertung des Hauspokals. Braucht sb-school. |
 | **Wer ist das? (Team)** | Team mit `admin.lookup` | Sitzungsnummer, Spell-Box-ID, Citizen-ID, Jahrgang oder Job, Geldbeutel. Funktioniert auch aus größerer Entfernung. |
 
-Vorstellen und Papiere haben pro Paar eine kurze Abklingzeit, damit niemand den Bildschirm eines anderen zuspammen kann. Jede Option lässt sich in der Config abschalten, oder alle auf einmal, wenn du lieber deine eigenen mitbringst.
+Für Vorstellungen und Papiere gilt pro Paar eine kurze Wartezeit, damit niemand den Bildschirm des anderen überflutet. Die Option bleibt ausgegraut mit dem Hinweis „Warte kurz“. Du kannst jede Option einzeln oder alle zusammen in der Konfiguration abschalten und eigene verwenden.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Das Menü des dritten Auges, offen mit nummerierten Optionen" loading="lazy">
@@ -43,8 +43,12 @@ Vorstellen und Papiere haben pro Paar eine kurze Abklingzeit, damit niemand den 
 | --- | --- |
 | Auge öffnen | **Linke Alt-Taste** halten. Spieler können sie in der Steuerung des Spiels umlegen, unter dem Namen deines Servers. |
 | Menü öffnen | **Linksklick** |
-| Auswählen | Anklicken, oder **1 bis 9**, oder **↑/↓** (oder W/S) und dann **Enter** |
+| Auswählen | Klicke, drücke **1 bis 9** oder navigiere mit **↑/↓** (auch W/S, Tab und Umschalt+Tab) und bestätige mit **Enter**. **Pos1** und **Ende** springen zum ersten oder letzten Eintrag. Die Pfeile springen am Ende zurück und überspringen ausgegraute Einträge. |
 | Schließen | Alt loslassen, **Esc**, **Rechtsklick** oder irgendwo anders hinklicken |
+
+Hat ein entferntes Ziel Optionen, öffnet sich das Auge halb und zeigt **Komm näher** mit einer ungefähren Meterangabe. Darunter steht, was du ansiehst. Entfernst du dich bei offenem Menü von jemandem, werden unerreichbare Optionen grau, bis du zurückkommst.
+
+Einige Optionen bleiben ausgegraut mit einer Begründung darunter („Warte kurz“, „Nicht genug Geld“). Erst wenn der Grund entfällt, kannst du sie auswählen.
 
 Solange das Auge offen ist, wird nur das Zaubern blockiert, damit der Klick nicht nebenbei einen Zauber wirkt. Laufen und dich umsehen kannst du weiterhin. Das Auge bleibt zu, solange der Ranzen, ein Menü oder der Chat die Tastatur hat, und bevor ein Charakter im Spiel ist.
 
@@ -59,6 +63,8 @@ Solange das Auge offen ist, wird nur das Zaubern blockiert, damit der Klick nich
 | `selectKey` | `"mouse1"` | Öffnet das Menü. |
 | `rayLength` | `1500` | Wie weit das Auge sieht, in cm. |
 | `defaultDistance` | `300` | Wie nah du für eine Option sein musst, die selbst nichts angibt, in cm. |
+| `traceIntervalMs` | `50` | Prüfintervall des Auges bei bewegter Kamera in ms. |
+| `idleTraceMs` | `250` | Prüfintervall bei stillstehender Kamera in ms. |
 | `freezeMovement` | `false` | Den Spieler am Laufen hindern, solange das Auge offen ist. |
 | `interactions` | | Die eingebauten Spieleroptionen: jede an oder aus, Reichweite, Münzlimit, Punktelimits, Abklingzeit. |
 
@@ -76,10 +82,11 @@ Dieselben zwei funktionieren in der Serverkonsole als `3rdeye list` und `3rdeye 
 - Die Serverkonsole sollte `[sb-3rdeye] ready` sagen.
 - Prüf, ob nichts anderes auf dem PC des Spielers die linke Alt-Taste nutzt. Oder setz `key` auf etwas anderes (`"g"`, `"mouse4"`), oder `mode` auf `"toggle"`.
 - Das Auge bleibt zu, solange der Chat, der Ranzen oder irgendein Spell-Box-Menü die Tastatur hat.
+- Das Auge fragt den Server nur nach Arten von Zielen mit registrierten Optionen (Spieler, NPCs, Levelobjekte, Zonen usw.). Auf leerem Boden ohne Optionen sendet es erwartungsgemäß nichts.
 - Nichts bei jemandem? Schalt `/3rdeye debug` ein, schau ihn an und beobachte die Konsole. `0 option(s)` heißt, nichts hat gepasst: zu weit weg, oder jedes `canInteract` hat nein gesagt.
 
 ## Für Entwickler
 
-Mit der [API des dritten Auges](/api/thirdeye) hängst du eigene Optionen an Spieler, NPCs, Tierwesen, Requisiten, die Objekte der Karte und Zonen. Jede Option kann auf dem Server laufen, ein Event feuern oder dem Client des Spielers sagen, dass er deinen eigenen Bildschirm öffnen soll. Gib `{ resource: 'your-resource' }` mit, und deine Optionen räumen sich selbst weg, wenn deine Ressource stoppt.
+Mit der [API des dritten Auges](/api/thirdeye) gibst du Spielern, NPCs, Tierwesen, Requisiten, Kartenobjekten und Zonen eigene Optionen. Jede kann auf dem Server laufen, ein Ereignis auslösen oder deinen Bildschirm beim Spieler öffnen. Mit `{ resource: 'your-resource' }` verschwinden die Optionen beim Stoppen deiner Ressource automatisch. Du kannst eine Option auch [ausgegraut mit Begründung](/api/thirdeye#greyed-out-options) anzeigen, statt sie zu verstecken.
 
 Event: `3rdeye:selected`.

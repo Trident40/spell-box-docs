@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # Die Fehlerbox
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Er steckt in einem Codeblock, damit er sich sauber in Discord einfügen lässt. **Alle kopieren** kopiert jeden Fehler im Protokoll, **Details** zeigt den Stack, und **Esc** (oder noch einmal F10) schließt es. Spieler können die Taste unter Steuerung umlegen, im Abschnitt mit dem Namen deines Servers. Solange das Protokoll offen ist, bleibt das Pausenmenü des Spiels zu, Esc schließt also nur das Protokoll.
+Der Codeblock lässt sich sauber in Discord einfügen. **Alle kopieren** kopiert alle Fehler im Protokoll, **Details** zeigt den Stack und **Esc** oder erneut F10 schließt das Protokoll.
+
+Mit **↑** und **↓** wechselst du den Fehler, mit **Pos1** und **Ende** springst du zum ersten oder letzten. **Enter** kopiert den aktuellen Fehler, **→** und **←** zeigen oder verbergen Details. Spieler können die Taste unter Steuerung im Abschnitt deines Servers ändern. Das Pausenmenü bleibt gesperrt, sodass Esc nur das Protokoll schließt.
 
 ## Was abgefangen wird
 

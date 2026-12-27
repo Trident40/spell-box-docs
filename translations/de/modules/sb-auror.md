@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Standardmäßig sind zwei Jobs aus `jobs.json` für die Strafverfolgung zuständ
 | Haftbefehle erlassen | Oberauror (2) | Hauptmann der Streife (2) |
 | Eine Akte begnadigen | Leitung der Aurorenzentrale (3) | nie |
 
-Beamte müssen im Dienst sein (`/duty`), außer du schaltest `dutyRequired` ab. Der höchste Rang jeder Truppe ist ihr Chef, er stellt also über das übliche [Chef-Menü](/modules/sb-jobs#running-a-workplace) ein, entlässt und befördert.
+Beamte müssen im Dienst sein (`/duty`), außer du schaltest `dutyRequired` ab. Der höchste Rang jeder Truppe ist die Leitung. Über die übliche [Chefseite](/modules/sb-jobs#running-a-workplace) (`/boss`) oder **Personal** in der Aurorenzentrale kann sie Leute einstellen, entlassen und befördern.
 
 ## Auf der Straße
 
@@ -39,16 +39,17 @@ Es gibt auch Befehle, für den Fall, dass das Auge gerade nicht passt: `/incarce
 
 ## Die Aurorenzentrale
 
-**F5** (oder `/auror`) öffnet sie für Beamte. Spieler können die Taste unter Steuerung im Spiel ändern.
+**F5** (oder `/auror`) öffnet die Zentrale für Beamte. Die Taste lässt sich unter Steuerung ändern. **1** bis **5** wechseln die Seite, **/** springt zur Suche, **Enter** bestätigt einen Dialog und **Esc** schließt ihn.
 
-- **Akte**: Wähl den Verdächtigen (jemanden in der Stadt oder eine Citizen-ID für jemanden, der nicht da ist), hak die Anklagepunkte an, füg Notizen hinzu und entscheide: Verwarnung, Bußgeld, Arrestzelle oder Askaban. Bußgeld und Zeit ergeben sich aus den Anklagepunkten. Bußgelder kommen zuerst aus dem Geldbeutel und dann aus dem Verlies. Was nicht bezahlt werden kann, wird in der Akte vermerkt.
+- **Akte**. Wähl einen Verdächtigen in der Stadt oder gib bei Abwesenden Bürger-ID oder Aktenzeichen ein. Kreuz die Anklagepunkte an, ergänze Notizen und wähl Verwarnung, Geldstrafe, Zelle oder Askaban. Geldstrafe und beide Haftzeiten summieren sich beim Ankreuzen. Erst wenn du das **Strafmaß** geprüft hast, wird der Fall erfasst. Auch bei Abwesenden wird zuerst aus dem Geldbeutel, dann aus dem Verlies bezahlt, bei Bedarf aus beiden. Offene Beträge bleiben in der Akte. Abwesende kannst du verwarnen oder mit einer Geldstrafe belegen. Anstelle von Haft bietet die Zentrale **Stattdessen Haftbefehl ausstellen** an.
 - **Gesucht**: offene Haftbefehle als Steckbriefe auf Pergament. Erlass einen neuen mit Grund und optionaler Belohnung oder zieh einen zurück. Wird gegen jemanden eine Akte angelegt, sind seine Haftbefehle damit vollstreckt.
-- **Register**: jede Akte und jeder Haftbefehl einer Person, mit der Summe der Bußgelder und Askaban-Strafen. Die Leitung der Zentrale kann hier eine Akte begnadigen: Sie bleibt gespeichert, als begnadigt markiert, und lässt die Person frei, falls sie noch sitzt.
+- **Register**. Such auch Abwesende nach Namen, Bürger-ID, Aktenzeichen oder Haftbefehlsnummer. Du siehst alle Fälle und Haftbefehle sowie die Summen für Geldstrafen, Restschulden und Verurteilungen zu Askaban. Die Leitung kann hier begnadigen. Der Fall bleibt entsprechend markiert in der Akte. Wer noch einsitzt, kommt frei.
 - **Gewahrsam**: alle in einer Zelle oder in Askaban, wie lange sie noch haben und ein Knopf, um sie früher rauszulassen.
+- **Personal** (nur für die Leitung). Hier siehst du alle Mitglieder deiner Truppe in der Stadt mit Rang und Dienststatus. Du kannst Untergebenen einen anderen Rang geben, sie entlassen oder jemandem vor Ort den niedrigsten Rang anbieten. Die Antwort erfolgt am eigenen Bildschirm. Die üblichen Jobvoraussetzungen gelten. Dafür muss [sb-jobs](/modules/sb-jobs) laufen.
 
 ## Zellen und Askaban
 
-Die Zeit läuft nur ab, solange der Gefangene in der Stadt ist, also kann niemand seine Strafe durch Ausloggen absitzen. Wer sich zu weit entfernt, wird zurückgeholt. Ist die Zeit um, wird er am Entlassungspunkt freigelassen.
+Die Haftzeit läuft nur in der Stadt. Ausloggen hilft also nicht. Wer sich zu weit entfernt, wird zurückgeholt und benachrichtigt. Nach Ablauf der Strafe geht es zum Entlassungspunkt. Wer in Abwesenheit vorzeitig freikommt (Begnadigung, **Gewahrsam**, `/release`), landet beim nächsten Besuch mit Zauberstab am Entlassungspunkt.
 
 Das Team richtet die Orte im Spiel ein. Stell dich dorthin, wo er sein soll, und tipp:
 
@@ -96,5 +97,7 @@ Läuft sb-billboards, zeigt jede Tafel, deren Name `wanted` enthält, die offene
 ## Für Entwickler
 
 Andere Ressourcen kommen über [`getAuror()`](/api/auror) an all das heran: prüfen, ob jemand gefesselt ist, eine Akte anlegen, einen Haftbefehl erlassen, ein Register lesen. Die [Events](/reference/events#auror) sagen dir, wenn jemand gefesselt, angeklagt, eingesperrt oder freigelassen wird.
+
+Die Zentrale nutzt Server-Callbacks. Seit 0.2.35 gibt es `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` und `sb-auror:recruit`, im Register außerdem `online` und `totals`. Zwei Migrationen laufen automatisch. `006_lookups` legt Indizes für Registersuche und Fahndungsliste an, `007_pending` merkt sich Entlassungen in Abwesenheit.
 
 Jede Aktion eines Beamten landet außerdem über [`getAdmin().log()`](/api/admin#log) im Aktivitätsprotokoll von [sb-admin](/modules/sb-admin).

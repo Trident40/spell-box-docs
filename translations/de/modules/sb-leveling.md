@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Am unteren Bildschirmrand läuft ein dünner goldener EP-Balken mit deiner Stufe
 
 `/level` öffnet deine Seite: deine Stufe und dein Titel, der nächste Titel und wann er kommt, wie lange es bis zur nächsten Stufe dauert, EP gesamt, Spielzeit, was du bei diesem Besuch verdient hast, die Titelleiter und eine Ruhmeshalle mit den zehn Besten auf dem Server.
 
+Die offene Seite aktualisiert sich selbst. Mit `1` `2` `3` oder den Pfeiltasten wechselst du den Reiter, mit `Esc` schließt du sie. Die Ruhmeshalle zeigt alle Titel, krönt die ersten drei und nennt unter den ersten zehn deinen Platz, falls du dahinter liegst. Die neuesten EP tragen Zeitangaben („vor 2 Min.“). Nach einer Pause erscheint „Willkommen zurück“. Mehrere schnelle EP-Meldungen verschmelzen zu einer.
+
 <figure>
   <img src="/img/level-page.jpg" alt="Die /level-Seite" loading="lazy">
   <figcaption>Die /level-Seite.</figcaption>
@@ -46,12 +48,14 @@ Am unteren Bildschirmrand läuft ein dünner goldener EP-Balken mit deiner Stufe
 
 Jede Minute wird nach zwei Arten von Signalen beurteilt:
 
-- **Echte.** Im Voice reden, eine Chatzeile, ein Befehl, Zaubern, eine Spell-Box-Taste, einen Gegenstand benutzen, eine Tür öffnen, plündern, eine Unterrichtsstunde, ein Kampf. Ein Maus-Jiggler kann die nicht vortäuschen.
+- **Echte Aktionen.** Sprechen im Sprachchat, Chatnachrichten, Befehle, Zaubern, Gegenstände benutzen, Türen oder Truhen öffnen, Beute sammeln, Emotes, Brauen, Kräuterpflege, Briefe lesen, Unterricht, Kämpfe und Tippen oder Klicken in jeder Spell-Box-Oberfläche (Ranzen, Laden, Menü). Eine automatische Mausbewegung täuscht das nicht vor.
 - **Leichte.** Herumlaufen (der Server prüft deine Position selbst) und sich umschauen (die Kamera dreht sich).
 
 Eine Minute mit einem echten Signal zählt immer. Eine Minute mit nur leichten Signalen zählt, solange du in den letzten 15 Minuten etwas Echtes getan hast (`afk.proofMinutes`). Wer herumfliegt und erkundet, verdient weiter. Automatisch gegen eine Wand laufen, im Kreis rennen, eine beschwerte Taste oder ein Jiggler bringen nach ein paar Minuten nichts mehr.
 
 Drei stille Minuten (`afk.awayAfterMinutes`), und du giltst als **abwesend**. Tu irgendetwas Echtes, und du bist sofort wieder da.
+
+Für Sprache gibt es eine Ausnahme. Ein offenes Mikrofon neben Fernseher oder Musik sendet jede Minute durchgehend. Passiert sonst nichts, zählt Sprache nach `afk.proofMinutes` Minuten am Stück erst wieder, sobald die Person etwas anderes tut. Normale Gespräche mit Pausen bleiben davon unberührt.
 
 ::: details Was hält jemanden davon ab, es von seinem Client aus vorzutäuschen?
 Der Client schickt pro Minute einen kleinen Bericht (wie lange sich die Kamera gedreht hat, wie lange du dich bewegt hast, Voice, Aktionen). Bewegung zählt nur, wenn der Server dich auch hat laufen sehen, jede Zahl wird begrenzt, Berichte sind rate-limitiert und nur der neueste wird genommen. Befehle, Gegenstandsnutzung, Unterricht und die spieleigenen Events (Türen, Beute, Zauber, Kämpfe) sieht der Server direkt, die lassen sich also nicht erfinden.
@@ -124,3 +128,5 @@ Jeder Job und jede Gang kann mit `requires.level` eine Stufe verlangen. Siehe [J
 Mit der [Leveling-API](/api/leveling) vergibst du EP, änderst EP auf dem Weg hinein, hängst dich in Stufenaufstiege ein und liest die Stufe von jedem, online oder nicht. Events: `player:xpGained`, `player:levelChanged` und `player:awayChanged`.
 
 Die Stufe wird am Charakter in den Metadaten gespeichert (`leveling`: `{ level, xp, minutes }`), und die Tabelle `sb_leveling` hält eine Kopie für Abfragen und die Ruhmeshalle.
+
+Damit die minütliche Prüfung wenig kostet, werden Zeit-EP alle fünf Minuten beim Charakter verbucht. Stufenwechsel, EP aus `addXp` und Änderungen durch das Team gelten sofort. So bleibt `level` in den Metadaten für Jobanforderungen aktuell. Beim Verlassen wird der Ranglisteneintrag gespeichert. Beim Laden gilt der höhere Stand, sodass beim Ausloggen zwischen zwei Buchungen nichts verloren geht. Die Ruhmeshalle wird 30 Sekunden zwischengespeichert. Lies EP immer über `getLeveling().get(player)` aus, nie direkt aus den Metadaten.

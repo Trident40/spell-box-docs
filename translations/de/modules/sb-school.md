@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ Die Uhr des Spiels läuft mit. ArcaneMP lässt den Server die Sonne steuern, als
 Erwachsene draußen in Hogsmeade sehen dieselbe Sonne wie die Schüler. Willst du lieber deinen eigenen Tag-Nacht-Wechsel, setz `day.syncGameClock` auf `false`.
 :::
 
-Im HUD sehen Schüler unter ihrem Geldbeutel, was gerade ansteht, mit Countdown: die Stunde und ihr Raum ("beginnt in", dann "noch"), danach Mittagessen, Freizeit oder Sperrstunde. Alle sehen die Schlossuhr neben ihrem Aufenthaltsort. Beides kommt von `sb-school`, über [`player.ui.track`](/api/player#player-ui-track) und die Uhr von sb-ui.
+Unter dem Geldbeutel sehen Schüler im HUD den aktuellen Programmpunkt mit Countdown. Erst erscheinen Fach und Raum („beginnt in“, dann „noch“), danach Mittagessen, Freizeit oder Sperrstunde. Die Karte zeigt den Weg („Auf zu das Zauberkunstklassenzimmer“) und im Raum „Auf deinem Platz“ samt Unterrichtsthema. In Freistunden und Freizeit nennt sie den nächsten Termin nach der Schlossuhr („Als Nächstes: Zaubertränke um 14:00“). Alle sehen die Schlossuhr neben ihrem Standort. Beides liefert `sb-school` über [`player.ui.track`](/api/player#player-ui-track) und die Uhr von sb-ui.
 
 ### Gruppen
 
@@ -42,7 +42,7 @@ Hunderte Schüler passen nicht alle in ein Zauberkunst-Klassenzimmer, also wird 
 
 In jedem Stundenslot rotiert der Stundenplan jeden Jahrgang durch seine Fächer. Ein Klassenzimmer nimmt immer nur einen Jahrgang auf, und standardmäßig teilen sich beide Hälften eines Jahrgangs den Raum (`day.sectionsPerRoom: 2`), genau wie in den Büchern. Ist für einen Jahrgang nichts frei, bekommt diese Gruppe eine Freistunde: eine gute Zeit für die Bibliothek.
 
-`/timetable` zeigt einem Schüler seine Gruppe, die Uhrzeit im Spiel und seine nächsten Stunden.
+`/timetable` zeigt Schülern ihre Gruppe, die Spielzeit und die nächsten Stunden. » markiert den laufenden Abschnitt.
 
 ### Der Unterricht läuft von selbst
 
@@ -66,7 +66,7 @@ Jedes Fach hat einen **Ort**: ein Klassenzimmer, Gewächshaus drei, das Quidditc
 
 Zum Mittagessen werden Schüler in die Große Halle geschickt. Zur Sperrstunde geht es zurück in den eigenen Gemeinschaftsraum. Fünf Minuten danach (`curfew.graceMinutes`) gilt jeder, der noch durch die Gänge streift, als **nicht im Bett**. Vertrauensschüler und Team sehen mit `/outofbed`, wer das ist, und was dann passiert, liegt bei ihnen. Setz `curfew.autoPoints`, wenn das Schloss lieber selbst Punkte abziehen soll.
 
-Astronomie ist die Ausnahme: Sie findet nachts statt, zu Beginn der Sperrstunde, jede Nacht ein anderer Jahrgang.
+Astronomie findet ausnahmsweise nachts zu Beginn der Sperrstunde statt, reihum ein Jahrgang pro Nacht. Nach Unterrichtsschluss erhalten Schüler die Schonfrist und den Weg zum Gemeinschaftsraum, bevor sie als unerlaubt unterwegs gelten.
 
 ## Den Weg zum Unterricht finden
 
@@ -146,7 +146,7 @@ Schalt das Üben mit `learning.practice: false` ab, dann bringt die Theorie alle
 
 ## Durch die Jahrgänge
 
-Mit `progression.mode: "auto"` (Standard) rückt ein Schüler einen Jahrgang auf, nachdem er darin 4 Stunden besucht hat (`progression.classesPerYear`). Dann:
+Mit `progression.mode: "auto"` (Standard) steigen Schüler nach 4 besuchten Stunden im Jahrgang auf (`progression.classesPerYear`). Nach jeder Stunde sehen sie ihren Fortschritt („2 von 4 Stunden im 3. Jahrgang geschafft.“), ebenso mit `/school`. Danach geht es so weiter.
 
 - Am Ende des **fünften Jahrgangs** legt er seine **ZAGs** ab und am Ende des **siebten** seine **UTZ**, in jedem Fach, das er belegt. Die Note ergibt sich daraus, wie viel er von diesem Fach beherrscht: 90 % der Lektionen sind ein O, 70 % ein E, 50 % ein A und so weiter bis T. Eine Note, die ein Professor schon mit `/exam` vergeben hat, bleibt. Die Ergebnisse kommen per Eule. (`progression.autoExams`)
 - Nach dem siebten Jahrgang macht er automatisch seinen **Abschluss**, solange er die `graduation`-Regeln erfüllt (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Jeder Charakter trägt seine Hogwarts-Akte ein Leben lang mit sich: Haus, wie we
 
 ## Die Stundengläser
 
-Die vier riesigen Stundengläser in der Empfangshalle füllen sich mit den Hauspunkten des Servers, für alle gleich. Versucht das Spiel, eigene Punkte zu verteilen (zum Beispiel bei einer Einzelspieler-Quest), wird das standardmäßig abgelehnt, also zählen nur die Punkte von Spell-Box. Setz `hourglasses.gameAwards` auf `"count"`, um die auch durchzulassen.
+Die vier riesigen Sanduhren in der Empfangshalle zeigen allen dieselben Hauspunkte des Servers. Viele gleichzeitige Vergaben (etwa bei Unterrichtsschluss für vierzig Schüler) bewegen die Sanduhren einmal und erzeugen einen Schreibvorgang je Haus. Standardmäßig zählen nur Spell-Box-Punkte. Setze `hourglasses.gameAwards` auf `"count"`, damit auch Punkte aus dem Spiel selbst zählen, etwa aus Einzelspielerquests.
 
 Endet ein Schuljahr mit einem klaren Sieger, hängen dessen Banner in der Großen Halle.
 
