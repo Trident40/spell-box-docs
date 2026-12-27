@@ -99,6 +99,7 @@ const en: SiteStrings = {
     '/api/thirdeye': '3rd eye',
     '/api/auror': 'Auror',
     '/api/admin': 'Admin',
+    '/api/menu': 'Quick menu',
     '/api/i18n': 'Translations',
     '/api/money': 'Money helpers',
     '/api/views-and-focus': 'Managed views & focus',

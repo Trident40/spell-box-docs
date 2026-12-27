@@ -62,6 +62,14 @@ Fired by [`sb-spells`](/modules/sb-spells).
 | `player:spellLearned` | `player, spell` | A spell was granted. |
 | `player:spellForgotten` | `player, spell` | A spell was revoked. |
 
+## Quick menu
+
+Fired by [`sb-menu`](/modules/sb-menu).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `menu:ready` | none | sb-menu has started (or restarted). Add your entries now. [`onMenu`](/api/menu#onmenu) listens for you. |
+
 ## Leveling
 
 Fired by [`sb-leveling`](/modules/sb-leveling).

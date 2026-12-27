@@ -18,6 +18,7 @@ Spell-Box is sixteen resources. One is the core, and the other fifteen sit on to
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Counters to buy and sell at: Ministry shops, shops run by a job, and premises players buy with a deed.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurors and the Patrol: Incarcerous, searches, cells, Azkaban, fines, warrants and criminal records.</span></a>
+  <a class="card" href="./sb-menu"><b>sb-menu</b><span>The quick menu: one key that lists everything your character can open, and the keys.</span></a>
   <a class="card" href="./sb-admin"><b>sb-admin</b><span>The staff menu (F7) and a web panel: bans, warns, reports, spectate, noclip, a live console and staff roles.</span></a>
 </div>
 
@@ -35,6 +36,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-jobs` | Duty, wages, the job board, boss tools. | Jobs still exist as data in the core, so `player.setJob` still works. |
 | `sb-gringotts` | The bank commands and the counter page. | Vault balances still exist, there's just no counter to visit. |
 | `sb-inventory` | The satchel screen, clothes, stashes and `/give`. | Items still exist and can be used through the API. |
+| `sb-menu` | The quick menu (F6) and its Keys list. | Nothing else needs it. Every screen still opens on its own key or command. |
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
