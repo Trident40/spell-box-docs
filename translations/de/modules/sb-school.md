@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Prüfungsergebnisse bleiben als [Hogwarts-Akte](#hogwarts-records) beim Charakte
 ::: tip Keine Schule auf deinem Server?
 Lass diese Ressource weg und setz `characters.startingStage` in `core.json` von `sb-core` auf `"graduate"`. Dann starten alle als Erwachsene.
 :::
+
+## Die Fragen des Sprechenden Huts
+
+Standardmäßig entscheidet der Hut allein (`"sorting": "random"`). Mit `"sorting": "quiz"` in `school.json` stellt der Hut im Charaktereditor erst ein paar Fragen. Danach ruft er das Haus aus, zu dem die Antworten am besten passen. Erst dann sehen die Spieler ihr Haus.
+
+Beim ersten Start wird `config/sorting.json` mit acht Fragen angelegt. So sieht eine davon aus.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` ist ein kurzer, eindeutiger Name, den du selbst wählst. Erlaubt sind Kleinbuchstaben, Ziffern und `_`.
+- `answers` enthält 2 bis 6 Antworten. In `houses` steht, wie viele Punkte jedes Haus für eine Antwort bekommt. Eine Antwort kann auch für zwei Häuser sprechen, etwa `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Das Haus mit den meisten Punkten gewinnt. Teilen sich zwei Häuser den ersten Platz, entscheidet der Hut zwischen ihnen.
+
+Mit `sortingQuiz.questions` in `school.json` legst du fest, wie viele Fragen jeder neue Charakter bekommt (standardmäßig 6). Der Hut zieht sie zufällig aus der Datei, sodass zwei Spieler selten dieselben Fragen bekommen. Schreib so viele, wie du möchtest.
+
+Das solltest du noch wissen.
+
+- Der Server zählt die Punkte. Die Seite erhält nur die Fragen und Antworten und erfährt nie, welche Antwort welches Haus begünstigt. Der Charakter kommt in das Haus, das der Hut ausgerufen hat.
+- Wenn keine einzige Antwort in deiner Datei einem bestimmten Haus Punkte gibt, startet sb-school nicht und nennt dir das betroffene Haus. So bleibt kein Haus unbemerkt leer.
+- Die mitgelieferten Fragen gibt es in allen zwölf Sprachen. Eine umgeschriebene Frage erscheint genau so, wie du sie geschrieben hast.
+- Auch Absolventen, die du mit `allowMatureStudents` erstellst, beantworten die Fragen. So erinnert sich der Hut daran, in welchem Haus sie waren.
+- Erstellst du einen Charakter ohne Editor (`/newchar` im Chat), entfallen die Fragen und der Hut entscheidet allein.
 
 ## Der Schultag
 
@@ -231,7 +264,9 @@ Die Fach-IDs sind dieselben, die Jobs in ihren Voraussetzungen nutzen, `"newts":
 
 | Einstellung | Standard | Was sie macht |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: Der Hut entscheidet bei der Erstellung. `choice`: Spieler wählen im Editor. `staff`: Ein Professor teilt sie mit `/sortplayer` ein. |
+| `sorting` | `"random"` | `random`: Der Hut entscheidet bei der Erstellung. `quiz`: Der Hut stellt im Editor [seine Fragen](#the-sorting-hat-s-questions) und entscheidet anhand der Antworten. `choice`: Spieler wählen im Editor. `staff`: Ein Professor teilt sie mit `/sortplayer` ein. |
+| `sortingQuiz.questions` | `6` | Bei `quiz` die Anzahl der Fragen, die der Hut für jeden neuen Charakter zufällig aus `sorting.json` zieht. Bei `0` stellt er alle Fragen. |
+| `sortingQuiz.shuffle` | `true` | Bei `quiz` werden die Fragen und Antworten jedes Mal neu gemischt. |
 | `allowMatureStudents` | `false` | Lässt neue Charaktere die Schule überspringen und als Absolventen starten. |
 | `studentAllowance` | `"5s"` | Taschengeld für Schüler... |
 | `allowanceMinutes` | `15` | ...so oft ausgezahlt. |

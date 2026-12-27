@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Pierwsza godzina na serwerze
@@ -13,8 +13,11 @@ Otwórz `sb-school/config/school.json`. Ustawienie `sorting` jest najważniejsze
 | Wartość | Co się dzieje |
 | --- | --- |
 | `"random"` | Tiara decyduje przy tworzeniu postaci. To ustawienie domyślne. |
+| `"quiz"` | Tiara zadaje w kreatorze kilka pytań i na podstawie odpowiedzi przydziela postać do domu. Nikt nie zna swojego domu, dopóki Tiara go nie ogłosi. |
 | `"choice"` | Gracze sami wybierają dom w kreatorze. |
 | `"staff"` | Nowi uczniowie przychodzą bez przydziału, a profesor przydziela ich osobiście komendą `/sortplayer`. Cudowne na prawdziwą ceremonię. |
+
+Przy ustawieniu `"quiz"` możesz zmieniać pytania w `sb-school/config/sorting.json`. Zobacz [Pytania Tiary Przydziału](/modules/sb-school#the-sorting-hat-s-questions).
 
 Skoro już tam jesteś: `allowMatureStudents` pozwala nowym postaciom pominąć szkołę i zacząć jako absolwenci. Domyślnie jest wyłączone.
 

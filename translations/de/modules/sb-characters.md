@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ Das fertige Aussehen wird mit dem neuen Charakter geschickt und von `sb-core` ge
   <figcaption>Die Einteilung.</figcaption>
 </figure>
 
-Je nach `sorting` in [`school.json`](/reference/config#school-json) zeigt **Die Einteilung** die Entscheidung des Sprechenden Huts, vier Häuser zur Auswahl oder einen Hinweis auf die persönliche Einteilung durch einen Professor. Danach kommt der Brief. *Annehmen & beginnen* führt direkt zur Wahl des Aufwachorts, ohne erneuten Klick auf die neue Karte.
+Je nach `sorting` in [`school.json`](/reference/config#school-json) zeigt **Die Einteilung** die Entscheidung des Sprechenden Huts, seine Fragen, vier Häuser zur Auswahl oder einen Hinweis auf die persönliche Einteilung durch einen Professor. Danach kommt der Brief. *Annehmen & beginnen* führt direkt zur Wahl des Aufwachorts, ohne erneuten Klick auf die neue Karte.
+
+Mit `"sorting": "quiz"` stellt der Hut seine Fragen nacheinander. Klick auf eine Antwort oder drück die entsprechende Zifferntaste. Mit *Zurück* kommst du zur vorigen Frage. Nach der letzten Antwort überlegt der Hut kurz und ruft dein Haus aus. Vor dem Brief kannst du mit *Den Hut noch einmal aufsetzen* einen neuen Versuch starten.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Eine Frage des Sprechenden Huts" loading="lazy">
+  <figcaption>Der Hut hat ein paar Fragen.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="Der Sprechende Hut ruft ein Haus aus" loading="lazy">
+  <figcaption>Dann lieber…</figcaption>
+</figure>
+
+In [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) legst du die Fragen fest und bestimmst, für welches Haus jede Antwort spricht.
 
 <figure>
   <img src="/img/letter.jpg" alt="Der Hogwarts-Brief" loading="lazy">
@@ -67,6 +81,8 @@ Nach der Wahl eines Charakters entscheiden Spieler, wo sie aufwachen.
 - **Jeder Ort, den du einrichtest**: ein Flohfeuer über seinen Namen oder eine genaue Stelle. Ab Werk sind das Hogsmeade für alle und die Große Halle für Schüler.
 
 Der letzte Aufwachort ist für jeden Charakter vorausgewählt. Zifferntasten wählen sofort, Rücktaste oder Esc führt zur Charakterauswahl zurück. Bei nur einem Ort entfällt der Bildschirm. Wer über [sb-auror](/modules/sb-auror) in einer Zelle oder in Askaban sitzt, kehrt direkt in die Zelle zurück. Flohflammen erscheinen nur, wenn das Spiel sie auf der Karte findet.
+
+Die Spieler landen auf dem Boden direkt unter ihrem Aufwachort. Das Spiel hält sie dort, bis der Raum geladen ist. So klappt das Aufwachen auch hoch oben im Schloss, etwa in einem Schlafsaal, einem Turm oder einem Gemeinschaftsraum. Wer sich auf einem Besen abgemeldet hat, fällt zu Boden, ohne Schaden zu nehmen.
 
 Im Chat lässt `/play <slot>` ihn dort aufwachen, wo er aufgehört hat, und `/play <slot> <where>` wählt einen anderen Ort über seine ID: `last`, `common_room` oder einen von deinen, der kein Flohfeuer ist.
 

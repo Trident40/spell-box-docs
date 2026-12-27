@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ El aspecto final se envía con el personaje nuevo y lo guarda `sb-core`. Mira [a
   <figcaption>La Selección.</figcaption>
 </figure>
 
-Según `sorting` en [`school.json`](/reference/config#school-json), **La Selección** muestra la decisión del Sombrero Seleccionador, cuatro casas para elegir o un aviso de que un profesor te asignará casa en persona. Después llega la carta. *Aceptar y empezar* lleva directamente a elegir dónde despertar sin volver a pulsar la tarjeta.
+Según `sorting` en [`school.json`](/reference/config#school-json), **La Selección** muestra la decisión del Sombrero Seleccionador, sus preguntas, cuatro casas para elegir o un aviso de que un profesor te asignará casa en persona. Después llega la carta. *Aceptar y empezar* lleva directamente a elegir dónde despertar sin volver a pulsar la tarjeta.
+
+Con `"sorting": "quiz"`, el Sombrero hace las preguntas de una en una. Haz clic en una respuesta o pulsa la tecla con su número. Con *Atrás* vuelves a la pregunta anterior. Tras la última respuesta, el Sombrero se lo piensa un momento y anuncia tu casa. Si quieres intentarlo otra vez antes de recibir la carta, elige *Volver a ponerte el Sombrero*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Una de las preguntas del Sombrero Seleccionador" loading="lazy">
+  <figcaption>El Sombrero tiene unas preguntas.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="El Sombrero Seleccionador anuncia una casa" loading="lazy">
+  <figcaption>Que sea…</figcaption>
+</figure>
+
+En [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) defines las preguntas y qué casa favorece cada respuesta.
 
 <figure>
   <img src="/img/letter.jpg" alt="La carta de Hogwarts" loading="lazy">
@@ -67,6 +81,8 @@ Después de elegir un personaje, los jugadores eligen dónde despiertan.
 - **Cualquier sitio que prepares**: una Llama Flu por su nombre, o un sitio exacto. De serie son Hogsmeade para todo el mundo y el Gran Comedor para los alumnos.
 
 Cada personaje tiene preseleccionado su último lugar de despertar. Los números eligen al instante y Retroceso o Esc vuelve a los personajes. Si solo hay una opción se omite la pantalla. Los presos de [sb-auror](/modules/sb-auror) en el calabozo o Azkaban vuelven directamente a su celda. Solo aparecen las llamas Flu que el juego localiza en su mapa.
+
+Los jugadores aparecen en el suelo justo debajo del punto elegido. El juego los mantiene ahí hasta que se carga la sala. Así funcionan también los puntos en lo alto del castillo, como un dormitorio, una torre o una sala común. Quien se haya desconectado en una escoba cae al suelo sin sufrir daño.
 
 Desde el chat, `/play <slot>` le despierta donde lo dejó, y `/play <slot> <where>` elige otro sitio por su id: `last`, `common_room` o uno de los tuyos que no sea una Llama Flu.
 

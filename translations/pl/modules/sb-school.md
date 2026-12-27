@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Wyniki egzaminów zostają z postacią jako jej [akta Hogwartu](#hogwarts-record
 ::: tip Twój serwer nie ma szkoły?
 Pomiń ten zasób i ustaw `characters.startingStage` na `"graduate"` w `core.json` z `sb-core`. Wszyscy zaczynają jako dorośli.
 :::
+
+## Pytania Tiary Przydziału
+
+Domyślnie Tiara decyduje sama (`"sorting": "random"`). Ustaw `"sorting": "quiz"` w `school.json`, a najpierw zada kilka pytań w kreatorze postaci. Potem ogłosi nazwę domu, na który wskazują odpowiedzi. Dopiero wtedy gracz zobaczy swój dom.
+
+Pytania znajdziesz w `config/sorting.json`. Przy pierwszym uruchomieniu powstaje plik z ośmioma pytaniami na początek. Tak wygląda jedno z nich.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` to krótka, unikalna nazwa, którą wybierasz samodzielnie. Używaj małych liter, cyfr i znaku `_`.
+- `answers` zawiera od 2 do 6 odpowiedzi. `houses` określa, ile punktów za daną odpowiedź dostaje każdy dom. Jedna odpowiedź może sprzyjać dwóm domom, na przykład `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Wygrywa dom z największą liczbą punktów. Jeśli dwa domy zajmują pierwsze miejsce ex aequo, Tiara wybiera jeden z nich.
+
+`sortingQuiz.questions` w `school.json` określa liczbę pytań dla każdej nowej postaci (domyślnie 6). Pytania są losowane z pliku, więc dwóch graczy rzadko trafia na ten sam zestaw. Możesz napisać tyle pytań, ile chcesz.
+
+Warto pamiętać o kilku rzeczach.
+
+- Punkty liczy serwer. Strona dostaje tylko pytania i odpowiedzi, bez informacji o tym, którym domom sprzyjają. Postać trafia do domu ogłoszonego przez Tiarę.
+- Jeśli w pliku żadna odpowiedź nie daje punktów któremuś z domów, sb-school nie uruchomi się i wskaże ten dom. Dzięki temu nie wykluczysz go z przydziału bez swojej wiedzy.
+- Gotowe pytania są dostępne we wszystkich dwunastu językach. Po zmianie pytanie wyświetla się dokładnie w podanej przez ciebie wersji.
+- Absolwenci utworzeni za pomocą `allowMatureStudents` też odpowiadają na pytania. W ten sposób Tiara przypomina sobie, do którego domu należeli.
+- Jeśli tworzysz postać poza kreatorem (przez `/newchar` na czacie), pomijasz pytania i Tiara decyduje sama.
 
 ## Dzień w szkole
 
@@ -231,7 +264,9 @@ Id przedmiotów to te same, których prace używają w wymaganiach, więc `"newt
 
 | Ustawienie | Domyślnie | Co robi |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: Tiara decyduje przy tworzeniu. `choice`: gracze wybierają w kreatorze. `staff`: profesor przydziela przez `/sortplayer`. |
+| `sorting` | `"random"` | `random`: Tiara decyduje przy tworzeniu. `quiz`: Tiara zadaje [pytania](#the-sorting-hat-s-questions) w kreatorze i decyduje na podstawie odpowiedzi. `choice`: gracze wybierają w kreatorze. `staff`: profesor przydziela przez `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | W trybie `quiz` określa liczbę pytań losowanych z `sorting.json` dla każdej nowej postaci. Wartość `0` oznacza wszystkie pytania. |
+| `sortingQuiz.shuffle` | `true` | W trybie `quiz` za każdym razem zmienia kolejność pytań i odpowiedzi. |
 | `allowMatureStudents` | `false` | Pozwala nowym postaciom pominąć szkołę i zacząć jako absolwenci. |
 | `studentAllowance` | `"5s"` | Kieszonkowe dla uczniów... |
 | `allowanceMinutes` | `15` | ...wypłacane tak często. |

@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ L’aspetto finito viene inviato insieme al nuovo personaggio e salvato da `sb-c
   <figcaption>Lo Smistamento.</figcaption>
 </figure>
 
-A seconda di `sorting` in [`school.json`](/reference/config#school-json), **Lo Smistamento** mostra la decisione del Cappello Parlante, quattro case tra cui scegliere o un avviso che un professore ti smisterà di persona. Poi arriva la lettera. *Accetta e inizia* porta direttamente alla scelta del risveglio senza ricliccare sulla carta.
+A seconda di `sorting` in [`school.json`](/reference/config#school-json), **Lo Smistamento** mostra la decisione del Cappello Parlante, le sue domande, quattro case tra cui scegliere o un avviso che un professore ti smisterà di persona. Poi arriva la lettera. *Accetta e inizia* porta direttamente alla scelta del luogo di risveglio senza dover cliccare di nuovo sulla carta.
+
+Con `"sorting": "quiz"` il Cappello fa una domanda alla volta. Clicca su una risposta o premi il numero corrispondente. Con *Indietro* torni alla domanda precedente. Dopo l’ultima risposta il Cappello ci pensa un po’ e annuncia la casa. Se vuoi riprovare prima che arrivi la lettera, scegli *Rimetti il Cappello*.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Una delle domande del Cappello Parlante" loading="lazy">
+  <figcaption>Il Cappello ha qualche domanda per te.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="Il Cappello Parlante annuncia una casa" loading="lazy">
+  <figcaption>Meglio…</figcaption>
+</figure>
+
+In [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) imposti le domande e le case favorite da ogni risposta.
 
 <figure>
   <img src="/img/letter.jpg" alt="La lettera da Hogwarts" loading="lazy">
@@ -67,6 +81,8 @@ Dopo aver scelto un personaggio, i giocatori decidono dove svegliarsi.
 - **Qualsiasi posto che hai impostato**: una Fiamma della Metropolvere per nome, oppure un punto esatto. Di base c’è Hogsmeade per tutti e la Sala Grande per gli studenti.
 
 Per ogni personaggio è preselezionato l’ultimo luogo di risveglio. I numeri scelgono subito, Backspace o Esc torna ai personaggi. Con una sola scelta salti la schermata. Chi è in cella o ad Azkaban tramite [sb-auror](/modules/sb-auror) torna direttamente in cella. Compaiono solo le Fiamme della Metropolvere che il gioco trova sulla mappa.
+
+Il gioco posa il personaggio sul pavimento subito sotto il punto scelto e lo trattiene lì finché la stanza non è caricata. Così funzionano anche i punti ai piani alti del castello, come dormitori, torri e sale comuni. Chi si è disconnesso a cavallo di una scopa cade a terra senza subire danni.
 
 Dalla chat, `/play <slot>` lo fa svegliare dove si era fermato, e `/play <slot> <where>` sceglie un altro posto tramite il suo id: `last`, `common_room` o uno dei tuoi che non sia una Fiamma della Metropolvere.
 

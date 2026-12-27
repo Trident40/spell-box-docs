@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Examenresultaten blijven aan het personage hangen als zijn [Zweinstein-dossier](
 ::: tip Geen school op je server?
 Laat deze resource weg en zet `characters.startingStage` op `"graduate"` in `core.json` van `sb-core`. Iedereen begint dan als volwassene.
 :::
+
+## De vragen van de Sorteerhoed
+
+Standaard beslist de Hoed zelf (`"sorting": "random"`). Zet `"sorting": "quiz"` in `school.json`. Dan stelt de Hoed eerst een paar vragen in de personage-editor. Daarna roept hij de afdeling om die het best bij de antwoorden past. Pas dan zien de spelers hun afdeling.
+
+De vragen staan in `config/sorting.json`. Bij de eerste start krijg je alvast acht vragen. Zo ziet er eentje uit.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` is een korte, unieke naam die je zelf kiest. Je kunt kleine letters, cijfers en `_` gebruiken.
+- In `answers` zet je 2 tot 6 antwoorden. Met `houses` geef je aan hoeveel punten elke afdeling voor een antwoord krijgt. Eén antwoord kan twee afdelingen punten opleveren, bijvoorbeeld `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- De afdeling met de meeste punten wint. Staan twee afdelingen samen bovenaan, dan kiest de Hoed tussen die twee.
+
+Met `sortingQuiz.questions` in `school.json` bepaal je hoeveel vragen elk nieuw personage krijgt (standaard 6). De Hoed trekt ze willekeurig uit het bestand, dus twee spelers krijgen zelden dezelfde reeks. Schrijf er zoveel je wilt.
+
+Dit is ook handig om te weten.
+
+- De server telt de punten. De pagina ontvangt alleen de vragen en antwoorden. Welke afdeling voor een antwoord punten krijgt, blijft geheim. Het personage komt bij de afdeling die de Hoed heeft omgeroepen.
+- Als geen enkel antwoord in je bestand een bepaalde afdeling punten oplevert, start sb-school niet en krijg je te zien om welke afdeling het gaat. Zo blijft die niet ongemerkt leeg.
+- De meegeleverde vragen zijn er in alle twaalf talen. Herschrijf je een vraag, dan verschijnt die precies zoals je hem hebt geschreven.
+- Ook afgestudeerden die je met `allowMatureStudents` maakt, krijgen de vragen. Zo herinnert de Hoed zich bij welke afdeling ze zaten.
+- Maak je een personage zonder de editor (met `/newchar` in de chat), dan sla je de vragen over en beslist de Hoed zelf.
 
 ## De schooldag
 
@@ -231,7 +264,9 @@ De vak-id's zijn dezelfde die banen in hun eisen gebruiken, dus `"newts": { "def
 
 | Instelling | Standaard | Wat het doet |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: de Hoed beslist bij het aanmaken. `choice`: spelers kiezen in de editor. `staff`: een professor deelt ze in met `/sortplayer`. |
+| `sorting` | `"random"` | `random`: de Hoed beslist bij het aanmaken. `quiz`: de Hoed stelt [zijn vragen](#the-sorting-hat-s-questions) in de editor en beslist op basis van de antwoorden. `choice`: spelers kiezen in de editor. `staff`: een professor deelt ze in met `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | Bij `quiz` het aantal vragen dat de Hoed per nieuw personage willekeurig uit `sorting.json` trekt. Met `0` stelt hij alle vragen. |
+| `sortingQuiz.shuffle` | `true` | Bij `quiz` krijgen de vragen en de antwoorden elke keer een andere volgorde. |
 | `allowMatureStudents` | `false` | Laat nieuwe personages school overslaan en als afgestudeerde beginnen. |
 | `studentAllowance` | `"5s"` | Zakgeld voor leerlingen... |
 | `allowanceMinutes` | `15` | ...zo vaak uitbetaald. |

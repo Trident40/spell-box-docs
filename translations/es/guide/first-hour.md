@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # La primera hora en tu servidor
@@ -13,8 +13,11 @@ Abre `sb-school/config/school.json`. El ajuste `sorting` es el importante:
 | Valor | Qué pasa |
 | --- | --- |
 | `"random"` | El Sombrero decide cuando se crea el personaje. Es el valor por defecto. |
+| `"quiz"` | El Sombrero Seleccionador hace unas preguntas en el creador de personajes y asigna la casa según las respuestas. Nadie sabe a qué casa pertenece hasta que el Sombrero la anuncia. |
 | `"choice"` | Los jugadores eligen su casa en el creador. |
 | `"staff"` | Los alumnos nuevos llegan sin casa y un profesor los selecciona en persona con `/sortplayer`. Precioso para una ceremonia como es debido. |
+
+Con `"quiz"` puedes reescribir las preguntas en `sb-school/config/sorting.json`. Consulta [las preguntas del Sombrero Seleccionador](/modules/sb-school#the-sorting-hat-s-questions).
 
 Ya que estás ahí, `allowMatureStudents` deja que los personajes nuevos se salten el colegio y empiecen como graduados. Viene desactivado.
 

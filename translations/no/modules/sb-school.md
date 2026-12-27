@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Eksamensresultatene følger karakteren som [Galtvort-historikken](#hogwarts-reco
 ::: tip Ingen skole på serveren din?
 Dropp denne ressursen og sett `characters.startingStage` til `"graduate"` i `core.json` i `sb-core`. Alle starter som voksne.
 :::
+
+## Spørsmålene fra Valghatten
+
+Som standard bestemmer Hatten selv (`"sorting": "random"`). Velg `"sorting": "quiz"` i `school.json` for å la Hatten stille noen spørsmål mens spilleren lager karakteren sin. Så roper Hatten ut navnet på huset som svarene peker mot. Først da får spilleren se huset sitt.
+
+Spørsmålene ligger i `config/sorting.json`. Ved første oppstart får du åtte spørsmål i filen så du har noe å begynne med. Slik ser et spørsmål ut.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` er et kort navn du velger selv. Bruk små bokstaver, tall og `_`. Navnet må være unikt.
+- `answers` inneholder 2 til 6 svar. `houses` angir hvor mange poeng svaret gir hvert hus. Ett svar kan gi poeng til to hus, for eksempel `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Huset med flest poeng til slutt vinner. Ligger to hus likt på topp, velger Hatten mellom dem.
+
+`sortingQuiz.questions` i `school.json` angir hvor mange spørsmål hver ny karakter får (6 som standard). Spørsmålene trekkes tilfeldig fra filen, så to spillere får sjelden samme sett. Du kan skrive så mange spørsmål du vil.
+
+Her er noen ting det er greit å vite.
+
+- Serveren regner ut poengene. Siden får bare spørsmålene og svarene, aldri opplysninger om hvilke hus svarene gir poeng til. Karakteren får huset Hatten ropte ut.
+- Hvis ingen av svarene i filen gir poeng til et av husene, nekter sb-school å starte og sier hvilket hus det gjelder. Da slipper du at et hus blir stående uten elever uten at du merker det.
+- Spørsmålene som følger med, finnes på alle tolv språk. Skriver du om et spørsmål, vises det slik du skrev det.
+- Karakterer som starter som uteksaminerte med `allowMatureStudents`, svarer også på spørsmålene. Slik husker Hatten hvilket hus de gikk i.
+- Lager du en karakter uten å bruke skjermen for å opprette karakterer (med `/newchar` i chatten), hopper du over spørsmålene og Hatten bestemmer selv.
 
 ## Skoledagen
 
@@ -231,7 +264,9 @@ Fag-ID-ene er de samme jobbene bruker i kravene sine, så `"newts": { "defence":
 
 | Innstilling | Standard | Hva den gjør |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: Hatten bestemmer når karakteren lages. `choice`: spillerne velger i skaperen. `staff`: en professor sorterer dem med `/sortplayer`. |
+| `sorting` | `"random"` | Med `random` bestemmer Hatten når karakteren lages. Med `quiz` stiller Hatten [spørsmålene sine](#the-sorting-hat-s-questions) mens spilleren lager karakteren, og velger hus ut fra svarene. Med `choice` velger spillerne selv på samme skjerm. Med `staff` fordeler en professor elevene med `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | Med `quiz` angir dette hvor mange spørsmål som trekkes tilfeldig fra `sorting.json` for hver ny karakter. Med `0` får alle samtlige spørsmål. |
+| `sortingQuiz.shuffle` | `true` | Med `quiz` stokkes både spørsmål og svar på nytt hver gang. |
 | `allowMatureStudents` | `false` | Lar nye karakterer hoppe over skolen og starte som uteksaminerte. |
 | `studentAllowance` | `"5s"` | Lommepenger for elever... |
 | `allowanceMinutes` | `15` | ...betalt så ofte. |

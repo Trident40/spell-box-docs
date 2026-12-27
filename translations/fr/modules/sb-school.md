@@ -1,5 +1,5 @@
 ---
-source: 72709c7adf
+source: 2ce8184ddc
 ---
 
 # sb-school
@@ -15,6 +15,39 @@ Les résultats d’examen restent avec le personnage dans son [dossier de Poudla
 ::: tip Pas d’école sur ton serveur ?
 Laisse cette ressource de côté et mets `characters.startingStage` à `"graduate"` dans le `core.json` de `sb-core`. Tout le monde commence adulte.
 :::
+
+## Les questions du Choixpeau
+
+Par défaut, le Choixpeau décide seul (`"sorting": "random"`). Mets `"sorting": "quiz"` dans `school.json` pour qu’il pose d’abord quelques questions dans l’éditeur de personnage. Il annonce ensuite la maison qui correspond le mieux aux réponses. C’est seulement à ce moment que les joueurs découvrent leur maison.
+
+Les questions se trouvent dans `config/sorting.json`. Au premier démarrage, le jeu crée ce fichier avec huit questions pour commencer. En voici une.
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` est un nom court et unique que tu choisis. Tu peux utiliser des lettres minuscules, des chiffres et `_`.
+- `answers` accepte de 2 à 6 réponses. Dans `houses`, tu indiques combien de points la réponse rapporte à chaque maison. Une réponse peut favoriser deux maisons, par exemple `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- La maison qui a le plus de points à la fin l’emporte. Si deux maisons arrivent à égalité en tête, le Choixpeau les départage.
+
+Le réglage `sortingQuiz.questions` dans `school.json` indique combien de questions reçoit chaque nouveau personnage (6 par défaut). Le Choixpeau les tire au hasard dans le fichier, donc deux joueurs ont rarement le même questionnaire. Écris autant de questions que tu veux.
+
+Quelques détails à garder en tête.
+
+- Le serveur compte les points. La page reçoit uniquement les questions et les réponses, sans savoir quelle maison chaque réponse favorise. Le personnage rejoint la maison annoncée par le Choixpeau.
+- Si aucune réponse de ton fichier ne rapporte de points à une maison, sb-school refuse de démarrer et te dit de quelle maison il s’agit. Elle ne risque donc pas de rester vide sans que tu t’en aperçoives.
+- Les questions fournies existent dans les douze langues. Si tu réécris une question, elle s’affiche telle que tu l’as écrite.
+- Les diplômés créés avec `allowMatureStudents` répondent aussi aux questions. C’est ainsi que le Choixpeau se rappelle à quelle maison ils appartenaient.
+- Si tu crées un personnage sans passer par l’éditeur (avec `/newchar` dans le chat), le Choixpeau saute les questions et décide seul.
 
 ## La journée d’école
 
@@ -231,7 +264,9 @@ Les ids des matières sont ceux qu’utilisent les métiers dans leurs condition
 
 | Réglage | Par défaut | Ce qu’il fait |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random` : le Choixpeau décide à la création. `choice` : les joueurs choisissent dans l’éditeur. `staff` : un professeur les répartit avec `/sortplayer`. |
+| `sorting` | `"random"` | `random` : le Choixpeau décide à la création. `quiz` : le Choixpeau pose [ses questions](#the-sorting-hat-s-questions) dans l’éditeur et décide en fonction des réponses. `choice` : les joueurs choisissent dans l’éditeur. `staff` : un professeur les répartit avec `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | Avec `quiz`, nombre de questions tirées au hasard dans `sorting.json` pour chaque nouveau personnage. Avec `0`, le Choixpeau les pose toutes. |
+| `sortingQuiz.shuffle` | `true` | Avec `quiz`, les questions et les réponses changent d’ordre à chaque fois. |
 | `allowMatureStudents` | `false` | Permet aux nouveaux personnages de sauter l’école et de commencer diplômés. |
 | `studentAllowance` | `"5s"` | L’argent de poche des élèves... |
 | `allowanceMinutes` | `15` | ...versé à cette fréquence. |

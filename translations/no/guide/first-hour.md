@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Den første timen på serveren din
@@ -13,8 +13,11 @@ Du er installert, og du er eier. Her er det jeg ville gjort nå, omtrent i denne
 | Verdi | Hva som skjer |
 | --- | --- |
 | `"random"` | Hatten bestemmer når karakteren lages. Dette er standard. |
+| `"quiz"` | Valghatten stiller noen spørsmål når spillerne lager karakteren sin, og fordeler dem etter svarene. Ingen vet hvilket hus de får før Hatten roper det ut. |
 | `"choice"` | Spillerne velger hus selv i skaperen. |
 | `"staff"` | Nye elever kommer usortert, og en professor sorterer dem personlig med `/sortplayer`. Nydelig for en skikkelig seremoni. |
+
+Med `"quiz"` kan du skrive om spørsmålene i `sb-school/config/sorting.json`. Se [spørsmålene fra Valghatten](/modules/sb-school#the-sorting-hat-s-questions).
 
 Mens du er der: `allowMatureStudents` lar nye karakterer hoppe over skolen og starte som uteksaminerte. Det er av som standard.
 

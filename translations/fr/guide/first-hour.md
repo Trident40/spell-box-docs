@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # Ta première heure sur ton serveur
@@ -13,8 +13,11 @@ Ouvre `sb-school/config/school.json`. Le réglage `sorting` est le plus importan
 | Valeur | Ce qui se passe |
 | --- | --- |
 | `"random"` | Le Choixpeau décide quand le personnage est créé. C’est la valeur par défaut. |
+| `"quiz"` | Le Choixpeau pose quelques questions dans l’éditeur de personnage et choisit la maison en fonction des réponses. Personne ne connaît sa maison avant que le Choixpeau ne l’annonce. |
 | `"choice"` | Les joueurs choisissent leur maison dans l’éditeur. |
 | `"staff"` | Les nouveaux élèves arrivent sans maison et un professeur les répartit en personne avec `/sortplayer`. Idéal pour une vraie cérémonie. |
+
+Avec `"quiz"`, tu peux réécrire les questions dans `sb-school/config/sorting.json`. Consulte [les questions du Choixpeau](/modules/sb-school#the-sorting-hat-s-questions).
 
 Tant que tu y es, `allowMatureStudents` permet aux nouveaux personnages de sauter l’école et de commencer diplômés. C’est désactivé par défaut.
 

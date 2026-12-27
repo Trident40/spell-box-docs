@@ -1,5 +1,5 @@
 ---
-source: 3540850aec
+source: 2a79e5fe18
 ---
 
 # A primeira hora no seu servidor
@@ -13,8 +13,11 @@ Abra `sb-school/config/school.json`. A configuração `sorting` é a principal:
 | Valor | O que acontece |
 | --- | --- |
 | `"random"` | O Chapéu decide quando o personagem é criado. É o padrão. |
+| `"quiz"` | O Chapéu faz algumas perguntas no criador e escolhe a casa conforme as respostas. Você só descobre a casa quando ele anuncia o resultado. |
 | `"choice"` | Os jogadores escolhem a própria casa no criador. |
 | `"staff"` | Alunos novos chegam sem casa e um professor faz a seleção pessoalmente com `/sortplayer`. Lindo para uma cerimônia de verdade. |
+
+Com `"quiz"`, você pode reescrever as perguntas em `sb-school/config/sorting.json`. Veja [as perguntas do Chapéu Seletor](/modules/sb-school#the-sorting-hat-s-questions).
 
 Já que está aí, `allowMatureStudents` deixa personagens novos pularem a escola e começarem formados. Vem desligado.
 

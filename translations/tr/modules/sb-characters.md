@@ -1,5 +1,5 @@
 ---
-source: b413b58c1d
+source: 5fa2de6493
 ---
 
 # sb-characters
@@ -40,7 +40,21 @@ Bitmiş görünüş yeni karakterle birlikte gönderilir ve `sb-core` tarafında
   <figcaption>Seçme Töreni.</figcaption>
 </figure>
 
-`sorting` ayarının [`school.json`](/reference/config#school-json) dosyasındaki değerine göre **Seçme Töreni** adımında Seçmen Şapka’nın kararını, seçebileceğin dört binayı veya bir profesörün seni bizzat yerleştireceğini görürsün. Ardından mektup gelir. *Kabul et ve başla* ile karta tekrar tıklamadan doğrudan uyanacağın yeri seçersin.
+`sorting` ayarının [`school.json`](/reference/config#school-json) dosyasındaki değerine göre **Seçme Töreni** adımında Seçmen Şapka'nın kararını, sorularını, seçebileceğin dört binayı veya bir profesörün seni bizzat bir binaya yerleştireceğini belirten bir not görürsün. Ardından mektup gelir. *Kabul et ve başla* ile yeni karta tekrar tıklamadan doğrudan uyanacağın yeri seçersin.
+
+`"sorting": "quiz"` ayarında Şapka soruları tek tek sorar. Bir cevaba tıkla veya numarasına bas. Önceki soruya dönmek için *Geri* düğmesini kullan. Son sorudan sonra Şapka biraz düşünür ve binanın adını söyler. Mektup gelmeden bir kez daha denemek istersen *Şapka'yı yeniden tak* düğmesine bas.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="Seçmen Şapka'nın sorularından biri" loading="lazy">
+  <figcaption>Şapka'nın soruları var.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="Seçmen Şapka bir binanın adını söylüyor" loading="lazy">
+  <figcaption>En iyisi…</figcaption>
+</figure>
+
+Soruları ve her cevabın hangi binaya puan kazandıracağını [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions) dosyasında belirlersin.
 
 <figure>
   <img src="/img/letter.jpg" alt="Hogwarts mektubu" loading="lazy">
@@ -67,6 +81,8 @@ Oyuncular bir karakter seçtikten sonra nerede uyanacaklarını seçer.
 - **Kurduğun herhangi bir nokta**: adıyla bir Floo Alevi ya da tam bir yer. Kutudan çıktığı gibi herkes için Hogsmeade, öğrenciler için de Büyük Salon var.
 
 Her karakterin son uyandığı yer seçilidir. Rakamlar hemen seçim yapar, Backspace veya Esc karakterlere döner. Tek seçenek varsa ekran atlanır. [sb-auror](/modules/sb-auror) tarafından nezarethanede veya Azkaban’da tutulanlar da doğrudan hücrelerine döner. Uçuş noktası yalnızca oyun ilgili Uçuş Alevi’ni haritada bulursa görünür.
+
+Oyun, oyuncuları seçilen noktanın hemen altındaki zemine yerleştirir ve oda yüklenene kadar orada tutar. Böylece şatonun üst katlarındaki bir yatakhane, kule veya ortak salon da uyanma noktası olabilir. Süpürgedeyken oyundan çıkanlar yere düştüklerinde hasar almaz.
 
 Sohbetten `/play <slot>` onları kaldıkları yerde uyandırır, `/play <slot> <where>` ise kimliğiyle başka bir nokta seçer: `last`, `common_room` ya da senin Floo olmayan noktalarından biri.
 
