@@ -29,6 +29,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`getAuror()`](/api/auror) | Server | `sb-auror`, or `undefined` |
 | [`getAdmin()`](/api/admin) | Server | `sb-admin`, or `undefined` |
+| [`getMenu()`, `onMenu()`](/api/menu) | Server | `sb-menu` (the quick menu), or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
 | [`createManagedView()`](/api/views-and-focus) | Client | A web view that plays by the rules |
 | [`loadConfig()`](/build/config) | Server | A config file for your resource, from `@spellbox/sdk/config` |

@@ -22,7 +22,8 @@ Every config file in Spell-Box, and every field in them.
 | [`school.json`](#school-json) | sb-school | Sorting, the school day, pacing, points, records |
 | [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
-| [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
+| [`spells.json`](#spells-json) | sb-spells | Spell locks, starter spells and the spellbook key |
+| [`menu.json`](#menu-json) | sb-menu | The quick menu's key, hidden entries and your own entries |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
 | [`inventory.json`](#inventory-json) | sb-inventory | Carry weight, hotbar, clothes, item pictures, the ground |
@@ -445,6 +446,27 @@ Where things are. Every classroom and common room ships placed from the game's o
 | --- | --- | --- |
 | `lockSpells` | `true` | Characters can only cast what they've learned. Off: everyone can cast everything. |
 | `starterSpells` | `[]` | Spells every new character already knows, like `["Lumos"]`. |
+| `key` | `"b"` | The default key for the [spellbook](/modules/sb-spells#the-spellbook). Players can move it in Controls. F9, F12 and Escape can't be used. |
+
+## sb-menu
+
+### menu.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `key` | `"f6"` | The default key for the [quick menu](/modules/sb-menu). Players can move it in Controls. F9, F12 and Escape can't be used; F1 to F4 are the game's spell sets and M is its map. |
+| `showKeys` | `true` | Show the Keys list beside the entries. |
+| `hide` | `[]` | Ids of entries you don't want listed, like `["housecup", "jobs"]`. Works for built-in entries and ones other resources add. |
+| `entries` | `[]` | Your own entries. Each needs an `id`, a `label` and a `command` (no slash needed), and can have `description`, `glyph`, `section`, `order`, `stage` (`"student"` or `"graduate"`), `permission` and `confirm`. |
+
+```json
+{
+  "hide": ["housecup"],
+  "entries": [
+    { "id": "rules", "label": "Server rules", "description": "Read before you play", "command": "rules", "glyph": "scroll", "section": "help", "order": 1 }
+  ]
+}
+```
 
 ## sb-jobs
 

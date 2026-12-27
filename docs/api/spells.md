@@ -57,6 +57,18 @@ Takes a spell away. With spell locking on, it's locked again and comes off their
 
 Fires `player:spellForgotten`.
 
+## `open`
+
+```ts
+open(player: SpellBoxPlayer): void
+```
+
+Opens the [spellbook](/modules/sb-spells#the-spellbook) on their screen, the same as `/spells` or the spellbook key.
+
+```ts
+sb.items.useable('spellbook', (player) => { getSpells()?.open(player); });
+```
+
 ## Events
 
 | Event | Arguments |

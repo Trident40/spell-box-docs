@@ -22,7 +22,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/logout` | Back to character select. | sb-characters |
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
-| `/spells` | The spells you know. | sb-spells |
+| `/spells` | Open your [spellbook](/modules/sb-spells#the-spellbook) (and list the spells you know in chat). **B** does the same. | sb-spells |
+| `/menu` | Open the [quick menu](/modules/sb-menu): everything you can open right now, and the keys. **F6** does the same. | sb-menu |
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
 | `/jobs` | The Ministry job board, with what you're missing for each job. Opens a page. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
@@ -230,6 +231,8 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | Key | Does | Change it |
 | --- | --- | --- |
 | **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
+| **F6** | Open the [quick menu](/modules/sb-menu). Inside, arrows move, Enter opens, typing filters, Esc closes. | Controls, or `key` in `menu.json` |
+| **B** | Open the [spellbook](/modules/sb-spells#the-spellbook). Inside, ↑ ↓ change chapter, ← → filter, typing searches. | Controls, or `key` in `spells.json` |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Space** | While tied up: struggle against the ropes. | |
