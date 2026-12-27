@@ -25,7 +25,7 @@ Buttons only show for what your role allows. A moderator doesn't see Ban, for ex
 
 After a **Go to**, a **Return** button appears on Main (or type `/return`). It puts you back where you stood before you left.
 
-Every button answers with what happened ("Banned Ada Pennyfeather for 3 days, B-7KQ2MX") or why it didn't, in the staff member's own language.
+Every button answers with what happened ("Banned Ada Pennyfeather for 3 days (B-7KQ2MX).") or why it didn't, in the staff member's own language.
 
 ### With a full server
 
