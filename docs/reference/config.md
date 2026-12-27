@@ -23,7 +23,8 @@ Every config file in Spell-Box, and every field in them.
 | [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
-| [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
+| [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid, the keys, rounds of work, student chores |
+| [`routes.json`](#sb-jobs-routes-json) | sb-jobs | The task routes: pools of points and the rounds that use them |
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
 | [`inventory.json`](#inventory-json) | sb-inventory | Carry weight, hotbar, clothes, item pictures, the ground |
 | [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
@@ -455,6 +456,29 @@ Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `paycheckMinutes` | `15` | How often wages are paid. |
+| `key` | `"j"` | Opens the job page. `""` for no key. |
+| `workKey` | `"h"` | Does the task at the stop you're standing at. `""` for no key. |
+| `tasks.enabled` | `true` | Rounds of work on or off. |
+| `tasks.cooldownSeconds` | `45` | Pause between two rounds. |
+| `tasks.holdSeconds` | `6` | How long the bar takes at a stop. A round can set its own. |
+| `tasks.reach` | `400` | How close you have to stand, in cm. A point can set its own `radius`. |
+| `tasks.maxRoundsPerHour` | `10` | Paid rounds per hour, per character. |
+| `tasks.maxBonusPerHour` | `"60g"` | Piece work per hour, per character. |
+| `tasks.roundMinutes` | `20` | A round left alone this long is dropped. |
+| `tasks.lateShare` | `0.5` | Share of the piece work a late timed round still pays, `0` to `1`. |
+| `tasks.payInto` | `"gringotts"` | Where piece work lands: `"gringotts"` or `"purse"`. |
+| `tasks.clip` | the game's crouch | The animation played while the bar fills. `""` for none. |
+| `students.chores` | `true` | Students may do rounds as paid chores without holding the job. |
+| `students.jobs` | `["hogwarts_caretaker", "greenhouse"]` | Which jobs' rounds. |
+| `students.payPercent` | `50` | Their share of the piece work. |
+| `students.duringClass` | `false` | Allowed while a lesson is on (needs sb-school). |
+| `students.duringCurfew` | `false` | Allowed after curfew (needs sb-school). |
+
+Everything but `paycheckMinutes` is new in 0.2.37. An older file keeps working: whatever is missing takes its default.
+
+### sb-jobs/routes.json
+
+One entry per job that has rounds of work: `about`, `pools` and `rounds`. Written with the shipped routes on first start. The settings, and which pools ship with points, are on the [sb-jobs page](/modules/sb-jobs#routes).
 
 ## sb-gringotts
 
