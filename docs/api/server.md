@@ -306,11 +306,11 @@ Saves and unloads their character. They're back where character select would be.
 ### `sb.characters.onCreate`
 
 ```ts
-characters.onCreate(hook: (draft: PlayerData, input: NewCharacterInput) =>
+characters.onCreate(hook: (draft: PlayerData, input: NewCharacterInput, source: number) =>
   string | PlayerData | void | Promise<string | PlayerData | void>): void
 ```
 
-Adds a hook that runs before a new character is saved. Return a string to refuse the character with that message, or return the (changed) draft.
+Adds a hook that runs before a new character is saved. Return a string to refuse the character with that message, or return the (changed) draft. `source` is the connection making the character. They have no character in play yet, so it's how you tie the hook to something they did earlier, like the Sorting Hat's questions.
 
 ```ts
 sb.characters.onCreate((draft) => {
@@ -346,7 +346,7 @@ characters.setOption(key: string, value: unknown): void
 characters.options(): Record<string, unknown>
 ```
 
-Settings the character creator should know about. `sb-school` sets `sorting` and `allowMatureStudents`.
+Settings the character creator should know about. `sb-school` sets `sorting` and `allowMatureStudents`, plus `sortingQuiz` when the Hat asks questions.
 
 ## Money
 

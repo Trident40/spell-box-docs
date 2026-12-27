@@ -22,6 +22,7 @@ Every config file in Spell-Box, and every field in them.
 | [`school.json`](#school-json) | sb-school | Sorting, the school day, pacing, points, records |
 | [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
+| [`sorting.json`](#sorting-json) | sb-school | The Sorting Hat's questions, for `"sorting": "quiz"` |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
@@ -347,7 +348,8 @@ The full list, with what each one does, is on the [sb-school page](/modules/sb-s
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`, `choice` or `staff`. |
+| `sorting` | `"random"` | `random`, `quiz`, `choice` or `staff`. |
+| `sortingQuiz.questions` | `6` | With `quiz`: questions asked per character, drawn from [`sorting.json`](#sorting-json). `0` is all of them. |
 | `progression.classesPerYear` | `4` | Classes before a student moves up a year. All seven years take about 8 to 10 hours of play. |
 | `progression.mode` | `"auto"` | `staff` to move students up only with `/advanceyear`. |
 | `progression.leaveFromYear` | `5` | When `/leaveschool` opens. `0` turns it off. |
@@ -409,6 +411,19 @@ A subject can also have `"night": true` (only taught during curfew, like Astrono
 `grantsSpell` is the game's own name for the spell.
 
 The subject's key (`charms`) is its id. That's what goes in timetables, in job requirements and in commands.
+
+### sorting.json
+
+The Sorting Hat's questions, used when `school.json` has `"sorting": "quiz"`. A list of questions:
+
+| Setting | What it does |
+| --- | --- |
+| `id` | Your own short name for the question. Unique, lower case letters, numbers and `_`. |
+| `question` | What the Hat asks. |
+| `answers` | 2 to 6 answers, each with `text` and `houses`. |
+| `answers[].houses` | Points the answer gives each house, like `{ "Ravenclaw": 1 }`. Most points wins. |
+
+More on how it plays on the [sb-school page](/modules/sb-school#the-sorting-hat-s-questions).
 
 ### places.json
 

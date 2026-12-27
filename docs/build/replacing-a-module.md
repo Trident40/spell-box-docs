@@ -71,10 +71,25 @@ That's it. Slot limits, name checks, the Sorting, starting money and saving all 
 
 ```ts
 const { sorting, allowMatureStudents } = sb.characters.options();
-// sorting: 'random' | 'choice' | 'staff'
+// sorting: 'random' | 'quiz' | 'choice' | 'staff'
 ```
 
-So your creator can show a house picker only when the server's set to `choice`. Your own modules can publish settings the same way with `sb.characters.setOption('mykey', value)`.
+So your creator can show a house picker only when the server's set to `choice`.
+
+With `quiz` there's a third setting, `sortingQuiz`, holding the names of two callbacks your creator calls before the character is made (they work before a character is in play):
+
+```ts
+const { sortingQuiz } = sb.characters.options();
+// { ask: 'sb-school:sorting:quiz', answer: 'sb-school:sorting:answer' }
+
+// from your client script
+const paper = await core.callbacks.trigger(sortingQuiz.ask);
+// { questions: [{ id, text, answers: [{ id, text }] }] }, already in the player's language
+const verdict = await core.callbacks.trigger(sortingQuiz.answer, { door: 2, table: 0 /* question id: answer id */ });
+// { ok: true, house: 'Ravenclaw' }  or  { ok: false, reason }
+```
+
+Every question on the paper needs an answer. The server remembers the verdict for that connection and the next character they create takes it, so there's nothing to send along with `create`. If they never sit the questions, the Hat decides on its own. Your own modules can publish settings the same way with `sb.characters.setOption('mykey', value)`.
 
 And `sb.characters.max` is how many characters an account may have.
 

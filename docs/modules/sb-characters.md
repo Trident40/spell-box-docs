@@ -36,7 +36,21 @@ The finished look is sent with the new character and saved by `sb-core`. See [lo
   <figcaption>The Sorting.</figcaption>
 </figure>
 
-What the Sorting step shows depends on `sorting` in [`school.json`](/reference/config#school-json): the Hat's decision, a choice of four houses, or a note that a professor will sort them in person. Then the letter arrives. *Accept & begin* goes straight on to choosing where they wake up, no second click on the new card.
+What the Sorting step shows depends on `sorting` in [`school.json`](/reference/config#school-json): the Hat's decision, the Hat's questions, a choice of four houses, or a note that a professor will sort them in person. Then the letter arrives. *Accept & begin* goes straight on to choosing where they wake up, no second click on the new card.
+
+With `"sorting": "quiz"` the Hat asks its questions one at a time. Click an answer or press its number, and *Back* goes to the question before. After the last one the Hat thinks it over and calls the house. They can sit under it again if they want another go before the letter.
+
+<figure>
+  <img src="/img/sorting-quiz.jpg" alt="One of the Sorting Hat's questions" loading="lazy">
+  <figcaption>The Hat has questions.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sorting-verdict.jpg" alt="The Sorting Hat calls a house" loading="lazy">
+  <figcaption>Better be...</figcaption>
+</figure>
+
+The questions, and which house each answer leans towards, are set in [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions).
 
 <figure>
   <img src="/img/letter.jpg" alt="The Hogwarts letter" loading="lazy">
