@@ -700,14 +700,31 @@ A model looks like this:
 | `maxDeeds` | `1` | How many deeds one character can hold. |
 | `reach` | `300` | How close to the counter you have to stand, in cm. |
 | `maxPrice` | `"10000g"` | The most anything can cost. |
-| `maxListings` | `40` | Lines on a shop's shelves (and on its "we buy" list). |
+| `maxListings` | `80` | Lines on a shop's shelves (and on its "we buy" list). Shelves filled from a price list can go over it. |
 | `defaultDeedPrice` | `"500g"` | What a new deed costs when staff don't say. |
-| `catalogues` | Honeydukes, the Three Broomsticks, Scrivenshaft's, J. Pippin's Potions | Price lists for Ministry shops: `{ "label": "...", "items": { "chocolate_frog": "7s" } }`. |
-| `shops` | `[]` | Shops written into config instead of put up in game: `{ "id", "label", "kind", "spot": { "area", "x", "y", "z" }, "catalogue" \| "job" \| "deedPrice", "reach" }`. Use `/getloc` at the counter for the spot. |
+| `shipped` | `true` | Keep the price lists, ready-made shops and food effects that come with sb-shops even when this file doesn't list them, so an update can bring new ones. Yours always win by name. |
+| `wholesale` | `0.6` | What a trade or deed shop pays its supplier, as a share of the list price. `0` turns ordering off. |
+| `clothing.tryOn` | `true` | The looking glass: customers can try clothes on at the counter. |
+| `clothing.wearBought` | `true` | Something bought while it was being tried on is put on straight away (needs sb-inventory). |
+| `consumables.enabled` | `true` | sb-shops makes its food and drink usable. `false` leaves that to another resource. |
+| `consumables.items` | 25 things | Per item: `{ "kind": "food" \| "drink" \| "potion", "heal": 8, "seconds": 3, "ofAge": false }`. `heal` is percent of full health. `false` takes an item off the list. |
+| `catalogues` | Three clothiers, the Three Broomsticks, the Hog's Head, Honeydukes, the Hogwarts Kitchens, Scrivenshaft's, J. Pippin's Potions | Price lists: `{ "label": "...", "items": { "chocolate_frog": "7s", "Head_020": "5g" } }`. A key is an item name, or a GearID for clothing. |
+| `templates` | Nine ready-made shops | What `/shopadmin create` offers: `{ "label", "kind", "type", "catalogue" \| "job" \| "deedPrice" }`. `false` takes one of ours off the list. |
+| `shops` | `[]` | Shops written into config instead of put up in game: `{ "id", "label", "kind", "type", "spot": { "area", "x", "y", "z" }, "catalogue", "job" \| "deedPrice", "reach" }`. `catalogue` fills a Ministry shop's shelves, and is the supplier of a trade or deed shop. Use `/getloc` at the counter for the spot. |
 
 Prices take Galleons, Sickles and Knuts: `"1g 2s 10k"`, `"7s"`, or a plain number of Galleons.
 
-The starter price lists sell a few things sb-core's `items.json` doesn't have, so sb-shops adds them: Bertie Bott's Every Flavour Beans, Pepper Imps, Acid Pops, Gillywater, a Bottle of Ink, and Edurus and Maxima Potions. An item of the same name in your `items.json` always wins.
+The starter price lists sell things sb-core's `items.json` doesn't have, so sb-shops adds them: a dozen Honeydukes sweets (Bertie Bott's Every Flavour Beans, Pepper Imps, Acid Pops, Sugar Quills, Liquorice Wands, Fizzing Whizzbees, Drooble's gum, Peppermint Toads, Chocoballs), Cauldron Cakes, Pumpkin Pasties, treacle tart, bread and cheese, stew, shepherd's pie, Gillywater, mulled mead, Firewhisky, cherry syrup and soda, hot chocolate, tea, a Bottle of Ink, Edurus and Maxima Potions, and the clothes on the three clothiers' lists. An item of the same name in your `items.json` always wins, and a piece of clothing that sb-inventory's wardrobe already has is used as it is.
+
+### Updating from 0.2.36
+
+Nothing in `config/shops.json` needs changing, and nothing in it is rewritten.
+
+- The new price lists, ready-made shops and food effects are there after the update even though your file doesn't mention them (`shipped`). If your file has a price list with the same name as one of ours (`honeydukes`, `three_broomsticks`...), yours is used exactly as you wrote it, so it won't grow the new sweets or drinks by itself: add lines to it, or delete it from your file to get ours.
+- Shops that are already up keep their shelves, prices, tills and staff. They count as `general` until you say otherwise with `/shopadmin type`. To put new lines on a Ministry shop that's already open, use `/shopadmin restock <id>` (or `restock <id> <list>` to add another list's lines).
+- Butterbeer, pumpkin juice, Chocolate Frogs and Wiggenweld Potions that players already carry become usable. If another resource of yours already calls `sb.items.useable` for them, set `consumables.enabled` to `false` or take those items off the list with `false`.
+- `maxListings` is 80 on a fresh install. Your file keeps whatever it says (40 if you never touched it); raise it if your shopkeepers want longer shelves.
+- One new database column (`sb_shops.type`), added by a migration when the resource starts.
 
 A whole file with one shop of each kind:
 
@@ -720,7 +737,11 @@ A whole file with one shop of each kind:
     { "id": "pippins", "label": "J. Pippin's Potions", "kind": "trade", "job": "apothecary",
       "spot": { "area": "Overland", "x": 4100, "y": 220, "z": 90 } },
     { "id": "high_street_5", "label": "5 High Street", "kind": "deed", "deedPrice": "750g", "reach": 400,
-      "spot": { "area": "Overland", "x": 6020, "y": 870, "z": 102 } }
+      "spot": { "area": "Overland", "x": 6020, "y": 870, "z": 102 } },
+    { "id": "gladrags", "label": "Gladrags Wizardwear", "kind": "ministry", "type": "clothing", "catalogue": "gladrags",
+      "spot": { "area": "Overland", "x": 5200, "y": 610, "z": 98 } },
+    { "id": "tailor", "label": "Twilfitt and Tatting's", "kind": "deed", "type": "clothing", "catalogue": "malkins", "deedPrice": "400g",
+      "spot": { "area": "Overland", "x": 5600, "y": 700, "z": 99 } }
   ]
 }
 ```
