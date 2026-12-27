@@ -5,6 +5,7 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ## Next release
 
 - [Owl Post](/modules/sb-owlpost) lets students and graduates exchange letters and send parcels from staff-placed offices.
+- [Optional owl arrivals](/modules/sb-owlpost#real-owls-optional) let a live owl visit the recipient on ArcaneMP 1.20.0 or newer. The feature is off by default.
 
 ### Fixes
 
