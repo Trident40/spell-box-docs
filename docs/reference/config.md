@@ -548,8 +548,15 @@ What the HUD shows, and the breath (stamina) rules. See [sb-ui](/modules/sb-ui#c
 | `scale` | `1` | Bigger or smaller, 0.6 to 1.6. It already scales with screen height. |
 | `vitals` | `"bottom-centre"` | Or `"bottom-left"` (the game's minimap is there). |
 | `crests` | `"crests/{house}.webp"` | The house crests on the name card: the ones that ship in sb-ui's `dist/ui/crests/`, your own files there, or an address. `{house}` or `{house_lower}` in it. A drawn shield shows if one doesn't load or this is `""`. |
-| `hideGameHud` | `[]` | The game's own HUD groups to hide while playing. Their names go to the client console when a character loads. |
+| `house.style` | `"text"` | How a student's house shows on the name card. `"text"`: one line, "Ravenclaw · Year 3". `"crest"`: a small crest beside that line. `"off"`: the year only. Adults show their job, never a house. |
+| `spells` | `"auto"` | Our row of the four slotted spells over the health bar. `"auto"` shows it whenever the game's own spell display is hidden; `true` and `false` force it. |
+| `hideGameHud.health` | `true` | Hide the game's own health bar. Ours replaces it. |
+| `hideGameHud.spells` | `true` | Hide the game's own spell diamond. Our spell row replaces it. |
+| `hideGameHud.groups` | `[]` | More of the game's HUD groups to hide, by exact name. The client console lists the names when a character loads. |
+| `hideGameHud.useGameSettings` | `false` | Only if the game has no HUD group for health or spells: switch them off through the player's own HUD options, and put those back when they leave. |
 | `fadeWhenIdle` | `12` | Seconds of calm (full health, full breath, not riding, nothing new in the purse or on the tracker) before the meters and the name card fade back. 0 to 600. `0` keeps them at full strength all the time. |
+
+An older file's `"hideGameHud": []` (the old default) is read as the new default; a list with names in it still hides exactly those groups. See [the game's own HUD](/modules/sb-ui#the-game-s-own-hud).
 
 ## sb-login
 
