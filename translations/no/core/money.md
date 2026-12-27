@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Penger
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Et negativt beløp tar penger i stedet. Den returnerer `false` hvis det ikke går (ingen slik karakter, ingen slik konto, eller ikke nok på kontoen).
+
+Hvis figuren nettopp har logget ut og fortsatt lagres, venter `addOffline` med å skrive til lagringen er ferdig. Dermed går ikke betalingen tapt. Det tar som regel noen millisekunder.
 
 For en skikkelig overføring fra hvelv til hvelv med nissenes gebyr og en merknad på begge kontoutskriftene, bruk heller [`sb-gringotts`](/modules/sb-gringotts).
 

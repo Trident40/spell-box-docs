@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Trykk **F7** eller skriv `/admin`. Et panel åpner seg til venstre med seks fane
 
 | Fane | Hva som er der |
 | --- | --- |
-| **Main** | Brytere for noclip, usynlighet, gudemodus og øktnummer over hodene. Helbred deg selv, teleporter til kartmarkøren din, kopier posisjonen din. |
+| **Hjem** | Slå av og på Noclip, Usynlig, Gudemodus og øktnumre over hodene. Helbred deg selv, teleporter til kartmerket ditt eller kopier posisjonen din. **Ventende rapporter** viser de tre nyeste åpne rapportene, hver med knappen *Ta den*. |
 | **Players** | Alle som er pålogget, med ping og jobb. Klikk på en for å åpne kortet deres. |
-| **Reports** | Det spillerne har sendt med `/report`. Ta en, så resten av staben vet at du har den, og lukk den så med et notat. Spilleren får beskjed. |
+| **Rapporter** | Det spillerne sendte med `/report`. Ta en rapport så laget og spilleren får vite at du følger opp. Lukk den med en merknad, så får spilleren beskjed igjen. |
 | **History** | Hver utestengelse, advarsel, kick, hvert notat og hver karakterendring, søkbart. Det er et filter for utestengelser som fortsatt gjelder. |
 | **Log** | Hva resten av staben gjør, direkte. |
 | **Server** | Kunngjøringer, planlagte omstarter, tid og vær i spillet. |
+
+Tastene `1` til `6` bytter fane, og `/` går til spillersøket. **Esc** går først ut av det aktive tekstfeltet og lukker menyen neste gang du trykker. Menyen skalerer riktig på 1440p- og 4K-skjermer.
 
 Spillerkortet står ved siden av menyen. Øverst er knappene: melding, gå til, hent, send tilbake, tilskuermodus, frys og helbred, så alt for å [redigere karakteren](#editing-a-character), så advarsel, kick, utestengelse og notat. Under det står detaljene deres (Spell-Box-ID, ping, kart, karakter, penger, skolehistorikk, nivå, formler, IP og posisjon) og hele historikken deres.
 
@@ -73,7 +75,23 @@ Nettpanelet kjører inne i selve sb-admin. Det er ingenting annet å installere.
 | **Staff roles** | Hvem som har hvilken rolle. Del ut roller eller ta dem bort (krever `admin.roles`). |
 | **Server** | Kunngjør, start på nytt om noen minutter, kick alle, tid og vær i spillet. |
 
-En økt varer `web.sessionHours` (12). Hvert 15. sekund sjekker panelet at personen fortsatt har `admin.panel`, så tar du rollen fra noen, er de ute med en gang. Innloggingsforsøk har rate limiting per IP. IP-er og maskinvare-ID-er vises bare for dem med `admin.ban`.
+Nettleseren får endringene i oversikten, rapporttelleren og sanntidskonsollen direkte. Tallene i oversikten kommer hvert 10. sekund. Det trengs ingen stadige forespørsler.
+
+**Sanntidskonsollen** filtrerer etter nivå og tekst, fullfører kommandoer med **Tab** og beholder historikken når du laster siden på nytt. Ruller du opp, ser du en knapp for nye linjer i stedet for å bli sendt ned igjen. I hele panelet går `/` til søkefeltet, og **Alt+1** til **Alt+8** bytter side.
+
+En økt varer i `web.sessionHours` timer (12). Panelet sjekker `admin.panel` hvert 15. sekund. Fjerner du rollen, avsluttes tilgangen ved neste kontroll, og datastrømmene stenges straks, akkurat som ved utlogging. Antall innloggingsforsøk er begrenset per IP-adresse. Bare de som har `admin.ban`, ser IP-adresser og maskinvare-ID-er.
+
+### Slik beskytter panelet seg
+
+- Panelet sjekker `Origin` og `Sec-Fetch-Site` og avviser forespørsler fra andre nettsteder, slik at de ikke kan bruke økten til noen i staben.
+- Send endringer som JSON (ellers `415`). Innhold over 64 KB gir `413`. Hver økt tillater 120 endringer i minuttet, deretter får du `429` med `Retry-After`.
+- Hvert svar har strengere sikkerhetshoder. Når `web.publicUrl` starter med `https://`, merkes informasjonskapselen for økten med `Secure`, og panelet sender HSTS.
+- Panelet stoler bare på `X-Forwarded-For` når `web.publicUrl` er satt og forespørselen kommer fra samme maskin (den omvendte proxyen din). Ellers bruker det adressen det ser direkte.
+- Filene til panelet mellomlagres med ETag og sendes komprimert med Brotli eller gzip, så panelet åpnes raskt selv med treg forbindelse.
+
+::: details For deg som bruker panelets API
+Datastrømmen sender `hello` ved tilkobling, `logs` (flere linjer fra konsollen i stedet for én med `log`), `stats` (tall fra oversikten hvert 10. sekund) og `counts` (åpne rapporter). `GET /api/counts` gir de samme tallene, og `GET /api/dashboard?points=N` legger til de siste `N` punktene i spillergrafen. I spillet inneholder tilbakekallene `sb-admin:open` og `sb-admin:refresh` nå `latestReports`.
+:::
 
 ## Redigere en karakter
 
@@ -126,7 +144,7 @@ Hvilken som helst spiller kan skrive:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Et tall først peker ut den spilleren. Stab som er pålogget får den med en gang i begge panelene. Er ingen på, lagres den og venter i Reports-fanen. Det er en nedkjøling (`reports.cooldownSeconds`) så ingen kan spamme.
+Et tall først angir hvilken spiller det gjelder. Påloggede medarbeidere får rapporten straks i begge panelene. Er ingen pålogget, lagres den under Rapporter og i **Ventende rapporter** på Hjem. Spilleren får beskjed når noen tar saken. En lukket rapport kan ikke lukkes på nytt, så to medarbeidere får ikke lukket samme sak to ganger. En ventetid (`reports.cooldownSeconds`) hindrer spam.
 
 ## Omstarter
 

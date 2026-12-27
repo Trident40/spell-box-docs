@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Disker spillerne går bort til og bruker galleonene sine på. Det finnes tre typer:
 
 - **Departementets butikker.** Staben setter dem opp og fyller hyllene fra en prisliste. Varene tar aldri slutt og myntene forsvinner ut av økonomien, så de passer fint til det grunnleggende: godteri, pergament, en Wiggenweld-eliksir eller to.
-- **Fagbutikker.** Drevet av en jobb fra `jobs.json` (Apoteket, De tre sopelimer, Tryllestavmakeren). Alle i den jobben fyller hyllene fra vesken sin, de høyere gradene setter prisene, og sjefen tar inntektene. Ansettelser her går gjennom jobbens egen `/boss`-meny i sb-jobs.
+- **Fagbutikker.** Drevet av en jobb fra `jobs.json` (Apoteket, De tre sopelimer, Tryllestavmakeren). Alle i den jobben fyller hyllene fra vesken sin, de høyere gradene setter prisene, og sjefen tar inntektene. Fra fanen **Stab** ved disken kan sjefen ansette, forfremme, degradere og si opp etter samme regler som på siden `/boss` i sb-jobs.
 - **Skjøtebutikker.** Tomme lokaler med et skjøte til salgs. Den som kjøper det blir **innehaver**: de fyller hyllene, setter prisene, ansetter sin egen stab og har kassen. De kan gi skjøtet videre til noen andre for en pris, eller selge det tilbake til Departementet.
 
 Hvert salg i en fag- eller skjøtebutikk går inn i butikkens egen kasse, minus Departementets handelsavgift (5 % som standard). Kassen har en protokoll, så eieren kan se hvem som solgte hva og hvem som tok ut penger.
@@ -26,6 +26,12 @@ Hold inne venstre Alt og se på disken (sb-3rdeye), eller stå der og skriv `/sh
 | Les skjøtet | Alle, i lokaler som er til salgs |
 
 Disksiden har faner for det du har lov til: **Hyller** (en kurv, betalt fra pungen eller hvelvet ditt i Flirgots), **Vi kjøper**, **Bakrommet** (varer fra vesken, priser, "vi kjøper"-listen, Åpent/Stengt-skiltet), **Kasse**, **Stab** og **Skjøte**.
+
+Prisene vises i gullgalleoner, sølvsigder og bronseknuter. Prisfeltet viser beløpet du skrev inn («5 galleoner, 3 sigder») før lagring.
+
+Klikk på en vare for å legge én i kurven, hold Skift og klikk for fem, eller høyreklikk for å legge én tilbake. Hver rad har **−** / **+** og et antallsfelt. Kurven viser hvor mye du vil ha igjen eller mangler. Fanen **Vi kjøper** har samme velger med knappen **Alle**. Salgsknappen viser hva du får.
+
+Tastene `1` til `6` bytter fane, `/` søker i hyllene og `Esc` lukker disken. Alle med disken åpen ser endringene i hyllene med én gang noen kjøper, selger eller fyller på.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="Disken: hyller og en kurv" loading="lazy">
@@ -44,12 +50,14 @@ Disksiden har faner for det du har lov til: **Hyller** (en kurv, betalt fra pung
 | Sette varer i hyllene og ta dem tilbake | ✓ | ✓ | ✓ | ✓ |
 | Sette priser og "vi kjøper"-listen, snu skiltet | | ✓ | ✓ | ✓ |
 | Se kassen og protokollen, sette inn penger | | | ✓ | ✓ |
-| Ansette, forfremme, degradere og si opp (under sin egen grad) | | | ✓ | ✓ |
+| Ansette, forfremme, degradere, si opp (lavere grader) | | | ✓ | ✓ (fagsjefer via sb-jobs) |
 | Ta penger ut av kassen, gi videre eller selge skjøtet | | | | ✓ |
 
 I fagbutikker kommer gradene fra jobben: grad 0 er medarbeider, høyere grader er betjenter, og jobbens `isBoss`-grad er sjefen. Stab med `admin.shops` kan styre hyllene og staben i hvilken som helst butikk, men kan ikke tømme noens kasse.
 
-Nye ansatte starter alltid som butikkmedarbeider og må godta tilbudet. Hvem som helst kan si opp fra Stab-fanen.
+Nyansatte starter som Butikkmedarbeider og må godta tilbudet. Alle kan si opp fra fanen Stab. I fagbutikker kan medarbeiderne bare lese lista og bruke sin egen oppsigelsesknapp.
+
+Hvert salg, hver utbetaling og hver endring av skjøtet lagres sammen med regnskapsposten i én transaksjon. Dermed stemmer alltid kassa med historikken. Bare ett tilbud kan være åpent per skjøte.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="Kassen og protokollen" loading="lazy">
@@ -102,3 +110,5 @@ Startprislistene selger noen ting som `items.json` i sb-core ikke har, så sb-sh
 ## For utviklere
 
 Andre ressurser kan fylle hyller, betale inn i kasser, stoppe et salg eller endre en pris. Se [butikk-API-et](/api/shops) for `shops`-eksporten, og [hendelsesoppslaget](/reference/events#shops) for `shop:purchased`, `shop:sold` og `shop:deedChanged`.
+
+Lager du din egen diskside, sender serveren `shops:refresh` med oppdatert visning til alle med butikken åpen når hyllene, kassa eller staben endres.

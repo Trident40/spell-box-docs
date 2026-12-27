@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Rett ut av boksen gjør det allerede en god del, så serveren har noe fra først
 | **Gi / trekk huspoeng** | Prefekter (opptil 5) og stab med `school.points` (opptil 50) | Velg hvor mange, si hvorfor, ferdig. Havner i protokollen for Huspokalen. Trenger sb-school. |
 | **Hvem er dette? (stab)** | Stab med `admin.lookup` | Øktnummer, Spell-Box-ID, borger-ID, årstrinn eller jobb, pung. Virker på lengre avstand. |
 
-Presentasjoner og papirer har en kort nedkjøling per par, så ingen kan spamme skjermen til noen. Hvert valg kan slås av i configen, eller alle på en gang hvis du heller vil ha dine egne.
+Presentasjoner og visning av papirer har kort ventetid per spillerpar, så ingen kan fylle skjermen til andre med meldinger. Valget står i grått med «Vent litt» under. Du kan slå av hvert valg i oppsettet eller alle på én gang hvis du vil bruke dine egne.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Menyen til det tredje øyet er åpen, med nummererte valg" loading="lazy">
@@ -43,8 +43,12 @@ Presentasjoner og papirer har en kort nedkjøling per par, så ingen kan spamme 
 | --- | --- |
 | Åpne øyet | Hold inne **venstre Alt**. Spillerne kan flytte den under spillets Kontroller, under navnet på serveren din. |
 | Åpne menyen | **Venstreklikk** |
-| Velge | Klikk på valget, eller **1 til 9**, eller **↑/↓** (eller W/S) og så **Enter** |
+| Velg | Klikk, trykk **1 til 9** eller bruk **↑/↓** (også W/S, Tab og Shift+Tab) og deretter **Enter**. **Home** og **End** går til første eller siste valg. Piltastene går rundt i listen og hopper over grå valg. |
 | Lukke | Slipp Alt, **Esc**, **høyreklikk**, eller klikk et annet sted |
+
+Ser du på noe som har valg, men er for langt unna, åpner øyet seg halvveis og viser **Kom nærmere** med omtrentlig avstand i meter. Under øyet står det hva du ser på. Går du bort fra noen mens menyen er åpen, blir valg utenfor rekkevidde grå til du kommer tilbake.
+
+Enkelte valg står i grått med årsaken under («Vent litt», «Ikke nok penger»). Du kan først velge dem når årsaken er borte.
 
 Mens øyet er åpent er det bare kasting som holdes tilbake, så klikket ikke også sender av gårde en formel. Du kan fortsatt gå og se deg rundt. Øyet holder seg lukket mens vesken, en meny eller chatten har tastaturet, og før en karakter er i spill.
 
@@ -59,6 +63,8 @@ Mens øyet er åpent er det bare kasting som holdes tilbake, så klikket ikke og
 | `selectKey` | `"mouse1"` | Åpner menyen. |
 | `rayLength` | `1500` | Hvor langt øyet ser, i cm. |
 | `defaultDistance` | `300` | Hvor nær du må være for et valg som ikke sier noe selv, i cm. |
+| `traceIntervalMs` | `50` | Tid i ms mellom øyets kontroller når kameraet beveger seg. |
+| `idleTraceMs` | `250` | Tid i ms mellom kontrollene når kameraet står stille. |
 | `freezeMovement` | `false` | Hindrer spilleren i å gå mens øyet er åpent. |
 | `interactions` | | De innebygde spillervalgene: hvert av eller på, rekkevidde, myntgrense, poenggrenser, nedkjøling. |
 
@@ -76,10 +82,11 @@ De samme to virker i serverkonsollen som `3rdeye list` og `3rdeye debug`.
 - Serverkonsollen skal si `[sb-3rdeye] ready`.
 - Sjekk at ingenting annet på spillerens PC bruker venstre Alt. Eller sett `key` til noe annet (`"g"`, `"mouse4"`), eller `mode` til `"toggle"`.
 - Øyet holder seg lukket mens chatten, vesken eller en Spell-Box-meny har tastaturet.
+- Øyet spør bare serveren om måltyper med registrerte valg (spillere, NPC-er, nivåobjekter, soner osv.). Det er normalt at ingenting sendes når du ser over et tomt gulv uten registrerte valg.
 - Ingenting på noen? Slå på `/3rdeye debug`, se på dem og følg med i konsollen. `0 option(s)` betyr at ingenting passet: for langt unna, eller hver `canInteract` sa nei.
 
 ## For utviklere
 
-[API-et for det tredje øyet](/api/thirdeye) setter dine egne valg på spillere, NPC-er, skapninger, rekvisitter, kartets objekter og soner. Hvert valg kan kjøre på serveren, sende en hendelse, eller be spillerens klient åpne din egen skjerm. Send med `{ resource: 'your-resource' }`, så rydder valgene dine seg bort selv når ressursen din stopper.
+Med [API-et for det tredje øyet](/api/thirdeye) kan du gi spillere, NPC-er, fabeldyr, rekvisitter, kartobjekter og soner egne valg. Et valg kan kjøre på serveren, utløse en hendelse eller be spillerens klient åpne skjermbildet ditt. Send med `{ resource: 'your-resource' }` for å fjerne valgene automatisk når ressursen stopper. Du kan også [vise et valg i grått med en begrunnelse](/api/thirdeye#greyed-out-options) i stedet for å skjule det.
 
 Hendelse: `3rdeye:selected`.

@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: Rollespill-rammeverket for ArcaneMP
@@ -9,8 +9,8 @@ hero:
   text: Rollespill-rammeverket for ArcaneMP
   tagline: Hver karakter starter som elev på Galtvort. Bli sortert, gå på timene, lær deg formlene, ta N.E.W.T.-ene dine og gå så ut i trollmannsverdenen.
   image:
-    src: /icon.svg
-    alt: Spell-Box-merket, en åpen gullboks som slipper ut en gnist
+    src: /spell-box-approved.webp
+    alt: "Ornamentert Spell-Box-logo i gull og en forhekset kiste med fiolett magisk lys"
   actions:
     - theme: brand
       text: Kom i gang

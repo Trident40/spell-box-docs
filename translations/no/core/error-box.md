@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # Feilboksen
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Den er pakket inn i en kodeblokk, så den limes pent inn i Discord. **Kopier alt** kopierer hver feil i loggen, **Detaljer** viser stacken, og **Esc** (eller F10 igjen) lukker den. Spillere kan flytte tasten under Kontroller, i delen med navnet på serveren din. Mens loggen er åpen, holdes spillets egen pausemeny lukket, så Esc lukker bare loggen.
+Kodeblokken gjør det lett å lime inn i Discord. **Kopier alt** kopierer alle feilene i loggen, **Detaljer** viser kallstakken, og **Esc** eller F10 igjen lukker loggen.
+
+Bruk **↑** og **↓** for å bla mellom feil, **Home** og **End** for å gå til første eller siste feil, **Enter** for å kopiere valgt feil og **→** og **←** for å vise eller skjule detaljer. Spillerne kan endre tasten under Kontroller i delen med servernavnet ditt. Pausemenyen er sperret mens loggen er åpen, så Esc lukker bare loggen.
 
 ## Hva som fanges opp
 

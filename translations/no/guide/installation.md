@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Installering
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Ikke gi mappene nytt navn
-Modulene finner `sb-core` ved navn, og den er satt til å starte før alt annet. Gir du den nytt navn, finner ingenting den.
+Modulene finner `sb-core` på navnet, og den starter først. Endrer du navnet, finner ingen den. Det samme gjelder `sb-ui`. Modulene `sb-jobs`, `sb-gringotts` og `sb-shops` starter etter den og kommer ikke i gang uten den.
 :::
 
 Du trenger ikke å kjøre alle femten. Bare `sb-core` er påkrevd. Se [modulene](/modules/) for hva som skjer når du dropper hver av dem.

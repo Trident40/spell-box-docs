@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Klient</span></div>
 
-Karaktervalg og karakterskaping. Når noen kobler til (eller skriver `/logout`), får de en side i fullskjerm med karakterene sine som kort. De kan velge en, slette en (den spør to ganger), eller lage en ny i fire steg: hvem de er, utseendet, Sorteringen og brevet fra Galtvort. Eller et brev fra Departementet, hvis serveren din lar voksne elever hoppe over skolen.
+Karaktervalg og karakterskaping. Når du kobler til eller skriver `/logout`, vises karakterkortene i fullskjerm med den sist spilte karakteren valgt. Velg med piltaster, tall, Home/End eller mus. For å slette trykker du på ✕ eller `Delete` og gjentar innen fire sekunder. Du lager en karakter i fire trinn. Etter identitet, utseende og fordeling kommer brevet fra Galtvort eller fra Departementet hvis serveren din lar voksne elever hoppe over skolen.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Karaktervalg" loading="lazy">
@@ -15,7 +15,7 @@ Karaktervalg og karakterskaping. Når noen kobler til (eller skriver `/logout`),
 
 ## Speilet
 
-Utseende-steget gjør midten av skjermen om til et stort stående speil og retter spillkameraet mot spillerens egen karakter, så hvert valg vises på dem med en gang. Dra (eller hold inne `Q` / `E`) for å snu dem rundt, rull for å gå fra helfigur til nærbilde av ansiktet, eller trykk *Overrask meg*.
+Under **Utseendet ditt** blir midten av skjermen et ståspeil. Kameraet viser hver endring direkte på karakteren din. Dra eller hold `Q` / `E` for å snu karakteren, rull fra helfigur til nærbilde av ansiktet eller trykk på *Overrask meg*. Med *Angre* (eller `Ctrl+Z`) går du opptil 40 trinn tilbake. *Begynn på nytt* gjenoppretter det opprinnelige utseendet.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="Speilet, der en frisyre blir valgt" loading="lazy">
@@ -40,7 +40,7 @@ Det ferdige utseendet sendes med den nye karakteren og lagres av `sb-core`. Se [
   <figcaption>Sorteringen.</figcaption>
 </figure>
 
-Hva Sorteringssteget viser avhenger av `sorting` i [`school.json`](/reference/config#school-json): Hattens avgjørelse, et valg mellom fire hus, eller en beskjed om at en professor kommer til å sortere dem personlig. Så kommer brevet, og de er inne.
+Avhengig av `sorting` i [`school.json`](/reference/config#school-json) viser **Fordelingen** valget til Valghatten, fire hus å velge mellom eller en beskjed om at en professor fordeler deg personlig. Så kommer brevet. *Godta og begynn* tar deg rett til valget av oppvåkningssted uten et nytt klikk på kortet.
 
 <figure>
   <img src="/img/letter.jpg" alt="Brevet fra Galtvort" loading="lazy">
@@ -66,7 +66,7 @@ Etter å ha valgt en karakter velger spillerne hvor de våkner.
 - **Oppholdsrommet ditt**, for elever som er blitt sortert.
 - **Et hvilket som helst sted du setter opp**: en Floo-flamme etter navnet, eller et nøyaktig sted. Rett ut av boksen er det Galtvang for alle og Storsalen for elever.
 
-Er det bare ett valg, hoppes skjermen over. Den som sitter i en celle eller i Azkaban via [sb-auror](/modules/sb-auror) hopper også over den, for de går tilbake til cellen sin. Et Floo-sted vises bare når spillerens spill finner den Floo-flammen på kartet sitt.
+Hver karakter har forrige oppvåkningssted forhåndsvalgt. Tall velger straks, mens Backspace eller Esc tar deg tilbake til karakterene. Ved bare ett valg hopper du over skjermen. Fanger i en celle eller i Azkaban via [sb-auror](/modules/sb-auror) går rett tilbake til cellen. Et Floo-sted vises bare når spillet finner Floo-flammen på kartet.
 
 Fra chatten vekker `/play <slot>` dem der de slapp, og `/play <slot> <where>` velger et annet sted etter ID-en: `last`, `common_room`, eller et av dine egne som ikke er en Floo.
 
@@ -111,4 +111,8 @@ Alle disse unntatt `/logout` og `/spawnspot` virker før du har valgt en karakte
 
 ## Bytte den ut
 
-Reglene (plasser, navnesjekker, huset, lagring) ligger i `sb-core` og `sb-school`. Denne ressursen viser bare skjermene og sender valgene videre, så den er fin å skrive om hvis du vil ha et annet utseende. Det er en oppskrift i [Bytte ut en innebygd modul](/build/replacing-a-module).
+`sb-core` og `sb-school` styrer plasser, navnesjekk, hus og lagring. Denne ressursen viser bare skjermene og sender valgene videre. Du kan lett skrive den om for å endre utseendet.
+
+Beholder du klientskriptet og bytter bare siden, har speilet tre meldinger til. Siden sender `creatorUndo` og `creatorReset`. Klienten svarer med `creatorHistory` (`{ undo, changed }` viser hvor mange trinn du kan angre og om utseendet er endret), slik at du kan aktivere knappene.
+
+Karakterlisten mellomlagres i 30 sekunder på skjermen og forkastes straks noe endres. Oppvåkningsstedene hentes én gang, så karaktervalget slipper å lese samme rader tre ganger. Se [Bytt ut en innebygd modul](/build/replacing-a-module).

@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # Databasen
@@ -21,18 +21,32 @@ Oppsettet står i [installeringsguiden](/guide/installation#_2-make-a-database),
 
 - **Hvert minutt** lagres hver karakter i spill som har endret seg, i én samlet runde.
 - **Når en karakter forlater spillet** (de kobler fra eller skriver `/logout`), lagres de der og da.
-- **Når serveren stopper**, lagres alle.
-- **Penger logges i det øyeblikket de flyttes**, uavhengig av lagringen av karakteren.
+- **Når serveren stopper**, lagres alle figurene. sb-core venter til alle pågående skriveoperasjoner er ferdige før forbindelsen til databasen lukkes.
+- **Pengebevegelser loggføres med én gang**, uavhengig av når figuren lagres. Logglinjer som kommer tett på hverandre, legges inn i én operasjon.
 
-Det er de samlede lagringene som holder det raskt: 300 karakterer lagres på godt under en tiendedels sekund på en vanlig MariaDB.
+Lagring i grupper gjør det raskt. Hver transaksjon tar opptil 50 figurer, med tre transaksjoner om gangen. Bare endrede kolonner sendes for hver figur. Uten endringer trengs ingen spørring. Konsollen sier fra hvis lagringen som kjøres hvert minutt, tar for lang tid.
 
-Du kan tvinge frem en lagring fra konsollen med `spellbox save`, og fra kode med `await player.save()`.
+Tving fram en lagring med `spellbox save` i konsollen. Da ser du hvor mange figurer som ble lagret, og hvor lang tid det tok. Bruk `await player.save()` i kode. Med `spellbox stats` ser du køene for lagring og pengelogg.
+
+### Logge ut og rett inn igjen
+
+Figuren er låst mens den lagres. Valg av figur (`characters.select`) og betaling til noen som er frakoblet (`money.addOffline`) venter til lagringen er ferdig, vanligvis noen millisekunder. Dermed laster du ikke en gammel kopi hvis du kommer raskt tilbake, og lagringen ved utlogging overskriver ingen betaling.
+
+## Trege spørringer
+
+Tar en spørring lengre tid enn `database.slowQueryMs` (standard 1000 ms), viser konsollen en advarsel med varigheten og starten på spørringen. Du får høyst ett varsel hvert 10. sekund med antallet utelatte varsler. Da ser du databaseproblemer uten å miste andre meldinger. Sett verdien til `0` for å slå av varselet.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migreringer
 
 Du kjører aldri SQL for hånd for å installere eller oppdatere Spell-Box. Kjernen og hver modul har med sine egne migreringer, som er små nummererte steg som hver kjører nøyaktig én gang.
 
 Migreringene til hver eier holdes styr på hver for seg i databasen, så `sb-school` kan legge til en tabell uten at `sb-core` vet om det eller bryr seg, og det samme kan ressursen din.
+
+Mislykkes en migrering, viser konsollen navnet og feilen fra databasen. Senere migreringer venter. Rett feilen og start på nytt for å fortsette derfra.
 
 ## Tabellene
 

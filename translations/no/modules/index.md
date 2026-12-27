@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # Modulene
@@ -30,13 +30,13 @@ Alt bortsett fra `sb-core` er valgfritt, og de andre er skrevet for å klare seg
 
 | Uten | Du mister | Verdt å vite |
 | --- | --- | --- |
-| `sb-ui` | HUD-en (helse, pust, pung, klokke, sporing), varsler, menyer, tekstfelt og fremdriftslinjer. | Alt som åpner en meny får `null` tilbake etter to minutter. Bytt den ut med ditt eget UI og behold den samme eksporten. |
+| `sb-ui` | HUD (helse, pust, pengepung, klokke og sporing), varsler, menyer, inntastingsfelt og fremdriftslinjer. | Alt som åpner en meny, får `null` tilbake etter to minutter. `sb-jobs`, `sb-gringotts` og `sb-shops` er avhengige av en ressurs kalt `sb-ui` og starter ikke uten den. Behold navnet og eksporten hvis du bruker ditt eget grensesnitt. |
 | `sb-login` | Innloggingssiden. | Sett også `accounts.login` til `false` i `core.json`, ellers har spillerne ingenting å logge inn med. |
 | `sb-characters` | Karaktervalget og skaperen. | Du trenger *noe* for å velge en karakter. Skriv ditt eget mot `sb.characters`. |
 | `sb-school` | Alt som har med Galtvort å gjøre. | Sett `characters.startingStage` til `"graduate"` for en server bare for voksne. |
 | `sb-spells` | Sporing og låsing av formler. | Alle kan kaste alt, og timene slutter å lære bort formler. |
 | `sb-jobs` | Vakt, lønn, jobbtavlen, sjefsverktøy. | Jobber finnes fortsatt som data i kjernen, så `player.setJob` virker fortsatt. |
-| `sb-gringotts` | Bankkommandoene og bankmenyen. | Saldoene i hvelvene finnes fortsatt, det er bare ingen skranke å gå til. |
+| `sb-gringotts` | Bankkommandoene og skrankesiden. | Saldoene i hvelvene finnes fortsatt, men du har ingen skranke å gå til. |
 | `sb-inventory` | Veskeskjermen, klær, lagre og `/give`. | Gjenstander finnes fortsatt og kan brukes gjennom API-et. |
 | `sb-leveling` | Nivåer, XP-linjen, `/level` og nivåopprykket. | Alle regnes som nivå 1, så jobber som krever en høyere `requires.level` er utenfor rekkevidde. |
 | `sb-billboards` | Tavler i verden og `/billboard`. | Ingenting annet bruker den. Tavler som allerede er satt opp forblir lagret til den er tilbake. |
@@ -50,6 +50,7 @@ Alt bortsett fra `sb-core` er valgfritt, og de andre er skrevet for å klare seg
 Hver modul er avhengig av `sb-core`. Utover det:
 
 - Alt som åpner en meny eller en fremdriftslinje vil ha `sb-ui` til å tegne den.
+- `sb-jobs`, `sb-gringotts` og `sb-shops` har egne sider i Spell-Box-stil og trenger at `sb-ui` kjører. De starter automatisk etter den.
 - `sb-school` lærer bort formler gjennom `sb-spells` når den er der.
 - Spillervalgene i `sb-3rdeye` lener seg på `sb-inventory`, `sb-jobs` og `sb-school`, og hvert av dem dukker bare opp når modulen det trenger kjører.
 - `sb-jobs` betaler lønn inn i hvelvet enten `sb-gringotts` kjører eller ikke.

@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Under speilet er **hurtiglinja**: de fem første plassene i vesken, bundet til *
 | Ctrl + klikk | Hurtigflytter til den andre siden (veske ↔ gjemmested, eller ta det på). |
 | Dobbeltklikk | Bruk den, ta den på, ta den av, eller plukk den opp. |
 | Høyreklikk | Alt annet: bruk, ta på, del, gi, slipp, eller få den til å forsvinne for godt (*Evanesco*). |
+| Hurtigtast (5 til 9) | Med vesken åpen peker du på en gjenstand for å knytte den til plassen. Ellers bruker du det som ligger der. |
+| `/` eller Ctrl + F | Søk etter navn, type og beskrivelse. Esc tømmer feltet. |
+
+**Rydd** ved søkefeltet slår sammen like stabler og sorterer vesken etter type og navn. Hurtiglinja forblir uendret. Sidepanelet har **Ta alt** for alt det er plass til, også deler av en for tung stabel, og **Rydd**. I kofferter og kister legger **Legg bort like** det du bærer i tilsvarende stabler som allerede finnes der.
+
+Mens du drar, viser vektmåleren resultatet («Plass til 2 kg til» eller «300 g for tungt» i rødt). Uegnede plasser og mål som blir for tunge, lyser rødt før du slipper. Når du deler eller gir bort, kan du velge antall med **1**, **Halvparten** og **Alle**.
+
+Andre som ser i den samme kisten eller på de samme tingene på bakken, ser endringene med en gang. Det du får, vises straks i den åpne vesken.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Høyreklikk på en kappe i vesken" loading="lazy">
@@ -79,7 +87,7 @@ Stå der du vil ha et og skriv:
 
 `personal` betyr at alle får sin egen private koffert på det stedet. `shared` er én kiste alle kan ta fra. `job=` og `house=` låser den til en jobb eller et hus, og `stage=student` eller `stage=adult` til elever eller til folk som har forlatt Galtvort (så sovesalskofferter blir på skolen og voksenlagring er for voksne). Bland dem som du vil. Navnet er det du skriver på slutten, ingenting legges til for deg. `/stash list` viser dem, `/stash remove <id>` fjerner et (innholdet beholdes, så setter du det tilbake med samme ID, kommer alt tilbake).
 
-Gjemmesteder lagres i databasen (`sb_stashes` og `sb_stash_items`). Ting på bakken gjør ikke det: de forsvinner etter `ground.minutes` uten å bli rørt, eller når serveren starter på nytt.
+Oppbevaringssteder lagres i databasen (`sb_stashes` og `sb_stash_items`). Første endring i en koffert lagres straks. Raske endringer etterpå lagres samlet omtrent 750 ms senere, så hver plass ikke krever en egen skriving. Når ressursen stopper, lagres alt som venter. Ved utlogging lagres dine egne kofferter og fjernes fra minnet. Ting på bakken forsvinner etter `ground.minutes` minutter uten berøring eller ved omstart.
 
 ## Bilder av gjenstander {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` oppdaterer en åpen veske når ressursen din endrer innholdet uten at vesken merker det. `flush()` lagrer ventende endringer før du selv leser `sb_stash_items`.
+
+### Hvis du lager din egen visning av vesken
+
+Siden bruker disse tilbakekallene til serveren: `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Åpner du med `{ diff: true }`, får du bare endringene (`delta`) etter hver handling. Serveren sender også `inventory:delta` mens siden er åpen, for eksempel når andre bruker samme kiste eller du mottar penger. Uten valget følger hele `view` med hvert svar, så eldre visninger fortsetter å virke. Send `close` når du lukker for å stoppe oppdateringene.

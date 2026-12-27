@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Noe gikk i stykker
@@ -8,7 +8,18 @@ De vanlige mistenkte, og hva du gjør med hver av dem.
 
 ## sb-core sier den ikke kan logge inn på MySQL
 
-På en helt ny installasjon er det normalt, se [steg 3 i installeringen](/guide/installation#_3-start-once-it-s-meant-to-complain). Ellers sjekk `database.mysql`-blokken i `sb-core/config/core.json`:
+Det er normalt ved en ny installasjon, se [trinn 3 i installasjonsveiledningen](/guide/installation#_3-start-once-it-s-meant-to-complain). Meldingen viser MySQL-koden og hva den vanligvis betyr.
+
+| Kode | Vanlig årsak |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Feil brukernavn eller passord, eller brukeren har ikke lov til å koble til fra denne maskinen. |
+| `ER_BAD_DB_ERROR` | Databasen finnes ikke ennå. Opprett den først. |
+| `ER_DBACCESS_DENIED_ERROR` | Brukeren finnes, men har ikke tilgang til databasen. Gi brukeren `GRANT ALL` på den. |
+| `ECONNREFUSED` | Ingenting lytter på denne adressen og porten. Kjører MySQL? |
+| `ENOTFOUND` | Vertsnavnet kan ikke slås opp. Se etter skrivefeil i `host`. |
+| `ETIMEDOUT` | Tilkoblingen fikk tidsavbrudd. Sjekk brannmuren og vertsnavnet. |
+
+Ved feil som ikke går over av seg selv, som feil passord, manglende database eller galt vertsnavn, stopper forsøket med én gang uten nye forsøk. Ellers sjekker du blokken `database.mysql` i `sb-core/config/core.json`.
 
 - Er passordet riktig? Standardverdien `change-me` er bare en plassholder.
 - Står MySQL på en annen maskin? Da må brukeren ha tilgang fra spillserverens adresse, ikke bare `localhost`.

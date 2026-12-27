@@ -1,5 +1,5 @@
 ---
-source: 949093c7b4
+source: 5e14fec721
 ---
 
 # sb-login
@@ -16,13 +16,17 @@ Slottsporten. En innloggingsside i fullskjerm som ligger over spillet til spille
 ## Hva spillerne ser
 
 - **Første besøk:** "Opptaksboken". Velg et kontonavn og et passord, og så en PIN (skrevet to ganger).
-- **Tilbake på samme PC:** navnet deres og et PIN-tastatur. Mus eller talltaster, begge virker.
+- **Tilbake på samme PC.** Du ser navnet ditt og et PIN-tastatur. Bruk musa eller talltastene, eller lim inn PIN-koden.
 - **På en ny PC:** logg inn med navn og passord. Den PC-en blir husket.
 - **Glemt PIN-en:** passord, så en ny PIN.
 - **Staben har tilbakestilt kontoen, eller du har akkurat slått på innloggingen:** de beholder kontoen og karakterene sine og velger bare et passord og en PIN.
 - **Språk:** en språkvelger (den lille globusen) bytter hele skjermen (og resten av Spell-Box) til et annet språk. Valget lagres på kontoen. Se [Språk](/core/languages).
 
-Feil svar rister kortet og sier hvor mange forsøk som er igjen før kontoen låses. Øktnummeret og Spell-Box-ID-en deres står nede i hjørnet, og det er en lenke som heter *Forlat serveren*.
+Ved feil rister kortet og viser hvor mange forsøk du har før kontoen låses. Feilen står under riktig felt (ugyldig navn, kort passord eller ulike passord). Bekreftelsesfeltet varsler om Caps Lock. Avviser sb-core navnet på PIN-trinnet, går du tilbake til første trinn med alt fortsatt utfylt.
+
+Bruk talltastene, rettetasten og Delete (tømmer PIN-feltet). Enter sender inn, Tab flytter mellom felt og lenker, Escape går ett trinn tilbake. Etter noen feil skiller en kort nedtelling forsøkene, så vanlige spillere slipper serverens varsel om for høyt tempo. I nedre hjørne står øktnummeret og Spell-Box-ID-en din. Du finner også lenken *Forlat serveren*.
+
+Siden er under halvparten så stor som før og leveres uten våpenskjoldbildene. Dermed vises inngangen raskt mens spillet lastes.
 
 <figure>
   <img src="/img/login-register.jpg" alt="Opptaksboken" loading="lazy">
@@ -60,10 +64,12 @@ Siden din svarer ved å sende `spellbox:auth` til serveren:
 Og `sb-core` svarer på `spellbox:authr`:
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` er allerede skrevet for spilleren, og `field` sier hvilket felt det gjelder.
+`error` inneholder meldingen til spilleren, og `field` angir feltet. `retryAfter` (valgfritt, i sekunder) ber siden telle ned til neste forsøk.
+
+Siden kan nummerere hver `auth`-forespørsel til sitt eget klientskript med `rid`. Det tilhørende `authResult` gir samme `rid` tilbake, så sene svar ikke forveksles med nyere. Skriptet sender én forespørsel om gangen. Kommer en til mens det venter, får den en tom feilmelding.
 
 ::: tip Se på en skjerm uten å starte spillet
 Åpne `dist/ui/index.html?screen=pin` i en vanlig nettleser. Skjermene er `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` og `opening`.
