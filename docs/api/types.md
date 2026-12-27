@@ -102,6 +102,14 @@ type MoneyAccounts = Record<string, number> & { purse: number; gringotts: number
 
 In Knuts. `purse` and `gringotts` are always there; servers can add more.
 
+### `MoneyAccount`
+
+```ts
+type MoneyAccount = 'purse' | 'gringotts' | (string & {});
+```
+
+The name of an account, as the money calls take it. Your editor suggests the two every server has; any account from `economy.accounts` is accepted.
+
 ### `ItemSlot`
 
 ```ts

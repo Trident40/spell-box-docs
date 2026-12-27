@@ -10,6 +10,26 @@ import { waitForSpellBox } from '@spellbox/sdk';
 waitForSpellBox().then((sb) => { /* ... */ });
 ```
 
+## When you call it wrong
+
+The API checks what you hand it, and says so in words when it's off. A call that can't work throws a `TypeError` that names the call, what it got and what it wanted:
+
+```
+sb.callbacks.register("shop:buy", handler, options): handler must be a function, got undefined
+sb.commands.register("/wave", options, handler): a command name is letters, numbers, - and _ only (leave out the slash)
+sb.every(ms, fn): ms must be a number above 0, got "soon"
+```
+
+A call that is wrong but harmless to answer keeps returning what it always did (`false`, `undefined`), and the console explains why, once per mistake, under `[sb-core:api]`:
+
+```
+[sb-core:api] WARN player.money: there is no account "bank". The accounts are: purse, gringotts.
+[sb-core:api] WARN player.items.add("golden_snitch"): there is no such item. Add it to sb-core's config/items.json, or define it from your resource with sb.items.define().
+[sb-core:api] WARN sb.getPlayer("3"): expects the game's connection number (a number). For an id someone typed (session number, SB-id, citizen id) use sb.findPlayer(), for a citizen id sb.getPlayerByCitizenId().
+```
+
+Ordinary "no" answers stay quiet: a player without enough money, a full satchel and a character who isn't online aren't bugs.
+
 ## Players
 
 ### `sb.getPlayer`
@@ -272,7 +292,7 @@ characters.create(source: number, input: NewCharacterInput):
   Promise<{ ok: true; citizenId: string } | { ok: false; reason: string }>
 ```
 
-Makes a character. Checks the slot limit and the name, runs every creation hook, then saves.
+Makes a character. Checks the slot limit and the name, runs every creation hook, then saves. Details that don't make sense (a name that's too long, a birthdate that isn't a date) come back as `{ ok: false, reason }` in the player's language, never as a thrown error, so you can pass a client's input straight in.
 
 ```ts
 const result = await sb.characters.create(source, { firstName: 'Luna', lastName: 'Lovegood', gender: 'female' });
@@ -362,7 +382,7 @@ Recent entries from the money log, newest first. `limit` is 10 by default and 10
 ### `sb.money.addOffline`
 
 ```ts
-money.addOffline(citizenId: string, account: string, amount: number, reason: string): Promise<boolean>
+money.addOffline(citizenId: string, account: MoneyAccount, amount: number, reason: string): Promise<boolean>
 ```
 
 Adds money (or with a negative amount, takes it) whether or not the character is in play. `false` if it can't: unknown character or account, or not enough money.
@@ -595,7 +615,7 @@ interface Migration {
 }
 ```
 
-Runs your migrations once each, in name order, tracked per owner.
+Runs your migrations once each, in name order, tracked per owner. `owner` is your resource's short name (letters, numbers, `-` and `_`). If a step fails, the error names the owner and carries the database's own message, and nothing after that step is applied.
 
 ### `sb.database.dialect`
 
@@ -639,7 +659,7 @@ The last 500 lines Spell-Box loggers printed, and new ones as they come. A `LogL
 every(ms: number, fn: () => void): Unsubscribe
 ```
 
-A repeating timer that stops when `sb-core` stops.
+A repeating timer that stops when `sb-core` stops. The shortest interval is 50 ms; anything under that runs every 50 ms and the console tells you once.
 
 ```ts
 const stop = sb.every(60_000, () => tick());

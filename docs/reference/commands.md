@@ -199,7 +199,8 @@ Typed into the server's own console, no slash.
 | Command | Does | From |
 | --- | --- | --- |
 | `spellbox save` | Save every character in play with unsaved changes, right now. Says how many and how long it took. | sb-core |
-| `spellbox stats` | Characters in play, save and money-log queues, rate-limit buckets and memory. | sb-core |
+| `spellbox stats` | Characters in play, the database pool, save and money-log queues, retried writes, rate-limit buckets and memory. | sb-core |
+| `sbmodules` | The start-up summary again: which `sb-*` resources are running, failed or not installed. | sb-core |
 | `spellbox players` | List who's in play. | sb-core |
 | `sbaccount info <who>` | Online or not, locked or not, linked PCs. | sb-core |
 | `sbaccount unlock <who>` | Clear a lockout. | sb-core |

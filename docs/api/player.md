@@ -53,13 +53,13 @@ Amounts are in Knuts. Build them with [`coins()`](/api/money#coins). More in [Mo
 ### `player.money.get`
 
 ```ts
-money.get(account: string): number
+money.get(account: MoneyAccount): number
 ```
 
 ### `player.money.add`
 
 ```ts
-money.add(account: string, amount: number, reason: string): boolean
+money.add(account: MoneyAccount, amount: number, reason: string): boolean
 ```
 
 `false` for an unknown account or a zero amount. Paying into `gringotts` for a student lands in their purse.
@@ -67,7 +67,7 @@ money.add(account: string, amount: number, reason: string): boolean
 ### `player.money.remove`
 
 ```ts
-money.remove(account: string, amount: number, reason: string): boolean
+money.remove(account: MoneyAccount, amount: number, reason: string): boolean
 ```
 
 `false`, and nothing is taken, if they haven't got enough.
@@ -75,7 +75,7 @@ money.remove(account: string, amount: number, reason: string): boolean
 ### `player.money.set`
 
 ```ts
-money.set(account: string, amount: number, reason: string): boolean
+money.set(account: MoneyAccount, amount: number, reason: string): boolean
 ```
 
 Sets a balance outright. The difference is logged like any other movement.

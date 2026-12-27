@@ -75,6 +75,24 @@ sbaccount reset <who>
 
 `unlock` clears a lockout. `reset` wipes the password and PIN, and the next time they join from a PC that's already linked to the account they choose new ones. More on the [accounts page](/core/accounts#staff-tools).
 
+## The console says a save failed
+
+```
+[sb-core:players] ERROR saving character K7M2QX9A failed (kept in memory, tried again shortly)
+```
+
+The database didn't take a write, and sb-core had already tried it three times. Nothing is lost: the character keeps their changes in memory and the save is tried again every few seconds. The error underneath says why (the database is down, the disk is full, the user lost a permission).
+
+If a character leaves, or the server stops, before the database is back, their changes go to `unsaved-characters.json` in the `sb-core` folder and are written when it returns or at the next start. Leave that file where it is. More in [When the database has a bad moment](/core/database#when-the-database-has-a-bad-moment).
+
+## "All database connections are busy"
+
+Every connection in the pool was in use and a query had to wait. Once in a while on a full server is normal. If it keeps coming up, look for [slow query](/core/database#slow-queries) warnings first (a slow query holds its connection the whole time), then raise `database.mysql.connectionLimit`. `spellbox stats` shows how many connections are busy right now.
+
+## Which modules are actually running?
+
+Type `sbmodules` in the server console. It prints the [start-up summary](/modules/sb-core#the-start-up-summary): what started, what failed and why, what's in the folder but not running, and which optional modules you don't have.
+
 ## A staff command says I'm not allowed
 
 Type `/id` and check the Spell-Box id matches what's in `permissions.owners`, or that the role you were given actually includes the permission the command wants. The [permissions reference](/reference/permissions) lists which command needs what.
