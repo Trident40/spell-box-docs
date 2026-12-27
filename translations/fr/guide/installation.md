@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Installation
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Ne renomme pas les dossiers
-Les modules trouvent `sb-core` par son nom, et il est réglé pour démarrer avant tout le reste. Renomme-le et plus rien ne le trouve.
+Les modules trouvent `sb-core` par son nom. Il démarre en premier. Si tu le renommes, plus rien ne le trouve. Même chose pour `sb-ui`. `sb-jobs`, `sb-gringotts` et `sb-shops` démarrent après lui et ne peuvent pas démarrer sans lui.
 :::
 
 Tu n’es pas obligé de faire tourner les quinze. Seul `sb-core` est obligatoire. Regarde [les modules](/modules/) pour savoir ce qui se passe quand tu en laisses un de côté.

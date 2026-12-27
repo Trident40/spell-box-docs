@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Appuie sur **F7** ou tape `/admin`. Un panneau s’ouvre à gauche avec six ongl
 
 | Onglet | Ce qu’on y trouve |
 | --- | --- |
-| **Main** | Des interrupteurs pour le noclip, l’invisibilité, le mode dieu et les numéros de session au-dessus des têtes. Te soigner, te téléporter sur ton marqueur de carte, copier ta position. |
+| **Accueil** | Active ou désactive Noclip, Invisible, Mode dieu et les numéros de session au-dessus des têtes. Soigne-toi, téléporte-toi au repère de la carte ou copie ta position. **Signalements en attente** affiche les trois derniers signalements ouverts avec chacun un bouton *Je m'en occupe*. |
 | **Players** | Tout le monde en ligne avec son ping et son métier. Clique sur quelqu’un pour ouvrir sa fiche. |
-| **Reports** | Ce que les joueurs ont envoyé avec `/report`. Prends-en un pour que le reste de l’équipe sache que tu t’en occupes, puis ferme-le avec une note. Le joueur est prévenu. |
+| **Signalements** | Les messages envoyés via `/report`. Prends-en un en charge pour prévenir l'équipe et le joueur. Ferme-le avec une note pour informer à nouveau le joueur. |
 | **History** | Chaque ban, avertissement, kick, note et modification de personnage, avec une recherche. Il y a un filtre pour les bans encore en vigueur. |
 | **Log** | Ce que fait le reste du staff, en direct. |
 | **Server** | Annonces, redémarrages programmés, heure du jeu et météo. |
+
+Les touches `1` à `6` changent d'onglet et `/` ouvre la recherche de joueurs. **Échap** quitte d'abord le champ actif, puis ferme le menu au deuxième appui. Le menu s'adapte aux écrans 1440p et 4K.
 
 La fiche du joueur s’affiche à côté du menu. En haut, il y a les boutons : message, aller vers lui, l’amener, le renvoyer, l’observer, le figer et le soigner, puis tout ce qu’il faut pour [modifier son personnage](#editing-a-character), puis avertir, kick, ban et note. En dessous, ses infos (identifiant Spell-Box, ping, carte, personnage, argent, dossier scolaire, niveau, sorts, IP et position) et tout son historique.
 
@@ -73,7 +75,23 @@ Le panneau web tourne directement dans sb-admin. Il n’y a rien d’autre à in
 | **Staff roles** | Qui a quel rôle. Donne ou retire des rôles (demande `admin.roles`). |
 | **Server** | Annoncer, redémarrer dans quelques minutes, kicker tout le monde, heure du jeu et météo. |
 
-Une session dure `web.sessionHours` (12). Toutes les 15 secondes, le panneau vérifie que la personne a toujours `admin.panel`, donc si tu retires son rôle à quelqu’un, il est dehors immédiatement. Les tentatives de connexion sont limitées par IP. Les IP et les identifiants matériels ne s’affichent qu’aux personnes qui ont `admin.ban`.
+Le navigateur reçoit directement les changements du tableau de bord, du compteur de signalements et de la console en direct. Les chiffres arrivent toutes les 10 secondes, sans interrogation répétée.
+
+La **console en direct** filtre par niveau et texte, complète les commandes avec **Tab** et conserve l'historique après rechargement. Si tu remontes, un bouton signale les nouvelles lignes sans te ramener en bas. Partout dans le panneau, `/` va à la recherche et **Alt+1** à **Alt+8** changent de page.
+
+Une session dure `web.sessionHours` heures (12). Toutes les 15 secondes, le panneau vérifie `admin.panel`. Si tu retires le rôle, l'accès prend fin au prochain contrôle et les flux se ferment aussitôt, comme lors d'une déconnexion. Les tentatives de connexion sont limitées par IP. Seuls les membres ayant `admin.ban` voient les IP et identifiants matériels.
+
+### Comment le panneau se protège
+
+- Le panneau vérifie `Origin` et `Sec-Fetch-Site` et refuse les requêtes d'autres sites pour les empêcher d'agir avec la session d'un membre de ton équipe.
+- Envoie les modifications en JSON (sinon `415`). Au-delà de 64 Ko, tu obtiens `413`. Chaque session autorise 120 modifications par minute, puis renvoie `429` avec `Retry-After`.
+- Chaque réponse comporte des en-têtes de sécurité renforcés. Si `web.publicUrl` commence par `https://`, le cookie de session porte l'attribut `Secure` et le panneau envoie HSTS.
+- Le panneau ne fait confiance à `X-Forwarded-For` que si `web.publicUrl` est défini et que la requête vient de la même machine (ton proxy inverse). Sinon il utilise l'adresse observée directement.
+- Les fichiers du panneau sont mis en cache avec un ETag et compressés avec Brotli ou gzip pour accélérer l'ouverture même en cas de connexion lente.
+
+::: details Si tu utilises l'API du panneau
+Le flux en direct envoie `hello` à la connexion, `logs` (plusieurs lignes de console au lieu d'une seule avec `log`), `stats` (chiffres du tableau de bord toutes les 10 secondes) et `counts` (signalements ouverts). `GET /api/counts` renvoie les mêmes compteurs et `GET /api/dashboard?points=N` ajoute les `N` derniers points du graphique des joueurs. En jeu, les callbacks `sb-admin:open` et `sb-admin:refresh` incluent désormais `latestReports`.
+:::
 
 ## Modifier un personnage
 
@@ -126,7 +144,7 @@ N’importe quel joueur peut taper :
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Un numéro en premier désigne ce joueur. Le staff en ligne le reçoit immédiatement dans les deux panneaux. Si personne n’est là, il est enregistré et attend dans l’onglet Reports. Il y a un délai entre deux signalements (`reports.cooldownSeconds`) pour que personne ne puisse spammer.
+Un numéro au début désigne le joueur. L'équipe connectée reçoit aussitôt le signalement dans les deux panneaux. Si personne n'est là, il est enregistré dans Signalements et dans **Signalements en attente** sur Accueil. Le joueur est prévenu dès la prise en charge. Impossible de fermer deux fois le même signalement, même à deux. Un délai (`reports.cooldownSeconds`) évite les envois répétés.
 
 ## Redémarrages
 

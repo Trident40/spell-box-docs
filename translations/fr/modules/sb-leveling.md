@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Le long du bord inférieur de l’écran, il y a une fine barre d’XP dorée av
 
 `/level` ouvre ta page : ton niveau et ton titre, le prochain titre et quand il arrive, le temps avant le prochain niveau, l’XP totale, le temps de jeu, ce que tu as gagné pendant cette visite, l’échelle des titres et un Panthéon des dix meilleurs du serveur.
 
+La page se met à jour tant qu’elle reste ouverte. Change d’onglet avec `1` `2` `3` ou les flèches et ferme avec `Esc`. Le Panthéon affiche les titres de tous, couronne les trois premiers et indique ta place sous le classement si tu n’es pas dans les dix premiers. La liste d’XP récente indique quand tu l’as gagnée (« il y a 2 min »). Après une absence, tu vois « Bon retour ». Les notifications d’XP rapprochées se regroupent.
+
 <figure>
   <img src="/img/level-page.jpg" alt="La page /level" loading="lazy">
   <figcaption>La page /level.</figcaption>
@@ -46,12 +48,14 @@ Le long du bord inférieur de l’écran, il y a une fine barre d’XP dorée av
 
 Chaque minute est jugée sur deux types de signaux :
 
-- **Les vrais.** Parler en vocal, une ligne de chat, une commande, lancer un sort, un raccourci de Spell-Box, utiliser un objet, ouvrir une porte, ramasser du butin, un cours, un combat. Un jiggler de souris ne peut pas les imiter.
+- **Actions réelles.** Parler en vocal, écrire dans le chat, utiliser une commande, lancer un sort, utiliser un objet, ouvrir une porte ou un coffre, ramasser du butin, faire une emote, préparer une potion, entretenir des plantes, lire une lettre, suivre un cours, combattre, écrire ou cliquer dans une interface Spell-Box (besace, boutique, menu). Un simulateur de mouvement de souris ne peut pas les imiter.
 - **Les légers.** Se déplacer (le serveur vérifie lui-même ta position) et regarder autour de soi (la caméra qui tourne).
 
 Une minute avec un vrai signal compte toujours. Une minute avec seulement des signaux légers compte tant que tu as fait quelque chose de vrai dans les 15 dernières minutes (`afk.proofMinutes`). Quelqu’un qui vole partout pour explorer continue de gagner. Marcher automatiquement contre un mur, tourner en rond, une touche bloquée par un poids ou un jiggler, ça ne rapporte plus rien au bout de quelques minutes.
 
 Trois minutes calmes (`afk.awayAfterMinutes`) et tu es marqué **absent**. Fais quoi que ce soit de vrai et tu es de retour sur-le-champ.
+
+Le vocal a une exception. Un micro ouvert près de la télévision ou de musique émet sans interruption. Après `afk.proofMinutes` minutes consécutives sans autre activité, la voix cesse de compter jusqu’à ta prochaine action. Les conversations normales avec des pauses comptent toujours.
 
 ::: details Qu’est-ce qui empêche de tricher depuis son client ?
 Le client envoie un petit rapport par minute (combien de temps la caméra a tourné, combien de temps tu as bougé, le vocal, les actions). Le mouvement ne compte que si le serveur t’a vu bouger aussi, chaque nombre est plafonné, les rapports sont limités en débit et seul le plus récent est utilisé. Les commandes, l’utilisation d’objets, les cours et les événements du jeu lui-même (portes, butin, sorts, combats) sont vus directement par le serveur, donc impossible de les inventer.
@@ -124,3 +128,5 @@ N’importe quel métier ou gang peut exiger un niveau avec `requires.level`. Vo
 L’[API de leveling](/api/leveling) donne de l’XP, modifie l’XP au passage, s’accroche aux passages de niveau et lit le niveau de n’importe qui, en ligne ou non. Événements : `player:xpGained`, `player:levelChanged` et `player:awayChanged`.
 
 Le niveau est stocké sur le personnage dans les métadonnées (`leveling` : `{ level, xp, minutes }`), et la table `sb_leveling` en garde une copie pour les recherches et le Panthéon.
+
+Pour alléger le contrôle par minute, le personnage reçoit l’XP de temps toutes les cinq minutes. Les changements de niveau, l’XP de `addXp` et les modifications du staff s’appliquent aussitôt. Ainsi, `level` dans les métadonnées reste à jour pour les métiers. Ta ligne de classement est enregistrée au départ et la copie la plus avancée est chargée au retour. Tu ne perds rien entre deux lots. Le Panthéon reste en cache 30 secondes. Lis toujours l’XP via `getLeveling().get(player)`, jamais directement dans les métadonnées.

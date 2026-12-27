@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Serveur</span><span class="tag client">Client</span></div>
 
-Le choix et la création des personnages. Quand quelqu’un se connecte (ou tape `/logout`), il arrive sur une page plein écran avec ses personnages présentés en cartes. Il peut en choisir un, en supprimer un (ça demande deux fois), ou en créer un nouveau en quatre étapes : qui il est, son apparence, la Répartition et sa lettre de Poudlard. Ou une lettre du Ministère, si ton serveur permet aux élèves adultes de sauter l’école.
+Choix et création des personnages. À la connexion ou après `/logout`, tes personnages apparaissent sur des cartes en plein écran, le dernier joué déjà sélectionné. Choisis avec les flèches, les chiffres, Début/Fin ou la souris. Pour supprimer, appuie sur ✕ ou `Delete` puis recommence dans les quatre secondes. La création compte quatre étapes. Après l’identité, l’apparence et la Répartition vient la lettre de Poudlard, ou celle du Ministère si ton serveur permet aux élèves plus âgés de sauter la scolarité.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Le choix du personnage" loading="lazy">
@@ -15,7 +15,7 @@ Le choix et la création des personnages. Quand quelqu’un se connecte (ou tape
 
 ## Le miroir
 
-L’étape de l’apparence transforme le milieu de l’écran en psyché et pointe la caméra du jeu sur le personnage du joueur, donc chaque choix s’affiche sur lui en direct. Fais glisser (ou maintiens `Q` / `E`) pour le faire tourner, utilise la molette pour passer de la silhouette en pied à un gros plan du visage, ou clique sur *Surprends-moi*.
+À l’étape **Ton apparence**, le centre de l’écran devient un miroir en pied. La caméra montre chaque changement directement sur ton personnage. Fais glisser ou maintiens `Q` / `E` pour le tourner, utilise la molette pour passer au gros plan sur le visage ou choisis *Surprends-moi*. Avec *Annuler* (ou `Ctrl+Z`, jusqu’à 40 étapes), reviens sur tes choix. *Tout recommencer* restaure l’apparence initiale.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="Le miroir, pendant le choix d’une coiffure" loading="lazy">
@@ -40,7 +40,7 @@ L’apparence finale est envoyée avec le nouveau personnage et sauvegardée par
   <figcaption>La Répartition.</figcaption>
 </figure>
 
-Ce que montre l’étape de la Répartition dépend de `sorting` dans [`school.json`](/reference/config#school-json) : la décision du Choixpeau, le choix entre les quatre maisons, ou un mot indiquant qu’un professeur les répartira en personne. Puis la lettre arrive, et c’est parti.
+Selon `sorting` dans [`school.json`](/reference/config#school-json), **La Répartition** affiche la décision du Choixpeau, quatre maisons au choix ou un message indiquant qu’un professeur te répartira en personne. La lettre arrive ensuite. *Accepter et commencer* mène directement au choix du lieu de réveil sans recliquer sur la carte.
 
 <figure>
   <img src="/img/letter.jpg" alt="La lettre de Poudlard" loading="lazy">
@@ -66,7 +66,7 @@ Après avoir choisi un personnage, les joueurs choisissent où ils se réveillen
 - **Ta salle commune**, pour les élèves qui ont été répartis.
 - **N’importe quel endroit que tu as configuré** : une Flamme de Cheminette par son nom, ou un endroit précis. D’origine, c’est Pré-au-Lard pour tout le monde et la Grande Salle pour les élèves.
 
-S’il n’y a qu’un seul choix, l’écran est sauté. Quelqu’un retenu dans une cellule ou à Azkaban par [sb-auror](/modules/sb-auror) le saute aussi, parce qu’il retourne dans sa cellule. Un endroit de Cheminette ne s’affiche que si le jeu du joueur trouve cette Flamme de Cheminette sur sa carte.
+Le dernier lieu de réveil de chaque personnage est présélectionné. Les chiffres valident immédiatement, Retour arrière ou Échap revient aux personnages. Avec un seul choix, cet écran est ignoré. Les détenus de [sb-auror](/modules/sb-auror) en cellule ou à Azkaban regagnent directement leur cellule. Seules les flammes de cheminette que le jeu trouve sur la carte apparaissent.
 
 Depuis le chat, `/play <slot>` le réveille là où il s’était arrêté, et `/play <slot> <where>` choisit un autre endroit par son identifiant : `last`, `common_room`, ou l’un des tiens qui n’est pas une Cheminette.
 
@@ -111,4 +111,8 @@ Toutes sauf `/logout` et `/spawnspot` marchent avant d’avoir choisi un personn
 
 ## Le remplacer
 
-Les règles (emplacements, vérification des noms, la maison, la sauvegarde) vivent toutes dans `sb-core` et `sb-school`. Cette ressource ne fait qu’afficher les écrans et transmettre les choix, donc c’est une bonne candidate à réécrire si tu veux un autre style. Il y a un guide pratique dans [Remplacer un module intégré](/build/replacing-a-module).
+`sb-core` et `sb-school` gèrent les emplacements, la vérification des noms, la maison et la sauvegarde. Cette ressource se contente d’afficher les écrans et de transmettre les choix. Tu peux facilement la réécrire pour changer de style.
+
+Si tu conserves le script client et remplaces uniquement la page, le miroir utilise trois messages de plus. La page envoie `creatorUndo` et `creatorReset`. Le client répond avec `creatorHistory` (`{ undo, changed }` précise combien d’étapes sont annulables et si l’apparence a changé) pour que tu actives les boutons.
+
+Sur cet écran, la liste des personnages reste en cache 30 secondes et disparaît du cache au moindre changement. Les lieux de réveil sont chargés une fois, ce qui évite de lire trois fois les mêmes lignes à la sélection. Voir [Remplacer un module intégré](/build/replacing-a-module).

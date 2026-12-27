@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # La base de données
@@ -21,18 +21,32 @@ L’installation est dans le [guide d’installation](/guide/installation#_2-mak
 
 - **Toutes les minutes**, chaque personnage en jeu qui a changé est sauvegardé, tous ensemble en un seul lot.
 - **Quand un personnage quitte le jeu** (il se déconnecte ou fait `/logout`), il est sauvegardé sur-le-champ.
-- **Quand le serveur s’arrête**, tout le monde est sauvegardé.
-- **L’argent est enregistré à l’instant où il bouge**, indépendamment de la sauvegarde du personnage.
+- **À l'arrêt du serveur**, tous les personnages sont sauvegardés. sb-core attend la fin des écritures avant de fermer la connexion à la base.
+- **Les mouvements d'argent sont consignés dès qu'ils ont lieu**, indépendamment de la sauvegarde du personnage. Les lignes rapprochées sont insérées en une fois.
 
-C’est le regroupement qui rend ça rapide : 300 personnages se sauvegardent en bien moins d’un dixième de seconde sur une MariaDB standard.
+Le traitement par lots accélère les sauvegardes. Chaque transaction couvre jusqu'à 50 personnages, avec trois transactions en parallèle. Seules les colonnes modifiées sont envoyées. Sans changement, aucune requête. Si la sauvegarde effectuée chaque minute traîne, la console te prévient.
 
-Tu peux forcer une sauvegarde depuis la console avec `spellbox save`, et depuis le code avec `await player.save()`.
+Force la sauvegarde avec `spellbox save` dans la console pour voir le nombre de personnages enregistrés et la durée, ou avec `await player.save()` dans le code. `spellbox stats` affiche l'état des files de sauvegarde et de journalisation des mouvements d'argent.
+
+### Se déconnecter et revenir aussitôt
+
+Pendant la sauvegarde, le personnage est verrouillé. Le sélectionner (`characters.select`) ou lui verser de l'argent hors ligne (`money.addOffline`) attend la fin de l'écriture, généralement quelques millisecondes. Ainsi, une reconnexion rapide ne charge pas une ancienne copie et la sauvegarde de déconnexion n'écrase aucun paiement.
+
+## Requêtes lentes
+
+Quand une requête dépasse `database.slowQueryMs` (1000 ms par défaut), la console indique sa durée et le début de la requête. Tu reçois au plus une alerte toutes les 10 secondes avec le nombre d'alertes omises. Tu repères ainsi les problèmes sans perdre les autres messages. Mets `0` pour désactiver l'alerte.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Les migrations
 
 Tu ne lances jamais de SQL à la main pour installer ou mettre à jour Spell-Box. Le cœur et chaque module ont leurs propres migrations : de petites étapes numérotées qui s’exécutent chacune exactement une fois.
 
 Les migrations de chaque propriétaire sont suivies séparément dans la base, donc `sb-school` peut ajouter une table sans que `sb-core` le sache ou s’en soucie, et ta ressource aussi.
+
+Si une migration échoue, la console indique son nom et l'erreur de la base. Les migrations suivantes attendent. Corrige le problème et redémarre pour reprendre à cet endroit.
 
 ## Les tables
 

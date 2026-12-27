@@ -1,5 +1,5 @@
 ---
-source: 949093c7b4
+source: 5e14fec721
 ---
 
 # sb-login
@@ -16,13 +16,17 @@ La grille du château. Une page de connexion plein écran qui reste par-dessus l
 ## Ce que voient les joueurs
 
 - **Première visite :** « Le Livre d’admission ». Choisir un nom de compte et un mot de passe, puis un code PIN (tapé deux fois).
-- **Retour sur le même PC :** son nom et un pavé pour le PIN. La souris ou les touches numériques, les deux marchent.
+- **Retour sur le même PC.** Ton nom et un pavé pour le code PIN apparaissent. Utilise la souris, les touches numériques ou colle le code.
 - **Sur un nouveau PC :** connexion avec le nom et le mot de passe. Ce PC est ensuite retenu.
 - **PIN oublié :** le mot de passe, puis un nouveau PIN.
 - **Le staff a réinitialisé son compte, ou tu viens d’activer la connexion :** il garde son compte et ses personnages, et choisit juste un mot de passe et un PIN.
 - **Langue :** un sélecteur de langue (le petit globe) fait passer tout l’écran (et le reste de Spell-Box) dans une autre langue. Le choix est enregistré sur le compte. Voir [Langues](/core/languages).
 
-Les mauvaises réponses font trembler la carte et indiquent combien d’essais il reste avant le verrouillage du compte. Le numéro de session et l’identifiant Spell-Box sont affichés dans le coin en bas, et il y a un lien *Quitter le serveur*.
+En cas d’erreur, la carte tremble et indique les essais restants avant le blocage du compte. Chaque erreur apparaît sous son champ (nom interdit, mot de passe trop court, mots de passe différents). La confirmation signale le verrouillage des majuscules. Si sb-core refuse le nom à l’étape du PIN, tu reviens au début sans perdre ta saisie.
+
+Utilise les chiffres, Retour arrière et Suppr (efface tout le PIN). Entrée valide, Tab parcourt les champs et les liens, Échap recule d’une étape. Après quelques erreurs, un bref décompte sépare les essais pour éviter l’alerte de fréquence du serveur en usage normal. En bas dans le coin figurent le numéro de session et l’identifiant Spell-Box. Tu disposes aussi du lien *Quitter le serveur*.
+
+La page pèse moins de la moitié de son ancien poids et n’embarque plus les blasons. L’accès apparaît donc vite pendant le chargement du jeu.
 
 <figure>
   <img src="/img/login-register.jpg" alt="Le Livre d’admission" loading="lazy">
@@ -60,10 +64,12 @@ Ta page répond en envoyant `spellbox:auth` au serveur :
 Et `sb-core` répond sur `spellbox:authr` :
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` est déjà rédigé pour le joueur, et `field` indique de quelle case il s’agit.
+`error` contient le message destiné au joueur et `field` désigne le champ concerné. `retryAfter` (facultatif, en secondes) demande un décompte avant le prochain essai.
+
+La page peut numéroter avec `rid` chaque requête `auth` envoyée à son script client. Le `authResult` associé reprend le même `rid` pour identifier les réponses tardives. Le script envoie une requête à la fois. Une deuxième pendant l’attente reçoit une erreur vide.
 
 ::: tip Regarder un écran sans lancer le jeu
 Ouvre `dist/ui/index.html?screen=pin` dans un navigateur normal. Les écrans sont `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` et `opening`.

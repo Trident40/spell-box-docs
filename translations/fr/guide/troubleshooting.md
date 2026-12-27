@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Quelque chose a cassé
@@ -8,7 +8,18 @@ Les suspects habituels, et que faire pour chacun.
 
 ## sb-core dit qu’il n’arrive pas à se connecter à MySQL
 
-Sur une installation toute neuve, c’est normal, voir [l’étape 3 de l’installation](/guide/installation#_3-start-once-it-s-meant-to-complain). Sinon, vérifie le bloc `database.mysql` dans `sb-core/config/core.json` :
+C'est normal pour une nouvelle installation, comme l'explique [l'étape 3 de l'installation](/guide/installation#_3-start-once-it-s-meant-to-complain). Le message indique le code MySQL et sa signification habituelle.
+
+| Code | Cause probable |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Identifiant ou mot de passe incorrect, ou connexion interdite pour cet utilisateur depuis cet ordinateur. |
+| `ER_BAD_DB_ERROR` | La base n'existe pas encore. Crée-la d'abord. |
+| `ER_DBACCESS_DENIED_ERROR` | L'utilisateur existe mais n'a pas accès à cette base. Accorde-lui `GRANT ALL` sur cette base. |
+| `ECONNREFUSED` | Rien n'écoute à cette adresse sur ce port. MySQL tourne-t-il ? |
+| `ENOTFOUND` | Le nom d'hôte ne se résout pas. Vérifie l'orthographe de `host`. |
+| `ETIMEDOUT` | Délai de connexion dépassé. Vérifie le pare-feu et l'hôte. |
+
+Pour une erreur persistante (mot de passe erroné, base absente ou nom d'hôte incorrect), le processus s'arrête sans réessayer. Sinon, vérifie le bloc `database.mysql` de `sb-core/config/core.json`.
 
 - Le mot de passe est-il bon ? Le `change-me` par défaut n’est qu’un bouche-trou.
 - MySQL est sur une autre machine ? Alors l’utilisateur doit être autorisé depuis l’adresse du serveur de jeu, pas seulement depuis `localhost`.

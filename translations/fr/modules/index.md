@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # Les modules
@@ -30,13 +30,13 @@ Tout sauf `sb-core` est facultatif, et les autres sont écrits pour s’en sorti
 
 | Sans | Tu perds | Bon à savoir |
 | --- | --- | --- |
-| `sb-ui` | Le HUD (santé, souffle, bourse, horloge, suivi), les notifications, les menus, la saisie et les barres de progression. | Tout ce qui ouvre un menu reçoit `null` au bout de deux minutes. Remplace-le par ta propre UI en gardant le même export. |
+| `sb-ui` | Le HUD (santé, souffle, bourse, horloge, suivi), les notifications, menus, champs de saisie et barres de progression. | Tout appel ouvrant un menu reçoit `null` au bout de deux minutes. `sb-jobs`, `sb-gringotts` et `sb-shops` dépendent d'une ressource appelée `sb-ui` et ne démarrent pas sans elle. Pour ta propre interface, conserve le nom et l'export. |
 | `sb-login` | La page de connexion. | Mets aussi `accounts.login` à `false` dans `core.json`, sinon les joueurs n’auront rien pour se connecter. |
 | `sb-characters` | Le choix du personnage et l’éditeur. | Il te faut *quelque chose* pour choisir un personnage. Écris le tien avec `sb.characters`. |
 | `sb-school` | Tout ce qui touche à Poudlard. | Mets `characters.startingStage` à `"graduate"` pour un serveur réservé aux adultes. |
 | `sb-spells` | Le suivi et le verrouillage des sorts. | Tout le monde peut tout lancer, et les cours n’apprennent plus de sorts. |
 | `sb-jobs` | Le service, les salaires, le tableau des emplois, les outils des patrons. | Les métiers existent toujours en tant que données dans le cœur, donc `player.setJob` marche toujours. |
-| `sb-gringotts` | Les commandes et le menu de la banque. | Les soldes des coffres existent toujours, il n’y a juste plus de guichet où aller. |
+| `sb-gringotts` | Commandes bancaires et page du guichet. | Les soldes des coffres subsistent, seul le guichet disparaît. |
 | `sb-inventory` | L’écran de la besace, les vêtements, les rangements et `/give`. | Les objets existent toujours et peuvent être utilisés via l’API. |
 | `sb-leveling` | Les niveaux, la barre d’XP, `/level` et le moment du passage de niveau. | Tout le monde compte comme niveau 1, donc les métiers qui demandent un `requires.level` plus élevé sont hors de portée. |
 | `sb-billboards` | Les panneaux dans le monde et `/billboard`. | Rien d’autre ne l’utilise. Les panneaux déjà en place restent enregistrés pour son retour. |
@@ -50,6 +50,7 @@ Tout sauf `sb-core` est facultatif, et les autres sont écrits pour s’en sorti
 Chaque module dépend de `sb-core`. Au-delà :
 
 - Tout ce qui ouvre un menu ou une barre de progression a besoin de `sb-ui` pour le dessiner.
+- `sb-jobs`, `sb-gringotts` et `sb-shops` ont leurs propres pages aux couleurs de Spell-Box. Ils ont besoin de `sb-ui` et démarrent automatiquement après lui.
 - `sb-school` apprend les sorts via `sb-spells` quand il est là.
 - Les options entre joueurs de `sb-3rdeye` s’appuient sur `sb-inventory`, `sb-jobs` et `sb-school`, et chacune n’apparaît que si le module dont elle a besoin tourne.
 - `sb-jobs` verse les salaires sur le coffre, que `sb-gringotts` tourne ou non.

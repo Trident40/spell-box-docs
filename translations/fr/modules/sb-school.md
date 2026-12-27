@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ L’horloge du jeu suit. ArcaneMP laisse le serveur gérer le soleil, donc les c
 Les adultes à Pré-au-Lard voient le même soleil que les élèves. Si tu préfères gérer ton propre jour et ta propre nuit, mets `day.syncGameClock` à `false`.
 :::
 
-Sur le HUD, les élèves voient ce qui les attend sous leur bourse, avec un compte à rebours : le cours et sa salle (« commence dans », puis « encore »), puis Déjeuner, Temps libre ou Couvre-feu. Tout le monde voit l’horloge du château à côté du lieu où il se trouve. Les deux viennent de `sb-school`, via [`player.ui.track`](/api/player#player-ui-track) et l’horloge de sb-ui.
+Sous la bourse du HUD, les élèves voient l’activité avec un décompte. D’abord le cours et sa salle (« commence dans », puis « encore »), puis Déjeuner, Temps libre ou Couvre-feu. La carte indique « Direction la salle de Sortilèges » puis « À ta place » avec le sujet du cours. Pendant une heure creuse ou le temps libre, elle indique la suite selon l’horloge du château (« Ensuite : Potions à 14:00 »). Tout le monde voit l’heure près de sa position. Les deux viennent de `sb-school` via [`player.ui.track`](/api/player#player-ui-track) et l’horloge de sb-ui.
 
 ### Les groupes
 
@@ -42,7 +42,7 @@ Des centaines d’élèves ne tiennent pas tous dans une seule salle de Sortilè
 
 À chaque créneau de cours, l’emploi du temps fait tourner chaque année entre ses matières. Une salle de classe accueille une année à la fois, et par défaut les deux moitiés d’une année la partagent (`day.sectionsPerRoom: 2`), comme dans les livres. Si aucune salle n’est libre pour une année, ce groupe a une heure libre : le bon moment pour aller à la bibliothèque.
 
-`/timetable` montre à un élève son groupe, l’heure en jeu et ses prochains cours.
+`/timetable` affiche ta section, l’heure du jeu et tes prochains cours. Le signe » indique le créneau actuel.
 
 ### Les cours tournent tout seuls
 
@@ -66,7 +66,7 @@ Chaque matière a un **lieu** : une salle de classe, la serre numéro trois, le 
 
 Au déjeuner, les élèves sont dirigés vers la Grande Salle. Au couvre-feu, ils sont renvoyés dans leur salle commune. Au bout de cinq minutes (`curfew.graceMinutes`), tous ceux qui traînent encore dans les couloirs sont **hors du lit**. Les préfets et le staff voient qui avec `/outofbed`, et c’est à eux de décider de la suite. Règle `curfew.autoPoints` si tu préfères que le château retire des points tout seul.
 
-L’Astronomie est l’exception : ce cours a lieu la nuit, au début du couvre-feu, une année par nuit, à tour de rôle.
+L’Astronomie a lieu la nuit au début du couvre-feu, une année par nuit à tour de rôle. À la sortie, les élèves ont le délai de grâce et l’itinéraire vers leur salle commune avant de compter comme hors du lit.
 
 ## Trouver le chemin du cours
 
@@ -146,7 +146,7 @@ Désactive la pratique avec `learning.practice: false` et la théorie seule appr
 
 ## Passer d’une année à l’autre
 
-Avec `progression.mode: "auto"` (par défaut), un élève passe à l’année suivante après avoir suivi 4 cours dans l’année en cours (`progression.classesPerYear`). Ensuite :
+Avec `progression.mode: "auto"` (par défaut), tu passes à l’année suivante après 4 cours dans l’année (`progression.classesPerYear`). Après chaque cours et via `/school`, tu vois ta progression (« 2 cours sur 4 faits en 3e année. »). Voici la suite.
 
 - À la fin de la **cinquième année**, il passe ses **BUSE**, et à la fin de la **septième année**, ses **ASPIC**, dans chaque matière qu’il suit. La note dépend de la part de la matière qu’il maîtrise : 90 % de ses leçons donne un O, 70 % un E, 50 % un A, et ainsi de suite jusqu’à T. Une note déjà donnée par un professeur avec `/exam` est conservée. Les résultats arrivent par hibou. (`progression.autoExams`)
 - Après la septième année, il **obtient son diplôme** automatiquement, à condition de respecter les règles de `graduation` (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Chaque personnage garde son dossier de Poudlard à vie : sa maison, jusqu’où 
 
 ## Les sabliers
 
-Les quatre sabliers géants du hall de réception se remplissent selon les points de maison du serveur, les mêmes pour tout le monde. Quand le jeu essaie de distribuer ses propres points (une quête du mode solo, par exemple), c’est refusé par défaut, donc seuls les points de Spell-Box comptent. Mets `hourglasses.gameAwards` à `"count"` pour les laisser passer aussi.
+Les quatre sabliers géants du hall d’entrée montrent à tous les points des maisons du serveur. Une rafale de points (quarante élèves en fin de cours) anime une fois les sabliers et donne une écriture par maison. Par défaut, seuls les points de Spell-Box comptent. Règle `hourglasses.gameAwards` sur `"count"` pour accepter aussi les points du jeu, par exemple ceux d’une quête solo.
 
 Quand un trimestre se termine avec un vainqueur clair, ses bannières sont hissées dans la Grande Salle.
 

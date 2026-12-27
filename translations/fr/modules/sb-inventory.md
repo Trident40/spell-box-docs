@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Sous le miroir, il y a la **barre rapide** : les cinq premiers emplacements de l
 | Ctrl + clic | Déplacement rapide vers l’autre côté (besace ↔ rangement, ou l’enfiler). |
 | Double-clic | L’utiliser, le porter, le retirer ou le ramasser. |
 | Clic droit | Tout le reste : utiliser, porter, diviser, donner, poser, ou le faire disparaître pour de bon (*Evanesco*). |
+| Raccourci (5 à 9) | Besace ouverte, survole un objet pour l’affecter à cet emplacement. Ailleurs, utilise l’objet affecté. |
+| `/` ou Ctrl + F | Recherche par nom, type et description. Échap efface la recherche. |
+
+**Ranger**, près de la recherche, regroupe les piles semblables et trie la besace par type et nom sans modifier les raccourcis. Le volet latéral propose **Tout prendre** pour prendre tout ce qui tient, même une partie d’une pile trop lourde, et **Ranger**. Pour les malles et coffres, **Ranger l'assorti** range tes objets dans les piles correspondantes déjà présentes.
+
+Pendant le déplacement, la jauge de poids indique « Encore 2 kg de place » ou « Trop lourd de 300 g » en rouge. Les emplacements incompatibles ou trop chargés rougissent avant que tu lâches l’objet. Pour séparer ou donner, choisis la quantité avec **1**, **Moitié** ou **Tout**.
+
+Les autres joueurs qui regardent le même coffre ou les mêmes objets au sol voient tes changements en direct. Les dons apparaissent aussitôt dans ta besace ouverte.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Clic droit sur une cape dans la besace" loading="lazy">
@@ -79,7 +87,7 @@ Place-toi là où tu en veux un et tape :
 
 `personal` veut dire que chacun a sa propre malle privée à cet endroit. `shared`, c’est un seul coffre où tout le monde peut piocher. `job=` et `house=` le réservent à un métier ou à une maison, et `stage=student` ou `stage=adult` aux élèves ou à ceux qui ont quitté Poudlard (comme ça, les malles des dortoirs restent à l’école et les rangements d’adultes sont pour les adultes). Combine-les comme tu veux. Le nom, c’est ce que tu tapes à la fin, rien n’est ajouté pour toi. `/stash list` les affiche, `/stash remove <id>` en retire un (son contenu est conservé, donc le remettre avec le même id ramène tout).
 
-Les rangements sont sauvegardés dans la base de données (`sb_stashes` et `sb_stash_items`). Les objets au sol, non : ils disparaissent au bout de `ground.minutes` sans qu’on y touche, ou au redémarrage du serveur.
+Les réserves sont en base (`sb_stashes` et `sb_stash_items`). La première modification d’une malle est écrite immédiatement, les suivantes sont regroupées environ 750 ms plus tard pour éviter une écriture par case. À l’arrêt, la ressource enregistre tout ce qui reste. À la déconnexion, tes malles sont enregistrées et libérées de la mémoire. Les objets au sol disparaissent après `ground.minutes` minutes sans interaction ou au redémarrage.
 
 ## Les images des objets {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` actualise la besace ouverte si ta ressource en change le contenu à son insu. `flush()` écrit les changements en attente avant que tu lises `sb_stash_items` toi-même.
+
+### Créer ton propre écran de besace
+
+La page appelle le serveur via `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Avec `{ diff: true }` à l’ouverture, chaque action renvoie uniquement les changements (`delta`). Le serveur envoie aussi `inventory:delta` tant que la page est ouverte (coffre partagé, argent reçu). Sans cette option, les anciens écrans reçoivent toujours la `view` complète. Envoie `close` à la fermeture pour arrêter les mises à jour.

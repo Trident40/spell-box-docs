@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Tu peux aussi mettre des modèles dans `config/billboards.json` si tu veux les g
 
 Ton personnage ne bouge pas et ne lance pas de sorts pendant que tu places (la caméra, elle, bouge toujours), donc tes clics n’envoient pas de sorts dans le mur.
 
+Le contour est doré au bon endroit, rouge sans support et violet si tu as désactivé l’aimantation. Pendant le déplacement, un trait discret indique la position actuelle du tableau.
+
 ## Le panneau
 
-`/billboard` l’ouvre. **Tableaux** liste tout ce qui est en place, le plus proche d’abord, avec Modifier, Déplacer et Retirer. **Nouveau tableau**, c’est là que tu en remplis un et que tu le vois en direct avant qu’il soit posé. **Modèles** est la liste des modèles que les tableaux peuvent utiliser.
+`/billboard` ouvre le panneau. **Boards** liste tous les tableaux par proximité avec Edit, Move, Copy et Take down. La recherche (`/`) porte sur le nom, le contenu, le modèle, l’identifiant et la carte. **New board** permet de remplir la fiche et de prévisualiser le résultat avant la pose. **Models** liste les maillages disponibles.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Le panneau des tableaux" loading="lazy">
@@ -80,6 +82,14 @@ Ton personnage ne bouge pas et ne lance pas de sorts pendant que tu places (la c
   <figcaption>Modifier un tableau, avec un aperçu en direct à droite.</figcaption>
 </figure>
 
+### Modifier les tableaux en place
+
+- **Edit** (ou regarde le tableau et tape `/billboard`) modifie le contenu, le nom et les dimensions. **Adjust where it hangs** permet de le tourner de 15° dans chaque sens, de le retourner ou de le monter ou descendre de 10 cm sans le décrocher.
+- **Move** le reprend avec l’outil de placement. **Copy** place un double.
+- **Undo** (en haut ou Ctrl+Z dans le panneau) annule tes dernières actions une à une, de la pose au retrait en passant par les modifications et déplacements. Un tableau restauré garde son identifiant. Chaque membre de l’équipe dispose d’un historique de `undoSteps` actions, effacé au départ ou au redémarrage du serveur.
+- Le formulaire vérifie ta saisie au fur et à mesure et conserve le brouillon quand le panneau se redessine ou que tu changes d’onglet.
+- Dès que tu colles un lien, le panneau charge l’image, indique si elle fonctionne et ses dimensions, puis choisit le format adapté. Il signale les liens temporaires (Discord) ou indirects (résultats Google, Pinterest, Drive).
+
 ## Commandes
 
 | Commande | Qui | Quoi |
@@ -89,6 +99,12 @@ Ton personnage ne bouge pas et ne lance pas de sorts pendant que tu places (la c
 | `sbbillboards remove <id>` | console du serveur | En retire un |
 
 Le rôle `admin` a déjà `admin.*`, donc les admins l’ont.
+
+## Comment les tableaux arrivent chez les joueurs
+
+À la connexion, le jeu reçoit tous les tableaux, ensuite seulement ceux qui changent. Il affiche les plus proches d’abord, par petits groupes pour éviter les saccades dans les rues animées. Les images du serveur portent jusqu’à `drawDistance`, les tableaux dynamiques jusqu’à `webRange`. Le jeu affiche au plus `clientBudget` tableaux et garde `maxLivePages` pages actives à la fois. Les tableaux visibles bénéficient d’une petite marge pour éviter le clignotement en limite de portée.
+
+Déplacer ou redimensionner un tableau déplace son maillage en conservant l’image. Seuls une rotation ou un changement de carte le recréent.
 
 ## Config
 
@@ -105,6 +121,9 @@ Le rôle `admin` a déjà `admin.*`, donc les admins l’ont.
 | `collision` | `true` | Les joueurs se cognent aux tableaux. |
 | `ghostMesh` | `true` | Montre le vrai modèle à celui qui place pendant qu’il vise, pas seulement le contour. |
 | `houseCupSeconds` | `60` | La fréquence à laquelle les tableaux de la Coupe des Quatre Maisons vérifient le classement. `0` le désactive. |
+| `clientBudget` | `200` | Nombre maximal de tableaux visibles par joueur, les plus proches d’abord. Laisse de la marge, les ressources se partagent 256 textures personnalisées par joueur. |
+| `maxLivePages` | `24` | Nombre maximal de tableaux dynamiques simultanés (créations, liens d’images, pages web) par joueur, les plus proches d’abord. |
+| `undoSteps` | `20` | Nombre de changements personnels que chaque membre de l’équipe peut annuler. `0` désactive l’annulation. |
 | `models` | `{}` | Les modèles de tableau par nom : `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Les tableaux et les modèles choisis en jeu sont stockés dans la base de données (`sb_billboards`, `sb_billboard_models`). La référence complète de la config est sur [la page de config](/reference/config#billboards-json).
