@@ -28,6 +28,9 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/jobs` | The Ministry job board, with what you're missing for each job. Opens a page. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
 | `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. The **L** key opens it too. | sb-leveling |
+| `/round [name]`, `/round list`, `/round stop` | Start a round of work, see what's on offer, or drop the one you're on. The job page (**J**) does the same. | sb-jobs |
+| `/work` | Do the task at the stop you're standing at. **H** does the same. | sb-jobs |
+| `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
@@ -179,6 +182,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/charselect <id>` | `admin.character` | sb-admin |
 | `/setjob <id> <job> <grade>` | `admin.jobs` | sb-jobs |
 | `/setgang <id> <gang> <grade>` | `admin.jobs` | sb-jobs |
+| `/jobpoint add <job> <pool> [name]`, `/jobpoint remove <job> <pool> <id>`, `/jobpoint list [job] [pool]` | `admin.jobs` | sb-jobs |
 | `/getloc [note]` | `admin.getloc` | sb-admin |
 | `/noclip` | `admin.noclip` | sb-admin |
 | `/creatorspot` | `admin.creator` | sb-characters |

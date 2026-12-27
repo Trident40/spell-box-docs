@@ -40,7 +40,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.stashes` | `/stash` | sb-inventory |
 | `admin.getloc` | `/getloc` | sb-admin |
 | `admin.noclip` | `/noclip` | sb-admin |
-| `admin.jobs` | `/setjob`, `/setgang` (sb-jobs), `/removejob` and the Work buttons on the player card: any job at any grade, remove job, duty, group (sb-admin) | sb-jobs, sb-admin |
+| `admin.jobs` | `/setjob`, `/setgang`, `/jobpoint` (sb-jobs), `/removejob` and the Work buttons on the player card: any job at any grade, remove job, duty, group (sb-admin) | sb-jobs, sb-admin |
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
 | `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
 | `admin.auror` | `/aurorplace`, `/release`, `/clearrecord` | sb-auror |

@@ -132,6 +132,17 @@ Fired by [`sb-shops`](/modules/sb-shops). More on the [shops API page](/api/shop
 | `shop:sold` | `player, shopId, item, count, total` | A player sold something to a shop's "we buy" list. |
 | `shop:deedChanged` | `shopId, owner, previous` | A deed shop changed hands. Citizen ids, `null` for the Ministry. |
 
+## Jobs
+
+Fired by [`sb-jobs`](/modules/sb-jobs#rounds-of-work). `round` is a [`JobRoundInfo`](/api/jobs#tasks-active).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `jobs:roundStarted` | `player, round` | A worker set off on a round. |
+| `jobs:pointDone` | `player, round, done` | A stop was done. `done` counts from 1. |
+| `jobs:roundFinished` | `player, round, pay` | The last stop was done and the piece work paid. `pay` is what landed, in Knuts, after the hourly cap. |
+| `jobs:roundAbandoned` | `player, round` | A round ended unpaid: dropped, off duty, timed out, restrained. |
+
 ## A few things worth knowing
 
 - **Handlers are isolated.** One that throws is logged, and the others still run.
