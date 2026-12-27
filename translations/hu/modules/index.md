@@ -1,10 +1,10 @@
 ---
-source: 926eda9169
+source: 340095309d
 ---
 
 # A modulok
 
-A Spell-Box tizenöt erőforrásból áll. Az egyik a mag, a másik tizennégy erre épül. Futtasd mindet a teljes élményért, vagy válogass.
+A Spell-Box tizenhat erőforrásból áll. Az egyik a mag, a másik tizenöt erre épül. Futtasd mindet a teljes élményért, vagy válogass.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>A szíve. Fiókok, karakterek, pénz, az adatbázis és az API. Kötelező.</span></a>
@@ -18,6 +18,7 @@ A Spell-Box tizenöt erőforrásból áll. Az egyik a mag, a másik tizennégy e
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>A táska: tárgyak, ruhák, gyorsmenü, utazóládák és ládák.</span></a>
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>1-től 100-ig terjedő szintek, valóban játékkal töltött időért, egy igazi szintlépési pillanattal.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Táblák, plakátok és élő táblák bárhol a világban, a stáb helyezi ki őket egy szellemkontúr segítségével.</span></a>
+  <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Bárhol írhatsz levelet, csomagot pedig a bagolypostán adhatsz fel.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Pultok vásárláshoz és eladáshoz: minisztériumi boltok, egy munka által vitt boltok, és üzlethelyiségek, amiket a játékosok adásvételi okirattal vesznek meg.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Tartsd lenyomva a bal Altot, nézz valakire vagy valamire, és válaszd ki, mit teszel. A játékosok közti interakciókkal együtt.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurorok és a Járőrszolgálat: Incarcerous, motozás, fogdák, Azkaban, bírságok, elfogatóparancsok és bűnügyi nyilvántartás.</span></a>
@@ -40,6 +41,7 @@ A `sb-core` kivételével minden opcionális, és a többi úgy van megírva, ho
 | `sb-inventory` | A táska képernyőjét, a ruhákat, a rejtekhelyeket és a `/give` parancsot. | A tárgyak megmaradnak, és az API-n keresztül használhatók. |
 | `sb-leveling` | A szinteket, az XP-sávot, a `/level` parancsot és a szintlépési pillanatot. | Mindenki 1-es szintűnek számít, így azok a munkák, amelyek magasabb `requires.level` értéket kérnek, elérhetetlenek. |
 | `sb-billboards` | A világban lévő táblákat és a `/billboard` parancsot. | Semmi más nem használja. A már kihelyezett táblák mentve maradnak arra az időre, amikor visszakerül. |
+| `sb-owlpost` | Levelezés és csomagátvétel. | A mentett levelek és csomagok megvárják a modul újraindítását. |
 | `sb-shops` | A bolti pultokat, kasszákat, okiratokat és a `/shop` parancsot. | Semmi másnak nincs rá szüksége. A boltok, a készlet és a kasszák mentve maradnak arra az időre, amikor visszakerül. |
 | `sb-3rdeye` | A szemet és a beépített játékosopciókat (bemutatkozás, papírok, pénz, tárgyak, állásajánlatok, házpontok). | A `/give`, `/hire`, `/prefect` és a többi parancs ugyanazt a munkát végzi. Azok az erőforrások, amelyek opciókat adnak a szemhez, kihagyják őket, ha a `getThirdEye()` értéke `undefined`. |
 | `sb-auror` | A rendfenntartást: megkötözés, Auror Parancsnokság, fogdák, Azkaban, bírságok, elfogatóparancsok és nyilvántartás. | Az auror és járőr munkák megmaradnak, és fizetést is kapnak, csak senkit nem tudnak letartóztatni. A többi erőforrás előbb ellenőrzi a `getAuror()` hívást. |

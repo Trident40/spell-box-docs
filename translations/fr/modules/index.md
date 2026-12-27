@@ -1,10 +1,10 @@
 ---
-source: 926eda9169
+source: 340095309d
 ---
 
 # Les modules
 
-Spell-Box, c’est quinze ressources. L’une est le cœur, et les quatorze autres sont posées dessus. Fais-les toutes tourner pour l’expérience complète, ou choisis celles qui t’intéressent.
+Spell-Box compte seize ressources. L’une forme le cœur et les quinze autres s’appuient dessus. Fais-les toutes tourner pour l’expérience complète, ou choisis celles qui t’intéressent.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>Le cœur de tout. Comptes, personnages, argent, base de données et API. Obligatoire.</span></a>
@@ -18,6 +18,7 @@ Spell-Box, c’est quinze ressources. L’une est le cœur, et les quatorze autr
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>La besace : objets, vêtements, barre de raccourcis, malles et coffres.</span></a>
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Des niveaux de 1 à 100 gagnés avec le temps vraiment passé à jouer, avec un vrai moment de passage de niveau.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Panneaux, affiches et tableaux en direct n’importe où dans le monde, placés par le staff avec un contour fantôme.</span></a>
+  <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Écris des lettres où tu veux et envoie des colis depuis un bureau de poste par hibou.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Des comptoirs pour acheter et vendre : boutiques du Ministère, boutiques tenues par un métier, et locaux que les joueurs achètent avec un acte de propriété.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Maintiens Alt gauche, regarde quelqu’un ou quelque chose, choisis quoi faire. Interactions entre joueurs incluses.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Les Aurors et la Brigade de police magique : Incarcerous, fouilles, cellules, Azkaban, amendes, mandats et casiers judiciaires.</span></a>
@@ -40,6 +41,7 @@ Tout sauf `sb-core` est facultatif, et les autres sont écrits pour s’en sorti
 | `sb-inventory` | L’écran de la besace, les vêtements, les rangements et `/give`. | Les objets existent toujours et peuvent être utilisés via l’API. |
 | `sb-leveling` | Les niveaux, la barre d’XP, `/level` et le moment du passage de niveau. | Tout le monde compte comme niveau 1, donc les métiers qui demandent un `requires.level` plus élevé sont hors de portée. |
 | `sb-billboards` | Les panneaux dans le monde et `/billboard`. | Rien d’autre ne l’utilise. Les panneaux déjà en place restent enregistrés pour son retour. |
+| `sb-owlpost` | Lettres et retrait des colis. | Les lettres et les colis enregistrés attendent le redémarrage du module. |
 | `sb-shops` | Les comptoirs, les caisses, les actes de propriété et `/shop`. | Rien d’autre n’en a besoin. Les boutiques, les stocks et les caisses restent enregistrés pour son retour. |
 | `sb-3rdeye` | L’œil, et les options intégrées entre joueurs (se présenter, papiers, pièces, objets, offres d’emploi, points de maison). | `/give`, `/hire`, `/prefect` et les autres commandes font toujours le même travail. Les ressources qui ajoutent des options à l’œil les ignorent quand `getThirdEye()` vaut `undefined`. |
 | `sb-auror` | Le maintien de l’ordre : immobilisation, Bureau des Aurors, cellules, Azkaban, amendes, mandats et casiers. | Les métiers d’Auror et de la Patrouille existent toujours et sont payés, ils ne peuvent juste arrêter personne. Les autres ressources vérifient d’abord `getAuror()`. |
