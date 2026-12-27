@@ -46,9 +46,10 @@ This is for *showing* things. A client can't change its character by editing thi
 
 ```ts
 on(event: string, handler: (payload: any) => void): Unsubscribe
+on<K extends keyof SpellBoxClientEvents>(event: K, handler: (payload: SpellBoxClientEvents[K]) => void): Unsubscribe
 ```
 
-Listens for something the server sent with [`player.push`](/api/player#player-push) or `sb.push`.
+Listens for something the server sent with [`player.push`](/api/player#player-push) or `sb.push`. The payloads of the core's own `data`, `notify` and `signedIn` are typed (`SpellBoxClientEvents`); your own events are `any`.
 
 ```ts
 core.on('honeydukes:restocked', ({ item }) => { /* ... */ });
@@ -63,7 +64,8 @@ If a push arrived before anyone was listening, the most recent one for that even
 | `notify` | `{ message, kind }` | `player.notify(...)` was called. `sb-ui` shows it. |
 | `ui` | `{ id, kind, ... }` | The server is waiting on a menu, input or progress bar. |
 | `characters` | | The player is at character select. Close your screens. |
-| `login` | See [sb-login](/modules/sb-login#building-on-it) | The login screen's state. |
+| `login` | See [sb-login](/modules/sb-login#building-on-it) | The login screen's state. Leave this one to the login screen: an unheard push goes to the first listener only. |
+| `signedIn` | `{}` | The player is past the login screen (or the server has none). Their character list follows. Listen to this, not `login`, if you want to know they're in. |
 | `error`, `errors:setup`, `errors:open`, `errors:test` | | The [error box](/core/error-box). sb-core handles these itself. |
 | `lang` | `LanguageState` | The player's language changed (or they just joined). Use `core.onLanguage` or [`createClientTranslator`](/api/i18n#client) rather than listening yourself. |
 

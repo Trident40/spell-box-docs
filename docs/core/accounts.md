@@ -69,8 +69,11 @@ So with `accounts.login` on (it's on by default), players go through a full-scre
 ### How it's kept safe
 
 - Passwords and PINs are stored as salted scrypt hashes, never as text. Nobody with database access can read them, including you.
-- Wrong guesses lock the account for `lockMinutes`. Each lockout after that doubles, up to a day, until there's a good login.
+- Wrong PINs (and wrong passwords typed on a PC the account already knows) lock the account for `lockMinutes`. Each lockout after that doubles, up to a day, until there's a good login.
+- Wrong passwords typed on any other PC only lock password sign-in for that name from other PCs, with the same doubling. So someone who knows your account name can't lock you out: on your own PC your PIN keeps working. The answers are the same for a name that doesn't exist, so nobody can use the login screen to find out which names are real.
+- Every wrong guess is counted in the database itself, so guessing from several connections at once doesn't buy extra tries.
 - One PC guessing at lots of different names gets locked out too.
+- The screen shows the time left on a lock counting down, so nobody sits there retrying.
 - Anyone who keeps at it is kicked.
 - Easy PINs like `1234` and `0000` are refused.
 - One connection per account at a time.
@@ -91,7 +94,7 @@ From the server console, or in game as `/sbaccount ...` with the `admin.accounts
 | Command | What it does |
 | --- | --- |
 | `sbaccount info <who>` | Online or not, locked or not, and how many PCs are linked. |
-| `sbaccount unlock <who>` | Clears a lockout. |
+| `sbaccount unlock <who>` | Clears a lockout, including the one on password sign-in from other PCs. |
 | `sbaccount reset <who>` | Wipes the password and PIN. Next time they join from a PC already linked to the account, they choose new ones. |
 | `sbaccount unlink <who>` | Forgets every PC linked to the account, for when someone else got hold of their key file. They sign in with name and password next time. |
 

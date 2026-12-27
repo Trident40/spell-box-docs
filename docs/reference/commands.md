@@ -22,18 +22,33 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/logout` | Back to character select. | sb-characters |
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
+| `/spells` | Open your [spellbook](/modules/sb-spells#the-spellbook) (and list the spells you know in chat). **B** does the same. | sb-spells |
+| `/menu` | Open the [quick menu](/modules/sb-menu): everything you can open right now, and the keys. **F6** does the same. | sb-menu |
+| `/give <id> <slot> [count]` | Hand something to another player. In the satchel: right-click, **Give to…**. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
 | `/jobs` | The Ministry job board, with what you're missing for each job. Opens a page. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
+| `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. The **L** key opens it too. | sb-leveling |
+| `/round [name]`, `/round list`, `/round stop` | Start a round of work, see what's on offer, or drop the one you're on. The job page (**J**) does the same. | sb-jobs |
+| `/work` | Do the task at the stop you're standing at. **H** does the same. | sb-jobs |
 | `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
+| `/yield` (or **Y**) | Put your hands up, or down again. Adults only. | sb-crime |
+| `/tie <id>` | Tie someone up with a binding rope. They're asked first unless their hands are up. | sb-crime |
+| `/untie <id>` | Cut someone's rope. | sb-crime |
+| `/rob <id>` | Go through the satchel of someone who's roped. | sb-crime |
+| `/fence` | Deal with the fence you're standing by. | sb-crime |
+| `/brew` | Use the hidden cauldron you're standing by. | sb-crime |
+| `/gather` | Pick what grows where you're standing. | sb-crime |
+| `/smuggle` | Take a crate from a fence, or hand it over at the drop. | sb-crime |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
-| `/timetable` | The time at Hogwarts, your section and your next classes. The slot that's on now is marked ». | sb-school |
+| `/school [timetable\|cup\|record\|staff]` (or **O**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
+| `/timetable` | The planner's timetable. Without the screen: the time at Hogwarts, your section and your next classes in chat, with the slot that's on now marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
-| `/housepoints` | The House Cup standings. | sb-school |
-| `/housecup` | This term's standings and past winners. | sb-school |
+| `/housepoints` | The House Cup standings (the planner's House Cup page, or chat). | sb-school |
+| `/housecup` | This term's standings and past winners (the planner's House Cup page, or chat). | sb-school |
 | `/sbcheck` | What has your mouse and keyboard. Handy for bug reports. | sb-characters |
 | `/report [id] <what happened>` | Tell the staff about a problem. A number first names that player. | sb-admin |
 | `/errors` | Your [error log](/core/error-box): click an error to copy it for the server owner. **F10** does the same. | sb-core |
@@ -52,8 +67,8 @@ These work before you've picked a character. So do `/help`, `/id`, `/language`, 
 
 | Command | Does |
 | --- | --- |
-| `/school` | Your school record, and how many classes you've done this year. |
-| `/subjects` | Classes you can take this year. |
+| `/school` | The school planner. Without the screen: your school record, and how many classes you've done this year. |
+| `/subjects` | Classes you can take this year (the planner's record page, or chat). |
 | `/enroll <subject>` | Join an elective. |
 | `/attend [subject]` | Take your seat in a class that's on (you're seated automatically when you walk in). |
 | `/nextclass [off\|on\|<place>]` | The gold route to your next class, or to `library`, `great_hall`, `common`. |
@@ -79,7 +94,7 @@ Students with a prefect school role.
 | --- | --- | --- |
 | `/duty` | Go on or off duty. Refused if you don't have a post. | sb-jobs |
 | `/applyjob <job>` | Sign up for a job on the board. | sb-jobs |
-| `/gringotts [send\|statement]` | The bank counter, optionally on the Transfer or Statement tab. | sb-gringotts |
+| `/gringotts [send\|statement]` | The bank counter, optionally on the Transfer or Statement tab. Looking at a teller with the 3rd eye opens it too, when the server has set up `counters`. | sb-gringotts |
 | `/deposit <amount>` | Purse to vault. | sb-gringotts |
 | `/withdraw <amount>` | Vault to purse. | sb-gringotts |
 | `/transfer <citizen id> <amount> [note]` | Send money to someone's vault. Anything after the amount is the note, like `/transfer AB12CD34 10g rent for May`. | sb-gringotts |
@@ -119,7 +134,9 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | --- | --- |
 | `/class start <subject> [lesson]` | `school.teach` |
 | `/class end <subject> [pass]` | `school.teach` |
+| `/class present <id> [subject]` | `school.teach` |
 | `/class list` | `school.teach` |
+| `/class` on its own | `school.teach`: the planner's staff page |
 | `/points <id> <+/-n> <reason>` | `school.points` |
 | `/passlesson <id> <subject> <lesson>` | `school.teach` |
 | `/exam <id> owl\|newt <subject> <O\|E\|A\|P\|D\|T>` | `school.exam` |
@@ -143,6 +160,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/admin` (or **F7**) | `admin.panel` | sb-admin |
 | `/aurorplace cell <name> [label]\|azkaban\|release\|remove <name>\|list` | `admin.auror` | sb-auror |
 | `/release <id>` | `admin.auror` | sb-auror |
+| `/crimeplace fence\|still\|gather\|drop <id> [label or item]\|remove <id>\|list\|market` | `admin.crime` | sb-crime |
 | `/clearrecord <id or citizen id>` | `admin.auror` | sb-auror |
 | `/panel` | `admin.web` | sb-admin |
 | `/kick <id> <reason>` | `admin.kick` | sb-admin |
@@ -152,7 +170,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/note <id> <text>` | `admin.notes` | sb-admin |
 | `/dm <id> <message>` | `admin.dm` | sb-admin |
 | `/announce <message>` | `admin.announce` | sb-admin |
-| `/goto <id>`, `/bring <id>`, `/sendback <id>` | `admin.teleport` | sb-admin |
+| `/goto <id>`, `/return`, `/bring <id>`, `/sendback <id>` | `admin.teleport` | sb-admin |
 | `/tp <x> <y> <z>`, `/tpm` | `admin.teleport` | sb-admin |
 | `/spectate [id]` | `admin.spectate` | sb-admin |
 | `/freeze <id>` | `admin.freeze` | sb-admin |
@@ -175,6 +193,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/charselect <id>` | `admin.character` | sb-admin |
 | `/setjob <id> <job> <grade>` | `admin.jobs` | sb-jobs |
 | `/setgang <id> <gang> <grade>` | `admin.jobs` | sb-jobs |
+| `/jobpoint add <job> <pool> [name]`, `/jobpoint remove <job> <pool> <id>`, `/jobpoint list [job] [pool]` | `admin.jobs` | sb-jobs |
 | `/getloc [note]` | `admin.getloc` | sb-admin |
 | `/noclip` | `admin.noclip` | sb-admin |
 | `/creatorspot` | `admin.creator` | sb-characters |
@@ -183,14 +202,17 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
-| `/shopadmin create\|list\|open\|move\|rename\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
+| `/shopadmin create\|list\|open\|move\|rename\|type\|supplier\|restock\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
+| `/gringotts here` | `admin.gringotts` | sb-gringotts |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |
 | `/stash remove <id>`, `/stash list` | `admin.stashes` | sb-inventory |
 | `/gearids [filter]` | `admin.items` | sb-inventory |
 | `/wardrobe add <slot> <GearID> <label>`, `/wardrobe worn`, `/wardrobe check` | `admin.items` | sb-inventory |
+
+The `/stash`, `/gearids` and `/wardrobe` commands all have a screen now: open your satchel and press the key button at the top of the side panel for **Keeper's tools** ([sb-inventory](/modules/sb-inventory#placing-one-from-the-screen)).
 
 ## Server console
 
@@ -199,7 +221,8 @@ Typed into the server's own console, no slash.
 | Command | Does | From |
 | --- | --- | --- |
 | `spellbox save` | Save every character in play with unsaved changes, right now. Says how many and how long it took. | sb-core |
-| `spellbox stats` | Characters in play, save and money-log queues, rate-limit buckets and memory. | sb-core |
+| `spellbox stats` | Characters in play, the database pool, save and money-log queues, retried writes, rate-limit buckets and memory. | sb-core |
+| `sbmodules` | The start-up summary again: which `sb-*` resources are running, failed or not installed. | sb-core |
 | `spellbox players` | List who's in play. | sb-core |
 | `sbaccount info <who>` | Online or not, locked or not, linked PCs. | sb-core |
 | `sbaccount unlock <who>` | Clear a lockout. | sb-core |
@@ -218,6 +241,8 @@ Typed into the server's own console, no slash.
 | `sbadmin announce <text>` | An announcement to everyone. | sb-admin |
 | `sbadmin restart <minutes>\|cancel` | Schedule a restart, or call it off. | sb-admin |
 | `sbadmin web` | A one-time web panel login code with full access. | sb-admin |
+| `sbadmin web sessions` | Who's signed in to the web panel. | sb-admin |
+| `sbadmin web signout [who]` | Sign one person out of the web panel, or everyone. | sb-admin |
 | `sbadmin role add <who> <role>` | Give an account a staff role. | sb-admin |
 | `sbadmin role remove <who> <role>` | Take it away. | sb-admin |
 | `sbbillboards list` | Every board with its id. | sb-billboards |
@@ -229,9 +254,14 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 
 | Key | Does | Change it |
 | --- | --- | --- |
-| **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
+| **Left Alt** (hold, or tap twice to keep it open) | Open the [3rd eye](/modules/sb-3rdeye). 1 to 9 pick from the list, a click opens its menu (or runs the only option). | Controls, or `key` in `3rdeye.json` |
+| **L** | Open and close your [level page](/modules/sb-leveling). | Controls |
+| **F6** | Open the [quick menu](/modules/sb-menu). Inside, arrows move, Enter opens, typing filters, Esc closes. | Controls, or `key` in `menu.json` |
+| **B** | Open the [spellbook](/modules/sb-spells#the-spellbook). Inside, ↑ ↓ change chapter, ← → filter, typing searches. | Controls, or `key` in `spells.json` |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
-| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
+| **O** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
+| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 6 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
+| **Y** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
 | **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Inside, 1 to 6 switch tabs and `/` finds a player. Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
@@ -244,4 +274,5 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | Number keys, Home/End, Delete | On character select: pick a character, or arm a deletion (press again before the fuse burns down). | |
 | Tab / Shift+Tab, Home/End | In the 3rd eye menu: move through the options. | |
 | `1` to `6`, `/`, Esc | At a shop counter: switch tabs, search the shelves, close. | |
+| `1` `2`, Esc | At a fence: switch pages, close. | |
 | Mouse wheel, `Q` `E`, `Z` `X`, `R` `F`, `G`, `T`, Alt | While placing a board: turn, size, raise and lower, snap, reset, walk. See [sb-billboards](/modules/sb-billboards#controls-while-placing). | |

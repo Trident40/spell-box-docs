@@ -2,16 +2,103 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
-## Next release
+## 0.2.37
 
-- [Owl Post](/modules/sb-owlpost) lets students and graduates exchange letters and send parcels from staff-placed offices.
-- [Optional owl arrivals](/modules/sb-owlpost#real-owls-optional) let a live owl visit the recipient on ArcaneMP 1.20.0 or newer. The feature is off by default.
+The biggest update yet, and most of it came straight from tester ideas: far fewer chat commands, a HUD that's all ours, real work to do in seven new jobs, clothes and food to buy, and a whole wrong side of the law.
+
+::: warning You set most of the new places yourself
+Shops, job routes in Hogsmeade, job desks, fences, cauldrons, Gringotts tellers and Owl Post Offices ship **unplaced**, because every server lays its world out differently. Walk to the spot and run one command. [Setting up locations](/guide/setting-up-locations) has the whole list.
+:::
+
+### New
+
+- **[sb-menu](/modules/sb-menu): the quick menu.** F6 lists everything your character can open right now (satchel, school planner, spellbook, Gringotts, job, level, Auror Office, report to staff, language...) and every Spell-Box key. Arrow keys, Enter, type to filter. Other resources add their own entries.
+- **[sb-crime](/modules/sb-crime): the wrong side of the Ministry.** Contraband in three Ministry classes, gathering and brewing illicit potions at hidden cauldrons, fences that take turns and pay less the more you flood them, binding ropes, robbery of a bound character (with firm anti-grief limits), and smuggling runs that can tip off the Aurors. Adults only by default.
+- **[sb-owlpost](/modules/sb-owlpost): Owl Post.** Letters from anywhere, parcels from staff-placed offices. Optionally a [real owl](/modules/sb-owlpost#real-owls-optional) flies to the recipient (off by default, needs ArcaneMP 1.20.0).
+- **The school planner** ([sb-school](/modules/sb-school#the-school-planner)), on **O**: timetable with countdowns and "show me the way", the House Cup as hourglasses with recent awards, your record, and a staff page where professors start classes, mark students present and award points from drop-downs. `/timetable`, `/housecup`, `/points` and friends open it on the right page.
+- **A school run by staff, in one setting.** `"school": "staff"` in `school.json` hands lessons, years, exams and graduation to professors. `"auto"` (the default) keeps the school running itself. See [A school run by staff](/modules/sb-school#a-school-run-by-staff).
+- **The Sorting Hat can ask first.** `"sorting": "quiz"` has the Hat put a few questions to new characters before it calls a house.
+- **The spellbook** ([sb-spells](/modules/sb-spells#the-spellbook)), on **B**: every spell by subject and year, what you know, and which lesson teaches the rest.
+- **Seven working jobs** ([sb-jobs](/modules/sb-jobs)): Hogwarts caretaker's staff, Hogsmeade street sweepers, window cleaners, greenhouse hands, Owl Post runners, shop assistants and creature keepers. Each has **rounds of work**: a few stops picked at random, a bar to fill at each, piece work paid on top of the wage. Three grades each, and the top one runs the place. Students can do caretaker and greenhouse chores after class for half pay.
+- **Clothing shops** ([sb-shops](/modules/sb-shops)): browse by slot, **try pieces on** in a looking glass, buy and wear. Gladrags Wizardwear, Madam Malkin's and Second-Hand Robes come ready to place.
+- **Food and drink**: the Three Broomsticks, the Hog's Head, Honeydukes and the Hogwarts Kitchens, with 17 new things to eat and drink. Food gives a little health back. Firewhisky is of-age only.
+- **Run a clothier or a pub.** Trade and deed shops can order stock from a supplier, paid from the till.
+- **Investigations** ([sb-auror](/modules/sb-auror)): crimes file a report on their own (what, where, when and a vague description, never a name). Officers link suspects, keep seized goods in an evidence locker, and turn a report into a case, a warrant or nothing. Searches list contraband first, and seizing it pays a bounty.
+
+### Changed
+
+**[sb-ui](/modules/sb-ui)**
+
+- The game's own health bar and spell diamond are hidden by default, on new and existing servers. Our HUD has its own **spell row**: the four slotted spells, the spell set and cooldowns.
+- The house is one quiet line now, "Ravenclaw · Year 3", in place of the big crest. `house.style` takes `"text"`, `"crest"` (a small one) or `"off"`.
+- Toasts step aside for an open menu, the progress bar no longer slides in from the side, and the menu highlight stays put under a still mouse.
+
+**[sb-3rdeye](/modules/sb-3rdeye)**
+
+- Sub-menus, questions before an option runs (an amount, text, a choice, a nearby player, yes or no), cooldowns that count down on the option, and headings when several resources add options.
+- 1 to 9 pick straight from the list. Tap the eye key twice to keep it open.
+
+**[sb-gringotts](/modules/sb-gringotts)**
+
+- Transfers: pick who to pay from people next to you and people you paid lately, with quick amounts. Sums of 500 Galleons or more ask twice.
+- Statements: search, filters for wages, fines, transfers and counter visits, and totals in and out.
+- Tellers in the world on the 3rd eye, once you place them.
+
+**[sb-leveling](/modules/sb-leveling)**
+
+- **L** opens your level page. A client that only *says* it's active is believed for 30 minutes unless the server sees something itself.
+- Other resources can grant XP with a per-source hourly cap.
+
+**[sb-inventory](/modules/sb-inventory)**
+
+- Shift-click moves an item to the open trunk and back, double-click uses or wears.
+- Tooltips say what an item does. Contraband gets a red corner.
+- Refusals say why (too heavy, too far, pockets full), and Give opens a picker of nearby players.
+- Things dropped on the ground survive a restart. Trunks, chests and piles open from the 3rd eye.
+- Staff: **Keeper's tools** in the satchel places trunks and manages the wardrobe list, so `/stash`, `/wardrobe` and `/gearids` are no longer needed.
+
+**[sb-admin](/modules/sb-admin)** and **[sb-billboards](/modules/sb-billboards)**
+
+- Both are in all 12 languages now, the web panel included (it has a language picker).
+- The player list is paged and searched on the server, and finds offline players so they can be noted, warned or banned.
+- A saved, searchable log of staff actions. Bans can be changed without lifting them and carry an appeal note. **Return** takes you back after a Go to.
+- Web panel sessions end after 2 hours idle. IPs and device ids are only shown to roles that may ban.
+- Board headings shrink to fit in every language, and moving a board no longer fails when its content type was switched off.
+
+**[sb-core](/modules/sb-core)**, **[sb-login](/modules/sb-login)**, **[sb-characters](/modules/sb-characters)**
+
+- Saves ride out a database that hiccups or drops: they retry, and anything that still can't be written is kept in `unsaved-characters.json` and put back at the next start.
+- Several new players joining at the same moment could hit a database deadlock. Fixed.
+- A slow server says so on the login and character screens, with a Try again button, instead of looking frozen.
+- One tidy start-up summary of which modules started, and `sbmodules` prints it again.
+- Optional pruning of the money log: `economy.moneyLogDays`.
+- Wrong-PIN counting can't be beaten by parallel guesses.
 
 ### Fixes
+
+- **[sb-gringotts](/modules/sb-gringotts)**: a vault statement could come back short or empty for a character with a busy purse. It now picks out vault lines first.
+- **[sb-core](/modules/sb-core)**: paying into the vault of someone who's away could be refunded to the sender while the other vault kept the coin, if only the log line failed to write.
+- **[sb-shops](/modules/sb-shops)**: a refused purchase no longer shows up as a script error in the error log.
 
 **[sb-characters](/modules/sb-characters)**
 
 - Waking up where you left off inside the castle (a dormitory, a common room or a tower) no longer drops you into the lake. The game used to look up to 500 m down for a floor and found the ground under the castle before the room itself had loaded. It now only looks just under the spot and waits for the room. A character who already woke up in the water once can pick their common room or another spot to get back.
+
+### For resource authors
+
+- New: `sb.characters.findByName`, `sb.jobs.define`, an `account` filter on `sb.money.history`, `getMenu()` / `onMenu()`, `getCrime()`, `getJobs().tasks` (register your own rounds of work), `getLeveling().addXp` with a source and hourly cap, and the new [3rd eye option fields](/api/thirdeye).
+- `pnpm check-rules` is part of `pnpm verify`.
+- Built against the ArcaneMP 1.20.0 types.
+
+### Updating from 0.2.36
+
+1. Copy `dist/` and `package.json` into every `sb-*` folder, and add the new `sb-menu`, `sb-crime` and `sb-owlpost` folders.
+2. **No config needs changing.** Every 0.2.36 config file loads as it is, every new setting has a default and your files are left as they are. New database tables are made on the first start. `sb-school` has a screen now, so it needs `sb-ui` running.
+   - Edited the Honeydukes or Three Broomsticks price lists in `shops.json`? Yours are kept. `/shopadmin restock <id>` adds the new food and drink to a shop that's already open.
+3. Existing servers get the seven jobs by themselves. To leave one out, list it in `hideJobs` in `sb-jobs/config/jobs.json`.
+4. The game's health bar and spell diamond are now hidden. To keep them: `"hideGameHud": { "health": false, "spells": false }` in `sb-ui/config/hud.json`.
+5. **Place your locations.** Shops, Hogsmeade job routes, job desks, fences, tellers and post offices are yours to set: [Setting up locations](/guide/setting-up-locations).
+6. New default keys: **F6** quick menu, **O** school planner, **B** spellbook, **J** job page, **H** work at a stop, **L** level page, **Y** hands up. Players can move them in Controls.
 
 ## 0.2.36
 

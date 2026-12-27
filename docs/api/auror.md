@@ -32,13 +32,38 @@ can(player: SpellBoxPlayer, power: AurorPower): boolean
 
 ```ts
 isRestrained(player): boolean
-restrain(target, by?): Promise<Result>       // the Incarcerous cast, then ropes
-release(target, by?): Result                  // Relashio
+restrain(target, by?, options?): Promise<Result>   // the Incarcerous cast, then ropes
+release(target, by?): Result                        // Relashio
+restraint(player): AurorRestraint | null            // how they're tied up, or null
 escort(target, by): Result                    // walk behind the officer
 stopEscort(target): Result
 hasWand(player): boolean
 takeWand(target, by?): Result
 returnWand(target, by?): Result
+```
+
+`options` only counts when there's no `by`. It lets your resource tie someone its own way:
+
+```ts
+// an ordinary rope: no cast, falls away after two minutes, anyone can cut it
+await auror.restrain(target, undefined, { kind: 'rope', maxSeconds: 120, label: 'A bounty hunter', quiet: true });
+```
+
+| Option | What it does |
+| --- | --- |
+| `kind` | `'incarcerous'` (default) or `'rope'`. |
+| `maxSeconds` | The ropes come off by themselves after this long. `auror:released` fires with `'expired'`. |
+| `label` | Who did it, for the staff log and `restraint().by`. |
+| `quiet` | Don't tell the target. Your resource has its own words for it. |
+
+```ts
+interface AurorRestraint {
+  kind: 'incarcerous' | 'rope';
+  by: string | null;            // who did it, as the logs name them
+  since: string;
+  escorted: boolean;
+  secondsLeft: number | null;   // null when there's no time limit
+}
 ```
 
 A restrained player can't walk, cast, or touch their satchel. Being restrained is also on the character as `player.metadata.get('restrained') === true`, so your own resource can check it without importing anything.
@@ -132,6 +157,101 @@ treasury(): Promise<number>
 ```
 
 `record` is everything on file, newest first, pardoned cases included. `treasury` is what the Ministry has collected in fines, in Knuts, when `fines.mode` is `"treasury"` (otherwise fines vanish and it stays at 0).
+
+## Contraband
+
+```ts
+contraband.flag(item: string, severity: 1 | 2 | 3, options?: { charge?: string; source?: string }): boolean
+contraband.unflag(item: string): boolean
+contraband.get(item: string): AurorContraband | null
+contraband.list(): AurorContraband[]
+```
+
+Flagged items are what any officer can seize in a search. `severity` is the Ministry class: `1` is Class C, `2` Class B, `3` Class A. Searches list the worst first, and the [seizure bounty](/modules/sb-auror#seizure-bounty) goes by class. `charge` is the id of the charge that usually goes with it.
+
+Items in `search.contraband` in `auror.json` are flagged at start. Flags from a resource last until sb-auror restarts, so flag again when it comes back. `flag` returns `false` when there's no item with that name.
+
+```ts
+interface AurorContraband {
+  item: string;
+  severity: 1 | 2 | 3;
+  charge: string | null;
+  source: string;           // "config", or whoever flagged it
+}
+```
+
+## Charges
+
+```ts
+addCharge(id: string, charge: { label: string; fine: number; minutes: number }): boolean
+```
+
+Adds a charge officers can pick on a case file. `fine` is in Knuts. A charge the owner already has in `auror.json` under the same id wins, and you get `false`.
+
+## Reports and evidence
+
+```ts
+report(input: {
+  kind: string;                    // "robbery", "poaching"... lower case
+  summary: string;                 // one line on what happened
+  where?: string;                  // in words
+  position?: { x: number; y: number; z: number } | null;
+  description?: string;            // what a witness could say. Never a name.
+  source?: string;                 // your resource
+  notify?: boolean;                // tell officers on duty now
+  marker?: boolean;                // and put it on their map for a while (needs position)
+}): Promise<AurorReport | null>
+reports(status?: 'open' | 'closed' | 'all'): Promise<AurorReport[]>   // newest first, open by default
+closeReport(ref: string, outcome: string, by?): Promise<Result>
+evidence(reportRef?: string): Promise<AurorEvidence[]>                // what's held, or what's on one report
+```
+
+`report` opens a crime report on the [Investigations page](/modules/sb-auror#investigations). It returns `null` when `investigations.enabled` is off.
+
+```ts
+await auror?.report({
+  kind: 'poaching',
+  summary: 'A Demiguise was taken from the reserve.',
+  where: 'Forbidden Forest',
+  description: 'Two wizards in travelling cloaks',
+  source: 'my-poaching',
+  notify: true,
+});
+```
+
+```ts
+interface AurorReport {
+  ref: string;                       // R-7KQ2MX
+  kind: string;
+  summary: string;
+  where: string;
+  position: { x: number; y: number; z: number } | null;
+  description: string;
+  suspectCitizenId: string | null;   // linked by an officer
+  suspectName: string | null;
+  source: string;
+  status: 'open' | 'closed';
+  outcome: string | null;            // "charged", "cold", or what the officer wrote
+  caseRef: string | null;            // the case file it ended in
+  createdAt: string;
+  closedAt: string | null;
+  closedBy: string | null;
+}
+
+interface AurorEvidence {
+  ref: string;                       // E-7KQ2MX
+  reportRef: string | null;
+  item: string;
+  count: number;
+  metadata: Record<string, unknown>;
+  severity: 1 | 2 | 3 | null;        // null for something that isn't contraband
+  fromCitizenId: string;
+  fromName: string;
+  seizedBy: string;
+  seizedAt: string;
+  status: 'held' | 'disposed' | 'returned';
+}
+```
 
 ## Events
 

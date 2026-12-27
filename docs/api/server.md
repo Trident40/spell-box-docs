@@ -10,6 +10,26 @@ import { waitForSpellBox } from '@spellbox/sdk';
 waitForSpellBox().then((sb) => { /* ... */ });
 ```
 
+## When you call it wrong
+
+The API checks what you hand it, and says so in words when it's off. A call that can't work throws a `TypeError` that names the call, what it got and what it wanted:
+
+```
+sb.callbacks.register("shop:buy", handler, options): handler must be a function, got undefined
+sb.commands.register("/wave", options, handler): a command name is letters, numbers, - and _ only (leave out the slash)
+sb.every(ms, fn): ms must be a number above 0, got "soon"
+```
+
+A call that is wrong but harmless to answer keeps returning what it always did (`false`, `undefined`), and the console explains why, once per mistake, under `[sb-core:api]`:
+
+```
+[sb-core:api] WARN player.money: there is no account "bank". The accounts are: purse, gringotts.
+[sb-core:api] WARN player.items.add("golden_snitch"): there is no such item. Add it to sb-core's config/items.json, or define it from your resource with sb.items.define().
+[sb-core:api] WARN sb.getPlayer("3"): expects the game's connection number (a number). For an id someone typed (session number, SB-id, citizen id) use sb.findPlayer(), for a citizen id sb.getPlayerByCitizenId().
+```
+
+Ordinary "no" answers stay quiet: a player without enough money, a full satchel and a character who isn't online aren't bugs.
+
 ## Players
 
 ### `sb.getPlayer`
@@ -272,7 +292,7 @@ characters.create(source: number, input: NewCharacterInput):
   Promise<{ ok: true; citizenId: string } | { ok: false; reason: string }>
 ```
 
-Makes a character. Checks the slot limit and the name, runs every creation hook, then saves.
+Makes a character. Checks the slot limit and the name, runs every creation hook, then saves. Details that don't make sense (a name that's too long, a birthdate that isn't a date) come back as `{ ok: false, reason }` in the player's language, never as a thrown error, so you can pass a client's input straight in.
 
 ```ts
 const result = await sb.characters.create(source, { firstName: 'Luna', lastName: 'Lovegood', gender: 'female' });
@@ -331,6 +351,14 @@ characters.lookup(citizenId: string): Promise<{ citizenId: string; name: string;
 
 Who a citizen id belongs to, in play or not.
 
+### `sb.characters.findByName`
+
+```ts
+characters.findByName(name: string): Promise<{ citizenId: string; name: string; stage: LifeStage }[]>
+```
+
+Characters by name, in play or not: `"Ada Lovegood"`, or just a first or last name (or the start of one). Case doesn't matter. Exact full-name matches come first and at most 20 come back. Names aren't unique, so when there's more than one, show the list and let the player pick.
+
 ### `sb.characters.max`
 
 ```ts
@@ -353,16 +381,16 @@ Settings the character creator should know about. `sb-school` sets `sorting` and
 ### `sb.money.history`
 
 ```ts
-money.history(citizenId: string, limit?: number):
+money.history(citizenId: string, limit?: number, account?: string):
   Promise<{ account: string; delta: number; balance: number; reason: string; at: string }[]>
 ```
 
-Recent entries from the money log, newest first. `limit` is 10 by default and 100 at most.
+Recent entries from the money log, newest first. `limit` is 10 by default and 100 at most. Name an `account` (`"gringotts"`, `"purse"`) to get only that account's lines: they're picked out before the limit, so a busy purse can't crowd the vault out of the answer.
 
 ### `sb.money.addOffline`
 
 ```ts
-money.addOffline(citizenId: string, account: string, amount: number, reason: string): Promise<boolean>
+money.addOffline(citizenId: string, account: MoneyAccount, amount: number, reason: string): Promise<boolean>
 ```
 
 Adds money (or with a negative amount, takes it) whether or not the character is in play. `false` if it can't: unknown character or account, or not enough money.
@@ -418,10 +446,21 @@ items.all(): Record<string, ItemDefinition>
 ```ts
 jobs.get(name: string): JobDefinition | undefined
 jobs.all(): Record<string, JobDefinition>
+jobs.define(name: string, job: JobDefinition): boolean
 readonly jobs.default: string
 ```
 
 The job list from `jobs.json`. `default` is the job everyone starts with and goes back to when they quit or are fired.
+
+`define` adds a job that isn't in `jobs.json`, for a resource that ships its own workplace. It returns `false` when the name is taken or the definition is wrong, so whatever the owner wrote in `jobs.json` always wins. The top grade becomes the boss if you didn't mark one.
+
+```ts
+sb.jobs.define('honeydukes_staff', {
+  label: 'Honeydukes',
+  open: true,
+  grades: { '0': { label: 'Counter Hand', pay: '5g' }, '1': { label: 'Confectioner', pay: '9g', isBoss: true } },
+});
+```
 
 ### `sb.gangs`
 
@@ -595,7 +634,7 @@ interface Migration {
 }
 ```
 
-Runs your migrations once each, in name order, tracked per owner.
+Runs your migrations once each, in name order, tracked per owner. `owner` is your resource's short name (letters, numbers, `-` and `_`). If a step fails, the error names the owner and carries the database's own message, and nothing after that step is applied.
 
 ### `sb.database.dialect`
 
@@ -639,7 +678,7 @@ The last 500 lines Spell-Box loggers printed, and new ones as they come. A `LogL
 every(ms: number, fn: () => void): Unsubscribe
 ```
 
-A repeating timer that stops when `sb-core` stops.
+A repeating timer that stops when `sb-core` stops. The shortest interval is 50 ms; anything under that runs every 50 ms and the console tells you once.
 
 ```ts
 const stop = sb.every(60_000, () => tick());

@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box is sixteen resources. One is the core, and the other fifteen sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box is eighteen resources. One is the core, and the other seventeen sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -18,6 +18,8 @@ Spell-Box is sixteen resources. One is the core, and the other fifteen sit on to
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Counters to buy and sell at: Ministry shops, shops run by a job, and premises players buy with a deed.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurors and the Patrol: Incarcerous, searches, cells, Azkaban, fines, warrants and criminal records.</span></a>
+  <a class="card" href="./sb-menu"><b>sb-menu</b><span>The quick menu: one key that lists everything your character can open, and the keys.</span></a>
+  <a class="card" href="./sb-crime"><b>sb-crime</b><span>Contraband, back-alley fences, illicit brewing, binding ropes, robbery and smuggling runs. Adults only.</span></a>
   <a class="card" href="./sb-admin"><b>sb-admin</b><span>The staff menu (F7) and a web panel: bans, warns, reports, spectate, noclip, a live console and staff roles.</span></a>
 </div>
 
@@ -35,12 +37,14 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-jobs` | Duty, wages, the job board, boss tools. | Jobs still exist as data in the core, so `player.setJob` still works. |
 | `sb-gringotts` | The bank commands and the counter page. | Vault balances still exist, there's just no counter to visit. |
 | `sb-inventory` | The satchel screen, clothes, stashes and `/give`. | Items still exist and can be used through the API. |
+| `sb-menu` | The quick menu (F6) and its Keys list. | Nothing else needs it. Every screen still opens on its own key or command. |
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
 | `sb-shops` | Shop counters, tills, deeds and `/shop`. | Nothing else needs it. Shops, stock and tills stay saved for when it's back. |
 | `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
 | `sb-auror` | Law enforcement: restraining, the Auror Office, cells, Azkaban, fines, warrants and records. | The Auror and Patrol jobs still exist and get paid, they just can't arrest anyone. Other resources check `getAuror()` first. |
+| `sb-crime` | Contraband, fences, illicit brewing, binding ropes, robbery and smuggling. | Nothing else needs it. Its items stay in satchels as plain items, and the fences and the market stay saved for when it's back. |
 | `sb-admin` | The staff menu, the web panel, bans, warns, reports and the staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand, and roles can only be handed out by editing the database. |
 
 ## Who needs who
@@ -48,13 +52,14 @@ Everything except `sb-core` is optional, and the others are written to cope when
 Every module depends on `sb-core`. Beyond that:
 
 - Anything that opens a menu or a progress bar wants `sb-ui` to draw it.
-- `sb-jobs`, `sb-gringotts` and `sb-shops` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
-- `sb-school` teaches spells through `sb-spells` when it's there.
+- `sb-jobs`, `sb-gringotts`, `sb-shops` and `sb-school` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
+- `sb-school` teaches spells through `sb-spells` when it's there, and adds a few staff options to `sb-3rdeye` when that's running.
 - `sb-3rdeye`'s player options lean on `sb-inventory`, `sb-jobs` and `sb-school`, and each one only shows up when the module it needs is running.
 - `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.
 - `sb-shops` stocks shelves from the `sb-inventory` satchel, takes payment from the vault through `sb-gringotts`'s accounts, runs trade shops from `sb-jobs` jobs, and puts its counters on the `sb-3rdeye` eye (`/shop` works without it).
 - `sb-billboards` fills House Cup boards from `sb-school` when it's there.
 - `sb-auror` puts its options on `sb-3rdeye`, searches through `sb-inventory`, takes fines from the vault through `sb-gringotts`, puts wanted posters on `sb-billboards` boards and writes to the `sb-admin` log, each only when that module is running.
+- `sb-crime` ties people up, flags contraband and files crime reports through `sb-auror`, puts its places on `sb-3rdeye` and writes to the `sb-admin` log. Without `sb-auror` the fences, brewing and smuggling still work, and ropes, robbery and reports wait until it's running.
 
 None of them import each other's code. Where one uses another, it goes through the public API and checks it's there first, the same way [your resources should](/build/your-first-resource#using-the-other-modules).
 

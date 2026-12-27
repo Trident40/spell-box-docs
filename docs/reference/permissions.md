@@ -32,20 +32,22 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.console` | The web panel's live console, and running console commands from it | sb-admin |
 | `admin.roles` | The web panel's Staff roles page: hand roles out and take them away | sb-admin |
 | `admin.money` | `/givemoney`, `/takemoney`, `/setmoney`, and Money on the player card | sb-admin |
-| `admin.items` | `/giveitem`, `/takeitem` (sb-admin), `/gearids`, `/wardrobe` (sb-inventory) | sb-admin, sb-inventory |
+| `admin.items` | `/giveitem`, `/takeitem` (sb-admin), `/gearids`, `/wardrobe` and Wardrobe in the satchel's Keeper's tools (sb-inventory) | sb-admin, sb-inventory |
 | `admin.character` | `/setname`, `/charselect`, and Name & details / Character select on the player card | sb-admin |
 | `admin.school` | `/setyear`, `/sethouse`, `/setstage`, `/setexam`, and the Hogwarts buttons on the player card: year, house, graduate or back to school, O.W.L.s and N.E.W.T.s, house points, school roles | sb-admin |
 | `admin.spells` | Spells on the player card: teach a spell or take one away | sb-admin |
 | `admin.level` | Level on the player card: set a level, give or take XP | sb-admin |
-| `admin.stashes` | `/stash` | sb-inventory |
+| `admin.stashes` | `/stash`, and Trunks & chests in the satchel's Keeper's tools | sb-inventory |
 | `admin.getloc` | `/getloc` | sb-admin |
 | `admin.noclip` | `/noclip` | sb-admin |
-| `admin.jobs` | `/setjob`, `/setgang` (sb-jobs), `/removejob` and the Work buttons on the player card: any job at any grade, remove job, duty, group (sb-admin) | sb-jobs, sb-admin |
+| `admin.jobs` | `/setjob`, `/setgang`, `/jobpoint` (sb-jobs), `/removejob` and the Work buttons on the player card: any job at any grade, remove job, duty, group (sb-admin) | sb-jobs, sb-admin |
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
 | `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
 | `admin.auror` | `/aurorplace`, `/release`, `/clearrecord` | sb-auror |
+| `admin.crime` | `/crimeplace`: put down and remove fences, hidden cauldrons, gather spots and drop points | sb-crime |
 | `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
 | `admin.3rdeye` | `/3rdeye list`, `/3rdeye debug` | sb-3rdeye |
+| `admin.gringotts` | `/gringotts here`: prints where you stand as a line for `counters` in `gringotts.json` | sb-gringotts |
 | `admin.lookup` | **Who is this? (staff)** on the 3rd eye: session number, ids, job and purse of the player you're looking at | sb-3rdeye |
 | `school.teach` | `/class`, `/passlesson`, `/transcript`, `/outofbed`, `/advanceyear`, `/graduate`, `/sortplayer`, `/schoolrole`, `/detention`, `/teachspell`, `/forgetspell` | sb-school, sb-spells |
 | `school.points` | `/points` (sb-school), and **Award / Take house points** on the 3rd eye up to `interactions.staffMaxPoints` (sb-3rdeye) | sb-school, sb-3rdeye |

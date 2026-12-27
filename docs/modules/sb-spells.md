@@ -12,6 +12,20 @@ import { getSpells } from '@spellbox/sdk';
 getSpells()?.grant(player, 'Accio');
 ```
 
+## The spellbook
+
+Press **B** (or type `/spells`) and the spellbook opens.
+
+- One chapter per subject that teaches spells, in the order the years teach them, plus **Learned elsewhere** for anything a book, a quest or a tutor taught.
+- Spells you know are sealed in wax. The rest are still faint, with the lesson that teaches them and where you stand: *ready to learn in class*, *taught in year 4*, *not one of your subjects*, or, once you've left, *taught at Hogwarts*.
+- ↑ ↓ change chapter, ← → switch between all, learned and to learn, any letter starts a search, Esc closes.
+
+The key is a normal keybind, so players can move it in the game's Controls (it's listed under your server's name). `key` in `spells.json` sets the default. It isn't F8 because that's the staff noclip key.
+
+The seals carry the spell's first letter and are drawn by the page. No game artwork is used.
+
+`/spells` still prints the list in chat as well, for servers that run their own UI.
+
 ## Spell locking
 
 By default, characters can only cast what they've actually learned. `sb-spells` uses the game's own spell locks for this, so a spell you don't know simply isn't there, the same as early in the single-player game.
@@ -36,12 +50,13 @@ Staff commands don't care about capitals, so `/teachspell 3 accio` teaches the s
 | --- | --- | --- |
 | `lockSpells` | `true` | Turn it off to let everyone cast everything. Spells are still tracked. |
 | `starterSpells` | `[]` | Spells every new character already knows, like `["Lumos"]`. |
+| `key` | `"b"` | The default spellbook key. Players can move it in Controls. F9, F12 and Escape can't be used. |
 
 ## Commands
 
 | Command | Who |
 | --- | --- |
-| `/spells` | Anyone: the spells you know. |
+| `/spells` | Anyone: opens the spellbook, and lists the spells you know in chat. |
 | `/teachspell <id> <spell>` | `school.teach` |
 | `/forgetspell <id> <spell>` | `school.teach` |
 
@@ -55,6 +70,7 @@ spells?.has(player, 'Accio');       // false
 spells?.grant(player, 'Accio');     // true (false if they already knew it)
 spells?.grant(player, 'Accio', { lesson: false });  // skip the game's lesson
 spells?.revoke(player, 'Accio');
+spells?.open(player);                // show them their spellbook
 ```
 
 It fires `player:spellLearned` and `player:spellForgotten`:

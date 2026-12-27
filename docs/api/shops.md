@@ -45,6 +45,8 @@ interface ShopInfo {
   id: string;
   label: string;
   kind: 'ministry' | 'trade' | 'deed';
+  type: 'general' | 'clothing' | 'food'; // what it's for: a clothier has a looking glass, a pub sorts food from drink
+  catalogue: string | null;              // the price list it was filled from (Ministry) or orders from (trade, deed)
   job: string | null;                    // trade shops: the job that runs it
   deedPrice: number;                     // deed shops: what the deed costs
   spot: { area: string; x: number; y: number; z: number };
@@ -58,6 +60,8 @@ interface ShopInfo {
   buys: { item: string; price: number; wanted: number | null }[];   // the "we buy" list, wanted null takes any amount
 }
 ```
+
+`type` and `catalogue` are new in 0.2.37. Clothes on a shelf are ordinary items with a `gear` field, so `sb.items.get(line.item)?.gear` tells you what a line is and where it's worn.
 
 ## `rankOf`
 
@@ -110,6 +114,14 @@ priceModifier(fn: (player, shop: ShopInfo, item: string, price: number) => numbe
 ```
 
 Changes what this customer pays for one of `item`. Modifiers run in the order they were added, each getting the last one's price. The result is rounded to whole Knuts and can't go below zero. The till gets what the customer actually paid, less the levy.
+
+## Food, drink and your own items
+
+sb-shops registers a use handler (`sb.items.useable`) for every item under `consumables.items` in [`shops.json`](/reference/config#shops-json): a progress bar, a share of health back through the game's own health call, a line on the screen. An owner can add any usable item of yours to that list in config, and you don't have to write a line of code.
+
+If your resource wants to decide what a Butterbeer does instead, the owner sets that item to `false` (or `consumables.enabled` to `false`) and you call `sb.items.useable('butterbeer', ...)` yourself. Whoever registers last wins, so don't rely on start order. A sale of something to eat still raises `shop:purchased`, and eating it raises sb-core's `player:itemUsed`.
+
+A stock order from a supplier shows in the till's ledger with the kind `supply`.
 
 ## Events
 

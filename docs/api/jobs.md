@@ -81,10 +81,10 @@ Whether this character runs their workplace: their grade is marked `isBoss`, or 
 ## `open`
 
 ```ts
-open(player: SpellBoxPlayer, tab?: 'job' | 'board' | 'staff'): Promise<void>
+open(player: SpellBoxPlayer, tab?: 'job' | 'work' | 'board' | 'staff'): Promise<void>
 ```
 
-Puts the workplace page on the player's screen, on a tab: their post, the job board, or the staff page (bosses only). Defaults to `job`.
+Puts the workplace page on the player's screen, on a tab: their post, their rounds (`work`, only when they have any), the job board, or the staff page (bosses only). Defaults to `job`.
 
 ## `nextPayday`
 
@@ -102,6 +102,123 @@ payday(): void
 
 Runs one round of wages right now. It normally runs on a timer, every `paycheckMinutes`.
 
+## `tasks`
+
+Rounds of work: the task routes, and the rounds players are on. New in 0.2.37. Everything that crosses is plain data, and amounts are Knuts.
+
+```ts
+interface JobTaskPoint { id: string; label: string; x: number; y: number; z: number; area?: string; radius?: number }
+
+interface JobTaskRound {
+  id: string;
+  label: string;
+  action: string;              // what's done at each stop
+  icon?: string;
+  pool: string | string[];     // '@shops' is every counter sb-shops knows
+  stops: number;               // 1 to 12
+  bonus: number | string;      // Knuts, or '5g'
+  holdSeconds?: number;
+  pickup?: string;             // a delivery: one stop from this pool first
+  pickupAction?: string;
+  timeLimitSeconds?: number;
+  minGrade?: number;
+}
+
+interface JobTaskRoute { about?: string; pools: Record<string, JobTaskPoint[]>; rounds: JobTaskRound[] }
+```
+
+### `tasks.register`
+
+```ts
+register(job: string, route: JobTaskRoute, resource?: string): Result
+```
+
+Gives a job its work. The job has to exist in `jobs.json`. A route for the same job in `sb-jobs/config/routes.json` wins, so owners can always override yours. Pass your resource's name so the route is easy to trace. Texts you pass are shown as written, so translate them yourself if you need to.
+
+```ts
+const jobs = getJobs();
+const r = jobs?.tasks.register('broom_maker', {
+  about: 'Bind twigs and polish handles for the broom shop.',
+  pools: { benches: [{ id: 'bench_1', label: 'Workbench', x: 351200, y: -461000, z: -82200 }], desk: [] },
+  rounds: [{ id: 'binding', label: 'Twig binding', action: 'Bind the twigs', icon: 'broom', pool: 'benches', stops: 1, bonus: '3g' }],
+}, 'my-resource');
+if (r && !r.ok) console.warn(r.reason);
+```
+
+A pool called `desk` is the job's counter: points there offer "Start a round" on the 3rd eye.
+
+### `tasks.unregister`
+
+```ts
+unregister(job: string): boolean
+```
+
+Takes a registered route away again. Rounds under way on it are dropped. `false` for routes that come from the config file.
+
+### `tasks.routes`
+
+```ts
+routes(): Record<string, JobTaskRoute>
+```
+
+Every route, with the points staff placed in game merged in. `bonus` is always a number here.
+
+### `tasks.start`
+
+```ts
+start(player: SpellBoxPlayer, round?: string, job?: string): Result
+```
+
+Starts a round for this player: the one named, or any of theirs that has somewhere to go. It runs the same checks as the job page (on duty, the pause, the hourly caps, not restrained, not away).
+
+### `tasks.work`
+
+```ts
+work(player: SpellBoxPlayer): Promise<Result>
+```
+
+Does the task at the stop they're standing at. Resolves when the bar is done.
+
+### `tasks.cancel`
+
+```ts
+cancel(player: SpellBoxPlayer): boolean
+```
+
+Drops their round, unpaid. `false` when there isn't one.
+
+### `tasks.active`
+
+```ts
+active(player: SpellBoxPlayer): JobRoundInfo | null
+```
+
+```ts
+interface JobRoundInfo {
+  job: string;
+  round: string;
+  label: string;
+  icon: string;
+  chore: boolean;              // a student doing it without holding the job
+  total: number;
+  done: number;
+  pay: number;                 // what the round is worth, Knuts
+  startedAt: string;
+  endsInMs: number | null;     // null when the round has no clock
+  point: (JobTaskPoint & { action: string }) | null;
+  stops: { label: string; done: boolean }[];
+}
+```
+
+### `tasks.addPoint`, `tasks.removePoint`
+
+```ts
+addPoint(job: string, pool: string, point: Omit<JobTaskPoint, 'id'> & { id?: string }): Promise<Result & { id?: string }>
+removePoint(job: string, pool: string, id: string): Promise<Result>
+```
+
+What `/jobpoint add` and `remove` do. Placed points are saved in the database. Points from the config file can't be removed this way.
+
 ## Events
 
 Job changes fire the core's events:
@@ -111,6 +228,17 @@ Job changes fire the core's events:
 | `player:jobChanged` | `player, job, previous` |
 | `player:dutyChanged` | `player, onDuty` |
 
+Rounds fire their own:
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `jobs:roundStarted` | `player, round` | A worker set off on a round. |
+| `jobs:pointDone` | `player, round, done` | A stop was done. `done` counts from 1. |
+| `jobs:roundFinished` | `player, round, pay` | The last stop was done. `pay` is what landed, in Knuts, after the hourly cap. |
+| `jobs:roundAbandoned` | `player, round` | A round ended unpaid: dropped, off duty, timed out, restrained. |
+
+`round` is a `JobRoundInfo`.
+
 ## The workplace page
 
-If you write your own page instead, the server pushes `jobs:open` with the whole view when the page should open, and `jobs:update` with a fresh one while it's open (someone joined the team, wages landed). The page talks back through the `sb-jobs:view`, `duty`, `apply`, `quit`, `hire`, `grade`, `fire` and `close` callbacks.
+If you write your own page instead, the server pushes `jobs:open` with the whole view when the page should open, and `jobs:update` with a fresh one while it's open (someone joined the team, wages landed). The page talks back through the `sb-jobs:view`, `duty`, `apply`, `quit`, `hire`, `grade`, `fire`, `start`, `abandon` and `close` callbacks. The client also gets `jobs:keys` (the two configured keys) and `jobs:point` (the next stop, for the map marker).
