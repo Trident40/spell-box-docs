@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Ekibin yerleştirdiği postaneler veritabanına kaydedilir. Bunlar `config/owlpo
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Ücretsiz gönderim için `0` kullan. Yarıçap santimetre cinsindendir. Her postanenin benzersiz bir kimliği, etiketi, bölgesi ve koordinatları olmalı. Örneğin boş listeyi `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` içeren bir diziyle değiştirip kendi koordinatlarını girebilirsin.
+
+## Gerçek baykuşlar (isteğe bağlı)
+
+**ArcaneMP 1.20.0 veya daha yeni bir sürüm gerekir. Bu özellik henüz canlı oyunda denenmedi.** Varsayılan olarak kapalıdır. Denemek için yukarıdaki `delivery` bölümünü `config/owlpost.json` dosyasına kopyala, `enabled` değerini `true` yap ve kaynağı yeniden başlat. Mevcut dosyalardaki ayarlar korunur.
+
+Alıcı oyundayken yeni bir mektup gelirse bir baykuş süzülüp yanına konabilir. Baykuş hiç konmasa bile alıcı mektubu hemen açabilir. Postane gerekmez. Yakındakiler baykuşun gelişini görebilir ama kuşa bakarak mektubu kimin yazdığını veya kuşun ne taşıdığını anlayamazlar. Oyuncular baykuşu yakalayamaz. Oyuna girdiğinde okunmamış mektupların varsa yalnızca her zamanki bildirimi görürsün.
+
+| `delivery` altındaki ayar | Ne işe yarar |
+| --- | --- |
+| `areas` | Baykuşların görünebileceği haritaların kimliklerini birebir yaz. Önce `Overland` ile başla. Başka bölgeler eklemeden önce duvar, tavan ve yamaç yakınlarındaki uçuş yollarını kontrol et. Liste boşsa uçuşlar her yerde devre dışı kalır. |
+| `maxOwls` | Sunucu genelinde aynı anda teslimata gelebilecek en fazla baykuş sayısıdır. Görünmek üzere olan kuşlar da sayılır. Varsayılan değer 8'dir. |
+| `lifetimeSeconds` | Varsayılan olarak her baykuş en geç 12 saniye sonra kaybolur. Kuşun konmasından yaklaşık üç saniye sonra bu süre henüz dolmamışsa kuş o anda kaybolur. |
+| `cooldownSeconds` | Aynı karaktere iki baykuşun gelişi arasında geçmesi gereken en kısa süredir. Normalde 30 saniyedir. Beklemeyi kaldırmak için 0 yap. |
+
+Bir karakteri aynı anda yalnızca bir baykuş ziyaret edebilir. Yeni mektuplar normal şekilde ulaşır, başka baykuşlar sıraya girmez. Alıcı fazla uzaklaşırsa, başka bir bölgeye veya sanal dünyaya geçerse veya oyundan çıkarsa baykuş gider. Eski sunucularda ve uçan baykuşları desteklemeyen sunucularda normal posta çalışmaya devam eder.
 
 ## Sunucu API'si
 

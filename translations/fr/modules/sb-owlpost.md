@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Les bureaux placés par l’équipe sont enregistrés dans la base de données. 
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Utilise `0` pour rendre l’envoi gratuit. Le rayon est exprimé en centimètres. Chaque bureau doit avoir un identifiant unique, un nom, une zone et des coordonnées. Par exemple, remplace la liste vide par un tableau contenant `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` avec tes propres coordonnées.
+
+## De vrais hiboux (facultatif)
+
+**Nécessite ArcaneMP 1.20.0 ou une version ultérieure. Cette fonctionnalité n’a pas encore été testée en conditions réelles de jeu.** Elle est désactivée par défaut. Pour l’essayer, copie la section `delivery` de l’exemple ci-dessus dans `config/owlpost.json`, règle `enabled` sur `true` et redémarre la ressource. Les fichiers existants conservent leurs réglages.
+
+Si une nouvelle lettre arrive pendant que le destinataire joue, un hibou peut descendre en vol et se poser à ses côtés. Le destinataire peut ouvrir la lettre immédiatement, même si le hibou ne se pose jamais. Il n’a pas besoin de se rendre dans un bureau de poste. Les personnes à proximité peuvent voir arriver le hibou, mais l’oiseau ne révèle ni qui a écrit la lettre ni ce qu’il transporte. Les joueurs ne peuvent pas le capturer. Si des lettres sont encore à lire à la connexion, seul l’avis habituel s’affiche.
+
+| Réglage sous `delivery` | Effet |
+| --- | --- |
+| `areas` | Identifiants exacts des cartes où les hiboux peuvent apparaître. Commence par `Overland`. Vérifie les trajectoires de vol près des murs, des plafonds et des pentes avant d’ajouter d’autres zones. Une liste vide désactive les vols partout. |
+| `maxOwls` | Nombre maximal de hiboux qui peuvent arriver en même temps sur l’ensemble du serveur, y compris ceux qui sont sur le point d’apparaître. La valeur par défaut est de 8. |
+| `lifetimeSeconds` | Par défaut, chaque hibou disparaît au bout de 12 secondes au maximum ou environ trois secondes après s’être posé, selon ce qui arrive en premier. |
+| `cooldownSeconds` | Délai minimal entre deux visites au même personnage, normalement 30 secondes. Mets cette valeur à 0 pour supprimer le délai. |
+
+Un personnage ne peut recevoir la visite que d’un seul hibou à la fois. Les autres lettres arrivent normalement sans que d’autres hiboux soient mis en file d’attente. Le hibou repart si le destinataire s’éloigne trop, change de contexte de localisation ou se déconnecte. Sur les anciens serveurs et ceux qui ne prennent pas en charge les hiboux en vol, la poste fonctionne comme d’habitude.
 
 ## API du serveur
 

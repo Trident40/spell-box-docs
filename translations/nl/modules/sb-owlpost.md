@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Kantoren die de staf plaatst, blijven in de database bewaard. Ze verschijnen naa
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Gebruik `0` voor gratis verzending. De straal is in centimeters. Elk kantoor heeft een unieke id, een naam, een gebied en coördinaten nodig. Vervang bijvoorbeeld de lege lijst door een array met `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` en vul je eigen coördinaten in.
+
+## Echte uilen (optioneel)
+
+**Vereist ArcaneMP 1.20.0 of nieuwer. Deze functie is nog niet tijdens het spelen getest.** De functie staat standaard uit. Wil je de functie uitproberen? Kopieer dan het gedeelte `delivery` uit het voorbeeld hierboven naar `config/owlpost.json`, zet `enabled` op `true` en start de resource opnieuw. De instellingen in bestaande bestanden blijven behouden.
+
+Als er een nieuwe brief binnenkomt terwijl de ontvanger speelt, kan er een uil komen aanvliegen en naast de ontvanger landen. De ontvanger kan de brief meteen openen, ook als de uil nooit landt. Daar is geen postkantoor voor nodig. Omstanders zien de uil aankomen, maar kunnen niet zien wie de brief heeft geschreven of wat de uil bij zich heeft. Spelers kunnen de uil niet vangen. Wie bij het inloggen nog ongelezen brieven heeft, krijgt alleen de gebruikelijke melding.
+
+| Instelling onder `delivery` | Werking |
+| --- | --- |
+| `areas` | Exacte kaart-ID’s van de gebieden waar uilen mogen verschijnen. Begin met `Overland`. Controleer de vliegroutes bij muren, plafonds en hellingen voordat je andere gebieden toevoegt. Met een lege lijst schakel je de vluchten overal uit. |
+| `maxOwls` | Het maximale aantal uilen dat op de hele server tegelijk mag aankomen. Uilen die op het punt staan te verschijnen, tellen al mee. De standaardwaarde is 8. |
+| `lifetimeSeconds` | Standaard verdwijnt elke uil na uiterlijk 12 seconden of ongeveer drie seconden na de landing als dat eerder is. |
+| `cooldownSeconds` | Minimale tijd tussen twee bezoeken aan hetzelfde personage, normaal 30 seconden. Zet deze waarde op 0 om de wachttijd uit te schakelen. |
+
+Een personage kan maar van één uil tegelijk bezoek krijgen. Extra brieven komen gewoon aan zonder dat er meer uilen in de wachtrij komen. De uil vertrekt als de ontvanger te ver weg gaat, van locatiecontext wisselt of uitlogt. Op oudere servers en servers zonder ondersteuning voor vliegende uilen blijft de gewone post werken.
 
 ## Server-API
 

@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Die vom Team eingerichteten Postämter bleiben in der Datenbank gespeichert. Sie
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Mit `0` ist der Versand kostenlos. Der Radius wird in Zentimetern angegeben. Jedes Postamt braucht eine eindeutige ID, einen Namen, ein Gebiet und Koordinaten. Ersetze zum Beispiel die leere Liste durch ein Array mit dem Eintrag `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` und setze deine eigenen Koordinaten ein.
+
+## Echte Eulen (optional)
+
+**Erfordert ArcaneMP 1.20.0 oder neuer. Diese Funktion wurde noch nicht im laufenden Spiel getestet.** Sie ist standardmäßig deaktiviert. Zum Ausprobieren kopierst du den Abschnitt `delivery` aus dem Beispiel oben in `config/owlpost.json`, setzt `enabled` auf `true` und startest die Ressource neu. Die Einstellungen in vorhandenen Dateien bleiben erhalten.
+
+Kommt ein neuer Brief an, während der Empfänger spielt, kann eine Eule herabfliegen und neben ihm landen. Er kann den Brief sofort öffnen, selbst wenn die Eule nie landet. Ein Postamt ist dafür nicht nötig. Andere Spieler in der Nähe sehen die Eule ankommen, erfahren aber weder, wer den Brief geschrieben hat, noch was die Eule trägt. Sie lässt sich nicht einfangen. Wer sich mit ungelesenen Briefen im Postfach anmeldet, sieht nur den üblichen Hinweis.
+
+| Einstellung unter `delivery` | Wirkung |
+| --- | --- |
+| `areas` | Genaue IDs der Karten, auf denen Eulen erscheinen dürfen. Fang mit `Overland` an. Prüfe die Flugbahnen in der Nähe von Wänden, Decken und Hängen, bevor du weitere Gebiete hinzufügst. Eine leere Liste deaktiviert die Flüge überall. |
+| `maxOwls` | So viele Eulen dürfen auf dem gesamten Server gleichzeitig eintreffen. Eulen, die gleich erscheinen, zählen schon mit. Der Standardwert ist 8. |
+| `lifetimeSeconds` | Standardmäßig verschwindet jede Eule nach spätestens 12 Sekunden oder schon etwa drei Sekunden nach der Landung, falls das früher ist. |
+| `cooldownSeconds` | Mindestabstand zwischen zwei Ankünften beim selben Charakter, normalerweise 30 Sekunden. Mit 0 entfällt die Wartezeit. |
+
+Ein Charakter kann immer nur Besuch von einer Eule bekommen. Weitere Briefe kommen wie gewohnt an, ohne dass sich andere Eulen in eine Warteschlange einreihen. Die Eule verschwindet, wenn sich der Empfänger zu weit entfernt, den Standortkontext wechselt oder sich abmeldet. Auf älteren Servern und auf Servern ohne Unterstützung für fliegende Eulen funktioniert die Post wie gewohnt.
 
 ## Server-API
 

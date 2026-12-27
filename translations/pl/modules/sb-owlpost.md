@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Placówki dodane przez administrację są zapisywane w bazie danych. Pojawiają 
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Ustaw `0`, aby wysyłka była bezpłatna. Promień podajesz w centymetrach. Każda placówka potrzebuje unikalnego identyfikatora, nazwy, obszaru i współrzędnych. Możesz na przykład zastąpić pustą listę tablicą zawierającą `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` i wpisać własne współrzędne.
+
+## Prawdziwe sowy (opcjonalnie)
+
+**Wymaga ArcaneMP w wersji 1.20.0 lub nowszej. Funkcji nie sprawdzono jeszcze podczas rzeczywistej rozgrywki.** Domyślnie jest wyłączona. Aby ją wypróbować, skopiuj powyższą sekcję `delivery` do pliku `config/owlpost.json`, ustaw `enabled` na `true` i uruchom zasób ponownie. Istniejące pliki zachowują swoje ustawienia.
+
+Gdy nowy list przychodzi w trakcie gry, sowa może nadlecieć i wylądować obok adresata. Adresat może od razu otworzyć list, nawet jeśli sowa w ogóle nie wyląduje. Nie potrzeba do tego placówki. Osoby w pobliżu widzą przylot sowy, ale ptak nie zdradza, kto napisał list ani co ze sobą niesie. Gracze nie mogą go schwytać. Jeśli w chwili logowania masz nieprzeczytane listy, zobaczysz tylko zwykłe powiadomienie.
+
+| Ustawienie w sekcji `delivery` | Działanie |
+| --- | --- |
+| `areas` | Dokładne identyfikatory map, na których mogą pojawiać się sowy. Zacznij od mapy `Overland`. Zanim dodasz inne obszary, sprawdź trasy lotu w pobliżu ścian, sufitów i zboczy. Pusta lista wyłącza loty wszędzie. |
+| `maxOwls` | Maksymalna liczba sów przylatujących jednocześnie na całym serwerze, wliczając ptaki, które za chwilę się pojawią. Domyślna wartość to 8. |
+| `lifetimeSeconds` | Domyślnie sowa znika po około trzech sekundach od lądowania, ale nie później niż 12 sekund od pojawienia się. |
+| `cooldownSeconds` | Minimalny odstęp między przylotami do tej samej postaci, zwykle 30 sekund. Ustaw 0, aby wyłączyć opóźnienie. |
+
+Jedną postać może odwiedzić tylko jedna sowa naraz. Kolejne listy docierają jak zwykle, a następne sowy nie ustawiają się w kolejce. Sowa odlatuje, gdy adresat za bardzo się oddali, zmieni lokację lub się wyloguje. Na starszych serwerach i tych, które nie obsługują latających sów, poczta działa jak dotychczas.
 
 ## API serwera
 
