@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ I gufi portano lettere e pacchi da un personaggio all’altro, anche quando il d
 
 Per usare la Posta via gufo devono essere attivi `sb-core` e `sb-ui`. Aggiungi `sb-inventory` per i pacchi e `sb-3rdeye` per avere una scorciatoia in ogni ufficio.
 
-Premi **O** o usa `/owl` o `/letters` per aprire la Posta via gufo. Studenti e diplomati possono leggere e scrivere ovunque. Puoi cambiare il tasto nei comandi di gioco.
+Premi **P** o usa `/owl` o `/letters` per aprire la Posta via gufo. Studenti e diplomati possono leggere e scrivere ovunque. Puoi cambiare il tasto nei comandi di gioco.
 
 Usa `/me` per trovare il tuo ID cittadino. I suggerimenti includono solo le persone con cui hai scambiato lettere.
 
@@ -56,6 +56,7 @@ Gli uffici collocati dallo staff vengono salvati nel database. Compaiono accanto
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Gli uffici collocati dallo staff vengono salvati nel database. Compaiono accanto
 }
 ```
 
-Imposta la tariffa a `0` per la spedizione gratuita. Il raggio è in centimetri. Per ogni ufficio servono un ID univoco, un nome, un’area e le coordinate. Per esempio, sostituisci l’elenco vuoto con un array contenente `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` e inserisci le tue coordinate.
+`key` è il tasto predefinito che apre la Posta via gufo. È P perché O apre l’Agenda scolastica. Un tasto scelto da un giocatore nei comandi di gioco ha la precedenza su questa impostazione. Imposta la tariffa a `0` per la spedizione gratuita. Il raggio è in centimetri. Per ogni ufficio servono un ID univoco, un nome, un’area e le coordinate. Per esempio, sostituisci l’elenco vuoto con un array contenente `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` e inserisci le tue coordinate.
 
 ## Gufi veri (facoltativo)
 

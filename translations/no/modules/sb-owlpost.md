@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Ugler frakter brev og pakker mellom karakterer, også når mottakeren er borte.
 
 Uglepost krever at `sb-core` og `sb-ui` kjører. Legg til `sb-inventory` for å sende pakker og `sb-3rdeye` for å få en snarvei ved hvert postkontor.
 
-Trykk **O** eller skriv `/owl` eller `/letters` for å åpne Uglepost. Både elever og uteksaminerte kan lese og skrive brev hvor som helst. Du kan endre tasten under Kontroller.
+Trykk **P** eller skriv `/owl` eller `/letters` for å åpne Uglepost. Både elever og uteksaminerte kan lese og skrive brev hvor som helst. Du kan endre tasten under Kontroller.
 
 Bruk `/me` for å finne din egen borger-ID. Bare folk du har utvekslet brev med, dukker opp som forslag.
 
@@ -56,6 +56,7 @@ Postkontorene staben plasserer, lagres i databasen. De vises sammen med kontoren
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Postkontorene staben plasserer, lagres i databasen. De vises sammen med kontoren
 }
 ```
 
-Bruk `0` for gratis porto. Radiusen er i centimeter. Hvert kontor trenger en unik ID, et navn, et område og koordinater. Du kan for eksempel erstatte den tomme listen med en tabell som inneholder `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` med dine egne koordinater.
+`key` er standardtasten som åpner Uglepost. Den er P fordi O åpner Skoleplanlegger. En tast spilleren har valgt under Kontroller, går foran denne innstillingen. Bruk `0` for gratis porto. Radiusen er i centimeter. Hvert kontor trenger en unik ID, et navn, et område og koordinater. Du kan for eksempel erstatte den tomme listen med en tabell som inneholder `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` med dine egne koordinater.
 
 ## Ekte ugler (valgfritt)
 

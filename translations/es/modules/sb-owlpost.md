@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Las lechuzas llevan cartas y paquetes de un personaje a otro, aunque el destinat
 
 Para que funcione el correo por lechuza, necesitas `sb-core` y `sb-ui` en marcha. Añade `sb-inventory` para los paquetes y `sb-3rdeye` para tener un acceso directo en cada oficina.
 
-Pulsa **O** o usa `/owl` o `/letters` para abrir **Correo por lechuza**. Tanto los alumnos como los graduados pueden leer y escribir desde cualquier lugar. Puedes cambiar la tecla en Controles.
+Pulsa **P** o usa `/owl` o `/letters` para abrir **Correo por lechuza**. Tanto los alumnos como los graduados pueden leer y escribir desde cualquier lugar. Puedes cambiar la tecla en Controles.
 
 Usa `/me` para consultar tu id de ciudadano. En las sugerencias solo aparecen personas con las que ya has intercambiado cartas.
 
@@ -56,6 +56,7 @@ Las oficinas que coloca el equipo se guardan en la base de datos. Aparecen junto
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Las oficinas que coloca el equipo se guardan en la base de datos. Aparecen junto
 }
 ```
 
-Usa `0` para que el envío sea gratuito. El radio se expresa en centímetros. Cada oficina necesita un identificador único, un nombre, una zona y unas coordenadas. Por ejemplo, sustituye la lista vacía por un array que contenga `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` con tus propias coordenadas.
+`key` es la tecla predeterminada que abre Correo por lechuza. Es la P porque la O abre el Planificador escolar. La tecla que un jugador haya elegido en Controles tiene prioridad sobre este ajuste. Usa `0` para que el envío sea gratuito. El radio se expresa en centímetros. Cada oficina necesita un identificador único, un nombre, una zona y unas coordenadas. Por ejemplo, sustituye la lista vacía por un array que contenga `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` con tus propias coordenadas.
 
 ## Lechuzas de verdad (opcional)
 

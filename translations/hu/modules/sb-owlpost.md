@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ A baglyok leveleket és csomagokat visznek a karakterek között akkor is, ha a 
 
 A Bagolyposta működéséhez futnia kell az `sb-core` és az `sb-ui` erőforrásnak. A csomagküldéshez add hozzá az `sb-inventory` modult. Az `sb-3rdeye` segítségével minden hivatalban közvetlenül elérheted a postát.
 
-A megnyitáshoz nyomd meg az **O** billentyűt, vagy írd be az `/owl` vagy a `/letters` parancsot. Diákok és végzettek bárhol olvashatnak és írhatnak levelet. A billentyűt a vezérlési beállításoknál módosíthatod.
+A megnyitáshoz nyomd meg az **P** billentyűt, vagy írd be az `/owl` vagy a `/letters` parancsot. Diákok és végzettek bárhol olvashatnak és írhatnak levelet. A billentyűt a vezérlési beállításoknál módosíthatod.
 
 A saját polgári azonosítódat a `/me` paranccsal nézheted meg. A javaslatokban csak azok jelennek meg, akikkel már leveleztél.
 
@@ -56,6 +56,7 @@ A stáb által elhelyezett hivatalokat az adatbázis tárolja. Ezek a `config/ow
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ A stáb által elhelyezett hivatalokat az adatbázis tárolja. Ezek a `config/ow
 }
 ```
 
-Ingyenes postázáshoz állítsd a díjat `0` értékre. A sugarat centiméterben add meg. Minden hivatalhoz egyedi azonosító, név, terület és koordináták kellenek. Az üres lista helyére például olyan tömböt tehetsz, amelynek egyetlen eleme `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }`. Írd át a koordinátákat a sajátjaidra.
+A `key` az az alapértelmezett billentyű, amely megnyitja a Bagolypostát. Azért P, mert az O az Iskolai tervezőt nyitja meg. A játékos által a vezérlési beállításoknál választott billentyű elsőbbséget élvez ezzel a beállítással szemben. Ingyenes postázáshoz állítsd a díjat `0` értékre. A sugarat centiméterben add meg. Minden hivatalhoz egyedi azonosító, név, terület és koordináták kellenek. Az üres lista helyére például olyan tömböt tehetsz, amelynek egyetlen eleme `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }`. Írd át a koordinátákat a sajátjaidra.
 
 ## Igazi baglyok (opcionális)
 

@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Uilen bezorgen brieven en pakjes van het ene personage bij het andere, ook als d
 
 Voor Uilenpost moeten `sb-core` en `sb-ui` draaien. Voeg `sb-inventory` toe voor pakjes en `sb-3rdeye` om de post in elk kantoor rechtstreeks bij de balie te openen.
 
-Druk op **O** of gebruik `/owl` of `/letters` om Uilenpost te openen. Leerlingen en afgestudeerden kunnen overal lezen en schrijven. Je kunt de toets wijzigen onder Besturing.
+Druk op **P** of gebruik `/owl` of `/letters` om Uilenpost te openen. Leerlingen en afgestudeerden kunnen overal lezen en schrijven. Je kunt de toets wijzigen onder Besturing.
 
 Met `/me` vind je je eigen burger-id. Je krijgt alleen suggesties voor mensen met wie je al brieven hebt uitgewisseld.
 
@@ -56,6 +56,7 @@ Kantoren die de staf plaatst, blijven in de database bewaard. Ze verschijnen naa
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Kantoren die de staf plaatst, blijven in de database bewaard. Ze verschijnen naa
 }
 ```
 
-Gebruik `0` voor gratis verzending. De straal is in centimeters. Elk kantoor heeft een unieke id, een naam, een gebied en coördinaten nodig. Vervang bijvoorbeeld de lege lijst door een array met `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` en vul je eigen coördinaten in.
+`key` is de standaardtoets waarmee Uilenpost opent. Dat is P, omdat O de Schoolplanner opent. Een toets die een speler onder Besturing heeft gekozen, gaat voor op deze instelling. Gebruik `0` voor gratis verzending. De straal is in centimeters. Elk kantoor heeft een unieke id, een naam, een gebied en coördinaten nodig. Vervang bijvoorbeeld de lege lijst door een array met `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` en vul je eigen coördinaten in.
 
 ## Echte uilen (optioneel)
 

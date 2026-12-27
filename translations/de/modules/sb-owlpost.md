@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Eulen bringen Briefe und Pakete von einem Charakter zum anderen, auch wenn der E
 
 Für die Eulenpost müssen `sb-core` und `sb-ui` laufen. Mit `sb-inventory` kannst du Pakete verschicken, mit `sb-3rdeye` erreichst du die Eulenpost direkt am Schalter jedes Postamts.
 
-Drück **O** oder gib `/owl` oder `/letters` ein, um die Eulenpost zu öffnen. Schüler und Absolventen können überall lesen und schreiben. Die Taste kannst du unter Steuerung ändern.
+Drück **P** oder gib `/owl` oder `/letters` ein, um die Eulenpost zu öffnen. Schüler und Absolventen können überall lesen und schreiben. Die Taste kannst du unter Steuerung ändern.
 
 Deine Bürger-ID findest du mit `/me`. Die Vorschläge enthalten nur Personen, mit denen du schon Briefe ausgetauscht hast.
 
@@ -56,6 +56,7 @@ Die vom Team eingerichteten Postämter bleiben in der Datenbank gespeichert. Sie
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Die vom Team eingerichteten Postämter bleiben in der Datenbank gespeichert. Sie
 }
 ```
 
-Mit `0` ist der Versand kostenlos. Der Radius wird in Zentimetern angegeben. Jedes Postamt braucht eine eindeutige ID, einen Namen, ein Gebiet und Koordinaten. Ersetze zum Beispiel die leere Liste durch ein Array mit dem Eintrag `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` und setze deine eigenen Koordinaten ein.
+Mit `key` legst du die Standardtaste fest, die die Eulenpost öffnet. Voreingestellt ist P, weil O den Schulplaner öffnet. Eine Taste, die ein Spieler unter Steuerung gewählt hat, hat Vorrang vor dieser Einstellung. Mit `0` ist der Versand kostenlos. Der Radius wird in Zentimetern angegeben. Jedes Postamt braucht eine eindeutige ID, einen Namen, ein Gebiet und Koordinaten. Ersetze zum Beispiel die leere Liste durch ein Array mit dem Eintrag `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` und setze deine eigenen Koordinaten ein.
 
 ## Echte Eulen (optional)
 

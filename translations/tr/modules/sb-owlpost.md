@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Baykuşlar, alıcı oyunda olmasa bile karakterler arasında mektup ve paket ta�
 
 Baykuş Postası için `sb-core` ve `sb-ui` çalışıyor olmalı. Paketler için `sb-inventory`, her postanede bir kısayol olması için de `sb-3rdeye` ekle.
 
-Baykuş Postası'nı açmak için **O** tuşuna bas veya `/owl` ya da `/letters` yaz. Öğrenciler ve mezunlar her yerde mektup okuyup yazabilir. Tuşu Kontroller bölümünden değiştirebilirsin.
+Baykuş Postası'nı açmak için **P** tuşuna bas veya `/owl` ya da `/letters` yaz. Öğrenciler ve mezunlar her yerde mektup okuyup yazabilir. Tuşu Kontroller bölümünden değiştirebilirsin.
 
 Kendi vatandaş kimliğini görmek için `/me` yaz. Önerilerde yalnızca daha önce mektuplaştığın kişiler görünür.
 
@@ -56,6 +56,7 @@ Ekibin yerleştirdiği postaneler veritabanına kaydedilir. Bunlar `config/owlpo
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Ekibin yerleştirdiği postaneler veritabanına kaydedilir. Bunlar `config/owlpo
 }
 ```
 
-Ücretsiz gönderim için `0` kullan. Yarıçap santimetre cinsindendir. Her postanenin benzersiz bir kimliği, etiketi, bölgesi ve koordinatları olmalı. Örneğin boş listeyi `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` içeren bir diziyle değiştirip kendi koordinatlarını girebilirsin.
+`key`, Baykuş Postası'nı açan varsayılan tuştur. O tuşu Okul Ajandası'nı açtığı için bu tuş P'dir. Oyuncunun Kontroller bölümünden seçtiği tuş bu ayardan önce gelir. Ücretsiz gönderim için `0` kullan. Yarıçap santimetre cinsindendir. Her postanenin benzersiz bir kimliği, etiketi, bölgesi ve koordinatları olmalı. Örneğin boş listeyi `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` içeren bir diziyle değiştirip kendi koordinatlarını girebilirsin.
 
 ## Gerçek baykuşlar (isteğe bağlı)
 
