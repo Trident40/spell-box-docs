@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Postkontorene staben plasserer, lagres i databasen. De vises sammen med kontoren
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Bruk `0` for gratis porto. Radiusen er i centimeter. Hvert kontor trenger en unik ID, et navn, et område og koordinater. Du kan for eksempel erstatte den tomme listen med en tabell som inneholder `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` med dine egne koordinater.
+
+## Ekte ugler (valgfritt)
+
+**Krever ArcaneMP 1.20.0 eller nyere. Funksjonen er ennå ikke prøvd i et pågående spill.** Den er slått av som standard. Vil du prøve den, kopierer du `delivery` fra eksemplet over til `config/owlpost.json`, setter `enabled` til `true` og starter ressursen på nytt. Eksisterende filer beholder innstillingene sine.
+
+Når et nytt brev kommer mens mottakeren spiller, kan en ugle fly ned og lande ved siden av mottakeren. Brevet kan åpnes med en gang, selv om ugla aldri lander. Du trenger ikke noe postkontor. Andre i nærheten kan se ugla komme, men fuglen røper verken hvem som skrev brevet eller hva den har med seg. Spillerne kan ikke fange den. Har du uleste brev når du logger inn, får du bare det vanlige varselet.
+
+| Innstilling under `delivery` | Hva den gjør |
+| --- | --- |
+| `areas` | Oppgi de nøyaktige kart-ID-ene for områdene der ugler kan dukke opp. Begynn med `Overland`. Sjekk flyrutene nær vegger, tak og skråninger før du legger til flere områder. En tom liste slår av flyging overalt. |
+| `maxOwls` | Maksimalt antall ugler som kan komme samtidig på hele serveren, medregnet fugler som er i ferd med å dukke opp. Standardverdien er 8. |
+| `lifetimeSeconds` | Som standard forsvinner ugla senest etter 12 sekunder eller omtrent tre sekunder etter landing, alt etter hva som inntreffer først. |
+| `cooldownSeconds` | Minste tid mellom to uglebesøk hos samme karakter, vanligvis 30 sekunder. Sett verdien til 0 for å fjerne ventetiden. |
+
+En karakter kan bare ha besøk av én ugle om gangen. Flere brev kommer fram som vanlig uten at nye ugler settes i kø. Ugla drar hvis mottakeren beveger seg for langt unna, bytter område eller virtuell verden eller logger av. Vanlig post fungerer fortsatt på eldre servere og på servere som ikke støtter flygende ugler.
 
 ## Server-API
 

@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ O banco de dados guarda as agências criadas pela equipe. Elas aparecem junto da
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Use `0` para tornar o envio gratuito. O raio é medido em centímetros. Cada agência precisa de um ID exclusivo, nome, área e coordenadas. Por exemplo, substitua a lista vazia por um array que contenha `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` e preencha com suas próprias coordenadas.
+
+## Corujas de verdade (opcional)
+
+**Requer o ArcaneMP 1.20.0 ou mais recente. Este recurso ainda não foi testado em uma partida real.** Por padrão, ele vem desativado. Para experimentar, copie a seção `delivery` acima para `config/owlpost.json`, defina `enabled` como `true` e reinicie o recurso. Os arquivos existentes mantêm suas configurações.
+
+Quando uma carta chega enquanto o destinatário está jogando, uma coruja pode descer voando e pousar ao lado dele. Ele pode abrir a carta imediatamente, mesmo que a coruja nunca pouse. Não é preciso ter uma agência. Quem estiver por perto pode ver a coruja chegar, mas a ave não revela quem escreveu a carta nem o que está levando. Os jogadores não podem capturá-la. Se você tiver cartas não lidas ao entrar no jogo, verá apenas o aviso de sempre.
+
+| Configuração em `delivery` | O que faz |
+| --- | --- |
+| `areas` | IDs exatos dos mapas onde as corujas podem aparecer. Comece com `Overland`. Antes de adicionar outras áreas, confira as trajetórias de voo perto de paredes, tetos e encostas. Uma lista vazia desativa os voos em todos os mapas. |
+| `maxOwls` | Número máximo de corujas que podem chegar ao mesmo tempo em todo o servidor, incluindo as que estão prestes a aparecer. O padrão é 8. |
+| `lifetimeSeconds` | Por padrão, cada coruja desaparece cerca de três segundos após o pouso ou 12 segundos após aparecer, o que ocorrer primeiro. |
+| `cooldownSeconds` | Intervalo mínimo entre chegadas para o mesmo personagem, normalmente de 30 segundos. Defina como 0 para eliminar a espera. |
+
+Cada personagem só pode receber a visita de uma coruja por vez. As outras cartas chegam normalmente, sem colocar mais corujas na fila. A coruja vai embora se o destinatário se afastar demais, mudar de local ou sair do jogo. Nos servidores mais antigos e nos que não oferecem suporte a corujas voadoras, o correio continua funcionando como de costume.
 
 ## API do servidor
 
