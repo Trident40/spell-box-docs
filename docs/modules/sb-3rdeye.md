@@ -99,3 +99,5 @@ Adding your own options is one call on the server. Options can sit under a headi
 - [Sub-menus](/api/thirdeye#sub-menus), [asking first](/api/thirdeye#asking-first) and [cooldowns](/api/thirdeye#cooldowns).
 - [Greyed-out options](/api/thirdeye#greyed-out-options) with a reason.
 - [How it stays honest](/api/thirdeye#how-it-stays-honest): what the server checks itself.
+
+Pass `{ resource: 'your-resource' }` and your options tidy themselves away when your resource stops. Event: `3rdeye:selected`.
