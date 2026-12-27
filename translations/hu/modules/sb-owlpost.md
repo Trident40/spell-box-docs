@@ -1,0 +1,91 @@
+---
+source: 0a48a7521c
+---
+
+# sb-owlpost
+
+<div class="api-meta"><span class="tag server">Szerver</span><span class="tag client">Kliens</span></div>
+
+A baglyok leveleket és csomagokat visznek a karakterek között akkor is, ha a címzett épp nincs a játékban.
+
+A Bagolyposta működéséhez futnia kell az `sb-core` és az `sb-ui` erőforrásnak. A csomagküldéshez add hozzá az `sb-inventory` modult. Az `sb-3rdeye` segítségével minden hivatalban közvetlenül elérheted a postát.
+
+A megnyitáshoz nyomd meg az **O** billentyűt, vagy írd be az `/owl` vagy a `/letters` parancsot. Diákok és végzettek bárhol olvashatnak és írhatnak levelet. A billentyűt a vezérlési beállításoknál módosíthatod.
+
+A saját polgári azonosítódat a `/me` paranccsal nézheted meg. A javaslatokban csak azok jelennek meg, akikkel már leveleztél.
+
+A címzett polgári azonosítójával akkor is megcímezheted a levelet, ha az illető nincs a játékban. Beírhatod egy éppen játszó karakter vagy egy mentett levélből ismert levelezőpartner teljes nevét is. A névnek pontosan egyeznie kell, de a kis- és nagybetűk nem számítanak. Ha két név is egyezik, használd a címzett iratain szereplő azonosítót. A **Válasz** gomb a feladó azonosítójával címzi meg a válaszlevelet.
+
+Egy levél díja 3 sarló, amit az erszényedből fizetsz. A bagolypostán legfeljebb négy köteget csatolhatsz a táskádból. Csomaggal a levéldíj helyett összesen 12 sarlót fizetsz. Átvétel előtt csinálj helyet a táskádban az egész csomagnak. Bárhol megnyithatod a levelet, majd válaszd a **Csomag átvétele** gombot. A levél törlése előtt vedd át a csomagot.
+
+Játék közben minden küldeményről egy bagoly értesít. Visszatéréskor egyetlen értesítésben kapod meg az olvasatlan levelek számát. Ha már 50 leveled van, a legrégebbi olvasott, csomag nélküli levél adja át a helyét az újnak. Ha nincs ilyen, a feladónál marad a postaköltség és az összes tárgy.
+
+## Parancsok
+
+| Parancs | Jogosultság | Hatás |
+| --- | --- | --- |
+| `/owl` | Mindenki a játékban | Megnyitja a bagolypostát. |
+| `/letters` | Mindenki a játékban | Ugyanazt teszi, mint az `/owl`. |
+| `/owlpost add <label>` | `admin.owlpost` | Hivatalt helyez el ott, ahol állsz. |
+| `/owlpost remove <id>` | `admin.owlpost` | Eltávolít egy, a stáb által elhelyezett hivatalt. |
+| `/owlpost list` | `admin.owlpost` | Felsorolja az összes hivatalt és azonosítójukat. |
+
+## Bagolyposta létrehozása
+
+**Alapból egyetlen hivatal sincs a szerveren.** A kezelésükhöz add meg a stábnak az `admin.owlpost` jogosultságot.
+
+- Állj a pulthoz, és írd be az `/owlpost add West Tower` parancsot.
+- A neveket és az azonosítókat az `/owlpost list` paranccsal kérheted le.
+- A stáb által elhelyezett hivatalt az `/owlpost remove <id>` paranccsal távolíthatod el.
+
+A stáb által elhelyezett hivatalokat az adatbázis tárolja. Ezek a `config/owlpost.json` fájlban megadott hivatalokkal együtt jelennek meg. Ha a beállításokban szereplő hivatalt szeretnéd eltávolítani, szerkeszd ezt a fájlt. A stáb parancsai nem módosítják.
+
+## Beállítások
+
+| Beállítás | Alapérték | Hatás |
+| --- | --- | --- |
+| `postage.letter` | `"3s"` | A csomag nélküli levél díja. |
+| `postage.parcel` | `"12s"` | A csomagos levél díja. |
+| `limits.subject` | 60 | A tárgy maximális hossza karakterekben. |
+| `limits.body` | 1200 | A levél szövegének maximális hossza karakterekben. |
+| `limits.inbox` | 50 | Karakterenként ennyi levelet tárol a rendszer, mielőtt helyet kell felszabadítania. |
+| `limits.perMinute` | 4 | Egy karakter ennyi levelet küldhet percenként. |
+| `office.radius` | 250 | A pulttól mért távolság centiméterben. |
+| `parcel.maxStacks` | 4 | Legfeljebb ennyi köteget vihet el a bagoly a táskádból. |
+| `offices` | `[]` | A szerver tulajdonosa által megadott hivatalok. |
+
+```json
+{
+  "postage": { "letter": "3s", "parcel": "12s" },
+  "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
+  "office": { "radius": 250 },
+  "parcel": { "maxStacks": 4 },
+  "offices": []
+}
+```
+
+Ingyenes postázáshoz állítsd a díjat `0` értékre. A sugarat centiméterben add meg. Minden hivatalhoz egyedi azonosító, név, terület és koordináták kellenek. Az üres lista helyére például olyan tömböt tehetsz, amelynek egyetlen eleme `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }`. Írd át a koordinátákat a sajátjaidra.
+
+## Szerveroldali API
+
+```ts
+import { getOwlPost } from '@spellbox/sdk';
+
+const post = getOwlPost();
+if (post) {
+  const result = await post.send({
+    from: { name: 'Ministry' }, to: player.citizenId,
+    subject: 'Your licence', body: 'Your licence is ready for collection.'
+  });
+  if (!result.ok) console.warn(result.reason);
+  const unread = await post.unread(player.citizenId);
+}
+```
+
+Az `owlPost` exportnak a címzett azonosítóját és a levél szövegét kell átadnod. A tárgy és a feladó (polgári azonosító vagy `{ name }`) megadása nem kötelező. Ha kihagyod a feladót, a levélen a **Bagolyposta-hivatal** szerepel. Csak karakter kaphat választ. Az opcionális `items` mezőben `{ name, count, metadata? }` alakban adhatsz tárgyakat a címzettnek. Csak megbízható szerveradatokat használj. A rendszerlevelekért nem kell fizetni, és a rendszer nem ellenőrzi a hivatal közelségét vagy a játékos küldési gyakoriságát. A szöveghossz és a kötegek számának korlátja továbbra is érvényes. Ha nincs törölhető olvasott levél, egy rendszerlevél túllépheti a postaláda korlátját.
+
+A közös eseménybusz mentés után az `owlpost:sent(fromIdOrNull, toId, letterId)` eseményt küldi. A játék közbeni kézbesítéskor vagy a karakter betöltésekor megjelenő értesítéskor az `owlpost:delivered(toId, unreadCount)` esemény fut le.
+
+## Adatok megőrzése
+
+A Bagolyposta a csomag tárolása előtt elveszi a tárgyakat, és kéri a karakter mentését. Átvételkor a tárgyak hozzáadása előtt lefoglalja az adatbázis sorát, majd az átvétel véglegesítése után menti a karaktert. Ha az átadás meghiúsul, visszavonja a részleges változásokat. A karakter mentése és a levél tranzakciója két külön művelet. Ha a rendszer a kettő között összeomlik, tárgyak veszhetnek el. Ha a karakter mentése sikertelen, és a mag később újrapróbálja, a táska korábbi állapota maradhat a lemezen. A karakterek és a Bagolyposta tábláiról együtt készíts biztonsági másolatot.
