@@ -21,7 +21,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/struggle` | Struggle against the ropes when you're tied up (or press Space). | sb-auror |
 | `/logout` | Back to character select. | sb-characters |
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
-| `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
+| `/give <id> <slot> [count]` | Hand something to another player. In the satchel: right-click, **Give to…**. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
 | `/jobs` | The Ministry job board, with what you're missing for each job. Opens a page. | sb-jobs |
@@ -191,6 +191,8 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/stash remove <id>`, `/stash list` | `admin.stashes` | sb-inventory |
 | `/gearids [filter]` | `admin.items` | sb-inventory |
 | `/wardrobe add <slot> <GearID> <label>`, `/wardrobe worn`, `/wardrobe check` | `admin.items` | sb-inventory |
+
+The `/stash`, `/gearids` and `/wardrobe` commands all have a screen now: open your satchel and press the key button at the top of the side panel for **Keeper's tools** ([sb-inventory](/modules/sb-inventory#placing-one-from-the-screen)).
 
 ## Server console
 
