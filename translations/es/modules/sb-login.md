@@ -1,5 +1,5 @@
 ---
-source: 949093c7b4
+source: 5e14fec721
 ---
 
 # sb-login
@@ -16,13 +16,17 @@ La puerta del castillo. Una página de inicio de sesión a pantalla completa que
 ## Lo que ven los jugadores
 
 - **Primera visita:** "El Libro de Admisión". Elige un nombre de cuenta y una contraseña, y luego un PIN (escrito dos veces).
-- **Volviendo desde el mismo PC:** su nombre y un teclado numérico para el PIN. Ratón o teclas numéricas, funcionan las dos cosas.
+- **Al volver desde el mismo PC.** Aparecen tu nombre y un teclado para el PIN. Usa el ratón, las teclas numéricas o pega el PIN.
 - **Desde un PC nuevo:** inicia sesión con nombre y contraseña. Ese PC queda recordado.
 - **Olvidó el PIN:** la contraseña, y luego un PIN nuevo.
 - **El staff restableció su cuenta, o acabas de activar el inicio de sesión:** conservan su cuenta y sus personajes y solo eligen una contraseña y un PIN.
 - **Idioma:** un selector de idioma (el pequeño globo) cambia toda la pantalla (y el resto de Spell-Box) a otro idioma. Su elección se guarda en la cuenta. Mira [Idiomas](/core/languages).
 
-Las respuestas incorrectas hacen temblar la tarjeta y dicen cuántos intentos quedan antes de que se bloquee la cuenta. Su número de sesión y su id de Spell-Box aparecen en la esquina de abajo, y hay un enlace para *Salir del servidor*.
+Si fallas, la tarjeta tiembla y muestra cuántos intentos quedan antes del bloqueo. Cada aviso aparece bajo su campo (nombre no permitido, contraseña corta o contraseñas distintas). La confirmación avisa de Bloq Mayús. Si sb-core rechaza el nombre al introducir el PIN, vuelves al primer paso con todo rellenado.
+
+Usa los números, Retroceso y Supr (borra todo el PIN). Intro envía, Tab recorre campos y enlaces y Esc retrocede un paso. Tras varios fallos, una breve cuenta atrás separa los intentos para evitar el aviso de exceso de solicitudes del servidor durante el uso normal. En la esquina inferior ves el número de sesión y el ID de Spell-Box. También tienes el enlace *Salir del servidor*.
+
+La página ocupa menos de la mitad que antes y ya no incluye imágenes de escudos. Así aparece pronto mientras carga el juego.
 
 <figure>
   <img src="/img/login-register.jpg" alt="El Libro de Admisión" loading="lazy">
@@ -60,10 +64,12 @@ Tu página responde enviando `spellbox:auth` al servidor:
 Y `sb-core` contesta en `spellbox:authr`:
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` ya viene escrito para el jugador, y `field` dice a qué cuadro se refiere.
+`error` contiene el mensaje para el jugador y `field` identifica el campo. `retryAfter` (segundos, opcional) activa la cuenta atrás hasta el próximo intento.
+
+La página puede numerar con `rid` cada petición `auth` a su script de cliente. El `authResult` devuelve el mismo `rid` para distinguir respuestas tardías. El script envía una petición a la vez. Si llega otra mientras espera, responde con un error vacío.
 
 ::: tip Mira una pantalla sin arrancar el juego
 Abre `dist/ui/index.html?screen=pin` en un navegador normal. Las pantallas son `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` y `opening`.

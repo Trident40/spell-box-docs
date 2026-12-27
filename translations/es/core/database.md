@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # La base de datos
@@ -21,18 +21,32 @@ La puesta en marcha está en la [guía de instalación](/guide/installation#_2-m
 
 - **Cada minuto**, todos los personajes en juego que han cambiado se guardan en un solo lote.
 - **Cuando un personaje sale del juego** (se desconecta o usa `/logout`), se guarda en ese momento.
-- **Cuando el servidor se para**, se guarda a todo el mundo.
-- **El dinero se registra en cuanto se mueve**, aparte del guardado del personaje.
+- **Al detener el servidor** se guardan todos los personajes. sb-core espera a que terminen las escrituras pendientes antes de desconectar la base de datos.
+- **Los movimientos de dinero se registran al instante**, aparte del guardado del personaje. Las entradas que llegan casi a la vez se insertan juntas.
 
-Los lotes son lo que lo hace rápido: 300 personajes se guardan en bastante menos de una décima de segundo en un MariaDB sin tocar.
+El guardado por lotes agiliza el proceso. Se guardan hasta 50 personajes por transacción, con tres transacciones simultáneas. Cada personaje solo envía las columnas modificadas. Sin cambios no hay consulta. Si el guardado de cada minuto tarda demasiado, la consola te avisa.
 
-Puedes forzar un guardado desde la consola con `spellbox save`, y desde el código con `await player.save()`.
+Fuerza el guardado con `spellbox save` en la consola para ver cuántos personajes se guardaron y cuánto tardó. En el código usa `await player.save()`. Con `spellbox stats` puedes consultar las colas de guardado y registro de dinero.
+
+### Salir y volver a entrar enseguida
+
+El personaje queda bloqueado durante el guardado. Seleccionarlo (`characters.select`) o pagarle sin conexión (`money.addOffline`) espera a que termine, normalmente unos milisegundos. Así, al volver enseguida no cargas una versión antigua ni el guardado al salir sobrescribe un pago.
+
+## Consultas lentas
+
+Si una consulta supera `database.slowQueryMs` (1000 ms por defecto), la consola muestra un aviso con la duración y el inicio de la consulta. Verás como máximo uno cada 10 segundos con el número de avisos omitidos. Así detectas problemas sin perder los demás mensajes. Pon `0` para desactivarlo.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migraciones
 
 Nunca ejecutas SQL a mano para instalar o actualizar Spell-Box. El núcleo y cada módulo traen sus propias migraciones, que son pequeños pasos numerados que se ejecutan exactamente una vez cada uno.
 
 Las migraciones de cada dueño se controlan por separado en la base de datos, así que `sb-school` puede añadir una tabla sin que `sb-core` lo sepa ni le importe, y tu recurso también.
+
+Si falla una migración, la consola muestra su nombre y el error de la base de datos. Las siguientes quedan en espera. Corrige la causa y reinicia para continuar desde ahí.
 
 ## Las tablas
 

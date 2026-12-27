@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Servidor</span><span class="tag client">Cliente</span></div>
 
-La selección y la creación de personajes. Cuando alguien entra (o escribe `/logout`) le aparece una página a pantalla completa con sus personajes en tarjetas. Puede elegir uno, borrar uno (lo pregunta dos veces) o crear uno nuevo en cuatro pasos: quién es, su aspecto, la Selección y su carta de Hogwarts. O una carta del Ministerio, si tu servidor deja que los alumnos mayores se salten el colegio.
+Selección y creación de personajes. Al entrar o escribir `/logout`, ves tarjetas a pantalla completa con el último personaje preseleccionado. Elige con flechas, números, Inicio/Fin o ratón. Para borrar pulsa ✕ o `Delete` y repite antes de cuatro segundos. La creación tiene cuatro pasos. Tras la identidad, el aspecto y la Selección, llega la carta de Hogwarts o del Ministerio si tu servidor permite a estudiantes mayores saltarse el colegio.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Selección de personaje" loading="lazy">
@@ -15,7 +15,7 @@ La selección y la creación de personajes. Cuando alguien entra (o escribe `/lo
 
 ## El espejo
 
-El paso del aspecto convierte el centro de la pantalla en un espejo de pie y apunta la cámara del juego al propio personaje del jugador, así que cada elección se ve en él en directo. Arrastra (o mantén `Q` / `E`) para girarlo, usa la rueda para ir del cuerpo entero a un primer plano de la cara, o pulsa *Sorpréndeme*.
+En **Tu aspecto**, el centro se convierte en un espejo de cuerpo entero. La cámara muestra cada cambio en tu personaje al instante. Arrastra o mantén `Q` / `E` para girarlo, usa la rueda para acercarte al rostro o pulsa *Sorpréndeme*. Con *Deshacer* (o `Ctrl+Z`, hasta 40 pasos) reviertes los cambios. *Empezar de nuevo* restaura el aspecto inicial.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="El espejo, eligiendo un peinado" loading="lazy">
@@ -40,7 +40,7 @@ El aspecto final se envía con el personaje nuevo y lo guarda `sb-core`. Mira [a
   <figcaption>La Selección.</figcaption>
 </figure>
 
-Lo que muestra el paso de la Selección depende de `sorting` en [`school.json`](/reference/config#school-json): la decisión del Sombrero, elegir entre las cuatro casas, o una nota diciendo que un profesor los seleccionará en persona. Luego llega la carta, y ya están dentro.
+Según `sorting` en [`school.json`](/reference/config#school-json), **La Selección** muestra la decisión del Sombrero Seleccionador, cuatro casas para elegir o un aviso de que un profesor te asignará casa en persona. Después llega la carta. *Aceptar y empezar* lleva directamente a elegir dónde despertar sin volver a pulsar la tarjeta.
 
 <figure>
   <img src="/img/letter.jpg" alt="La carta de Hogwarts" loading="lazy">
@@ -66,7 +66,7 @@ Después de elegir un personaje, los jugadores eligen dónde despiertan.
 - **Tu sala común**, para los alumnos que ya han pasado por la Selección.
 - **Cualquier sitio que prepares**: una Llama Flu por su nombre, o un sitio exacto. De serie son Hogsmeade para todo el mundo y el Gran Comedor para los alumnos.
 
-Si solo hay una opción, la pantalla se salta. A quien esté retenido en una celda o en Azkaban por [sb-auror](/modules/sb-auror) también se le salta, porque vuelve a su celda. Un sitio de Llama Flu solo aparece cuando el juego del jugador encuentra esa Llama Flu en su mapa.
+Cada personaje tiene preseleccionado su último lugar de despertar. Los números eligen al instante y Retroceso o Esc vuelve a los personajes. Si solo hay una opción se omite la pantalla. Los presos de [sb-auror](/modules/sb-auror) en el calabozo o Azkaban vuelven directamente a su celda. Solo aparecen las llamas Flu que el juego localiza en su mapa.
 
 Desde el chat, `/play <slot>` le despierta donde lo dejó, y `/play <slot> <where>` elige otro sitio por su id: `last`, `common_room` o uno de los tuyos que no sea una Llama Flu.
 
@@ -111,4 +111,8 @@ Todos menos `/logout` y `/spawnspot` funcionan antes de elegir personaje.
 
 ## Cambiarlo por otro
 
-Las reglas (huecos, comprobación de nombres, la casa, el guardado) viven todas en `sb-core` y `sb-school`. Este recurso solo muestra las pantallas y pasa las elecciones, así que es uno bueno para reescribir si quieres otro estilo. Hay una guía en [Sustituir un módulo incluido](/build/replacing-a-module).
+`sb-core` y `sb-school` gestionan los espacios, la validación de nombres, la casa y el guardado. Este recurso solo muestra pantallas y transmite elecciones. Puedes reescribirlo fácilmente para cambiar el diseño.
+
+Si mantienes el script del cliente y cambias solo la página, el espejo tiene tres mensajes más. La página envía `creatorUndo` y `creatorReset`. El cliente responde con `creatorHistory` (`{ undo, changed }` indica cuántos pasos puedes deshacer y si el aspecto ha cambiado) para que actives los botones.
+
+La lista de personajes se guarda 30 segundos en pantalla y se invalida al cambiar. Los lugares de despertar se consultan una vez, evitando leer tres veces las mismas filas al elegir. Consulta [Sustituir un módulo integrado](/build/replacing-a-module).

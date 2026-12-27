@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # La caja de errores
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Va dentro de un bloque de código, así que se pega limpio en Discord. **Copiar todo** copia todos los errores del registro, **Detalles** muestra el stack, y **Esc** (o F10 otra vez) lo cierra. Los jugadores pueden cambiar la tecla en Controles, en la sección con el nombre de tu servidor. Mientras el registro está abierto, el menú de pausa del propio juego se mantiene cerrado, así que Esc solo cierra el registro.
+El bloque de código se pega bien en Discord. **Copiar todo** copia todos los errores del registro, **Detalles** muestra la pila de llamadas y **Esc** o F10 de nuevo cierra el registro.
+
+Usa **↑** y **↓** para cambiar de error, **Inicio** y **Fin** para saltar al primero o al último, **Intro** para copiar el actual y **→** y **←** para mostrar u ocultar los detalles. Los jugadores pueden cambiar la tecla en Controles, bajo el nombre de tu servidor. El menú de pausa queda bloqueado mientras el registro está abierto, así que Esc solo cierra el registro.
 
 ## Qué se captura
 

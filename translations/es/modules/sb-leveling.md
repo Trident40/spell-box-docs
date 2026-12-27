@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ A lo largo del borde inferior de la pantalla hay una fina barra dorada de PX con
 
 `/level` abre tu página: tu nivel y tu título, el próximo título y cuándo llega, cuánto falta para el siguiente nivel, los PX totales, el tiempo jugado, lo que has ganado en esta visita, la escalera de títulos y un Salón de la Fama con los diez mejores del servidor.
 
+La página se actualiza mientras está abierta. Cambia de pestaña con `1` `2` `3` o las flechas y ciérrala con `Esc`. El Salón de la Fama muestra los títulos de todos, corona a los tres primeros y, si quedas fuera de los diez primeros, indica tu puesto debajo. La lista de XP reciente indica cuándo la ganaste («hace 2 min»). Al volver de una ausencia aparece «Bienvenido de nuevo». Los avisos de XP seguidos se agrupan.
+
 <figure>
   <img src="/img/level-page.jpg" alt="La página de /level" loading="lazy">
   <figcaption>La página de /level.</figcaption>
@@ -46,12 +48,14 @@ A lo largo del borde inferior de la pantalla hay una fina barra dorada de PX con
 
 Cada minuto se juzga por dos tipos de señales:
 
-- **Las de verdad.** Hablar por voz, una línea de chat, un comando, lanzar un hechizo, un atajo de Spell-Box, usar un objeto, abrir una puerta, saquear, una clase, una pelea. Un mueve-ratones no puede fingir esto.
+- **Acciones reales.** Hablar por voz, escribir en el chat, usar comandos, lanzar hechizos, usar objetos, abrir puertas o cofres, recoger botín, hacer gestos, preparar pociones, cuidar plantas, leer cartas, asistir a clase, luchar y escribir o hacer clic en cualquier pantalla de Spell-Box (morral, tienda, menú). Un dispositivo que mueve el ratón no puede simularlas.
 - **Las ligeras.** Andar por ahí (el servidor comprueba tu posición por su cuenta) y mirar alrededor (la cámara girando).
 
 Un minuto con una señal de verdad siempre cuenta. Un minuto con solo señales ligeras cuenta siempre que hayas hecho algo de verdad en los últimos 15 minutos (`afk.proofMinutes`). Alguien que va volando por ahí explorando sigue ganando. Andar solo contra una pared, correr en círculos, una tecla con peso encima o un mueve-ratones dejan de dar nada a los pocos minutos.
 
 Tres minutos tranquilos (`afk.awayAfterMinutes`) y se te marca como **ausente**. Haz cualquier cosa de verdad y vuelves al instante.
+
+Hay una excepción para la voz. Un micrófono abierto junto a música o un televisor transmite sin parar. Tras `afk.proofMinutes` minutos seguidos sin otra actividad, la voz deja de contar hasta que hagas otra cosa. Las conversaciones normales con pausas no se ven afectadas.
 
 ::: details ¿Qué impide que alguien lo falsee desde su cliente?
 El cliente manda un pequeño informe por minuto (cuánto giró la cámara, cuánto te moviste, voz, acciones). El movimiento solo cuenta si el servidor también te vio moverte, cada número está acotado, los informes tienen límite de frecuencia y solo se usa el más reciente. Los comandos, el uso de objetos, las clases y los eventos propios del juego (puertas, botín, hechizos, peleas) los ve el servidor directamente, así que no se pueden inventar.
@@ -124,3 +128,5 @@ Cualquier trabajo o banda puede pedir un nivel con `requires.level`. Mira [traba
 La [API de niveles](/api/leveling) da PX, modifica los PX al entrar, engancha las subidas de nivel y lee el nivel de cualquiera, esté conectado o no. Eventos: `player:xpGained`, `player:levelChanged` y `player:awayChanged`.
 
 El nivel se guarda en el personaje, en los metadatos (`leveling`: `{ level, xp, minutes }`), y la tabla `sb_leveling` guarda una copia para consultas y para el Salón de la Fama.
+
+Para aligerar la comprobación de cada minuto, la XP por tiempo se suma al personaje cada cinco minutos. Los cambios de nivel, la XP de `addXp` y los ajustes del staff se aplican al instante para que `level` en los metadatos esté al día para los empleos. Al salir se guarda tu fila de clasificación y al volver se carga la copia más avanzada, así que no pierdes nada entre lotes. El Salón de la Fama se guarda en caché 30 segundos. Consulta la XP con `getLeveling().get(player)`, nunca directamente en los metadatos.

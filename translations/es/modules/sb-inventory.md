@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Debajo del espejo está la **barra rápida**: los cinco primeros huecos del morr
 | Ctrl + clic | Movimiento rápido al otro lado (morral ↔ alijo, o ponértelo). |
 | Doble clic | Usarlo, ponértelo, quitártelo o cogerlo. |
 | Clic derecho | Todo lo demás: usar, ponerse, dividir, dar, soltar o desvanecerlo para siempre (*Evanesco*). |
+| Tecla rápida (5 a 9) | Con la bolsa abierta, apunta a un objeto para asignarlo a esa casilla. En otro lugar usa lo que contiene. |
+| `/` o Ctrl + F | Busca por nombre, tipo o descripción. Esc borra la búsqueda. |
+
+**Ordenar**, junto al buscador, combina pilas iguales y ordena la bolsa por tipo y nombre sin alterar la barra rápida. El panel lateral ofrece **Cogerlo todo** para llevarte lo que quepa, incluso parte de una pila demasiado pesada, y **Ordenar**. En baúles y cofres, **Guardar iguales** añade tus objetos a las pilas correspondientes ya guardadas.
+
+Al arrastrar, la barra de peso anticipa el resultado («Caben 2 kg más» o «Sobran 300 g» en rojo). Las ranuras incompatibles y los destinos con exceso de peso se iluminan en rojo antes de soltar. Al dividir o dar, elige la cantidad con **1**, **Mitad** o **Todo**.
+
+Quien mire el mismo cofre o los mismos objetos del suelo verá los cambios al instante. Lo que te den aparecerá enseguida en la bolsa abierta.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Clic derecho sobre una capa en el morral" loading="lazy">
@@ -79,7 +87,7 @@ Ponte donde quieras uno y escribe:
 
 `personal` quiere decir que cada uno tiene su propio baúl privado en ese sitio. `shared` es un cofre en el que todos pueden meter la mano. `job=` y `house=` lo limitan a un trabajo o a una casa, y `stage=student` o `stage=adult` a alumnos o a quienes ya han dejado Hogwarts (así los baúles del dormitorio se quedan en el colegio y el almacén de adultos es para adultos). Combínalos como quieras. El nombre es lo que escribas al final, no se añade nada por tu cuenta. `/stash list` los muestra y `/stash remove <id>` quita uno (lo que hay dentro se conserva, así que si lo vuelves a poner con el mismo id vuelve todo).
 
-Los alijos se guardan en la base de datos (`sb_stashes` y `sb_stash_items`). Lo que hay en el suelo no: desaparece tras `ground.minutes` sin que nadie lo toque, o cuando se reinicia el servidor.
+Los depósitos se guardan en la base de datos (`sb_stashes` y `sb_stash_items`). El primer cambio en un baúl se escribe al instante. Los siguientes se agrupan unos 750 ms después para evitar una escritura por casilla. Al detenerse el recurso guarda todo lo pendiente. Al desconectarte guarda tus baúles y los libera de la memoria. Los objetos del suelo desaparecen tras `ground.minutes` minutos sin tocarlos o al reiniciar el servidor.
 
 ## Imágenes de los objetos {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` actualiza la bolsa abierta si tu recurso modifica su contenido sin que lo detecte. `flush()` escribe los cambios pendientes antes de que consultes `sb_stash_items` directamente.
+
+### Si creas tu propia pantalla de bolsa
+
+La página usa estas llamadas al servidor, `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Al abrir con `{ diff: true }` recibes solo los cambios (`delta`) tras cada acción. Mientras esté abierta, el servidor envía `inventory:delta` si alguien toca el mismo cofre o recibes dinero. Sin esa opción llega la `view` completa para mantener la compatibilidad. Envía `close` al cerrar para detener las actualizaciones.

@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: El framework de rol para ArcaneMP
@@ -9,8 +9,8 @@ hero:
   text: El framework de rol para ArcaneMP
   tagline: Todos los personajes empiezan como alumnos de Hogwarts. Pasa por la Selección, ve a clase, aprende tus hechizos, saca tus ÉXTASIS y luego da el salto al mundo mágico.
   image:
-    src: /icon.svg
-    alt: El emblema de Spell-Box, una caja dorada abierta de la que sale una chispa
+    src: /spell-box-approved.webp
+    alt: "Logotipo dorado y ornamentado de Spell-Box y cofre encantado con luz mágica violeta"
   actions:
     - theme: brand
       text: Empezar

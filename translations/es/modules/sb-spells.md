@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Por defecto, los personajes solo pueden lanzar lo que de verdad han aprendido. `sb-spells` usa para esto los bloqueos de hechizos del propio juego, así que un hechizo que no conoces simplemente no está, igual que al principio del juego para un jugador.
 
-Si retiras un hechizo, se vuelve a bloquear y se quita de los conjuntos de hechizos del personaje.
+Al retirar un hechizo, se bloquea de nuevo, desaparece de los conjuntos del personaje y se avisa al jugador («Accio se ha borrado de tu memoria.»). Al cambiar de personaje se bloquean los hechizos que solo conocía el anterior. Si el juego sigue cargando, se bloquean en cuanto esté listo.
+
+Al aprender un hechizo se reproduce la lección del juego. Tres hechizos de un libro se reproducen en orden. Si hay una cinemática o un menú abierto, la lección espera a que termine.
 
 Esto es lo que hace que el colegio *importe*. Un alumno de primero de verdad no puede lanzar Stupefy hasta que alguien se lo enseñe.
 
 ## Nombres de los hechizos
 
 Los hechizos se llaman como los llama el juego: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, etc. Usa los mismos nombres en `subjects.json`, en `starterSpells` y en el código.
+
+Los comandos del staff ignoran las mayúsculas. `/teachspell 3 accio` enseña el mismo Accio que Encantamientos, así que nadie aprende un hechizo dos veces.
 
 ## Configuración
 

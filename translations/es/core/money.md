@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Dinero
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Una cantidad negativa quita dinero en vez de darlo. Devuelve `false` si no se puede hacer (no existe el personaje, no existe la cuenta o no hay suficiente dentro).
+
+Si el personaje acaba de salir y aún se está guardando, `addOffline` espera a que termine antes de escribir para que no se pierda el pago. Suelen ser unos milisegundos.
 
 Para una transferencia de cámara a cámara en condiciones, con la comisión de los duendes y una nota en los dos extractos, usa [`sb-gringotts`](/modules/sb-gringotts).
 

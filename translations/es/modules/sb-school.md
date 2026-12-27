@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ El reloj propio del juego va a la par. ArcaneMP deja que el servidor mueva el so
 Los adultos que andan por Hogsmeade ven el mismo sol que los alumnos. Si prefieres llevar tu propio día y noche, pon `day.syncGameClock` a `false`.
 :::
 
-En el HUD, los alumnos ven lo que toca debajo de su monedero con una cuenta atrás: la clase y su aula ("empieza en", luego "quedan"), y después Comida, Hora libre o Toque de queda. Todo el mundo ve el reloj del castillo junto a dónde está. Las dos cosas vienen de `sb-school`, a través de [`player.ui.track`](/api/player#player-ui-track) y el reloj de sb-ui.
+Bajo el monedero del HUD, los alumnos ven la actividad con una cuenta atrás. Primero la clase y el aula («empieza en», luego «quedan»), después Almuerzo, Tiempo libre o Toque de queda. La tarjeta indica «Ve a el aula de Encantamientos» y, al llegar, «En tu sitio» junto al tema. En horas libres indica la próxima clase según el reloj del castillo («Después: Pociones a las 14:00»). Todos ven el reloj junto a su ubicación. Ambos datos vienen de `sb-school` mediante [`player.ui.track`](/api/player#player-ui-track) y el reloj de sb-ui.
 
 ### Grupos
 
@@ -42,7 +42,7 @@ Cientos de alumnos no caben todos en un aula de Encantamientos, así que cada cu
 
 En cada franja de clase, el horario va rotando cada curso por sus asignaturas. Un aula acoge un curso a la vez, y por defecto las dos mitades de un curso la comparten (`day.sectionsPerRoom: 2`), igual que en los libros. Si a un curso no le queda nada libre, ese grupo tiene hora libre: buen momento para ir a la biblioteca.
 
-`/timetable` le muestra a un alumno su grupo, la hora en el juego y sus próximas clases.
+`/timetable` muestra al alumno su grupo, la hora del juego y las próximas clases. » marca la franja actual.
 
 ### Las clases funcionan solas
 
@@ -66,7 +66,7 @@ Cada asignatura tiene un **lugar**: un aula, el Invernadero Tres, el campo de qu
 
 A la hora de comer, a los alumnos se les manda al Gran Comedor. En el toque de queda se les manda de vuelta a su sala común. A los cinco minutos (`curfew.graceMinutes`), quien siga paseando por los pasillos está **fuera de la cama**. Los prefectos y el staff pueden ver quién con `/outofbed`, y lo que pase después es cosa suya. Configura `curfew.autoPoints` si prefieres que el castillo quite puntos por su cuenta.
 
-Astronomía es la excepción: se da de noche, al empezar el toque de queda, un curso cada noche por turnos.
+Astronomía se imparte de noche al empezar el toque de queda, un curso distinto cada noche por turnos. Al terminar, los alumnos reciben el margen de cortesía y la ruta a su sala común antes de contar como fuera de la cama.
 
 ## Encontrar el camino a clase
 
@@ -146,7 +146,7 @@ Desactiva la práctica con `learning.practice: false` y la teoría sola enseña 
 
 ## Pasar de curso
 
-Con `progression.mode: "auto"` (por defecto), un alumno pasa de curso después de asistir a 4 clases en él (`progression.classesPerYear`). Luego:
+Con `progression.mode: "auto"` (predeterminado) pasas de curso tras asistir a 4 clases de ese año (`progression.classesPerYear`). Tras cada clase y con `/school` ves el progreso («2 de 4 clases hechas en 3.º curso.»). Luego ocurre lo siguiente.
 
 - Al final de **quinto** se presenta a sus **TIMOS**, y al final de **séptimo** a sus **ÉXTASIS**, en todas las asignaturas que cursa. La nota sale de cuánto domina esa asignatura: el 90 % de sus lecciones es una O, el 70 % una E, el 50 % una A, y así hasta la T. Una nota que un profesor ya haya puesto con `/exam` se mantiene. Los resultados llegan por lechuza. (`progression.autoExams`)
 - Después de séptimo se **gradúa** automáticamente, siempre que cumpla las reglas de `graduation` (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Cada personaje lleva su expediente de Hogwarts toda la vida: casa, hasta dónde 
 
 ## Los relojes de arena
 
-Los cuatro relojes de arena gigantes del Vestíbulo se llenan con los puntos de casa del servidor, igual para todos. Cuando el juego intenta repartir puntos por su cuenta (en una misión de un jugador, por ejemplo), por defecto se rechazan, así que solo cuentan los puntos de Spell-Box. Pon `hourglasses.gameAwards` a `"count"` para dejar pasar también esos.
+Los cuatro relojes de arena gigantes del Vestíbulo muestran a todos los puntos de las casas del servidor. Muchas puntuaciones simultáneas (cuarenta alumnos al salir de clase) mueven los relojes una vez y generan una escritura por casa. Por defecto solo cuentan los puntos de Spell-Box. Pon `hourglasses.gameAwards` en `"count"` para incluir también los del juego, por ejemplo de misiones individuales.
 
 Cuando un trimestre termina con un ganador claro, sus estandartes se cuelgan en el Gran Comedor.
 

@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Algo se ha roto
@@ -8,7 +8,18 @@ Los sospechosos habituales, y qué hacer con cada uno.
 
 ## sb-core dice que no puede entrar en MySQL
 
-En una instalación recién hecha es normal, mira el [paso 3 de la instalación](/guide/installation#_3-start-once-it-s-meant-to-complain). Si no, revisa el bloque `database.mysql` de `sb-core/config/core.json`:
+Es normal en una instalación nueva, como explica el [paso 3 de la instalación](/guide/installation#_3-start-once-it-s-meant-to-complain). Verás el código de MySQL y una línea con su significado habitual.
+
+| Código | Causa habitual |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Usuario o contraseña incorrectos, o el usuario no puede conectarse desde este equipo. |
+| `ER_BAD_DB_ERROR` | La base de datos aún no existe. Créala primero. |
+| `ER_DBACCESS_DENIED_ERROR` | El usuario existe, pero no tiene acceso a esa base de datos. Dale `GRANT ALL` sobre ella. |
+| `ECONNREFUSED` | Nada escucha en esa dirección y puerto. ¿Está en marcha MySQL? |
+| `ENOTFOUND` | No se puede resolver el nombre del servidor. Comprueba si hay una errata en `host`. |
+| `ETIMEDOUT` | Se agotó el tiempo de conexión. Puede ser el cortafuegos o un servidor equivocado. |
+
+Los errores persistentes, como una contraseña incorrecta, una base de datos inexistente o un nombre de servidor erróneo, detienen el proceso sin reintentos. En los demás casos revisa el bloque `database.mysql` de `sb-core/config/core.json`.
 
 - ¿Es correcta la contraseña? El `change-me` por defecto es solo un relleno.
 - ¿MySQL está en otra máquina? Entonces el usuario tiene que estar permitido desde la dirección del servidor de juego, no solo desde `localhost`.

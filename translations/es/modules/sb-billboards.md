@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ También puedes poner los modelos en `config/billboards.json` si los quieres baj
 
 Tu personaje no se mueve ni lanza hechizos mientras colocas (la cámara sí), así que los clics no disparan hechizos contra la pared.
 
+El contorno es dorado en un buen sitio, rojo si no hay dónde fijarlo y violeta si has desactivado el ajuste. Al mover un cartel, una línea tenue señala la posición actual.
+
 ## El panel
 
-`/billboard` lo abre. **Boards** lista todo lo que está puesto, del más cercano al más lejano, con Edit, Move y Take down. **New board** es donde rellenas uno y lo ves en vivo antes de ponerlo. **Models** es la lista de mallas que pueden usar los tablones.
+`/billboard` abre el panel. **Boards** lista los carteles por cercanía con Edit, Move, Copy y Take down. Busca con `/` por nombre, contenido, modelo, ID y mapa. En **New board** rellenas los datos y ves el resultado en directo antes de colocarlo. **Models** lista las mallas disponibles.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="El panel de tablones" loading="lazy">
@@ -80,6 +82,14 @@ Tu personaje no se mueve ni lanza hechizos mientras colocas (la cámara sí), as
   <figcaption>Editando un tablón, con una vista previa en vivo a la derecha.</figcaption>
 </figure>
 
+### Modificar carteles ya colocados
+
+- **Edit** (o mira el cartel y escribe `/billboard`) cambia contenido, nombre y tamaño. **Adjust where it hangs** permite girarlo 15° en ambos sentidos, darle la vuelta o subirlo y bajarlo 10 cm sin descolgarlo.
+- **Move** lo recoge con la herramienta de colocación. **Copy** coloca una copia.
+- **Undo** (arriba o Ctrl+Z en el panel) deshace tus cambios sucesivos, ya sea colocar, editar, mover o quitar. Un cartel recuperado conserva su ID. Cada miembro del equipo tiene su historial de `undoSteps` pasos, que se borra al salir o reiniciar el servidor.
+- El formulario valida mientras escribes y conserva el borrador al redibujar el panel o cambiar de pestaña.
+- Al pegar un enlace, el panel carga la imagen, indica si funciona y cuánto mide y elige el formato adecuado. Avisa de enlaces temporales (Discord) o indirectos (resultados de Google, Pinterest, Drive).
+
 ## Comandos
 
 | Comando | Quién | Qué |
@@ -89,6 +99,12 @@ Tu personaje no se mueve ni lanza hechizos mientras colocas (la cámara sí), as
 | `sbbillboards remove <id>` | consola del servidor | Quita uno |
 
 El rol `admin` ya tiene `admin.*`, así que los admins lo tienen.
+
+## Cómo llegan los carteles a los jugadores
+
+Al entrar, el juego recibe todos los carteles y luego solo los cambios. Dibuja primero los más cercanos en grupos pequeños para evitar tirones en calles concurridas. Las imágenes del servidor llegan hasta `drawDistance` y los carteles en vivo hasta `webRange`. Los límites simultáneos son `clientBudget` carteles y `maxLivePages` páginas activas. Los ya visibles tienen un pequeño margen para evitar parpadeos en el límite.
+
+Al mover o redimensionar un cartel se desplaza la malla sin perder la imagen. Solo se vuelve a crear al girarla o cambiar de mapa.
 
 ## Config
 
@@ -105,6 +121,9 @@ El rol `admin` ya tiene `admin.*`, así que los admins lo tienen.
 | `collision` | `true` | Los jugadores chocan con los tablones. |
 | `ghostMesh` | `true` | Muestra a quien coloca la malla de verdad mientras apunta, no solo el contorno. |
 | `houseCupSeconds` | `60` | Cada cuánto miran la clasificación los tablones de la Copa de las Casas. `0` lo desactiva. |
+| `clientBudget` | `200` | Máximo de carteles visibles por jugador, empezando por los más cercanos. Deja margen para otros recursos, pues entre todos disponen de 256 texturas propias por jugador. |
+| `maxLivePages` | `24` | Máximo de carteles en vivo simultáneos (diseños, enlaces a imágenes, páginas web) por jugador, los más cercanos primero. |
+| `undoSteps` | `20` | Cuántos cambios propios puede deshacer cada miembro del equipo. `0` desactiva la opción. |
 | `models` | `{}` | Modelos de tablón por nombre: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Los tablones y los modelos elegidos en el juego viven en la base de datos (`sb_billboards`, `sb_billboard_models`). La referencia de config completa está en [la página de config](/reference/config#billboards-json).
