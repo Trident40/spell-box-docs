@@ -25,7 +25,7 @@ Every config file in Spell-Box, and every field in them.
 | [`sorting.json`](#sorting-json) | sb-school | The Sorting Hat's questions, for `"sorting": "quiz"` |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
-| [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limit |
+| [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limits, teller spots |
 | [`inventory.json`](#inventory-json) | sb-inventory | Carry weight, hotbar, clothes, item pictures, the ground |
 | [`wardrobe.json`](#wardrobe-json) | sb-inventory | Clothes that can be worn |
 | [`hud.json`](#hud-json) | sb-ui | What the HUD shows, and the breath rules |
@@ -480,6 +480,12 @@ Not to be confused with the job *list*, which is `jobs.json` in `sb-core`.
 | --- | --- | --- |
 | `transferFee` | `0.01` | The goblins' cut on transfers, from `0` to `0.2`. `0.01` is 1%, and it's always at least one Knut. `0` makes transfers free. |
 | `maxTransfer` | `0` | Most that can be sent at once, like `"5000g"`. `0` means no limit. |
+| `dailyLimit` | `0` | Most one character can send in a day (midnight to midnight, UTC), fees not counted. `0` means no limit. |
+| `transferCooldownSeconds` | `2` | Seconds a character waits between two transfers. `0` for none. |
+| `confirmAbove` | `"500g"` | The counter asks for a second click on a deposit or withdrawal of this much or more, and marks a transfer slip as a large sum. `0` never asks. |
+| `counters` | `[]` | Where the tellers are: `[{ "x": 0, "y": 0, "z": 0, "radius": 250, "areaId": "Overland" }]` (cm; `radius` and `areaId` are optional). Each one becomes a 3rd-eye spot. Stand at a desk and type `/gringotts here` (staff) to get the line to paste. |
+| `requireCounter` | `false` | `true`: the bank only works within a few steps of one of `counters`, page and chat commands alike. Ignored while `counters` is empty. |
+| `nearbyRadius` | `800` | Graduates standing this close (cm) are offered as payees on the Transfer tab. `0` offers nobody. |
 
 ## sb-inventory
 
@@ -589,6 +595,9 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `afk.proofMinutes` | `15` | How long walking and looking around keep counting after their last real action (talking, typing, casting, using something). |
 | `afk.lookSeconds` | `4` | Seconds of camera movement in a minute that count as looking around. |
 | `afk.moveMetres` | `3` | How far they have to move in a minute, as the server sees it, for it to count. |
+| `afk.trustMinutes` | `30` | How many minutes in a row a client is believed when it's the only one saying its player did something. After that the server wants to see something itself: a chat line, a command, a cast, a few steps, their voice. |
+| `xpCaps.sources` | `{}` | Most XP an hour one character gets from one source, by the source's name: `{ "sb-jobs:rounds": 300 }`. Overrides what the source asks for itself. `0` uncaps it. |
+| `xpCaps.total` | `0` | Most XP an hour one character gets from all capped sources together. `0` for no ceiling. Time XP is never capped. |
 | `native.mirror` | `true` | Show the level on the game's own level and XP bar too, spread over the game's shorter ladder. |
 | `celebration.effect` | `"auto"` | The burst everyone nearby sees: an effect path, `"auto"` (a magic effect from the game's catalog) or `""` for none. `/levelfx list` shows them. |
 | `celebration.effectScale` | `1` | Size of that burst. Milestones are bigger anyway. |
@@ -619,6 +628,9 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `distanceToleranceCm` | `150` | Slack on the server's distance check. |
 | `canInteractTimeoutMs` | `250` | A `canInteract` slower than this counts as no. |
 | `debug` | `false` | Log looks and picks to the server console. |
+| `quickPick` | `true` | With exactly one option under the eye, the click runs it straight away instead of opening a one-row menu. |
+| `numberKeys` | `true` | 1 to 9 pick from the list beside the eye without opening the menu first. |
+| `doubleTapLatch` | `true` | In hold mode, tapping the eye key twice keeps the eye open until the next press (for players who can't or don't want to hold a key). |
 | `interactions.enabled` | `true` | Every built-in player option, on or off. |
 | `interactions.reach` | `250` | How close you have to be for them, in cm. |
 | `interactions.introduce`, `papers`, `coin`, `items`, `jobs`, `housePoints`, `staffLookup` | `true` | Each built-in option on its own. |

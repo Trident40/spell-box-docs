@@ -26,9 +26,9 @@ Along the bottom edge of the screen there's a thin gold XP bar with your level o
 
 ## /level
 
-`/level` opens your page: your level and title, the next title and when it comes, how long until the next level, total XP, time played, what you've earned this visit, the title ladder and a Hall of Fame of the top ten on the server.
+Press **L** (players can move it in the game's Controls, under your server's name) or type `/level` for your page: your level and title, the next title and when it comes, how long until the next level, total XP, time played, what you've earned this visit, the title ladder and a Hall of Fame of the top ten on the server.
 
-The page keeps itself up to date while it's open. Keys `1` `2` `3` (or the arrow keys) switch tabs and `Esc` closes it. The Hall of Fame shows everyone's title, crowns the top three, and if you're not in the top ten your own place is shown underneath. The recent XP list says when each one landed ("2m ago"), and coming back from being away shows a little "Welcome back" note. Several XP notes in quick succession merge into one instead of piling up.
+The page keeps itself up to date while it's open. Keys `1` `2` `3` (or the arrow keys) switch tabs, and `Esc` or the key that opened it closes it. The Hall of Fame shows everyone's title, crowns the top three, and if you're not in the top ten your own place is shown underneath. The recent XP list says when each one landed ("2m ago"), and coming back from being away shows a little "Welcome back" note. Several XP notes in quick succession merge into one instead of piling up.
 
 <figure>
   <img src="/img/level-page.jpg" alt="The /level page" loading="lazy">
@@ -54,8 +54,27 @@ Three quiet minutes (`afk.awayAfterMinutes`) and you're marked **away**. Do anyt
 Voice has one exception. A mic left open next to a television or music talks for the whole minute, every minute, with nothing else going on. After `afk.proofMinutes` of that in a row, voice stops counting until they do anything else. Ordinary conversation, with its pauses, is never affected.
 
 ::: details What stops someone faking it from their client?
-The client sends one small report a minute (how long the camera turned, how long you moved, voice, actions). Movement only counts if the server saw you move as well, every number is clamped, reports are rate limited and only the newest one is used. Commands, item use, lessons and the game's own events (doors, loot, casts, fights) are seen by the server directly, so they can't be made up.
+The client sends one small report a minute (how long the camera turned, how long you moved, voice, actions). Movement only counts if the server saw you move as well, every number is clamped, reports are rate limited and reports from the same minute are added up as one. Chat lines, commands, item use, lessons and the game's own events (doors, loot, casts, fights) are seen by the server directly, so they can't be made up, and the server hears voice arriving for itself.
+
+On top of that, a client is only believed as the *sole* witness for so long. If for 30 minutes in a row (`afk.trustMinutes`) the only sign of life is the client saying "I clicked something", with no chat line, no command, no cast, not a step taken and no voice heard by the server, its word stops counting until the server sees something itself. Anyone really playing does one of those without thinking about it.
+
+What this can't catch: a modified client that also walks its character about. Movement is a light signal on purpose (people do wander for half an hour without casting anything), so that gap stays open rather than punishing explorers.
 :::
+
+## XP from jobs, lessons and other things
+
+Time is the backbone, but other resources can give XP too: a job round, a lesson, a quest. Those come with an hourly cap per source, so nobody can grind one task to the top. When a cap is reached the note above the bar says **No XP this time** instead of a number, and it flows again as the hour moves on.
+
+Server owners can tune it in `config/leveling.json`:
+
+```json
+"xpCaps": {
+  "sources": { "sb-jobs:rounds": 300, "sb-school:lesson": 400 },
+  "total": 900
+}
+```
+
+`sources` sets your own cap for one source (it wins over the number the resource asks for; `0` uncaps it), and `total` is a ceiling over all capped sources together per character per hour. Time XP is never capped. Resource authors: see [`addXp`](/api/leveling#addxp).
 
 ## The game's own level
 
@@ -99,7 +118,8 @@ Any job or gang can ask for a level with `requires.level`. See [jobs and gangs](
 | `curve` | `2` | How steep the climb is. `1` makes every level take as long. Higher makes early levels quicker and late ones longer. |
 | `xpPerMinute` | `10` | XP for each active minute. |
 | `titles` | Fledgling ... Legendary | Titles by the level they start at. |
-| `afk` | | What counts as being at the keyboard. |
+| `afk` | | What counts as being at the keyboard, and how long a client is believed on its own (`trustMinutes`). |
+| `xpCaps` | none | Hourly ceilings on XP from jobs, lessons and other sources. |
 | `native.mirror` | `true` | Show the level on the game's own level bar. |
 | `celebration` | | The burst, sound, chime, glow and server-wide announcements. |
 | `bar` | `true` | The thin XP bar along the bottom. |
@@ -109,7 +129,7 @@ Any job or gang can ask for a level with `requires.level`. See [jobs and gangs](
 
 | Command | Who | Does |
 | --- | --- | --- |
-| `/level` | Everyone | Your level page. |
+| `/level` | Everyone | Your level page. The **L** key does the same. |
 | `/leveltop` | Everyone | The top ten in chat. |
 | `/givexp <id> <amount> [reason]` | `admin.leveling` | Give XP. A negative amount takes it away. |
 | `/setlevel <id> <level>` | `admin.leveling` | Put someone at the start of a level. |
@@ -121,7 +141,7 @@ Any job or gang can ask for a level with `requires.level`. See [jobs and gangs](
 
 ## For developers
 
-The [leveling API](/api/leveling) gives XP, changes XP on the way in, hooks level-ups and reads anyone's level, online or not. Events: `player:xpGained`, `player:levelChanged` and `player:awayChanged`.
+The [leveling API](/api/leveling) gives XP (with a reason and an hourly cap per source), changes XP on the way in, hooks level-ups, vouches for a player being active (`touch`) and reads anyone's level, online or not. Events: `player:xpGained`, `player:levelChanged` and `player:awayChanged`.
 
 The level is kept on the character in metadata (`leveling`: `{ level, xp, minutes }`), and the table `sb_leveling` keeps a copy for lookups and the Hall of Fame.
 

@@ -26,7 +26,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
 | `/jobs` | The Ministry job board, with what you're missing for each job. Opens a page. | sb-jobs |
 | `/quitjob` | Hand in your notice. | sb-jobs |
-| `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. | sb-leveling |
+| `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. The **L** key opens it too. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
@@ -79,7 +79,7 @@ Students with a prefect school role.
 | --- | --- | --- |
 | `/duty` | Go on or off duty. Refused if you don't have a post. | sb-jobs |
 | `/applyjob <job>` | Sign up for a job on the board. | sb-jobs |
-| `/gringotts [send\|statement]` | The bank counter, optionally on the Transfer or Statement tab. | sb-gringotts |
+| `/gringotts [send\|statement]` | The bank counter, optionally on the Transfer or Statement tab. Looking at a teller with the 3rd eye opens it too, when the server has set up `counters`. | sb-gringotts |
 | `/deposit <amount>` | Purse to vault. | sb-gringotts |
 | `/withdraw <amount>` | Vault to purse. | sb-gringotts |
 | `/transfer <citizen id> <amount> [note]` | Send money to someone's vault. Anything after the amount is the note, like `/transfer AB12CD34 10g rent for May`. | sb-gringotts |
@@ -185,6 +185,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
 | `/shopadmin create\|list\|open\|move\|rename\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
+| `/gringotts here` | `admin.gringotts` | sb-gringotts |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
 | `/testerror [server\|client\|page\|all]` | `admin.errors` | sb-core |
 | `/stash add <id> <slots> personal\|shared [job=x] [house=x] [stage=student\|adult] [label]` | `admin.stashes` | sb-inventory |
@@ -230,7 +231,8 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 
 | Key | Does | Change it |
 | --- | --- | --- |
-| **Left Alt** (hold) | Open the [3rd eye](/modules/sb-3rdeye). Click to open its menu. | Controls, or `key` in `3rdeye.json` |
+| **Left Alt** (hold, or tap twice to keep it open) | Open the [3rd eye](/modules/sb-3rdeye). 1 to 9 pick from the list, a click opens its menu (or runs the only option). | Controls, or `key` in `3rdeye.json` |
+| **L** | Open and close your [level page](/modules/sb-leveling). | Controls |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Space** | While tied up: struggle against the ropes. | |
