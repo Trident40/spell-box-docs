@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Par défaut, deux métiers de `jobs.json` font respecter la loi. Chaque pouvoir 
 | Délivrer des mandats | Auror confirmé (2) | Capitaine de patrouille (2) |
 | Gracier un dossier | Chef du Bureau des Aurors (3) | jamais |
 
-Les agents doivent être en service (`/duty`), sauf si tu désactives `dutyRequired`. Le grade le plus haut de chaque force en est le patron, donc il embauche, renvoie et promeut depuis le [menu du patron](/modules/sb-jobs#running-a-workplace) habituel.
+Les agents doivent être en service (`/duty`) sauf si tu désactives `dutyRequired`. Le plus haut gradé de chaque corps peut recruter, renvoyer et promouvoir depuis la [page de direction](/modules/sb-jobs#running-a-workplace) (`/boss`) ou l’onglet **Personnel** du Bureau des Aurors.
 
 ## Dans la rue
 
@@ -39,16 +39,17 @@ Il y a aussi des commandes, pour quand l’œil n’est pas pratique : `/incarce
 
 ## Le Bureau des Aurors
 
-**F5** (ou `/auror`) l’ouvre pour les agents. Les joueurs peuvent changer la touche dans les Commandes du jeu.
+**F5** (ou `/auror`) ouvre le Bureau aux agents. Tu peux changer la touche dans les commandes du jeu. **1** à **5** changent de page, **/** mène à la recherche, **Entrée** valide une fenêtre de dialogue et **Échap** la ferme.
 
-- **Dossier** : choisis le suspect (n’importe qui en ville, ou un identifiant de citoyen pour quelqu’un qui n’y est pas), coche les chefs d’accusation, ajoute des notes et choisis : avertissement, amende, cellule ou Azkaban. L’amende et la durée s’additionnent selon les chefs d’accusation. Les amendes sont prises d’abord dans la bourse, puis dans le coffre. Ce qui ne peut pas être payé est noté dans le dossier.
+- **Dossier**. Choisis un suspect en ville ou saisis l’identifiant citoyen ou le numéro d’affaire d’un absent. Coche les chefs d’accusation, ajoute tes notes et choisis entre avertissement, amende, cellule et Azkaban. L’amende et les deux durées de détention se cumulent à chaque case cochée. Vérifie la **fiche de condamnation** avant tout enregistrement. Même en cas d’absence, l’amende est prélevée sur la bourse puis le coffre, en combinant les deux au besoin. Le solde dû figure au dossier. Pour un absent, tu peux donner un avertissement ou une amende. Au lieu de l’enfermer, le Bureau propose **Émettre un mandat à la place**.
 - **Recherchés** : les mandats en cours, sous forme d’affiches sur parchemin. Délivres-en un nouveau avec un motif et une récompense facultative, ou retires-en un. Ouvrir un dossier contre quelqu’un exécute ses mandats.
-- **Casiers** : tous les dossiers et mandats d’une personne, avec le total des amendes et des peines à Azkaban. Le chef du Bureau peut gracier un dossier ici : il reste archivé, marqué comme gracié, et la personne est libérée si elle est encore enfermée.
+- **Casiers**. Recherche même les absents par nom, identifiant citoyen, référence d’affaire ou de mandat. Chaque casier réunit les affaires et mandats avec les totaux des amendes, des impayés et des condamnations à Azkaban. La direction peut accorder une grâce. L’affaire reste inscrite avec cette mention et le détenu est libéré s’il est encore enfermé.
 - **Détention** : tous ceux qui sont en cellule ou à Azkaban, le temps qu’il leur reste, et un bouton pour les libérer plus tôt.
+- **Personnel** (direction uniquement). Consulte les agents présents en ville, leur grade et leur service. Change le grade d’un subordonné, renvoie-le ou propose le premier grade à quelqu’un en ville. La personne répond sur son écran et doit remplir les conditions habituelles. Il faut que [sb-jobs](/modules/sb-jobs) tourne.
 
 ## Les cellules et Azkaban
 
-Le temps ne s’écoule que quand le prisonnier est en ville, donc personne ne purge sa peine en se déconnectant. Celui qui s’éloigne trop est ramené. Quand le temps est écoulé, il est libéré au point de libération.
+La peine ne s’écoule qu’en ville, donc se déconnecter ne sert à rien. Quiconque s’éloigne trop est ramené et prévenu. La peine terminée, le détenu rejoint le point de sortie. En cas de libération anticipée en son absence (grâce, **Détention**, `/release`), il y arrive avec sa baguette dès son retour.
 
 Le staff installe ces endroits en jeu. Place-toi là où tu le veux et tape :
 
@@ -96,5 +97,7 @@ Si sb-billboards tourne, chaque tableau dont le nom contient `wanted` affiche le
 ## Pour les développeurs
 
 Les autres ressources accèdent à tout ça via [`getAuror()`](/api/auror) : vérifier si quelqu’un est ligoté, ouvrir un dossier, délivrer un mandat, lire un casier. Les [événements](/reference/events#auror) te disent quand quelqu’un est ligoté, inculpé, enfermé ou libéré.
+
+Le Bureau utilise des callbacks serveur. La version 0.2.35 ajoute `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` et `sb-auror:recruit`, ainsi que `online` et `totals` au casier. Deux migrations automatiques l’accompagnent. `006_lookups` indexe les recherches et la liste des personnes recherchées, `007_pending` retient les libérations en l’absence du détenu.
 
 Chaque action d’un agent arrive aussi dans le journal d’activité de [sb-admin](/modules/sb-admin), via [`getAdmin().log()`](/api/admin#log).

@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # O banco de dados
@@ -21,18 +21,32 @@ A configuração inicial está no [guia de instalação](/guide/installation#_2-
 
 - **A cada minuto**, todo personagem em jogo que mudou é salvo num lote só.
 - **Quando um personagem sai de jogo** (desconecta ou usa `/logout`), ele é salvo na hora.
-- **Quando o servidor para**, todo mundo é salvo.
-- **O dinheiro é registrado no momento em que se move**, separado do salvamento do personagem.
+- **Ao desligar o servidor**, todos os personagens são salvos. O sb-core aguarda o fim das gravações em andamento antes de fechar a conexão com o banco.
+- **As movimentações de dinheiro são registradas na hora**, separadas do salvamento do personagem. Entradas que chegam quase juntas são inseridas de uma vez.
 
-É o lote que deixa tudo rápido: 300 personagens salvam em bem menos de um décimo de segundo num MariaDB padrão.
+Os lotes agilizam o processo. Cada transação salva até 50 personagens, com três transações em paralelo. Cada personagem envia apenas as colunas alteradas. Sem mudanças, não há consulta. Se o salvamento de cada minuto demorar demais, o console avisa.
 
-Você pode forçar um salvamento pelo console com `spellbox save`, e pelo código com `await player.save()`.
+Use `spellbox save` no console para forçar o salvamento e ver quantos personagens foram salvos e quanto tempo levou. No código, use `await player.save()`. Com `spellbox stats` você acompanha as filas de salvamento e de registro das movimentações.
+
+### Sair e entrar de novo logo em seguida
+
+O personagem fica bloqueado durante o salvamento. A seleção de personagem (`characters.select`) e os pagamentos offline (`money.addOffline`) aguardam a conclusão, geralmente por poucos milissegundos. Assim, entrar de novo logo após sair não carrega uma cópia antiga, e o salvamento na saída não sobrescreve um pagamento.
+
+## Consultas lentas
+
+Se uma consulta ultrapassar `database.slowQueryMs` (1000 ms por padrão), o console avisa quanto tempo levou e mostra o início da consulta. Você recebe no máximo um aviso a cada 10 segundos com o número de avisos omitidos. Assim, dá para detectar problemas no banco sem perder as outras mensagens. Use `0` para desativar o aviso.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migrações
 
 Você nunca roda SQL na mão para instalar ou atualizar o Spell-Box. O núcleo e cada módulo trazem as próprias migrações, que são passinhos numerados que rodam exatamente uma vez cada.
 
 As migrações de cada dono são acompanhadas separadamente no banco de dados, então o `sb-school` pode adicionar uma tabela sem o `sb-core` saber ou se importar, e o seu resource também.
+
+Se uma migração falhar, o console mostra o nome dela e o erro do banco. As próximas ficam em espera. Corrija a causa e reinicie para continuar desse ponto.
 
 ## As tabelas
 

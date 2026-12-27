@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Telepítés
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Ne nevezd át a mappákat
-A modulok név alapján találják meg a `sb-core`-t, és úgy van beállítva, hogy minden más előtt induljon. Ha átnevezed, semmi sem fogja megtalálni.
+A modulok név alapján keresik az elsőként induló `sb-core` erőforrást. Ha átnevezed, semmi sem találja meg. Ugyanez igaz az `sb-ui` esetében is. Az `sb-jobs`, az `sb-gringotts` és az `sb-shops` csak utána indul el, nélküle nem.
 :::
 
 Nem kell mind a tizenötöt futtatnod. Csak a `sb-core` kötelező. [A modulok](/modules/) oldalon megnézheted, mi történik, ha valamelyiket kihagyod.

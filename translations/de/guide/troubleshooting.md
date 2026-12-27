@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Etwas ist kaputt
@@ -8,7 +8,18 @@ Die üblichen Verdächtigen, und was du jeweils tun kannst.
 
 ## sb-core sagt, es kann sich nicht bei MySQL anmelden
 
-Bei einer ganz frischen Installation ist das normal, siehe [Schritt 3 der Installation](/guide/installation#_3-start-once-it-s-meant-to-complain). Ansonsten prüf den Block `database.mysql` in `sb-core/config/core.json`:
+Bei einer Neuinstallation ist das normal, siehe [Schritt 3 der Installation](/guide/installation#_3-start-once-it-s-meant-to-complain). Die Meldung nennt den MySQL-Code und seine übliche Bedeutung.
+
+| Code | Häufige Ursache |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Falscher Benutzer oder falsches Passwort, oder der Benutzer darf sich von diesem Rechner aus nicht verbinden. |
+| `ER_BAD_DB_ERROR` | Die Datenbank fehlt. Leg sie zuerst an. |
+| `ER_DBACCESS_DENIED_ERROR` | Der Benutzer hat keinen Zugriff auf diese Datenbank. Erteile ihm dafür `GRANT ALL`. |
+| `ECONNREFUSED` | Unter dieser Adresse und diesem Port antwortet nichts. Läuft MySQL? |
+| `ENOTFOUND` | Der Hostname lässt sich nicht auflösen. Prüfe `host` auf Tippfehler. |
+| `ETIMEDOUT` | Zeitüberschreitung, möglicherweise wegen einer Firewall oder eines falschen Hosts. |
+
+Bei dauerhaftem Fehler wie falschem Passwort, fehlender Datenbank oder falschem Hostnamen gibt es keinen neuen Versuch. Prüfe sonst den Block `database.mysql` in `sb-core/config/core.json`.
 
 - Stimmt das Passwort? Das Standard-`change-me` ist nur ein Platzhalter.
 - Läuft MySQL auf einem anderen Rechner? Dann muss der Benutzer von der Adresse des Gameservers aus erlaubt sein, nicht nur von `localhost`.

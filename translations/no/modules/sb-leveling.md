@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Langs nederste kant av skjermen er det en tynn, gyllen XP-linje med nivået ditt
 
 `/level` åpner siden din: nivået og tittelen din, neste tittel og når den kommer, hvor lenge det er til neste nivå, total XP, spilletid, hva du har tjent dette besøket, tittelstigen og et Æresgalleri med de ti beste på serveren.
 
+Siden oppdateres mens den er åpen. Bytt fane med `1` `2` `3` eller piltastene og lukk med `Esc`. Æresgalleriet viser alles titler, kroner de tre beste og viser plassen din under lista hvis du ikke er blant de ti beste. Lista over nylig XP viser når du fikk poengene («for 2 min siden»). Etter fravær får du meldingen «Velkommen tilbake». Flere XP-varsler på kort tid slås sammen.
+
 <figure>
   <img src="/img/level-page.jpg" alt="/level-siden" loading="lazy">
   <figcaption>/level-siden.</figcaption>
@@ -46,12 +48,14 @@ Langs nederste kant av skjermen er det en tynn, gyllen XP-linje med nivået ditt
 
 Hvert minutt bedømmes ut fra to typer signaler:
 
-- **Ekte signaler.** Prate på voice, en chatlinje, en kommando, kasting, en Spell-Box-hurtigtast, bruke en gjenstand, åpne en dør, plyndre, en time, en kamp. En musevrikker kan ikke forfalske disse.
+- **Ekte handlinger.** Stemmeprat, chatmeldinger, kommandoer, trylling, bruk av gjenstander, åpning av dører og kister, sanking av bytte, gester, brygging, stell av urter, brevlesing, timer, kamp og skriving eller klikking i alle Spell-Box-vinduer (veske, butikk, meny). En automatisk musebeveger kan ikke etterligne dette.
 - **Lette signaler.** Gå rundt (serveren sjekker posisjonen din selv) og se deg rundt (kameraet som snur seg).
 
 Et minutt med et ekte signal teller alltid. Et minutt med bare lette signaler teller så lenge du har gjort noe ekte de siste 15 minuttene (`afk.proofMinutes`). Den som flyr rundt og utforsker, fortsetter å tjene. Autogåing inn i en vegg, løping i ring, en tast holdt nede med et lodd eller en musevrikker slutter å gi noe etter noen minutter.
 
 Tre stille minutter (`afk.awayAfterMinutes`), så blir du merket som **borte**. Gjør noe ekte, så er du tilbake med en gang.
+
+Stemmeprat har ett unntak. En åpen mikrofon ved en TV eller musikk sender lyd uten pause. Etter `afk.proofMinutes` sammenhengende minutter uten annen aktivitet slutter stemmen å telle til du gjør noe annet. Vanlige samtaler med pauser påvirkes ikke.
 
 ::: details Hva stopper noen fra å forfalske det fra klienten?
 Klienten sender én liten rapport i minuttet (hvor lenge kameraet snudde seg, hvor lenge du beveget deg, voice, handlinger). Bevegelse teller bare hvis serveren også så deg bevege deg, hvert tall begrenses, rapportene har rate limiting og bare den nyeste brukes. Kommandoer, bruk av gjenstander, timer og spillets egne hendelser (dører, plyndring, kasting, kamper) ser serveren direkte, så de kan ikke diktes opp.
@@ -124,3 +128,5 @@ Enhver jobb eller gjeng kan kreve et nivå med `requires.level`. Se [jobber og g
 [Nivå-API-et](/api/leveling) gir XP, endrer XP på vei inn, kobler seg på nye nivåer og leser nivået til hvem som helst, pålogget eller ikke. Hendelser: `player:xpGained`, `player:levelChanged` og `player:awayChanged`.
 
 Nivået lagres på karakteren i metadata (`leveling`: `{ level, xp, minutes }`), og tabellen `sb_leveling` holder en kopi for oppslag og Æresgalleriet.
+
+For å holde den minuttvise kontrollen lett får figuren tids-XP hvert femte minutt. Nivåendringer, XP fra `addXp` og endringer fra staben gjelder straks, så `level` i metadataene alltid er oppdatert for jobbkrav. Raden på resultatlista lagres når du drar. Ved neste innlasting brukes kopien som har kommet lengst, så du mister ingenting mellom lagringene. Æresgalleriet mellomlagres i 30 sekunder. Les alltid XP via `getLeveling().get(player)`, aldri direkte fra metadataene.

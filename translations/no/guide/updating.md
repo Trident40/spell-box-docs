@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Oppdatering
@@ -12,7 +12,7 @@ Nye utgivelser legges ut på [GitHub Releases](https://github.com/Trident40/spel
 
 1. Stopp serveren.
 2. Ta en sikkerhetskopi av databasen. (Det burde du gjøre uansett. `mysqldump spellbox > backup.sql` tar sekunder.)
-3. I hver `sb-*`-mappe, bytt ut `dist/`-mappen og `package.json` med de fra `resources`-mappen i den nye utgivelsen.
+3. I hver `sb-*`-mappe erstatter du mappen `dist/` og filen `package.json` med dem fra mappen `resources` i den nye utgaven. Bytt begge i hver mappe hver gang, for `package.json` forteller også serveren hvilke skript og sider ressursen har.
 4. **Behold `config/`-mappene dine.** Ikke kopier over dem.
 5. Start serveren.
 
@@ -45,6 +45,12 @@ Nye innstillinger får standardverdiene sine automatisk selv om de ikke står i 
 ## Start serveren på nytt, ikke bare ressursen
 
 Etter en oppdatering, start hele serveren på nytt og la spillerne koble til igjen. Å starte enkeltressurser på nytt mens folk er tilkoblet kan gjøre at klienten deres fortsatt kjører de gamle skriptene.
+
+## Når en modul får en side
+
+En modul som bare kjørte på serveren, kan få et klientskript og en egen side. I 0.2.35 gjelder det sb-gringotts og sb-jobs. Du trenger ikke gjøre noe ekstra. De nye filene ligger i `dist/` og er oppført i den nye `package.json`. Kopierer du bare `dist/` og beholder den gamle `package.json`, laster serveren aldri den nye siden. Da skjer det ingenting på skjermen når du bruker `/gringotts` eller `/job`, og du får ingen advarsel.
+
+Disse sidene trenger `sb-ui`, så la den kjøre.
 
 ## Nye ressurser i en utgivelse
 

@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Puoi anche mettere i modelli in `config/billboards.json`, se li vuoi sotto contr
 
 Mentre piazzi il tuo personaggio non si muove e non lancia incantesimi (la telecamera sì), così i clic non sparano magie contro il muro.
 
+Il contorno è dorato nei punti adatti, rosso se manca un appoggio e viola se hai disattivato l’aggancio. Spostando un cartello vedrai una linea tenue verso la posizione attuale.
+
 ## Il pannello
 
-`/billboard` lo apre. **Boards** elenca tutto ciò che è su, dal più vicino, con Edit, Move e Take down. **New board** è dove ne compili uno e lo vedi dal vivo prima che venga messo su. **Models** è l’elenco delle mesh che i tabelloni possono usare.
+`/billboard` apre il pannello. **Boards** elenca i cartelli per vicinanza con Edit, Move, Copy e Take down. Cerca con `/` per nome, contenuto, modello, ID e mappa. In **New board** compili i dati e vedi l’anteprima dal vivo prima di posizionarlo. **Models** elenca le mesh disponibili.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Il pannello dei tabelloni" loading="lazy">
@@ -80,6 +82,14 @@ Mentre piazzi il tuo personaggio non si muove e non lancia incantesimi (la telec
   <figcaption>Si modifica un tabellone, con l’anteprima dal vivo a destra.</figcaption>
 </figure>
 
+### Modificare i cartelli già esposti
+
+- **Edit** (o guarda un cartello e digita `/billboard`) cambia contenuto, nome e dimensioni. **Adjust where it hangs** lo ruota di 15° nei due sensi, lo gira o lo alza e abbassa di 10 cm senza staccarlo.
+- **Move** lo riprende con lo strumento di posizionamento. **Copy** colloca una copia identica.
+- **Undo** (in alto o Ctrl+Z nel pannello) annulla una alla volta le tue ultime azioni di posa, modifica, spostamento e rimozione. Un cartello ripristinato mantiene l’ID. Ogni membro dello staff ha una cronologia di `undoSteps` azioni che si azzera all’uscita o al riavvio del server.
+- Il modulo controlla i dati mentre scrivi e conserva la bozza quando il pannello si ridisegna o cambi scheda.
+- Quando incolli un link, il pannello carica l’immagine, segnala se funziona e quanto è grande e sceglie il formato adatto. Avvisa se il link è temporaneo (Discord) o indiretto (risultati Google, Pinterest, Drive).
+
 ## Comandi
 
 | Comando | Chi | Cosa fa |
@@ -89,6 +99,12 @@ Mentre piazzi il tuo personaggio non si muove e non lancia incantesimi (la telec
 | `sbbillboards remove <id>` | console del server | Ne toglie uno |
 
 Il ruolo `admin` ha già `admin.*`, quindi gli admin ce l’hanno.
+
+## Come arrivano i cartelli ai giocatori
+
+All’accesso il gioco riceve tutti i cartelli, poi solo quelli modificati. Li disegna dai più vicini a piccoli gruppi per evitare scatti nelle vie affollate. Le immagini del server arrivano fino a `drawDistance` e i cartelli dinamici fino a `webRange`. I limiti simultanei sono `clientBudget` cartelli e `maxLivePages` pagine attive. I cartelli visibili hanno un margine in più per evitare sfarfallii al limite della distanza.
+
+Spostare o ridimensionare un cartello muove la mesh conservando l’immagine. Solo una rotazione o un cambio di mappa la ricrea.
 
 ## Config
 
@@ -105,6 +121,9 @@ Il ruolo `admin` ha già `admin.*`, quindi gli admin ce l’hanno.
 | `collision` | `true` | I giocatori urtano contro i tabelloni. |
 | `ghostMesh` | `true` | Mostra a chi piazza la mesh vera mentre mira, non solo il contorno. |
 | `houseCupSeconds` | `60` | Ogni quanto i tabelloni della Coppa delle Case controllano la classifica. `0` lo disattiva. |
+| `clientBudget` | `200` | Massimo di cartelli visibili per giocatore, dai più vicini. Lascia spazio alle altre risorse, che condividono il limite di 256 texture personalizzate per giocatore. |
+| `maxLivePages` | `24` | Massimo di cartelli dinamici simultanei (design, link a immagini, pagine web) per giocatore, dai più vicini. |
+| `undoSteps` | `20` | Quante modifiche proprie può annullare ogni membro dello staff. `0` disattiva la funzione. |
 | `models` | `{}` | Modelli dei tabelloni per nome: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 I tabelloni e i modelli scelti in gioco stanno nel database (`sb_billboards`, `sb_billboard_models`). Il riferimento completo della config è nella [pagina della config](/reference/config#billboards-json).

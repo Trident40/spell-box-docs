@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Por defecto hay dos trabajos de `jobs.json` que son fuerzas del orden. Cada pode
 | Emitir órdenes de arresto | Auror veterano (2) | Capitán de patrulla (2) |
 | Indultar un expediente | Jefe de la Oficina de Aurores (3) | nunca |
 
-Los agentes tienen que estar de servicio (`/duty`), salvo que desactives `dutyRequired`. El rango más alto de cada cuerpo es su jefe, así que contrata, despide y asciende desde el [menú de jefe](/modules/sb-jobs#running-a-workplace) de siempre.
+Los agentes deben estar de servicio (`/duty`) salvo que desactives `dutyRequired`. El rango superior de cada cuerpo lo dirige y puede contratar, despedir y ascender desde la [página de jefatura](/modules/sb-jobs#running-a-workplace) (`/boss`) o desde **Personal** en la Oficina de Aurores.
 
 ## En la calle
 
@@ -39,16 +39,17 @@ También hay comandos, para cuando el ojo no viene a mano: `/incarcerous <id>`, 
 
 ## La Oficina de Aurores
 
-**F5** (o `/auror`) la abre para los agentes. Los jugadores pueden cambiar la tecla en los Controles del juego.
+**F5** (o `/auror`) abre la oficina a los agentes. Puedes cambiar la tecla en los controles del juego. **1** a **5** cambian de página, **/** lleva a la búsqueda, **Intro** confirma un diálogo y **Esc** lo cierra.
 
-- **Expediente**: elige al sospechoso (cualquiera que esté en la ciudad, o un id de ciudadano para alguien que no esté), marca los cargos, añade notas y decide: amonestación, multa, celda o Azkaban. La multa y el tiempo se suman a partir de los cargos. Las multas salen primero del monedero y luego de la cámara. Lo que no pueda pagar queda anotado en el expediente.
+- **Expediente**. Elige a un sospechoso en la ciudad o indica su ID de ciudadano o referencia de caso si está fuera. Marca cargos, añade notas y elige amonestación, multa, calabozo o Azkaban. La multa y ambos tiempos de reclusión se suman al marcar. Solo se guarda tras revisar la **hoja de sentencia**. Incluso si está fuera, se cobra primero del monedero y después de la cámara, combinándolos si hace falta. La deuda queda anotada. Puedes amonestar o multar a un ausente. En vez de encerrarlo, la oficina ofrece **Emitir una orden de búsqueda**.
 - **Buscados**: las órdenes abiertas, como carteles de pergamino. Emite una nueva con un motivo y una recompensa opcional, o retira una. Abrir un expediente contra alguien da por cumplidas sus órdenes.
-- **Antecedentes**: todos los expedientes y órdenes de una persona, con el total de multas y condenas en Azkaban. Los jefes de la Oficina pueden indultar un expediente desde aquí: se queda archivado, marcado como indultado, y si la persona sigue encerrada sale libre.
+- **Antecedentes**. Busca por nombre, ID de ciudadano o referencia de caso u orden, incluso a los ausentes. Cada ficha muestra todos los casos y órdenes con totales de multas, deuda y condenas a Azkaban. La jefatura puede indultar. El caso queda marcado y quien siga preso sale en libertad.
 - **Detenidos**: todos los que están en una celda o en Azkaban, cuánto les queda y un botón para soltarlos antes de tiempo.
+- **Personal** (solo jefatura). Consulta los miembros presentes, su rango y servicio. Cambia de rango o despide a subordinados, u ofrece el rango inicial a alguien presente. Responderá en su pantalla y deberá cumplir los requisitos habituales. Hace falta tener [sb-jobs](/modules/sb-jobs) activo.
 
 ## Celdas y Azkaban
 
-El tiempo solo corre mientras el preso está en la ciudad, así que nadie se quita la condena desconectándose. Quien se aleja demasiado vuelve arrastrado. Cuando se acaba el tiempo, se le suelta en el punto de salida.
+La condena solo avanza en la ciudad. Desconectarse no sirve. Si alguien se aleja demasiado, vuelve a la fuerza y recibe un aviso. Al terminar sale en el punto de liberación. Si le conceden la libertad anticipada mientras está fuera (indulto, **Detenidos**, `/release`), aparecerá allí con su varita al volver.
 
 El staff configura los sitios en el juego. Ponte donde lo quieras y escribe:
 
@@ -96,5 +97,7 @@ Si sb-billboards está en marcha, cada tablón cuyo nombre contenga `wanted` mue
 ## Para desarrolladores
 
 Otros recursos llegan a todo esto a través de [`getAuror()`](/api/auror): comprobar si alguien está atado, abrir un expediente, emitir una orden, leer unos antecedentes. Los [eventos](/reference/events#auror) te avisan cuando alguien es inmovilizado, acusado, encerrado o soltado.
+
+La oficina usa callbacks del servidor. La versión 0.2.35 añade `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` y `sb-auror:recruit` y devuelve `online` y `totals` en la ficha. Dos migraciones se ejecutan solas. `006_lookups` indexa las búsquedas y la lista de personas buscadas, y `007_pending` recuerda las liberaciones en ausencia.
 
 Cada acción de un agente también queda en el registro de actividad de [sb-admin](/modules/sb-admin), a través de [`getAdmin().log()`](/api/admin#log).

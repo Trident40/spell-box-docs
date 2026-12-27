@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Standaard kan het al een flink aantal dingen, zodat een server vanaf dag één i
 | **Afdelingspunten geven / aftrekken** | Klassenoudsten (tot 5) en teamleden met `school.points` (tot 50) | Kies hoeveel, zeg waarom, klaar. Komt in het register van de Afdelingsbeker. Heeft sb-school nodig. |
 | **Wie is dit? (staf)** | Teamleden met `admin.lookup` | Sessienummer, Spell-Box-id, citizen-id, jaar of baan, beurs. Werkt ook van verder weg. |
 
-Voorstellen en papieren hebben een korte cooldown per tweetal, zodat niemand andermans scherm kan volspammen. Elke optie kan in de config uit, of allemaal tegelijk als je liever je eigen meebrengt.
+Voor voorstellen en papieren tonen geldt per duo een korte wachttijd, zodat niemand andermans scherm kan volspammen. De optie blijft grijs in de lijst met ‘Wacht even’ eronder. Je kunt in de configuratie elke optie apart uitschakelen of allemaal tegelijk als je eigen opties wilt gebruiken.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Het menu van het derde oog open, met genummerde opties" loading="lazy">
@@ -43,8 +43,12 @@ Voorstellen en papieren hebben een korte cooldown per tweetal, zodat niemand and
 | --- | --- |
 | Het oog openen | Hou **linker-Alt** ingedrukt. Spelers kunnen de toets verzetten bij Besturing in het spel, onder de naam van je server. |
 | Het menu openen | **Linkermuisklik** |
-| Kiezen | Klik erop, of **1 tot 9**, of **↑/↓** (of W/S) en dan **Enter** |
+| Kiezen | Klik, druk op **1 t/m 9** of gebruik **↑/↓** (ook W/S, Tab en Shift+Tab) en dan **Enter**. Met **Home** en **End** ga je naar de eerste en laatste optie. De pijlen gaan rond en slaan grijze opties over. |
 | Sluiten | Laat Alt los, **Esc**, **rechtermuisklik**, of klik ergens anders |
+
+Kijk je naar iets met opties dat te ver weg is, dan gaat het oog half open met **Kom dichterbij** en een schatting in meters. Eronder staat waar je naar kijkt. Loop je met het menu open bij iemand weg, dan worden opties buiten bereik grijs tot je terugkomt.
+
+Sommige opties blijven grijs in het menu met een reden eronder (‘Wacht even’, ‘Niet genoeg geld’). Je kunt ze pas kiezen als die reden vervalt.
 
 Zolang het oog open is, wordt alleen het uitspreken van spreuken tegengehouden, zodat je klik niet ook een spreuk afvuurt. Je kunt nog steeds lopen en rondkijken. Het oog blijft dicht zolang de tas, een menu of de chat het toetsenbord heeft, en voordat er een personage in het spel is.
 
@@ -59,6 +63,8 @@ Zolang het oog open is, wordt alleen het uitspreken van spreuken tegengehouden, 
 | `selectKey` | `"mouse1"` | Opent het menu. |
 | `rayLength` | `1500` | Hoe ver het oog kijkt, in cm. |
 | `defaultDistance` | `300` | Hoe dichtbij je moet zijn voor een optie die zelf niets opgeeft, in cm. |
+| `traceIntervalMs` | `50` | Tijd tussen controles van het oog bij een bewegende camera, in ms. |
+| `idleTraceMs` | `250` | Tijd tussen controles bij stilstaande camera, in ms. |
 | `freezeMovement` | `false` | Laat de speler niet lopen zolang het oog open is. |
 | `interactions` | | De ingebouwde spelersopties: elk aan of uit, bereik, geldlimiet, puntenlimieten, cooldown. |
 
@@ -76,10 +82,11 @@ Dezelfde twee werken in de serverconsole als `3rdeye list` en `3rdeye debug`.
 - De serverconsole hoort `[sb-3rdeye] ready` te melden.
 - Check of niets anders op de pc van de speler linker-Alt gebruikt. Of zet `key` op iets anders (`"g"`, `"mouse4"`), of `mode` op `"toggle"`.
 - Het oog blijft dicht zolang de chat, de tas of een menu van Spell-Box het toetsenbord heeft.
+- Het oog vraagt de server alleen naar soorten doelen met geregistreerde opties (spelers, NPC's, levelobjecten, zones enz.). Over een kale vloer zonder opties stuurt het zoals verwacht niets.
 - Niets bij iemand? Zet `/3rdeye debug` aan, kijk naar hem en hou de console in de gaten. `0 option(s)` betekent dat er niets paste: te ver weg, of elke `canInteract` zei nee.
 
 ## Voor ontwikkelaars
 
-Met de [API van het derde oog](/api/thirdeye) zet je je eigen opties op spelers, NPC's, beesten, props, de objecten van de map en zones. Elke optie kan op de server draaien, een event afvuren of de client van de speler vertellen dat hij je eigen scherm moet openen. Geef `{ resource: 'your-resource' }` mee en je opties ruimen zichzelf op als je resource stopt.
+Met de [API voor het derde oog](/api/thirdeye) geef je spelers, NPC's, fabeldieren, rekwisieten, kaartobjecten en zones eigen opties. Elke optie kan op de server draaien, een gebeurtenis starten of de client je eigen scherm laten openen. Geef `{ resource: 'your-resource' }` mee om de opties automatisch te verwijderen zodra je resource stopt. Je kunt ook [een grijze optie met uitleg](/api/thirdeye#greyed-out-options) tonen in plaats van die te verbergen.
 
 Event: `3rdeye:selected`.

@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Ladentheken, an die Spieler herantreten und ihre Galleonen ausgeben. Es gibt drei Arten:
 
 - **Läden des Ministeriums.** Das Team stellt sie auf und füllt die Regale aus einer Preisliste. Die Ware geht nie aus und das Geld verlässt die Wirtschaft, also sind sie gut für das Grundlegende: Süßigkeiten, Pergament, ein oder zwei Wiggenweld-Tränke.
-- **Gewerbeläden.** Werden von einem Job aus `jobs.json` geführt (die Apotheke, die Drei Besen, der Zauberstabmacher). Jeder in diesem Job füllt die Regale aus seinem Ranzen, die höheren Ränge legen die Preise fest, und der Chef nimmt die Einnahmen. Eingestellt wird hier über das `/boss`-Menü des Jobs in sb-jobs.
+- **Fachgeschäfte.** Ein Job aus `jobs.json` betreibt sie (Apotheke, Drei Besen, Zauberstabmacher). Alle Beschäftigten füllen die Regale aus ihrem Ranzen, höhere Ränge setzen Preise und der Chef holt die Einnahmen ab. Im Reiter **Personal** am Tresen stellt die Leitung Leute ein, befördert sie, stuft sie zurück oder entlässt sie. Es gelten dieselben Regeln wie auf der Seite `/boss` von sb-jobs.
 - **Urkundenläden.** Leere Räume, deren Urkunde zu verkaufen ist. Wer sie kauft, wird zum **Inhaber**: Er füllt die Regale, legt die Preise fest, stellt eigenes Personal ein und behält die Kasse. Er kann die Urkunde gegen einen Preis an jemand anderen weitergeben oder sie an das Ministerium zurückverkaufen.
 
 Jeder Verkauf in einem Gewerbe- oder Urkundenladen landet in der eigenen Kasse des Ladens, abzüglich der Handelsabgabe des Ministeriums (standardmäßig 5 %). Die Kasse hat ein Kassenbuch, so sieht der Besitzer, wer was verkauft und wer Geld herausgenommen hat.
@@ -26,6 +26,12 @@ Halt die linke Alt-Taste gedrückt und schau auf die Theke (sb-3rdeye), oder ste
 | Urkunde lesen | Alle, in Räumen, die zu verkaufen sind |
 
 Die Theke hat Reiter für alles, was du darfst: **Regale** (ein Korb, bezahlt aus deinem Geldbeutel oder deinem Gringotts-Verlies), **Ankauf**, **Hinterzimmer** (Ware aus deinem Ranzen, Preise, die Ankaufsliste, das Schild Geöffnet/Geschlossen), **Kasse**, **Personal** und **Urkunde**.
+
+Preise erscheinen als goldene Galleonen, silberne Sickel und bronzene Knuts. Das Preisfeld zeigt deine Eingabe vor dem Speichern ausgeschrieben („5 Galleonen, 3 Sickel“).
+
+Ein Klick aufs Regal legt ein Stück in den Korb, Umschalt-Klick fünf, Rechtsklick nimmt eins heraus. Jede Zeile hat **−** / **+** und ein Mengenfeld. Der Korb zeigt Restbetrag oder Fehlbetrag. Im Reiter **Ankauf** gibt es dieselbe Mengenwahl mit **Alle**. Die Verkaufsschaltfläche zeigt den Erlös.
+
+Mit `1` bis `6` wechselst du den Reiter, mit `/` durchsuchst du die Regale und mit `Esc` schließt du den Tresen. Käufe, Verkäufe und Nachschub sehen alle am geöffneten Tresen sofort.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="Die Ladentheke: Regale und ein Korb" loading="lazy">
@@ -44,12 +50,14 @@ Die Theke hat Reiter für alles, was du darfst: **Regale** (ein Korb, bezahlt au
 | Ware ins Regal stellen und wieder herausnehmen | ✓ | ✓ | ✓ | ✓ |
 | Preise und Ankaufsliste festlegen, das Schild umdrehen | | ✓ | ✓ | ✓ |
 | Kasse und Kassenbuch sehen, Geld einzahlen | | | ✓ | ✓ |
-| Jemanden einstellen, befördern, zurückstufen, entlassen (unter dem eigenen Rang) | | | ✓ | ✓ |
+| Untergebene einstellen, befördern, zurückstufen, entlassen | | | ✓ | ✓ (Fachgeschäfte über sb-jobs) |
 | Geld aus der Kasse nehmen, die Urkunde weitergeben oder verkaufen | | | | ✓ |
 
 In Gewerbeläden kommen die Ränge vom Job: Rang 0 ist Verkaufshilfe, höhere Ränge sind Ladenhüter, und der `isBoss`-Rang des Jobs ist der Chef. Team mit `admin.shops` kann Regale und Personal jedes Ladens verwalten, aber niemandes Kasse leeren.
 
-Neues Personal fängt immer als Verkaufshilfe an und muss das Angebot annehmen. Kündigen kann jeder selbst über den Reiter Personal.
+Neue Leute beginnen als Verkaufshilfe und müssen zusagen. Alle können im Reiter Personal kündigen. In Fachgeschäften haben Verkaufshilfen nur Leserechte für die Liste und eine eigene Schaltfläche zum Kündigen.
+
+Die Datenbank speichert jeden Verkauf, jede Auszahlung und jeden Urkundenwechsel zusammen mit dem Bucheintrag in einer Transaktion. So stimmen Kasse und Verlauf immer überein. Pro Urkunde gibt es höchstens ein offenes Angebot.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="Die Kasse und ihr Kassenbuch" loading="lazy">
@@ -102,3 +110,5 @@ Die mitgelieferten Preislisten verkaufen ein paar Dinge, die in `items.json` von
 ## Für Entwickler
 
 Andere Ressourcen können Regale füllen, in Kassen einzahlen, einen Verkauf stoppen oder einen Preis ändern. Siehe die [Shops-API](/api/shops) für den Export `shops` und die [Event-Referenz](/reference/events#shops) für `shop:purchased`, `shop:sold` und `shop:deedChanged`.
+
+Bei einem eigenen Tresen sendet der Server `shops:refresh` mit der aktuellen Ansicht an alle, die den Laden geöffnet haben, sobald sich Regale, Kasse oder Personal ändern.

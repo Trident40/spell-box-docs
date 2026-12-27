@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Tutto quello che vedi mentre giochi: l’HUD, le notifiche, il menu laterale, l�
 
 **In alto a destra**
 
-- **Dove e quando.** Castello di Hogwarts (e quale piano), Hogsmeade o le Highlands, letti dalla minimappa del gioco. Accanto c’è l’orologio del castello, quando [`sb-school`](/modules/sb-school#the-school-day) gestisce l’ora del gioco, con un sole di giorno e una luna di notte.
+- **Luogo e ora.** La minimappa indica il castello di Hogwarts con il piano, Hogsmeade o le Highlands. Quando [`sb-school`](/modules/sb-school#the-school-day) gestisce il tempo, accanto compare l’orologio del castello con sole o luna che si alternano all’alba e al tramonto.
 - **Il cartellino col nome.** Lo stemma della casa (gli stemmi di Spell-Box, sostituibili con [`crests`](#config)), il nome, il numero di sessione (quello che la gente scrive nei comandi), poi casa e anno, oppure per gli adulti il lavoro e un’etichetta **In servizio**.
-- **Il borsellino.** Galeoni, Falci e Zellini. Il denaro in entrata luccica e fluttua via come "+ 3S"; quello in uscita fa lo stesso in rosso. Gli adulti hanno sotto anche la loro camera blindata alla Gringott.
-- **Il tracker.** Righe che altre risorse tengono sullo schermo con un conto alla rovescia. `sb-school` ci mette la lezione in corso, poi il pranzo, il tempo libero e il coprifuoco. Può farlo anche la tua risorsa, vedi [sotto](#putting-things-on-the-tracker).
+- **Il borsello.** Galeoni, Falci e Zellini. Il contatore sale all’incasso e la differenza fluttua via («+ 3S»). Quando spendi scende in rosso. Gli adulti vedono sotto la camera blindata della Gringott.
+- **Il registro.** Le risorse mostrano righe con conto alla rovescia. `sb-school` indica lezione, pranzo, tempo libero e coprifuoco. Le righe scorrono in entrata e in uscita. Aggiungi le tue come spiegato [sotto](#putting-things-on-the-tracker).
 
 **In basso al centro**, lontano dalla minimappa del gioco
 
@@ -34,7 +34,11 @@ Tutto quello che vedi mentre giochi: l’HUD, le notifiche, il menu laterale, l�
   <figcaption>Un Auror di pattuglia, su una scopa.</figcaption>
 </figure>
 
-Se vai a terra lo schermo si scurisce e mostra **Gravemente ferito** finché non ti rialzi. L’intero HUD scompare mentre è aperto il menu di pausa del gioco, mentre si vede la schermata dei personaggi e mentre è aperta la schermata di un’altra risorsa (la bisaccia, un negozio: qualsiasi cosa che si prenda lo schermo con `createManagedView`), e si adatta all’altezza dello schermo.
+A terra lo schermo si oscura e mostra **Gravemente ferito** finché ti rialzi. La scheda si attenua e resta solo la salute. Fiato, scopa e cavalcatura spariscono. L’HUD scompare in pausa, alla scelta del personaggio o quando una schermata come la bisaccia o il negozio usa `createManagedView`. Un menu laterale sposta la scheda, un campo di testo attenua l’HUD. Le dimensioni seguono l’altezza dello schermo e, se stretto, anche la larghezza.
+
+A piedi, con salute e fiato pieni e senza novità nel borsello o nel registro, indicatori e scheda si attenuano dopo `fadeWhenIdle` secondi. Ricompaiono al primo cambiamento.
+
+La barra di avanzamento resta sopra gli indicatori e sale con loro in sella. Le notifiche identiche ancora visibili mostrano un contatore (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Poca salute, senza fiato, in sella a un Thestral" loading="lazy">
@@ -58,7 +62,8 @@ Se vai a terra lo schermo si scurisce e mostra **Gravemente ferito** finché non
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Alcune che vale la pena conoscere:
 - `vitals: "bottom-left"` sposta gli indicatori nell’angolo, se i tuoi giocatori disattivano la minimappa.
 - `crests` indica da dove vengono gli stemmi delle case, con `{house}` dentro. Il predefinito sono i quattro stemmi inclusi in `dist/ui/crests/` di sb-ui (la scelta e la creazione del personaggio usano le stesse immagini). Metti i tuoi file al loro posto, oppure fallo puntare a un indirizzo. Se un’immagine non si carica, compare uno scudo disegnato.
 - `hideGameHud` nasconde pezzi dell’HUD del gioco stesso mentre giochi. Quando un personaggio viene caricato, la console del client elenca i nomi che il gioco conosce.
+- `fadeWhenIdle` stabilisce quanti secondi di calma precedono l’attenuazione (da 0 a 600). Con `0` la scheda e gli indicatori restano ben visibili.
+
+### Prestazioni
+
+L’HUD legge il gioco dieci volte al secondo durante uno scatto, mentre riprendi fiato, in sella o subito dopo un colpo. Altrimenti cinque volte e ancora meno in pausa. Il fiato segue il tempo reale tra le letture, indipendentemente dai fotogrammi al secondo.
+
+La pagina riceve solo le modifiche e aggiorna gli elementi esistenti. Le animazioni cambiano posizione e opacità senza sfocare lo sfondo. Se ricostruita, recupera subito indicatori, impostazioni e registro.
 
 ## Come si usa
 
@@ -116,8 +128,8 @@ Stessa chiave, stessa riga: se la rimandi, la sostituisce. Con `startsInMs` cont
 | Pezzo | A cosa serve |
 | --- | --- |
 | HUD | Chi sei, il borsellino, la salute, il fiato, dove sei, l’ora e cosa c’è in corso. Si aggiorna da solo. |
-| Notifiche | Avvisi a comparsa in tre gusti: `info`, `success` ed `error`. |
-| Menu | Un elenco con un titolo. Il giocatore ne sceglie una voce o lo chiude. |
+| Notifiche | Quattro tipi, `info`, `success`, `warning` (o `warn`) e `error`. Le ripetizioni durante la visualizzazione appaiono come ×2, ×3. |
+| Menu | Elenco con titolo. Scegli con mouse, frecce, Inizio/Fine e Invio o chiudi l’elenco. |
 | Inserimento di testo | Una riga di testo con un’etichetta. |
 | Barra di avanzamento | Una barra a tempo che il giocatore può annullare. |
 

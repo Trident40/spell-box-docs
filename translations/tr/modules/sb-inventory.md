@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Aynanın altında **kısayol çubuğu** var: çantanın ilk beş yuvası, varsay
 | Ctrl + tık | Hızlıca diğer tarafa taşı (çanta ↔ zula, ya da üzerine giy). |
 | Çift tık | Kullan, giy, çıkar ya da yerden al. |
 | Sağ tık | Geri kalan her şey: kullan, giy, böl, ver, bırak ya da kalıcı olarak yok et (*Evanesco*). |
+| Kısayol tuşu (5-9) | Çanta açıkken bir eşyanın üzerine gelerek onu ilgili yuvaya ata. Başka bir yerde basarsan yuvadaki eşyayı kullanırsın. |
+| `/` veya Ctrl + F | Ada, türe ve açıklamaya göre ara. Esc alanı temizler. |
+
+Arama kutusunun yanındaki **Düzenle** aynı tür yığınları birleştirip çantayı türe ve ada göre sıralar. Kısayol çubuğun değişmez. Yan panelde **Hepsini al** ile sığan her şeyi, hatta ağır bir yığının bir kısmını alabilirsin. Burada **Düzenle** de var. Bavul ve sandıklarda **Eşleşenleri koy** yanında taşıdığın eşleşen eşyaları mevcut yığınlara ekler.
+
+Sürüklerken ağırlık çubuğu sonucu gösterir (“2 kg daha sığar” veya kırmızıyla “300 g fazla ağır”). Uygun olmayan yuvalar ve fazla ağır gelecek hedefler bırakmadan önce kırmızı yanar. Bölerken veya verirken **1**, **Yarısı** ve **Hepsi** ile miktar seçebilirsin.
+
+Aynı sandığa veya yerdeki aynı eşyalara bakanlar değişikliklerini anında görür. Sana verilen eşya açık çantanda hemen belirir.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Çantadaki bir pelerine sağ tık" loading="lazy">
@@ -79,7 +87,7 @@ sb-core'un `items.json` dosyasındaki herhangi bir eşyaya bir `gear` alanı (`{
 
 `personal`, o noktada herkesin kendi özel bavulu olduğu anlamına gelir. `shared`, herkesin uzanabildiği tek bir sandıktır. `job=` ve `house=` onu bir mesleğe ya da bir binaya kilitler, `stage=student` ya da `stage=adult` da öğrencilere ya da Hogwarts'tan ayrılmış kişilere (böylece yatakhane bavulları okulda kalır, yetişkin depoları da yetişkinler içindir). İstediğin gibi karıştır. Ad sonuna ne yazarsan odur, senin yerine bir şey eklenmez. `/stash list` onları gösterir, `/stash remove <id>` birini kaldırır (içindekiler saklanır, yani aynı kimlikle geri koymak her şeyi geri getirir).
 
-Zulalar veritabanına kaydedilir (`sb_stashes` ve `sb_stash_items`). Yerdeki şeyler kaydedilmez: `ground.minutes` boyunca dokunulmazsa ya da sunucu yeniden başladığında kaybolurlar.
+Depolar veritabanında saklanır (`sb_stashes` ve `sb_stash_items`). Bavuldaki ilk değişiklik hemen, peşinden gelenler yaklaşık 750 ms sonra topluca yazılır. Böylece her yuva için ayrı yazma gerekmez. Kaynak durduğunda bekleyen her şey kaydedilir. Çıkış yaptığında kendi bavulların kaydedilip bellekten kaldırılır. Yerdeki eşyalar `ground.minutes` dakika dokunulmazsa veya sunucu yeniden başlatılırsa kaybolur.
 
 ## Eşya resimleri {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+Kaynağın çantanın fark edemeyeceği bir değişiklik yaptığında `refresh(player)` açık çantayı yeniler. `flush()` bekleyen değişiklikleri yazar, ardından `sb_stash_items` tablosunu kendin okuyabilirsin.
+
+### Kendi çanta ekranını yapıyorsan
+
+Sayfa sunucuyla şu geri çağrılar üzerinden konuşur: `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. `{ diff: true }` ile açarsan her işlemden sonra yalnızca değişiklikleri (`delta`) alırsın. Başkası aynı sandığa dokunduğunda veya para geldiğinde sunucu açık ekrana `inventory:delta` gönderir. Bu seçenek olmadan her yanıt tüm `view` verisini içerir, böylece eski ekranlar çalışır. Güncellemeleri durdurmak için kapanırken `close` gönder.

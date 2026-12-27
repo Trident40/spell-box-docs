@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Pulsa **F7** o escribe `/admin`. Se abre un panel a la izquierda con seis pesta�
 
 | Pestaña | Qué hay |
 | --- | --- |
-| **Main** | Interruptores para noclip, invisibilidad, modo dios y números de sesión sobre las cabezas. Cúrate, teletranspórtate a tu marcador del mapa, copia tu posición. |
+| **Inicio** | Activa o desactiva Noclip, Invisible, Modo dios y los números de sesión sobre las cabezas. Cúrate, teletranspórtate al marcador del mapa o copia tu posición. **Reportes pendientes** muestra los tres abiertos más recientes, cada uno con el botón *Encargarme*. |
 | **Players** | Todos los conectados con su ping y su trabajo. Haz clic en uno para abrir su ficha. |
-| **Reports** | Lo que los jugadores han mandado con `/report`. Coge uno para que el resto del equipo sepa que lo llevas tú, y luego ciérralo con una nota. Al jugador se le avisa. |
+| **Reportes** | Lo que envían los jugadores con `/report`. Encárgate de uno para que lo sepan el equipo y el jugador. Ciérralo con una nota y el jugador recibirá otro aviso. |
 | **History** | Cada baneo, advertencia, expulsión, nota y edición de personaje, con buscador. Hay un filtro para los baneos que siguen en vigor. |
 | **Log** | Lo que hace el resto del staff, en directo. |
 | **Server** | Anuncios, reinicios programados, hora del juego y clima. |
+
+Las teclas del `1` al `6` cambian de pestaña y `/` salta a la búsqueda de jugadores. **Esc** sale primero del cuadro de texto activo y, al pulsarlo otra vez, cierra el menú. El menú se adapta bien a pantallas de 1440p y 4K.
 
 La ficha del jugador se abre junto al menú. Arriba están los botones: mensaje, ir a, traer, devolver, espectar, congelar y curar, luego todo lo de [editar su personaje](#editing-a-character), y después advertir, expulsar, banear y nota. Debajo están sus datos (id de Spell-Box, ping, mapa, personaje, dinero, expediente escolar, nivel, hechizos, IP y posición) y su historial completo.
 
@@ -73,7 +75,23 @@ El panel web funciona dentro del propio sb-admin. No hay nada más que instalar.
 | **Staff roles** | Quién tiene qué rol. Reparte roles o quítalos (necesita `admin.roles`). |
 | **Server** | Anunciar, reiniciar en unos minutos, expulsar a todos, hora del juego y clima. |
 
-Una sesión dura `web.sessionHours` (12). Cada 15 segundos el panel comprueba que la persona sigue teniendo `admin.panel`, así que si le quitas el rol a alguien se queda fuera al momento. Los intentos de inicio de sesión tienen límite por IP. Las IP y los ids de hardware solo los ve quien tiene `admin.ban`.
+El navegador recibe directamente los cambios del panel principal, el contador de reportes y la consola en directo. Las cifras del panel llegan cada 10 segundos. No hace falta consultar continuamente.
+
+La **consola en directo** filtra por nivel y texto, completa comandos con **Tab** y conserva el historial al recargar. Si subes, aparece un botón de líneas nuevas en vez de devolverte al final. En todo el panel, `/` salta al buscador y **Alt+1** a **Alt+8** cambian de página.
+
+La sesión dura `web.sessionHours` horas (12). Cada 15 segundos el panel comprueba `admin.panel`. Si retiras ese rol, la persona pierde el acceso en la siguiente comprobación y sus transmisiones se cierran al instante, igual que al cerrar sesión. Los intentos de inicio tienen un límite por IP. Solo quienes tienen `admin.ban` ven las IP y los identificadores de hardware.
+
+### Cómo se protege el panel
+
+- El panel comprueba `Origin` y `Sec-Fetch-Site` y rechaza peticiones de otros sitios para que no puedan usar la sesión de un miembro del equipo.
+- Envía los cambios en JSON o recibirás `415`. Los cuerpos de más de 64 KB reciben `413`. Cada sesión admite 120 cambios por minuto y después devuelve `429` con `Retry-After`.
+- Cada respuesta lleva cabeceras de seguridad más estrictas. Si `web.publicUrl` empieza por `https://`, la cookie de sesión se marca como `Secure` y el panel envía HSTS.
+- El panel solo confía en `X-Forwarded-For` si se ha configurado `web.publicUrl` y la petición viene del mismo equipo (tu proxy inverso). En caso contrario usa la dirección que ve directamente.
+- Los archivos del panel se guardan en caché con una ETag y se envían comprimidos con Brotli o gzip para que se abra rápido incluso con una conexión lenta.
+
+::: details Si trabajas con la API del panel
+El flujo en directo envía `hello` al conectar, `logs` (un lote de líneas de consola en lugar de una sola con `log`), `stats` (cifras del panel cada 10 segundos) y `counts` (reportes abiertos). `GET /api/counts` devuelve las mismas cifras y `GET /api/dashboard?points=N` añade los últimos `N` puntos de la gráfica de jugadores. En el juego, los callbacks `sb-admin:open` y `sb-admin:refresh` ahora incluyen `latestReports`.
+:::
 
 ## Editar un personaje
 
@@ -126,7 +144,7 @@ Cualquier jugador puede escribir:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Un número al principio señala a ese jugador. El staff conectado lo recibe al momento en los dos paneles. Si no hay nadie, se guarda y espera en la pestaña Reports. Hay un tiempo de espera (`reports.cooldownSeconds`) para que nadie haga spam.
+Un número al principio identifica al jugador. El equipo conectado lo recibe al instante en ambos paneles. Si no hay nadie, queda guardado en Reportes y en **Reportes pendientes** de Inicio. El jugador recibe un aviso cuando alguien se encarga. No se puede volver a cerrar un reporte cerrado, aunque intervengan dos personas. El tiempo de espera (`reports.cooldownSeconds`) evita el envío masivo.
 
 ## Reinicios
 

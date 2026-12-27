@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Servidor</span><span class="tag client">Cliente</span></div>
 
-Seleção e criação de personagem. Quando alguém entra (ou digita `/logout`), aparece uma página em tela cheia com os personagens dele em cartões. Dá para escolher um, excluir um (ele pergunta duas vezes) ou criar um novo em quatro passos: quem você é, sua aparência, a Seleção e sua carta de Hogwarts. Ou uma carta do Ministério, se o seu servidor deixa personagens adultos pularem a escola.
+Seleção e criação de personagem. Ao entrar ou digitar `/logout`, você vê os cartões dos personagens em tela cheia com o último já selecionado. Escolha com as setas, números, Home/End ou mouse. Para excluir, pressione ✕ ou `Delete` e repita em até quatro segundos. A criação tem quatro etapas. Depois da identidade, aparência e Seleção, chega a carta de Hogwarts ou do Ministério se o servidor permite que alunos mais velhos pulem a escola.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Seleção de personagem" loading="lazy">
@@ -15,7 +15,7 @@ Seleção e criação de personagem. Quando alguém entra (ou digita `/logout`),
 
 ## O espelho
 
-O passo da aparência transforma o meio da tela num espelho de pé e aponta a câmera do jogo para o próprio personagem do jogador, então cada escolha aparece nele na hora. Arraste (ou segure `Q` / `E`) para girar, use a rolagem para ir do corpo inteiro até um close do rosto, ou clique em *Me surpreenda*.
+Em **Sua aparência**, o centro da tela vira um espelho de corpo inteiro. A câmera mostra cada mudança no personagem ao vivo. Arraste ou segure `Q` / `E` para girar, use a roda do mouse para aproximar do rosto ou escolha *Me surpreenda*. Com *Desfazer* (ou `Ctrl+Z`) você desfaz até 40 etapas. *Começar de novo* restaura a aparência inicial.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="O espelho, escolhendo um penteado" loading="lazy">
@@ -40,7 +40,7 @@ A aparência final é enviada junto com o personagem novo e salva pelo `sb-core`
   <figcaption>A Seleção.</figcaption>
 </figure>
 
-O que o passo da Seleção mostra depende de `sorting` no [`school.json`](/reference/config#school-json): a decisão do Chapéu, a escolha entre as quatro casas, ou um aviso de que um professor vai fazer a seleção pessoalmente. Depois a carta chega, e pronto, a pessoa está dentro.
+Conforme `sorting` em [`school.json`](/reference/config#school-json), **A Seleção** mostra a decisão do Chapéu Seletor, quatro casas para escolher ou um aviso de que um professor fará a seleção pessoalmente. Depois chega a carta. *Aceitar e começar* leva direto à escolha do local de despertar, sem outro clique no cartão.
 
 <figure>
   <img src="/img/letter.jpg" alt="A carta de Hogwarts" loading="lazy">
@@ -66,7 +66,7 @@ Depois de escolher um personagem, os jogadores escolhem onde acordar.
 - **Seu salão comunal**, para alunos que já passaram pela Seleção.
 - **Qualquer ponto que você configurar**: uma Chama de Flu pelo nome, ou um lugar exato. De fábrica é Hogsmeade para todo mundo e o Salão Principal para alunos.
 
-Se só existe uma opção, a tela é pulada. Quem está preso numa cela ou em Azkaban pelo [sb-auror](/modules/sb-auror) também pula, porque volta para a cela. Um ponto de Flu só aparece quando o jogo do jogador consegue achar aquela Chama de Flu no mapa.
+O último local de despertar fica pré-selecionado por personagem. Os números escolhem na hora e Backspace ou Esc volta aos personagens. Com uma só opção, a tela é pulada. Quem está preso pelo [sb-auror](/modules/sb-auror) em uma cela ou em Azkaban volta direto à cela. Só aparecem as Chamas de Flu que o jogo encontra no mapa.
 
 Pelo chat, `/play <slot>` acorda o personagem onde ele parou, e `/play <slot> <where>` escolhe outro ponto pelo id: `last`, `common_room` ou um dos seus que não seja de Flu.
 
@@ -111,4 +111,8 @@ Todos funcionam antes de você escolher um personagem, menos `/logout` e `/spawn
 
 ## Trocando por outro
 
-As regras (slots, checagem de nome, a casa, salvar) ficam todas no `sb-core` e no `sb-school`. Este resource só mostra as telas e repassa as escolhas, então é ótimo para reescrever se você quiser outro visual. Tem um passo a passo em [Substituindo um módulo embutido](/build/replacing-a-module).
+`sb-core` e `sb-school` cuidam das vagas, da validação de nomes, da casa e do salvamento. Este recurso só mostra as telas e repassa as escolhas, então é fácil reescrevê-lo se quiser outro visual.
+
+Se mantiver o script do cliente e trocar só a página, o espelho tem mais três mensagens. A página envia `creatorUndo` e `creatorReset`. O cliente responde com `creatorHistory` (`{ undo, changed }` indica quantas etapas podem ser desfeitas e se a aparência mudou) para você ativar os botões.
+
+A lista de personagens fica em cache por 30 segundos nessa tela e é descartada assim que muda. Os locais de despertar são consultados uma vez, evitando ler três vezes as mesmas linhas ao escolher. Consulte [Substituir um módulo integrado](/build/replacing-a-module).

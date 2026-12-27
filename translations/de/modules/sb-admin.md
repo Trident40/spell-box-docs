@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Drück **F7** oder tipp `/admin`. Links geht ein Panel mit sechs Reitern auf. Di
 
 | Reiter | Was drauf ist |
 | --- | --- |
-| **Main** | Schalter für Noclip, Unsichtbarkeit, God-Mode und Sitzungsnummern über den Köpfen. Dich selbst heilen, zu deiner Kartenmarkierung teleportieren, deine Position kopieren. |
+| **Start** | Schalter für Noclip, Unsichtbar, Gottmodus und Sitzungsnummern über Köpfen. Heile dich, teleportiere dich zur Kartenmarkierung oder kopiere deine Position. **Wartende Meldungen** zeigt die drei neuesten offenen Meldungen, jeweils mit *Übernehmen*. |
 | **Players** | Alle, die online sind, mit Ping und Job. Klick auf jemanden, um seine Karte zu öffnen. |
-| **Reports** | Was Spieler mit `/report` geschickt haben. Übernimm eine Meldung, damit der Rest des Teams weiß, dass du dran bist, und schließ sie dann mit einer Notiz. Der Spieler bekommt Bescheid. |
+| **Meldungen** | Was Spieler mit `/report` gesendet haben. Übernimm eine Meldung, damit Team und Spieler Bescheid wissen. Schließe sie mit einer Notiz ab, dann wird der Spieler erneut informiert. |
 | **History** | Jeder Ban, jede Verwarnung, jeder Kick, jede Notiz und jede Charakteränderung, durchsuchbar. Es gibt einen Filter für Bans, die noch laufen. |
 | **Log** | Was der Rest des Teams gerade macht, live. |
 | **Server** | Ankündigungen, geplante Neustarts, Spielzeit und Wetter. |
+
+Mit `1` bis `6` wechselst du den Reiter, `/` öffnet die Spielersuche. **Esc** verlässt erst das aktive Textfeld und schließt beim zweiten Mal das Menü. Das Menü skaliert auch bei 1440p und 4K richtig.
 
 Die Spielerkarte sitzt neben dem Menü. Oben sind die Knöpfe: Nachricht, hingehen, herholen, zurückschicken, zuschauen, einfrieren und heilen, dann alles zum [Bearbeiten des Charakters](#editing-a-character), dann verwarnen, kicken, bannen und Notiz. Darunter stehen die Details (Spell-Box-ID, Ping, Karte, Charakter, Geld, Schulakte, Stufe, Zauber, IP und Position) und seine komplette Historie.
 
@@ -73,7 +75,23 @@ Das Web-Panel läuft direkt in sb-admin. Es gibt nichts weiter zu installieren.
 | **Staff roles** | Wer welche Rolle hat. Rollen vergeben oder wegnehmen (braucht `admin.roles`). |
 | **Server** | Ankündigen, in ein paar Minuten neu starten, alle kicken, Spielzeit und Wetter. |
 
-Eine Sitzung hält `web.sessionHours` (12). Alle 15 Sekunden prüft das Panel, ob die Person noch `admin.panel` hat, nimmst du jemandem die Rolle weg, ist er also sofort draußen. Login-Versuche sind pro IP rate-limitiert. IPs und Hardware-IDs sehen nur Leute mit `admin.ban`.
+Übersicht, Meldungszähler und Live-Konsole erhalten Änderungen direkt im Browser, die Kennzahlen alle 10 Sekunden. Ständiges Abfragen entfällt.
+
+Die **Live-Konsole** filtert nach Stufe und Text, ergänzt Befehle mit **Tab** und behält den Befehlsverlauf beim Neuladen. Scrollst du hoch, erscheint eine Schaltfläche für neue Zeilen, ohne dich zurückzusetzen. Im ganzen Panel springt `/` zur Suche, **Alt+1** bis **Alt+8** wechseln die Seite.
+
+Eine Sitzung dauert `web.sessionHours` Stunden (12). Alle 15 Sekunden prüft das Panel `admin.panel`. Beim Entzug dieser Rolle endet der Zugriff bei der nächsten Prüfung. Dabei und beim Abmelden schließen sich die jeweiligen Livestreams sofort. Anmeldeversuche sind pro IP begrenzt. Nur mit `admin.ban` siehst du IPs und Hardware-IDs.
+
+### So schützt sich das Panel
+
+- Das Panel prüft `Origin` und `Sec-Fetch-Site` und weist Anfragen fremder Websites ab. So kann keine fremde Seite die Sitzung eines Teammitglieds nutzen.
+- Änderungen müssen als JSON kommen (sonst `415`). Über 64 KB Nutzlast führen zu `413`. Pro Sitzung sind 120 Änderungen je Minute erlaubt, danach folgt `429` mit `Retry-After`.
+- Jede Antwort enthält strengere Sicherheitsheader. Beginnt `web.publicUrl` mit `https://`, bekommt das Sitzungscookie das Attribut `Secure` und das Panel sendet HSTS.
+- Das Panel vertraut `X-Forwarded-For` nur, wenn `web.publicUrl` gesetzt ist und die Anfrage vom selben Rechner kommt (deinem Reverse-Proxy). Sonst verwendet es die direkt sichtbare Adresse.
+- Die Dateien des Panels werden mit ETag zwischengespeichert und mit Brotli oder gzip komprimiert übertragen. So öffnet es sich auch bei langsamer Verbindung schnell.
+
+::: details Für alle, die mit der Panel-API arbeiten
+Der Livestream sendet beim Verbinden `hello`, dann `logs` (mehrere Konsolenzeilen statt einer mit `log`), `stats` (Kennzahlen alle 10 Sekunden) und `counts` (offene Meldungen). `GET /api/counts` liefert dieselben Zähler, `GET /api/dashboard?points=N` ergänzt die letzten `N` Punkte des Spielerdiagramms. Im Spiel enthalten die Callbacks `sb-admin:open` und `sb-admin:refresh` jetzt `latestReports`.
+:::
 
 ## Einen Charakter bearbeiten
 
@@ -126,7 +144,7 @@ Jeder Spieler kann tippen:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Eine Zahl vorne benennt diesen Spieler. Team-Mitglieder, die online sind, bekommen die Meldung sofort in beiden Panels. Ist niemand da, wird sie gespeichert und wartet im Reiter Reports. Es gibt eine Abklingzeit (`reports.cooldownSeconds`), damit niemand spammen kann.
+Eine Zahl am Anfang bezeichnet den betreffenden Spieler. Das Team sieht die Meldung sofort in beiden Panels. Ist niemand online, wartet sie gespeichert unter Meldungen und auf Start unter **Wartende Meldungen**. Wer sie eingereicht hat, erfährt von der Übernahme. Geschlossene Meldungen lassen sich kein zweites Mal schließen. Eine Wartezeit (`reports.cooldownSeconds`) verhindert Spam.
 
 ## Neustarts
 

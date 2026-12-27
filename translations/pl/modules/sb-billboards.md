@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Możesz też wpisać modele do `config/billboards.json`, jeśli chcesz je mieć 
 
 Podczas stawiania twoja postać się nie rusza ani nie rzuca zaklęć (kamera dalej tak), więc kliknięcia nie posyłają czarów w ścianę.
 
+Obrys jest złoty w dobrym miejscu, czerwony bez podłoża i fioletowy po ręcznym wyłączeniu przyciągania. Przy przenoszeniu cienka linia wskazuje obecne położenie tablicy.
+
 ## Panel
 
-`/billboard` go otwiera. **Boards** to lista wszystkiego, co wisi, od najbliższych, z opcjami Edit, Move i Take down. **New board** to miejsce, gdzie ją wypełniasz i widzisz na żywo, zanim zawiśnie. **Models** to lista modeli, których tablice mogą używać.
+`/billboard` otwiera panel. **Boards** wyświetla tablice od najbliższej z opcjami Edit, Move, Copy i Take down. Wyszukiwarka (`/`) uwzględnia nazwę, treść, model, ID i mapę. W **New board** wpisujesz dane i widzisz podgląd przed umieszczeniem tablicy. **Models** zawiera dostępne siatki.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Panel tablic" loading="lazy">
@@ -80,6 +82,14 @@ Podczas stawiania twoja postać się nie rusza ani nie rzuca zaklęć (kamera da
   <figcaption>Edycja tablicy, z podglądem na żywo po prawej.</figcaption>
 </figure>
 
+### Zmiana wiszących tablic
+
+- **Edit** (lub spójrz na tablicę i wpisz `/billboard`) zmienia treść, nazwę i rozmiar. **Adjust where it hangs** pozwala bez zdejmowania obrócić tablicę o 15° w obie strony, odwrócić ją lub przesunąć o 10 cm w górę lub w dół.
+- **Move** chwyta tablicę narzędziem do ustawiania. **Copy** umieszcza identyczną kopię.
+- **Undo** (u góry lub Ctrl+Z w panelu) cofa kolejno twoje ostatnie czynności, w tym wieszanie, edycję, przenoszenie i zdejmowanie. Przywrócona tablica zachowuje ID. Każdy członek administracji ma własną historię o długości `undoSteps`, kasowaną przy wyjściu lub restarcie serwera.
+- Formularz sprawdza dane na bieżąco i zachowuje szkic po odświeżeniu panelu lub zmianie zakładki.
+- Po wklejeniu linku panel ładuje obraz, podaje wynik i wymiary oraz dobiera format. Ostrzega przed linkami wygasającymi (Discord) i pośrednimi (wyniki Google, Pinterest, Dysk Google).
+
 ## Komendy
 
 | Komenda | Kto | Co |
@@ -89,6 +99,12 @@ Podczas stawiania twoja postać się nie rusza ani nie rzuca zaklęć (kamera da
 | `sbbillboards remove <id>` | konsola serwera | Zdejmuje jedną |
 
 Rola `admin` ma już `admin.*`, więc admini to mają.
+
+## Jak tablice trafiają do graczy
+
+Po wejściu gra otrzymuje wszystkie tablice, potem tylko zmienione. Rysuje je małymi grupami od najbliższych, żeby uniknąć zacięć na ruchliwych ulicach. Zasięg obrazów serwera to `drawDistance`, a tablic na żywo `webRange`. Jednocześnie gra rysuje najwyżej `clientBudget` tablic i obsługuje `maxLivePages` stron na żywo. Widoczne tablice mają mały zapas zasięgu, żeby nie migały na granicy.
+
+Przenoszenie i zmiana rozmiaru przesuwa istniejącą siatkę, zachowując obraz. Tylko obrót lub zmiana mapy tworzy ją ponownie.
 
 ## Config
 
@@ -105,6 +121,9 @@ Rola `admin` ma już `admin.*`, więc admini to mają.
 | `collision` | `true` | Gracze wpadają na tablice. |
 | `ghostMesh` | `true` | Podczas celowania pokazuje stawiającemu prawdziwy model, a nie tylko kontur. |
 | `houseCupSeconds` | `60` | Jak często tablice Pucharu Domów sprawdzają wyniki. `0` to wyłącza. |
+| `clientBudget` | `200` | Maksymalna liczba widocznych tablic na gracza, od najbliższych. Zostaw zapas, bo wszystkie zasoby dzielą limit 256 własnych tekstur na gracza. |
+| `maxLivePages` | `24` | Maksymalna liczba jednocześnie aktywnych tablic na żywo (projekty, linki do obrazów, strony WWW) na gracza, od najbliższych. |
+| `undoSteps` | `20` | Ile własnych zmian może cofnąć każdy członek administracji. `0` wyłącza cofanie. |
 | `models` | `{}` | Modele tablic po nazwie: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Tablice i modele wybrane w grze siedzą w bazie danych (`sb_billboards`, `sb_billboard_models`). Pełna dokumentacja configu jest na [stronie configu](/reference/config#billboards-json).

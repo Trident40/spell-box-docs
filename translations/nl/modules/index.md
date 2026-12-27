@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # De modules
@@ -30,13 +30,13 @@ Alles behalve `sb-core` is optioneel, en de andere modules zijn zo geschreven da
 
 | Zonder | Je verliest | Goed om te weten |
 | --- | --- | --- |
-| `sb-ui` | De HUD (gezondheid, adem, beurs, klok, tracker), meldingen, menu's, invoer en voortgangsbalken. | Alles wat een menu opent, krijgt na twee minuten `null` terug. Vervang het door je eigen UI en houd dezelfde export aan. |
+| `sb-ui` | De HUD (gezondheid, adem, geldbuidel, klok, tracker), meldingen, menu's, invoer en voortgangsbalken. | Wie een menu opent, krijgt na twee minuten `null` terug. `sb-jobs`, `sb-gringotts` en `sb-shops` starten niet zonder een resource met de naam `sb-ui`. Houd bij je eigen interface dezelfde naam en export aan. |
 | `sb-login` | De inlogpagina. | Zet dan ook `accounts.login` op `false` in `core.json`, anders hebben spelers niets om mee in te loggen. |
 | `sb-characters` | De personagekeuze en de editor. | Je hebt *iets* nodig om een personage te kiezen. Schrijf je eigen versie tegen `sb.characters`. |
 | `sb-school` | Alles van Zweinstein. | Zet `characters.startingStage` op `"graduate"` voor een server met alleen volwassenen. |
 | `sb-spells` | Het bijhouden en vergrendelen van spreuken. | Iedereen kan alles uitspreken, en lessen leren geen spreuken meer. |
 | `sb-jobs` | Dienst, loon, het vacaturebord, de tools voor bazen. | Banen bestaan nog steeds als data in de kern, dus `player.setJob` werkt gewoon. |
-| `sb-gringotts` | De bankcommando's en het bankmenu. | Kluissaldo's bestaan nog steeds, er is alleen geen loket om naartoe te gaan. |
+| `sb-gringotts` | De bankopdrachten en de loketpagina. | De kluissaldi blijven bestaan, alleen het loket ontbreekt. |
 | `sb-inventory` | Het tasscherm, kleding, opslag en `/give`. | Voorwerpen bestaan nog steeds en kunnen via de API gebruikt worden. |
 | `sb-leveling` | Levels, de XP-balk, `/level` en het level-up-moment. | Iedereen telt als level 1, dus banen die een hogere `requires.level` vragen, zijn onbereikbaar. |
 | `sb-billboards` | Borden in de wereld en `/billboard`. | Niets anders gebruikt het. Borden die al hangen, blijven bewaard voor als het terug is. |
@@ -50,6 +50,7 @@ Alles behalve `sb-core` is optioneel, en de andere modules zijn zo geschreven da
 Elke module hangt af van `sb-core`. Verder:
 
 - Alles wat een menu of voortgangsbalk opent, wil dat `sb-ui` het tekent.
+- `sb-jobs`, `sb-gringotts` en `sb-shops` hebben eigen pagina's in Spell-Box-stijl en vereisen dat `sb-ui` draait. Ze starten vanzelf daarna.
 - `sb-school` leert spreuken via `sb-spells` als die er is.
 - De spelersopties van `sb-3rdeye` leunen op `sb-inventory`, `sb-jobs` en `sb-school`, en elke optie verschijnt alleen als de module die ze nodig heeft draait.
 - `sb-jobs` betaalt loon in de kluis, of `sb-gringotts` nu draait of niet.

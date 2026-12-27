@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # Die Datenbank
@@ -21,18 +21,32 @@ Die Einrichtung steht in der [Installationsanleitung](/guide/installation#_2-mak
 
 - **Jede Minute** wird jeder Charakter im Spiel, der sich geändert hat, in einem Rutsch gespeichert.
 - **Wenn ein Charakter das Spiel verlässt** (Verbindung getrennt oder `/logout`), wird er sofort gespeichert.
-- **Wenn der Server stoppt**, wird jeder gespeichert.
-- **Geld wird in dem Moment protokolliert, in dem es sich bewegt**, getrennt vom Speichern des Charakters.
+- **Beim Serverstopp** werden alle Charaktere gespeichert. sb-core wartet vor dem Trennen der Datenbankverbindung auf laufende Schreibvorgänge.
+- **Geldbewegungen werden sofort protokolliert**, unabhängig vom Speichern des Charakters. Zeitlich nahe Einträge werden gemeinsam eingefügt.
 
-Das Bündeln hält es schnell: 300 Charaktere speichern auf einer normalen MariaDB in deutlich unter einer Zehntelsekunde.
+Für Tempo sorgen Pakete mit bis zu 50 Charakteren pro Transaktion und drei parallelen Transaktionen. Pro Charakter werden nur geänderte Spalten übertragen. Ohne Änderungen entfällt die Abfrage ganz. Dauert das minütliche Speichern zu lange, meldet sich die Konsole.
 
-Du kannst ein Speichern erzwingen, aus der Konsole mit `spellbox save` und aus Code mit `await player.save()`.
+Mit `spellbox save` in der Konsole erzwingst du das Speichern und siehst Anzahl und Dauer. Im Code geht das mit `await player.save()`. `spellbox stats` zeigt dir die Warteschlangen für Speicherungen und Geldbewegungen.
+
+### Abmelden und sofort wieder anmelden
+
+Während des Speicherns ist der Charakter gesperrt. Die Charakterauswahl (`characters.select`) und Offlinezahlungen (`money.addOffline`) warten auf den Abschluss, meist nur wenige Millisekunden. So lädt schnelles Wiederanmelden keinen alten Stand und beim Abmelden wird keine Zahlung überschrieben.
+
+## Langsame Abfragen
+
+Dauert eine Abfrage länger als `database.slowQueryMs` (standardmäßig 1000 ms), warnt die Konsole mit Dauer und Abfrageanfang. Alle 10 Sekunden erscheint höchstens eine Warnung samt Anzahl der ausgelassenen Meldungen. So erkennst du Datenbankprobleme, ohne andere Meldungen zu übersehen. Mit `0` schaltest du die Warnung aus.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migrationen
 
 Um Spell-Box zu installieren oder zu aktualisieren, führst du nie SQL von Hand aus. Der Kern und jedes Modul bringen ihre eigenen Migrationen mit, kleine nummerierte Schritte, die jeweils genau einmal laufen.
 
 Die Migrationen jedes Besitzers werden in der Datenbank getrennt verfolgt, `sb-school` kann also eine Tabelle anlegen, ohne dass `sb-core` davon weiß oder es kümmert, und deine Ressource genauso.
+
+Schlägt eine Migration fehl, nennt die Konsole sie und den Datenbankfehler. Weitere Migrationen warten. Beheb die Ursache und starte neu, dann geht es dort weiter.
 
 ## Die Tabellen
 

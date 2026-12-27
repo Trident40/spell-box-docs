@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Pod lustrem jest **pasek skrótów**: pierwsze pięć miejsc w torbie, domyślni
 | Ctrl + klik | Szybko przenieś na drugą stronę (torba ↔ schowek albo załóż). |
 | Podwójny klik | Użyj, załóż, zdejmij albo podnieś. |
 | Prawy klik | Wszystko inne: użyj, załóż, podziel, daj, upuść albo zniszcz na zawsze (*Evanesco*). |
+| Klawisz paska (5-9) | Przy otwartej torbie wskaż przedmiot, aby przypisać go do pola. W innym miejscu użyjesz przypisanego przedmiotu. |
+| `/` lub Ctrl + F | Szukaj po nazwie, rodzaju i opisie. Esc czyści pole. |
+
+**Uporządkuj** obok wyszukiwarki łączy zgodne stosy i sortuje torbę według rodzaju i nazwy, bez zmian na pasku skrótów. Panel boczny ma **Weź wszystko** (wszystko, co się zmieści, nawet część zbyt ciężkiego stosu) i **Uporządkuj**. W kufrach i skrzyniach **Odłóż pasujące** dokłada pasujące przedmioty z torby do istniejących stosów.
+
+Podczas przeciągania pasek wagi pokazuje wynik („Zmieści się jeszcze 2 kg” lub na czerwono „Za ciężkie o 300 g”). Niepasujące pola i przeciążone miejsca docelowe czerwienieją przed upuszczeniem. Przy dzieleniu lub przekazywaniu wybierz ilość przyciskami **1**, **Połowa** i **Wszystko**.
+
+Każdy, kto ogląda tę samą skrzynię lub przedmioty na ziemi, widzi zmiany na bieżąco. Otrzymane rzeczy od razu pojawiają się w otwartej torbie.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Prawy klik na pelerynie w torbie" loading="lazy">
@@ -79,7 +87,7 @@ Stań tam, gdzie chcesz mieć schowek, i wpisz:
 
 `personal` znaczy, że każdy dostaje w tym miejscu własny prywatny kufer. `shared` to jedna skrzynia, do której każdy może sięgnąć. `job=` i `house=` zamykają ją dla danej pracy albo domu, a `stage=student` albo `stage=adult` dla uczniów albo dla tych, którzy opuścili już Hogwart (więc kufry w dormitoriach zostają w szkole, a dorosłe schowki są dla dorosłych). Łącz je, jak chcesz. Nazwa to to, co wpiszesz na końcu, nic nie jest do niej dodawane. `/stash list` pokazuje schowki, `/stash remove <id>` usuwa jeden (zawartość jest zachowywana, więc postawienie go z powrotem z tym samym id przywraca wszystko).
 
-Schowki są zapisywane w bazie danych (`sb_stashes` i `sb_stash_items`). Rzeczy na ziemi nie są: znikają po `ground.minutes` bez dotykania albo przy restarcie serwera.
+Schowki są w bazie (`sb_stashes` i `sb_stash_items`). Pierwsza zmiana w kufrze zapisuje się od razu, następne razem po około 750 ms, żeby każde pole nie wymagało osobnego zapisu. Przy zatrzymaniu zasób zapisuje wszystko, co czeka. Przy wylogowaniu zapisuje twoje kufry i zwalnia pamięć. Rzeczy na ziemi znikają po `ground.minutes` minutach bez dotykania lub przy restarcie serwera.
 
 ## Obrazki przedmiotów {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` odświeża otwartą torbę, gdy twój zasób zmienia jej zawartość w sposób dla niej niewidoczny. `flush()` zapisuje oczekujące zmiany, zanim samodzielnie odczytasz `sb_stash_items`.
+
+### Tworzenie własnego ekranu torby
+
+Strona korzysta z wywołań `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Otwarcie z `{ diff: true }` zwraca po każdej czynności tylko zmiany (`delta`). Dopóki ekran jest otwarty, serwer wysyła też `inventory:delta` przy zmianach we wspólnej skrzyni lub wpływie pieniędzy. Bez tej opcji starsze ekrany nadal otrzymują pełny `view`. Przy zamknięciu wyślij `close`, aby zatrzymać aktualizacje.

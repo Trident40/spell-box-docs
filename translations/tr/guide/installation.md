@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Kurulum
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Klasörlerin adını değiştirme
-Modüller `sb-core`'u adıyla bulur ve o, her şeyden önce başlayacak şekilde ayarlıdır. Adını değiştirirsen hiçbir şey onu bulamaz.
+Modüller ilk başlatılan `sb-core` kaynağını adıyla bulur. Adını değiştirirsen hiçbir modül onu bulamaz. Aynısı `sb-ui` için de geçerli. `sb-jobs`, `sb-gringotts` ve `sb-shops` ondan sonra başlar ve onsuz başlayamaz.
 :::
 
 On beşinin hepsini çalıştırmak zorunda değilsin. Sadece `sb-core` zorunlu. Her birini dışarıda bırakırsan ne olacağını [modüller](/modules/) sayfasında görebilirsin.

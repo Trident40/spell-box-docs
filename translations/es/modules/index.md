@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # Los módulos
@@ -30,13 +30,13 @@ Todo excepto `sb-core` es opcional, y los demás están escritos para apañárse
 
 | Sin | Pierdes | Conviene saber |
 | --- | --- | --- |
-| `sb-ui` | El HUD (salud, aliento, monedero, reloj, seguimiento), los avisos, los menús, los cuadros de texto y las barras de progreso. | Todo lo que abre un menú recibe `null` a los dos minutos. Sustitúyelo por tu propia interfaz y mantén el mismo export. |
+| `sb-ui` | El HUD (salud, aire, monedero, reloj, seguimiento), avisos, menús, campos de entrada y barras de progreso. | Al abrir un menú se recibe `null` tras dos minutos. `sb-jobs`, `sb-gringotts` y `sb-shops` dependen de un recurso llamado `sb-ui` y no arrancan sin él. Si usas tu propia interfaz, conserva el nombre y la exportación. |
 | `sb-login` | La página de inicio de sesión. | Pon también `accounts.login` a `false` en `core.json`, o los jugadores no tendrán dónde iniciar sesión. |
 | `sb-characters` | La selección de personaje y el creador. | Necesitas *algo* para elegir personaje. Escribe el tuyo con `sb.characters`. |
 | `sb-school` | Todo lo de Hogwarts. | Pon `characters.startingStage` a `"graduate"` para un servidor solo de adultos. |
 | `sb-spells` | El seguimiento y los bloqueos de hechizos. | Todo el mundo puede lanzarlo todo, y las lecciones dejan de enseñar hechizos. |
 | `sb-jobs` | El servicio, los sueldos, el tablón de empleo, las herramientas de jefe. | Los trabajos siguen existiendo como datos en el núcleo, así que `player.setJob` sigue funcionando. |
-| `sb-gringotts` | Los comandos y el menú del banco. | Los saldos de las cámaras siguen existiendo, solo que no hay mostrador al que ir. |
+| `sb-gringotts` | Los comandos del banco y la página del mostrador. | Los saldos de las cámaras siguen ahí, pero no hay mostrador al que acudir. |
 | `sb-inventory` | La pantalla del morral, la ropa, los alijos y `/give`. | Los objetos siguen existiendo y se pueden usar a través de la API. |
 | `sb-leveling` | Los niveles, la barra de XP, `/level` y el momento de subir de nivel. | Todo el mundo cuenta como nivel 1, así que los trabajos que piden un `requires.level` más alto quedan fuera de alcance. |
 | `sb-billboards` | Los tablones en el mundo y `/billboard`. | Nada más lo usa. Los tablones ya colocados se quedan guardados para cuando vuelva. |
@@ -50,6 +50,7 @@ Todo excepto `sb-core` es opcional, y los demás están escritos para apañárse
 Todos los módulos dependen de `sb-core`. Aparte de eso:
 
 - Todo lo que abre un menú o una barra de progreso quiere que `sb-ui` lo dibuje.
+- `sb-jobs`, `sb-gringotts` y `sb-shops` tienen páginas propias con el estilo de Spell-Box y necesitan `sb-ui` en marcha. Arrancan automáticamente después.
 - `sb-school` enseña hechizos a través de `sb-spells` cuando está.
 - Las opciones de jugador de `sb-3rdeye` se apoyan en `sb-inventory`, `sb-jobs` y `sb-school`, y cada una solo aparece cuando el módulo que necesita está en marcha.
 - `sb-jobs` paga los sueldos en la cámara esté o no `sb-gringotts` en marcha.

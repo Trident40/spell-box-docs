@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Bir şey bozuldu
@@ -8,7 +8,18 @@ Her zamanki şüpheliler ve her biri için ne yapacağın.
 
 ## sb-core MySQL'e giriş yapamadığını söylüyor
 
-Yepyeni bir kurulumda bu normal, bkz. [kurulumun 3. adımı](/guide/installation#_3-start-once-it-s-meant-to-complain). Değilse `sb-core/config/core.json` içindeki `database.mysql` bloğunu kontrol et:
+Yeni kurulumda bu normaldir, [kurulumun 3. adımına](/guide/installation#_3-start-once-it-s-meant-to-complain) bak. İleti MySQL kodunu ve genellikle ne anlama geldiğini gösterir.
+
+| Kod | Olası neden |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Kullanıcı adı veya parola yanlış ya da bu kullanıcının bu bilgisayardan bağlanma izni yok. |
+| `ER_BAD_DB_ERROR` | Veritabanı henüz yok. Önce oluştur. |
+| `ER_DBACCESS_DENIED_ERROR` | Kullanıcı var ancak bu veritabanına erişemiyor. Bu veritabanı için `GRANT ALL` yetkisi ver. |
+| `ECONNREFUSED` | Bu adres ve bağlantı noktasında dinleyen hizmet yok. MySQL çalışıyor mu? |
+| `ENOTFOUND` | Ana bilgisayar adı çözümlenemiyor. `host` değerinde yazım hatası olup olmadığını kontrol et. |
+| `ETIMEDOUT` | Bağlantı zaman aşımına uğradı. Güvenlik duvarını ve ana bilgisayar adresini kontrol et. |
+
+Yanlış parola, eksik veritabanı veya hatalı ana bilgisayar adı gibi kalıcı hatalarda sistem yeniden denemeden durur. Diğer durumlarda `database.mysql` bloğunu şu dosyada kontrol et: `sb-core/config/core.json`.
 
 - Şifre doğru mu? Varsayılan `change-me` sadece yer tutucu.
 - MySQL başka bir makinede mi? O zaman kullanıcıya sadece `localhost`'tan değil, oyun sunucusunun adresinden de izin verilmeli.

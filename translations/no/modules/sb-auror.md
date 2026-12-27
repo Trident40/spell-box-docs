@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Som standard er to jobber fra `jobs.json` lovhåndhevelse. Hver fullmakt låses 
 | Utstede arrestordrer | Seniorauror (2) | Patruljekaptein (2) |
 | Benåde en sak | Leder for Aurorkontoret (3) | aldri |
 
-Betjentene må være på vakt (`/duty`) med mindre du slår av `dutyRequired`. Den høyeste graden i hver styrke er sjefen, så de ansetter, sparker og forfremmer fra den vanlige [sjefsmenyen](/modules/sb-jobs#running-a-workplace).
+Betjentene må være på vakt (`/duty`) med mindre du slår av `dutyRequired`. Den med høyest grad i hver styrke er sjef og kan ansette, si opp og forfremme fra den vanlige [sjefssiden](/modules/sb-jobs#running-a-workplace) (`/boss`) eller **Personell** på Aurorkontoret.
 
 ## På gata
 
@@ -39,16 +39,17 @@ Det finnes kommandoer også, for når øyet ikke er for hånden: `/incarcerous <
 
 ## Aurorkontoret
 
-**F5** (eller `/auror`) åpner det for betjenter. Spillerne kan flytte tasten under spillets Kontroller.
+**F5** (eller `/auror`) åpner kontoret for betjenter. Du kan endre tasten under kontrollene i spillet. **1** til **5** bytter side, **/** går til søkefeltet, **Enter** bekrefter et dialogvindu og **Esc** lukker det.
 
-- **Saksmappe**: velg den mistenkte (hvem som helst i byen, eller en borger-ID for noen som ikke er det), kryss av siktelsene, legg til notater, og velg: advarsel, bot, arrestcelle eller Azkaban. Boten og tiden legges sammen fra siktelsene. Bøter tas fra pungen først og så fra hvelvet. Det de ikke kan betale, noteres på saken.
+- **Saksmappe**. Velg en mistenkt i byen eller oppgi innbygger-ID eller saksnummer for en som er borte. Kryss av for anklagene, legg til notater og velg advarsel, bot, arrestcelle eller Azkaban. Boten og begge soningstidene summeres etter hvert. Saken registreres først når du har sjekket **straffeutmålingen**. Selv for fraværende trekkes boten først fra pengepungen og så fra hvelvet, om nødvendig fra begge. Restgjelden føres på saken. Du kan advare eller bøtelegge en som er borte. I stedet for fengsling tilbyr kontoret **Utsted en etterlysning i stedet**.
 - **Etterlyst**: åpne arrestordrer som pergamentplakater. Utsted en ny med en grunn og eventuelt en dusør, eller trekk tilbake en. Oppretter du en sak mot noen, regnes arrestordrene deres som gjennomført.
-- **Rulleblad**: hver sak og arrestordre for en person, med samlede bøter og Azkaban-dommer. Ledere av kontoret kan benåde en sak her: den blir liggende i arkivet, merket som benådet, og slipper dem ut hvis de fortsatt sitter inne.
+- **Rulleblad**. Søk etter alle, også fraværende, på navn, innbygger-ID, saksnummer eller etterlysningsnummer. Rullebladet viser alle saker og etterlysninger med samlede bøter, utestående beløp og antall dommer til Azkaban. Kontorledelsen kan benåde her. Saken blir stående merket som benådet, og den som fortsatt sitter inne, slipper ut.
 - **Varetekt**: alle i en celle eller i Azkaban, hvor lenge de har igjen, og en knapp for å slippe dem ut tidlig.
+- **Personell** (bare styrkens leder). Se hvem fra styrken som er i byen, med grad og vaktstatus. Endre graden til underordnede, si dem opp eller tilby noen i byen en stilling på laveste trinn. De svarer på egen skjerm, og vanlige jobbkrav gjelder. Dette krever at [sb-jobs](/modules/sb-jobs) kjører.
 
 ## Celler og Azkaban
 
-Tiden teller bare ned mens fangen er i byen, så ingen kan sone ferdig ved å logge av. Den som vandrer for langt unna blir dratt tilbake. Når tiden er ute, slippes de ut ved løslatelsesstedet.
+Soningstiden går bare i byen, så det hjelper ikke å logge av. Den som går for langt, blir hentet tilbake og får beskjed. Når tiden er ute, slipper fangen ut på løslatelsesstedet. Den som løslates tidlig mens de er borte (benådning, **Varetekt**, `/release`), kommer dit med tryllestaven tilbake neste gang de logger på.
 
 Staben setter opp stedene i spillet. Stå der du vil ha det og skriv:
 
@@ -96,5 +97,7 @@ Kjører sb-billboards, viser hver tavle med `wanted` i navnet de åpne arrestord
 ## For utviklere
 
 Andre ressurser kommer til alt dette gjennom [`getAuror()`](/api/auror): sjekk om noen er bundet, opprett en sak, utsted en arrestordre, les et rulleblad. [Hendelsene](/reference/events#auror) sier fra når noen blir bundet, siktet, sperret inne eller sluppet ut.
+
+Kontoret bruker tilbakekall til serveren. Versjon 0.2.35 legger til `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` og `sb-auror:recruit` og returnerer også `online` og `totals` med rullebladet. To migreringer kjøres automatisk. `006_lookups` lager indekser for søk i rulleblad og etterlysningsliste, og `007_pending` husker hvem som ble løslatt i sitt fravær.
 
 Hver handling en betjent gjør havner også i aktivitetsloggen til [sb-admin](/modules/sb-admin), gjennom [`getAdmin().log()`](/api/admin#log).

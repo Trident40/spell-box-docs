@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Oynarken gördüğün her şey: HUD, bildirimler, yan menü, metin girişi ve il
 
 **Sağ üst**
 
-- **Nerede ve ne zaman.** Hogwarts Şatosu (ve hangi kat), Hogsmeade ya da Yaylalar, oyunun mini haritasından okunur. Yanında, oyunun saatini [`sb-school`](/modules/sb-school#the-school-day) yönetiyorsa şato saati durur, gündüz güneşle, gece ayla.
+- **Yer ve zaman.** Mini harita Hogwarts Şatosu'nu ve katını, Hogsmeade'i veya Yaylaları gösterir. Oyun zamanını [`sb-school`](/modules/sb-school#the-school-day) yönetiyorsa yanında şato saatini görürsün. Güneş ve ay simgeleri şafakta ve alacakaranlıkta yer değiştirir.
 - **İsim kartı.** Bina arması (Spell-Box'ın kendi arma çizimleri, [`crests`](#config) ile değiştirilebilir), ad, oturum numarası (insanların komutlara yazdığı numara), sonra bina ve sınıf, yetişkinlerde ise meslek ve bir **Görevde** etiketi.
-- **Kese.** Galleon, Sickle ve Knut. Gelen para parıldar ve "+ 3S" olarak süzülüp gider; giden para da aynısını kırmızıyla yapar. Yetişkinlerin altında Gringotts kasaları da görünür.
-- **Takipçi.** Diğer resource'ların ekranda geri sayımla tuttuğu satırlar. `sb-school` oraya devam eden dersi, sonra öğle yemeğini, serbest zamanı ve yat saatini koyar. Seninki de koyabilir, bkz. [aşağısı](#putting-things-on-the-tracker).
+- **Kese.** Galleon, Sickle ve Knut. Para gelince sayaç artar ve fark “+ 3S” gibi yukarı süzülür. Harcamada sayaç azalır ve fark kırmızı görünür. Yetişkinler altta Gringotts kasalarını görür.
+- **Takip.** Diğer kaynaklar geri sayımlı satırlar gösterir. `sb-school` dersi, öğle yemeğini, serbest zamanı ve sokağa çıkma yasağını gösterir. Satırlar kayarak girip çıkar. Kendin eklemek için [aşağıya](#putting-things-on-the-tracker) bak.
 
 **Alt orta**, oyunun mini haritasından uzakta
 
@@ -34,7 +34,11 @@ Oynarken gördüğün her şey: HUD, bildirimler, yan menü, metin girişi ve il
   <figcaption>Devriyedeki bir Seherbaz, süpürgede.</figcaption>
 </figure>
 
-Yere düşmek ekranı karartır ve ayağa kalkana kadar **Ağır yaralı** gösterir. Oyunun duraklatma menüsü açıkken, karakter ekranı görünürken ve başka bir resource'un ekranı açıkken (çanta, bir dükkân: ekranı `createManagedView` ile alan her şey) HUD'un tamamı kaybolur, ve ekranın yüksekliğine göre ölçeklenir.
+Yere düştüğünde ekran kararır ve kalkana kadar **Ağır yaralı** görünür. Kart soluklaşır, sadece can kalır. Nefes, süpürge ve binek göstergeleri gizlenir. Duraklatma menüsünde, karakter ekranında veya çanta ve dükkân gibi `createManagedView` kullanan ekranlarda HUD kaybolur. Yan menü isim kartını yana iter, metin kutusu HUD'u karartır. Ölçek ekran yüksekliğine, dar ekranlarda genişliğe de bağlıdır.
+
+Yayaysan, canın ve nefesin tamsa ve kese ile takipte değişiklik yoksa göstergelerle kart `fadeWhenIdle` saniye sonra soluklaşır. Bir şey değişince hemen geri gelir.
+
+İlerleme çubuğu göstergelerin üstündedir ve binerken onlarla birlikte yükselir. Aynı bildirim hâlâ görünürken tekrarlanırsa üzerinde sayaç belirir (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Düşük can, nefes nefese, bir Thestral'a binerken" loading="lazy">
@@ -58,7 +62,8 @@ Yere düşmek ekranı karartır ve ayağa kalkana kadar **Ağır yaralı** göst
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Bilmeye değer birkaç tanesi:
 - Oyuncuların mini haritayı kapatıyorsa, `vitals: "bottom-left"` göstergeleri köşeye taşır.
 - `crests` bina armalarının nereden geldiğidir, içinde `{house}` olur. Varsayılan olarak sb-ui'ın `dist/ui/crests/` klasöründe gelen dört arma kullanılır (karakter seçimi ve oluşturma da aynı çizimleri kullanır). Kendi dosyalarını üzerlerine koy ya da bir adrese yönlendir. Bir resim yüklenmezse çizilmiş bir kalkan görünür.
 - `hideGameHud` oynarken oyunun kendi HUD'unun parçalarını gizler. Bir karakter yüklendiğinde istemci konsolu oyunun bildiği adları listeler.
+- `fadeWhenIdle` kartla göstergelerin kaç saniye sonra soluklaşacağını belirler (0-600). `0` ile hep tam parlaklıkta kalırlar.
+
+### Yükü azaltma
+
+HUD koşarken, nefes toplarken, binekte veya darbe aldıktan hemen sonra oyunu saniyede on kez okur. Diğer zamanlarda beş kez, duraklatmada daha da az okur. Nefes, okumalar arasında geçen gerçek zamana göre azalıp dolar ve kare hızından etkilenmez.
+
+Sayfaya yalnızca değişiklikler gönderilir ve mevcut öğeler güncellenir. Animasyonlar sadece konumu ve saydamlığı değiştirir. Kartın arkasında bulanıklık yoktur. Sayfa yeniden oluşturulursa göstergeler, ayarlar ve takip hemen geri gelir.
 
 ## Nasıl kullanılır
 
@@ -116,8 +128,8 @@ Aynı anahtar, aynı satır: tekrar göndermek onu değiştirir. `startsInMs` il
 | Parça | Ne için |
 | --- | --- |
 | HUD | Kim olduğun, kesen, canın, nefesin, nerede olduğun, saat ve neyin devam ettiği. Kendini günceller. |
-| Bildirimler | Üç çeşit bildirim: `info`, `success` ve `error`. |
-| Menü | Başlıklı bir liste. Oyuncu birini seçer ya da kapatır. |
+| Bildirimler | Dört tür bulunur: `info`, `success`, `warning` (veya `warn`) ve `error`. Görünen bildirim tekrarlanırsa ×2, ×3 olarak sayılır. |
+| Menü | Başlıklı liste. Fare, oklar, Home/End ve Enter ile seçim yap veya kapat. |
 | Giriş | Etiketli tek satırlık metin. |
 | İlerleme çubuğu | Oyuncunun iptal edebileceği zamanlı bir çubuk. |
 

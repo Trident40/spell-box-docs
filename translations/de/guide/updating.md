@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Aktualisieren
@@ -12,7 +12,7 @@ Neue Releases landen auf [GitHub Releases](https://github.com/Trident40/spell-bo
 
 1. Stopp den Server.
 2. Mach ein Backup deiner Datenbank. (Das solltest du sowieso tun. `mysqldump spellbox > backup.sql` dauert Sekunden.)
-3. Ersetze in jedem `sb-*`-Ordner den Ordner `dist/` und die `package.json` durch die aus dem `resources`-Ordner des neuen Releases.
+3. Ersetze in jedem Ordner `sb-*` sowohl `dist/` als auch `package.json` durch die Fassungen aus `resources` der neuen Version. Mach das jedes Mal in allen Ordnern, denn `package.json` nennt dem Server auch die Skripte und Seiten der Ressource.
 4. **Behalte deine `config/`-Ordner.** Kopier nicht darüber.
 5. Starte den Server.
 
@@ -45,6 +45,12 @@ Neue Einstellungen bekommen automatisch ihre Standardwerte, auch wenn sie noch n
 ## Starte den Server neu, nicht nur die Ressource
 
 Starte nach dem Update den ganzen Server neu und lass die Spieler neu verbinden. Einzelne Ressourcen neu zu starten, während Leute verbunden sind, kann dazu führen, dass ihr Client noch die alten Skripte ausführt.
+
+## Wenn ein Modul eine Seite bekommt
+
+Manche reinen Servermodule bekommen ein Clientskript und eine eigene Seite, in 0.2.35 etwa sb-gringotts und sb-jobs. Die neuen Dateien liegen bereits in `dist/` und stehen in der neuen `package.json`. Kopierst du nur `dist/` und behältst die alte `package.json`, lädt der Server die Seite nie. Dann zeigen `/gringotts` oder `/job` kommentarlos nichts an.
+
+Lass `sb-ui` laufen, denn diese Seiten brauchen es.
 
 ## Neue Ressourcen in einem Release
 

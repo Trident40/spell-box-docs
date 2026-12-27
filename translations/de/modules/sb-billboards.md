@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Du kannst Modelle auch in `config/billboards.json` eintragen, wenn du sie in der
 
 Dein Charakter bewegt sich nicht und zaubert nicht, während du platzierst (die Kamera schon), damit Klicks keine Zauber auf die Wand feuern.
 
+Die Umrandung ist an geeigneten Stellen golden, ohne Halt rot und bei bewusst ausgeschaltetem Einrasten violett. Beim Verschieben zeigt eine feine Linie zur bisherigen Position.
+
 ## Das Panel
 
-`/billboard` öffnet es. **Tafeln** listet alles, was hängt, die nächsten zuerst, mit Bearbeiten, Verschieben und Abnehmen. Unter **Neue Tafel** füllst du eine aus und siehst sie live, bevor sie aufgehängt wird. **Modelle** ist die Liste der Meshes, die Tafeln nutzen können.
+`/billboard` öffnet das Panel. **Boards** listet alle Tafeln nach Nähe mit Edit, Move, Copy und Take down. Die Suche (`/`) erfasst Namen, Inhalt, Modell, ID und Karte. Unter **New board** füllst du die Angaben aus und siehst vor dem Aufhängen eine Live-Vorschau. **Models** listet die verfügbaren Meshes.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Das Tafel-Panel" loading="lazy">
@@ -80,6 +82,14 @@ Dein Charakter bewegt sich nicht und zaubert nicht, während du platzierst (die 
   <figcaption>Eine Tafel bearbeiten, mit Live-Vorschau rechts.</figcaption>
 </figure>
 
+### Aufgehängte Tafeln ändern
+
+- **Edit** (oder die Tafel ansehen und `/billboard` eingeben) ändert Inhalt, Namen und Größe. Mit **Adjust where it hangs** drehst du die Tafel vor Ort um 15° nach links oder rechts, wendest sie oder verschiebst sie um 10 cm nach oben oder unten, ohne sie abzunehmen.
+- **Move** nimmt die Tafel mit dem Platzierungswerkzeug auf. **Copy** platziert ein Duplikat.
+- **Undo** (oben oder Strg+Z im Panel) macht deine letzten Änderungen schrittweise rückgängig, vom Aufhängen über Bearbeiten und Verschieben bis zum Abnehmen. Zurückgeholte Tafeln behalten ihre ID. Jeder im Team hat einen eigenen Verlauf mit `undoSteps` Einträgen, der beim Verlassen oder Serverneustart gelöscht wird.
+- Das Formular prüft Eingaben sofort. Auch beim Neuzeichnen oder Tabwechsel bleibt ein Entwurf erhalten.
+- Beim Einfügen eines Bildlinks lädt das Panel das Bild, meldet Erfolg und Größe und wählt das passende Format. Es warnt bei kurzlebigen Links (Discord) und indirekten Verweisen (Google-Suche, Pinterest, Drive).
+
 ## Befehle
 
 | Befehl | Wer | Was |
@@ -89,6 +99,12 @@ Dein Charakter bewegt sich nicht und zaubert nicht, während du platzierst (die 
 | `sbbillboards remove <id>` | Serverkonsole | Nimmt eine ab |
 
 Die Rolle `admin` hat schon `admin.*`, Admins haben es also.
+
+## Wie Tafeln zu den Spielern kommen
+
+Beim Beitritt erhält das Spiel einmal alle Tafeln, danach nur Änderungen. Es zeichnet die nächsten zuerst, in kleinen Gruppen, damit belebte Straßen nicht ruckeln. Serverbilder reichen bis `drawDistance`, Live-Tafeln bis `webRange`. Gleichzeitig gibt es höchstens `clientBudget` Tafeln und `maxLivePages` aktive Live-Seiten. Bereits sichtbare Tafeln bleiben etwas länger eingeblendet, damit am Rand nichts flackert.
+
+Beim Verschieben oder Skalieren bewegt sich das vorhandene Mesh mit und behält das Bild. Nur eine Drehung oder ein Kartenwechsel erzeugt es neu.
 
 ## Config
 
@@ -105,6 +121,9 @@ Die Rolle `admin` hat schon `admin.*`, Admins haben es also.
 | `collision` | `true` | Spieler stoßen gegen Tafeln. |
 | `ghostMesh` | `true` | Zeigt dem Platzierenden beim Zielen das echte Mesh, nicht nur den Umriss. |
 | `houseCupSeconds` | `60` | Wie oft Hauspokal-Tafeln den Stand abfragen. `0` schaltet es ab. |
+| `clientBudget` | `200` | Höchstzahl gleichzeitig gezeichneter Tafeln pro Spieler, die nächsten zuerst. Lass Spielraum für andere Ressourcen, denn zusammen dürfen sie pro Spieler 256 eigene Texturen nutzen. |
+| `maxLivePages` | `24` | Höchstzahl gleichzeitiger Live-Tafeln (Designs, Bildlinks, Webseiten) pro Spieler, die nächsten zuerst. |
+| `undoSteps` | `20` | Anzahl eigener Änderungen, die jedes Teammitglied rückgängig machen kann. `0` schaltet die Funktion ab. |
 | `models` | `{}` | Tafelmodelle nach Namen: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Im Spiel gewählte Tafeln und Modelle liegen in der Datenbank (`sb_billboards`, `sb_billboard_models`). Die vollständige Config-Referenz steht auf [der Config-Seite](/reference/config#billboards-json).

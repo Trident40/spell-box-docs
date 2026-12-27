@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Varsayılan olarak karakterler yalnızca gerçekten öğrendikleri büyüleri yapabilir. `sb-spells` bunun için oyunun kendi büyü kilitlerini kullanır, yani bilmediğin bir büyü, tıpkı tek oyunculu oyunun başlarındaki gibi, basitçe orada yoktur.
 
-Bir büyüyü geri alırsan yeniden kilitlenir ve karakterin büyü setlerinden çıkarılır.
+Bir büyüyü geri alırsan yeniden kilitlenir, karakterin büyü setlerinden çıkar ve oyuncu “Accio hafızandan silindi.” mesajını görür. Karakter değiştirince yalnızca öncekinin bildiği büyüler kilitlenir. Oyun yükleniyorsa kilitler hazır olur olmaz uygulanır.
+
+Büyü öğrenince oyunun kendi dersi başlar. Bir kitaptaki üç büyü sırayla oynatılır. Ara sahne sırasında veya menü açıkken öğrenilen büyünün dersi bunlar bitene kadar bekler.
 
 Okulu *önemli* kılan şey bu. Bir birinci sınıf öğrencisi, biri ona öğretene kadar gerçekten Stupefy yapamaz.
 
 ## Büyü adları
 
 Büyüler oyunun onları adlandırdığı şekilde adlandırılır: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco` ve diğerleri. `subjects.json` içinde, `starterSpells` içinde ve kodda aynı adları kullan.
+
+Ekip komutları büyük küçük harf ayrımı yapmaz. `/teachspell 3 accio` Tılsım dersindekiyle aynı Accio’yu öğretir, kimse aynı büyüyü iki kez öğrenmez.
 
 ## Config
 

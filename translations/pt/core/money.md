@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Dinheiro
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Um valor negativo tira dinheiro. Ele retorna `false` se não der para fazer (personagem não existe, conta não existe ou não tem o suficiente lá).
+
+Se o personagem acabou de sair e ainda está sendo salvo, `addOffline` aguarda a conclusão antes de gravar. Assim o pagamento não se perde. Isso costuma levar poucos milissegundos.
 
 Para uma transferência de verdade entre cofres, com a taxa dos duendes e uma nota nos dois extratos, use o [`sb-gringotts`](/modules/sb-gringotts).
 

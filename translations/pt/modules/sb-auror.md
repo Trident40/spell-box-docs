@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Por padrão dois empregos do `jobs.json` são de execução da lei. Cada poder �
 | Expedir mandados | Auror sênior (2) | Capitão da patrulha (2) |
 | Perdoar um processo | Chefe da Seção de Aurores (3) | nunca |
 
-Os oficiais precisam estar em serviço (`/duty`), a não ser que você desligue `dutyRequired`. O cargo mais alto de cada força é o chefe, então ele contrata, demite e promove pelo [menu do chefe](/modules/sb-jobs#running-a-workplace) de sempre.
+Os agentes precisam estar de serviço (`/duty`), a menos que você desative `dutyRequired`. Quem ocupa o posto mais alto de cada corporação contrata, demite e promove pela [página de chefia](/modules/sb-jobs#running-a-workplace) (`/boss`) ou pela aba **Pessoal** do Escritório dos Aurores.
 
 ## Na rua
 
@@ -39,16 +39,17 @@ Também tem comandos, para quando o olho não estiver à mão: `/incarcerous <id
 
 ## A Seção de Aurores
 
-**F5** (ou `/auror`) abre a Seção para os oficiais. Os jogadores podem mudar a tecla nos Controles do jogo.
+**F5** (ou `/auror`) abre o Escritório para os agentes. Você pode mudar a tecla nos controles do jogo. De **1** a **5** você troca de página, **/** leva à busca, **Enter** confirma a caixa de diálogo e **Esc** fecha.
 
-- **Processo**: escolha o suspeito (qualquer um na cidade, ou um citizen id para quem não está), marque as acusações, adicione notas e escolha: advertência, multa, cela de detenção ou Azkaban. A multa e o tempo vão somando conforme as acusações. As multas saem primeiro da bolsa de moedas e depois do cofre. O que a pessoa não conseguir pagar fica anotado no processo.
+- **Processo**. Escolha um suspeito na cidade ou informe o ID de cidadão ou o número do processo de alguém ausente. Marque as acusações, adicione observações e escolha advertência, multa, cela ou Azkaban. A multa e os dois tempos de prisão são somados a cada marcação. O registro só acontece depois de conferir a **folha de sentença**. Mesmo para ausentes, a multa sai primeiro da bolsa e depois do cofre, usando ambos se necessário. A dívida fica registrada. Você pode advertir ou multar quem está fora. No lugar da prisão, o Escritório oferece **Emitir um mandado em vez disso**.
 - **Procurados**: mandados em aberto como cartazes de pergaminho. Expeça um novo com um motivo e uma recompensa opcional, ou retire um. Abrir um processo contra alguém cumpre os mandados dessa pessoa.
-- **Fichas**: todos os processos e mandados de uma pessoa, com o total das multas e das penas em Azkaban. Os chefes da Seção podem perdoar um processo aqui: ele continua registrado, marcado como perdoado, e solta a pessoa se ela ainda estiver presa.
+- **Fichas**. Busque até quem está fora pelo nome, ID de cidadão ou número do processo ou mandado. A ficha mostra todos os processos e mandados com totais de multas, dívidas e condenações a Azkaban. A chefia pode conceder perdão. O processo continua na ficha com essa indicação e quem ainda estiver preso é solto.
 - **Custódia**: todo mundo numa cela ou em Azkaban, quanto tempo falta e um botão para soltar antes.
+- **Pessoal** (só para a chefia). Veja os membros presentes na cidade, seus postos e quem está de serviço. Mude o posto de um subordinado, demita ou ofereça o posto inicial a alguém na cidade. A pessoa responde na própria tela e precisa cumprir os requisitos habituais. O [sb-jobs](/modules/sb-jobs) precisa estar rodando.
 
 ## Celas e Azkaban
 
-O tempo só corre enquanto o preso está na cidade, então ninguém cumpre a pena deslogado. Quem se afastar demais é puxado de volta. Quando o tempo acaba, a pessoa é solta no ponto de soltura.
+O tempo da pena só passa na cidade, então sair do jogo não adianta. Quem se afasta demais é trazido de volta e recebe um aviso. Ao fim da pena, a pessoa sai no ponto de soltura. Se for solta antes da hora enquanto estiver fora (perdão, **Custódia**, `/release`), reaparece lá com a varinha na próxima entrada.
 
 A staff configura os lugares no jogo. Fique onde quer o lugar e digite:
 
@@ -96,5 +97,7 @@ O `config/auror.json` é escrito na primeira vez que o servidor inicia. As parte
 ## Para desenvolvedores
 
 Outros resources acessam tudo isso pelo [`getAuror()`](/api/auror): conferir se alguém está amarrado, abrir um processo, expedir um mandado, ler uma ficha. Os [eventos](/reference/events#auror) avisam quando alguém é amarrado, acusado, preso ou solto.
+
+O Escritório usa callbacks do servidor. A versão 0.2.35 adiciona `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` e `sb-auror:recruit`, além de `online` e `totals` na ficha. Duas migrações rodam sozinhas. A `006_lookups` cria índices para a busca de fichas e a lista de procurados, e a `007_pending` registra quem foi solto durante a ausência.
 
 Toda ação de oficial também vai para o log de atividades do [sb-admin](/modules/sb-admin), pelo [`getAdmin().log()`](/api/admin#log).

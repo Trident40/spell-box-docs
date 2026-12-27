@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Personages kiezen en maken. Als iemand joint (of `/logout` typt), krijgt hij een pagina over het hele scherm met zijn personages als kaarten. Hij kan er een kiezen, er een verwijderen (dat wordt twee keer gevraagd), of in vier stappen een nieuwe maken: wie hij is, zijn uiterlijk, de Sorteerceremonie en zijn brief van Zweinstein. Of een brief van het Ministerie, als je server volwassen personages de school laat overslaan.
+Personages kiezen en maken. Bij binnenkomst of na `/logout` verschijnen je personages als kaarten op het hele scherm. Het laatst gespeelde is geselecteerd. Kies met pijltjes, cijfers, Home/End of muis. Druk om te verwijderen op ✕ of `Delete` en binnen vier seconden nogmaals. Je maakt een personage in vier stappen. Na identiteit, uiterlijk en sortering krijg je een brief van Zweinstein, of van het Ministerie als oudere leerlingen de school mogen overslaan.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Personagekeuze" loading="lazy">
@@ -15,7 +15,7 @@ Personages kiezen en maken. Als iemand joint (of `/logout` typt), krijgt hij een
 
 ## De spiegel
 
-Bij de stap voor het uiterlijk verandert het midden van het scherm in een staande spiegel en richt de spelcamera zich op het eigen personage van de speler, zodat elke keuze live op hem te zien is. Sleep (of hou `Q` / `E` ingedrukt) om hem rond te draaien, scrol om van ten voeten uit naar een close-up van het gezicht te gaan, of druk op *Verras me*.
+Bij **Je uiterlijk** wordt het midden van het scherm een passpiegel. De camera toont alles meteen op je personage. Sleep of houd `Q` / `E` ingedrukt om te draaien, scrol van volledig beeld naar het gezicht of kies *Verras me*. Met *Ongedaan maken* (of `Ctrl+Z`, tot 40 stappen) draai je wijzigingen terug. *Opnieuw beginnen* herstelt het oorspronkelijke uiterlijk.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="De spiegel, waarin een kapsel gekozen wordt" loading="lazy">
@@ -40,7 +40,7 @@ Het afgewerkte uiterlijk wordt met het nieuwe personage meegestuurd en door `sb-
   <figcaption>De Sorteerceremonie.</figcaption>
 </figure>
 
-Wat de stap van de Sorteerceremonie laat zien, hangt af van `sorting` in [`school.json`](/reference/config#school-json): de beslissing van de Hoed, een keuze uit vier afdelingen, of een briefje dat een professor hem persoonlijk zal sorteren. Dan komt de brief binnen, en hij is erin.
+Afhankelijk van `sorting` in [`school.json`](/reference/config#school-json) toont **De Sorteerceremonie** de beslissing van de Sorteerhoed, vier afdelingen om uit te kiezen of een melding dat een docent je persoonlijk indeelt. Daarna komt de brief. *Accepteren en beginnen* gaat direct naar de keuze van je ontwaakplek, zonder extra klik op de kaart.
 
 <figure>
   <img src="/img/letter.jpg" alt="De brief van Zweinstein" loading="lazy">
@@ -66,7 +66,7 @@ Na het kiezen van een personage kiezen spelers waar ze wakker worden.
 - **Je leerlingenkamer**, voor leerlingen die al ingedeeld zijn.
 - **Elke plek die je zelf instelt**: een Floo Flame op naam, of een precieze plek. Standaard is dat Zweinsveld voor iedereen en de Grote Zaal voor leerlingen.
 
-Is er maar één keuze, dan wordt het scherm overgeslagen. Iemand die door [sb-auror](/modules/sb-auror) in een cel of in Azkaban vastzit, slaat het ook over, want hij gaat terug naar zijn cel. Een Floo-plek verschijnt alleen als het spel van de speler die Floo Flame op zijn map kan vinden.
+De vorige ontwaakplek is per personage voorgeselecteerd. Cijfers kiezen meteen, Backspace of Esc brengt je terug. Bij één optie vervalt het scherm. Gevangenen van [sb-auror](/modules/sb-auror) in een cel of Azkaban keren direct naar hun cel terug. Een Floo-plek verschijnt alleen als het spel de bijbehorende vlam op de kaart vindt.
 
 Vanuit de chat laat `/play <slot>` hem wakker worden waar hij gebleven was, en kiest `/play <slot> <where>` een andere plek op id: `last`, `common_room` of een van jouw plekken die geen Floo is.
 
@@ -111,4 +111,8 @@ Op `/logout` en `/spawnspot` na werken ze allemaal al voordat je een personage g
 
 ## Vervangen
 
-De regels (slots, naamcontroles, de afdeling, opslaan) zitten allemaal in `sb-core` en `sb-school`. Deze resource laat alleen de schermen zien en geeft keuzes door, dus het is een fijne om te herschrijven als je een andere look wilt. Er staat een handleiding in [Een ingebouwde module vervangen](/build/replacing-a-module).
+`sb-core` en `sb-school` regelen slots, naamcontroles, afdeling en opslaan. Deze resource toont alleen de schermen en stuurt keuzes door. Voor een andere stijl kun je hem makkelijk herschrijven.
+
+Behoud je het clientscript en vervang je alleen de pagina, dan zijn er drie extra spiegelberichten. De pagina stuurt `creatorUndo` en `creatorReset`. De client antwoordt met `creatorHistory` (`{ undo, changed }` geeft aan hoeveel stappen terug kunnen en of het uiterlijk veranderd is). Zo kun je de knoppen activeren.
+
+De personagelijst blijft op dit scherm 30 seconden in de cache en vervalt direct bij wijzigingen. Ontwaakplekken worden één keer opgezocht, zodat kiezen niet driemaal dezelfde rijen leest. Zie [Een ingebouwde module vervangen](/build/replacing-a-module).

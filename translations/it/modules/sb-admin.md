@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Premi **F7** o scrivi `/admin`. A sinistra si apre un pannello con sei schede (i
 
 | Scheda | Cosa c’è |
 | --- | --- |
-| **Main** | Interruttori per noclip, invisibilità, god mode e numeri di sessione sopra le teste. Curati, teletrasportati al segnalino sulla mappa, copia la tua posizione. |
+| **Home** | Attiva o disattiva Noclip, Invisibile, Modalità dio e numeri di sessione sopra le teste. Curati, teletrasportati al segnaposto sulla mappa o copia la posizione. **Segnalazioni in attesa** mostra le ultime tre ancora aperte, ciascuna con il pulsante *Me ne occupo*. |
 | **Players** | Tutti quelli online con ping e lavoro. Clicca su uno per aprire la sua scheda. |
-| **Reports** | Quello che i giocatori hanno inviato con `/report`. Prendine una in carico così il resto del team sa che ci pensi tu, poi chiudila con una nota. Il giocatore viene avvisato. |
+| **Segnalazioni** | I messaggi inviati con `/report`. Prendine uno in carico per avvisare la squadra e il giocatore. Chiudilo con una nota per avvisare di nuovo il giocatore. |
 | **History** | Ogni ban, avviso, kick, nota e modifica al personaggio, con ricerca. C’è un filtro per i ban ancora in vigore. |
 | **Log** | Cosa ha fatto il resto dello staff, dal vivo. |
 | **Server** | Annunci, riavvii programmati, ora del gioco e meteo. |
+
+I tasti da `1` a `6` cambiano scheda e `/` porta alla ricerca dei giocatori. **Esc** esce prima dalla casella attiva, poi chiude il menu alla seconda pressione. Il menu si adatta agli schermi 1440p e 4K.
 
 La scheda del giocatore sta accanto al menu. In alto ci sono i pulsanti: messaggio, vai da lui, portalo qui, rimandalo indietro, spettatore, congela e cura, poi tutto quello che serve per [modificare il suo personaggio](#editing-a-character), poi avviso, kick, ban e nota. Sotto ci sono i suoi dati (id Spell-Box, ping, mappa, personaggio, denaro, pagella scolastica, livello, incantesimi, IP e posizione) e tutta la sua cronologia.
 
@@ -73,7 +75,23 @@ Il pannello web gira dentro sb-admin stesso. Non c’è nient’altro da install
 | **Staff roles** | Chi ha quale ruolo. Assegna ruoli o toglili (serve `admin.roles`). |
 | **Server** | Annunci, riavvio tra qualche minuto, kick per tutti, ora del gioco e meteo. |
 
-Una sessione dura `web.sessionHours` (12). Ogni 15 secondi il pannello controlla che la persona abbia ancora `admin.panel`, quindi se togli il ruolo a qualcuno viene buttato fuori subito. I tentativi di accesso hanno un rate limit per IP. IP e id hardware li vede solo chi ha `admin.ban`.
+Il browser riceve direttamente gli aggiornamenti del cruscotto, del contatore delle segnalazioni e della console in tempo reale. I dati del cruscotto arrivano ogni 10 secondi senza interrogazioni continue.
+
+La **console in tempo reale** filtra per livello e testo, completa i comandi con **Tab** e conserva la cronologia quando ricarichi. Se scorri verso l'alto appare un pulsante per le nuove righe senza riportarti in fondo. Ovunque nel pannello, `/` porta alla ricerca e da **Alt+1** ad **Alt+8** cambi pagina.
+
+Una sessione dura `web.sessionHours` ore (12). Il pannello verifica `admin.panel` ogni 15 secondi. Se revochi il ruolo, al controllo successivo termina l'accesso e si chiudono subito i relativi flussi, come alla disconnessione. I tentativi di accesso sono limitati per IP. Solo chi ha `admin.ban` vede gli IP e gli ID hardware.
+
+### Come si protegge il pannello
+
+- Il pannello controlla `Origin` e `Sec-Fetch-Site` e rifiuta richieste da altri siti perché non possano usare la sessione di un membro della squadra.
+- Invia le modifiche in JSON (altrimenti `415`). Oltre 64 KB di contenuto ricevi `413`. Ogni sessione ammette 120 modifiche al minuto, poi restituisce `429` con `Retry-After`.
+- Ogni risposta ha intestazioni di sicurezza più restrittive. Se `web.publicUrl` inizia con `https://`, il cookie di sessione riceve l'attributo `Secure` e il pannello invia HSTS.
+- Il pannello si fida di `X-Forwarded-For` solo se `web.publicUrl` è impostato e la richiesta proviene dallo stesso computer (il tuo proxy inverso). Altrimenti usa l'indirizzo che vede direttamente.
+- I file del pannello vengono memorizzati nella cache con un ETag e inviati compressi con Brotli o gzip per aprirlo rapidamente anche con una connessione lenta.
+
+::: details Se usi l'API del pannello
+Il flusso in tempo reale invia `hello` alla connessione, `logs` (più righe della console invece della singola riga di `log`), `stats` (dati del cruscotto ogni 10 secondi) e `counts` (segnalazioni aperte). `GET /api/counts` restituisce gli stessi conteggi e `GET /api/dashboard?points=N` aggiunge gli ultimi `N` punti del grafico dei giocatori. Nel gioco le callback `sb-admin:open` e `sb-admin:refresh` ora includono `latestReports`.
+:::
 
 ## Modificare un personaggio
 
@@ -126,7 +144,7 @@ Qualsiasi giocatore può scrivere:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Un numero all’inizio indica quel giocatore. Lo staff online la riceve subito in entrambi i pannelli. Se non c’è nessuno, viene salvata e aspetta nella scheda Reports. C’è un tempo di attesa (`reports.cooldownSeconds`) così nessuno può intasarla.
+Un numero iniziale identifica il giocatore. La squadra online riceve subito la segnalazione in entrambi i pannelli. Se non c'è nessuno, resta salvata in Segnalazioni e in **Segnalazioni in attesa** nella Home. Il giocatore viene avvisato quando qualcuno se ne occupa. Due persone non possono chiudere la stessa segnalazione, perché una segnalazione chiusa non si può richiudere. Un'attesa (`reports.cooldownSeconds`) evita lo spam.
 
 ## Riavvii
 

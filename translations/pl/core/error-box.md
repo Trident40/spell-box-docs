@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # Okienko błędów
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Jest opakowany w blok kodu, więc wkleja się czysto na Discordzie. **Kopiuj wszystko** kopiuje każdy błąd z dziennika, **Szczegóły** pokazują stack, a **Esc** (albo znowu F10) zamyka dziennik. Gracze mogą przenieść klawisz w Sterowaniu, w sekcji z nazwą twojego serwera. Gdy dziennik jest otwarty, menu pauzy samej gry jest zablokowane, więc Esc zamyka tylko dziennik.
+Blok kodu łatwo wkleisz na Discordzie. **Kopiuj wszystko** kopiuje wszystkie błędy z dziennika, **Szczegóły** pokazują stos wywołań, a **Esc** lub ponowne F10 zamyka dziennik.
+
+Klawisze **↑** i **↓** przechodzą między błędami, **Home** i **End** do pierwszego i ostatniego. **Enter** kopiuje bieżący błąd, **→** i **←** pokazują i ukrywają szczegóły. Gracze mogą zmienić klawisz w ustawieniach sterowania pod nazwą twojego serwera. Gdy dziennik jest otwarty, menu pauzy jest zablokowane, więc Esc zamyka tylko dziennik.
 
 ## Co jest łapane
 

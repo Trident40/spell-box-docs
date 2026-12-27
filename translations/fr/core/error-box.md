@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # La boîte d’erreurs
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Il est entouré d’un bloc de code, donc il se colle proprement dans Discord. **Copy all** copie toutes les erreurs du journal, **Details** affiche la pile d’appels, et **Échap** (ou F10 à nouveau) le ferme. Les joueurs peuvent changer la touche dans les Commandes, dans la section qui porte le nom de ton serveur. Tant que le journal est ouvert, le menu pause du jeu reste bloqué, donc Échap ne ferme que le journal.
+Le bloc de code se colle proprement dans Discord. **Tout copier** copie toutes les erreurs du journal, **Détails** affiche la pile d'appels et **Échap** ou un nouvel appui sur F10 ferme le journal.
+
+**↑** et **↓** passent d'une erreur à l'autre, **Début** et **Fin** vont à la première et à la dernière. **Entrée** copie l'erreur sélectionnée, **→** et **←** affichent ou masquent les détails. Les joueurs peuvent réaffecter la touche dans Commandes, sous le nom de ton serveur. Le menu de pause reste bloqué tant que le journal est ouvert. Échap ferme donc seulement le journal.
 
 ## Ce qui est attrapé
 

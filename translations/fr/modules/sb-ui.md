@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Tout ce que tu vois en jouant : le HUD, les notifications, le menu latéral, la 
 
 **En haut à droite**
 
-- **Où et quand.** Le château de Poudlard (et à quel étage), Pré-au-Lard ou les Highlands, lu sur la minicarte du jeu. À côté, l’horloge du château, quand [`sb-school`](/modules/sb-school#the-school-day) gère l’heure du jeu, avec un soleil le jour et une lune la nuit.
+- **Lieu et heure.** La minicarte indique le château de Poudlard et l’étage, Pré-au-Lard ou les Highlands. Si [`sb-school`](/modules/sb-school#the-school-day) gère le temps, l’horloge du château apparaît à côté, avec un soleil ou une lune selon l’heure du lever et du coucher du soleil.
 - **La carte de nom.** Le blason de la maison (les blasons dessinés pour Spell-Box, remplaçables avec [`crests`](#config)), le nom, le numéro de session (celui qu’on tape dans les commandes), puis la maison et l’année, ou pour les adultes leur métier et une étiquette **En service**.
-- **La bourse.** Gallions, Mornilles et Noises. L’argent qui arrive scintille et s’envole en « + 3S » ; l’argent qui part fait pareil, en rouge. Les adultes ont leur coffre à Gringotts juste en dessous.
-- **Le suivi.** Des lignes que d’autres ressources gardent à l’écran avec un compte à rebours. `sb-school` y met le cours en cours, puis le déjeuner, le temps libre et le couvre-feu. Les tiennes aussi peuvent le faire, voir [plus bas](#putting-things-on-the-tracker).
+- **La bourse.** Gallions, Mornilles et Noises. Les pièces défilent à la hausse quand tu encaisses et la différence flotte (« + 3S »). Les dépenses défilent en sens inverse, en rouge. Les adultes voient dessous leur coffre de Gringotts.
+- **Le suivi.** Les ressources affichent des lignes avec compte à rebours. `sb-school` indique le cours, le déjeuner, le temps libre et le couvre-feu. Les lignes glissent à leur arrivée et à leur départ. Ajoute les tiennes comme expliqué [plus bas](#putting-things-on-the-tracker).
 
 **En bas au milieu**, à l’écart de la minicarte du jeu
 
@@ -34,7 +34,11 @@ Tout ce que tu vois en jouant : le HUD, les notifications, le menu latéral, la 
   <figcaption>Un Auror en patrouille, sur un balai.</figcaption>
 </figure>
 
-Quand tu tombes à terre, l’écran s’assombrit et affiche **Gravement blessé** jusqu’à ce que tu te relèves. Tout le HUD s’efface quand le menu pause du jeu est ouvert, quand l’écran des personnages est affiché et quand l’écran d’une autre ressource est ouvert (la besace, une boutique : tout ce qui prend l’écran avec `createManagedView`), et il s’adapte à la hauteur de l’écran.
+À terre, l’écran s’assombrit et affiche **Gravement blessé** jusqu’à ton rétablissement. La fiche s’estompe, seule la santé reste visible. Souffle, balai et monture disparaissent. Le HUD s’efface en pause, à la sélection du personnage ou quand une autre page (besace, boutique) utilise `createManagedView`. Un menu latéral déplace la fiche et un champ de saisie atténue le HUD. Sa taille suit la hauteur et, sur écran étroit, la largeur.
+
+À pied, santé et souffle au maximum, sans nouveauté dans la bourse ou le suivi, les jauges et la fiche s’estompent après `fadeWhenIdle` secondes et reviennent au moindre changement.
+
+La barre de progression monte avec les jauges en selle pour rester au-dessus. Une notification identique encore visible affiche un compteur (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Peu de santé, essoufflé, sur un Sombral" loading="lazy">
@@ -58,7 +62,8 @@ Quand tu tombes à terre, l’écran s’assombrit et affiche **Gravement bless�
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Quelques-uns à connaître :
 - `vitals: "bottom-left"` déplace les jauges dans le coin, si tes joueurs désactivent la minicarte.
 - `crests` indique d’où viennent les blasons des maisons, avec `{house}` dedans. Par défaut, ce sont les quatre blasons livrés dans le `dist/ui/crests/` de sb-ui (le choix et la création du personnage utilisent les mêmes images). Remplace-les par tes propres fichiers, ou mets une adresse. Si une image ne se charge pas, un bouclier dessiné s’affiche.
 - `hideGameHud` masque des morceaux du HUD du jeu pendant que tu joues. Quand un personnage se charge, la console du client liste les noms que le jeu connaît.
+- `fadeWhenIdle` règle le délai d’atténuation de la fiche et des jauges (0 à 600 secondes). Avec `0`, elles restent bien visibles.
+
+### Préserver les performances
+
+Le HUD interroge le jeu dix fois par seconde en sprint, en reprenant ton souffle, en selle ou juste après un coup. Sinon, cinq fois, et encore moins en pause. Le souffle suit le temps réel écoulé entre les mesures, quelle que soit la fréquence d’affichage.
+
+La page ne reçoit que les changements et actualise les éléments existants. Les animations jouent sur la position et l’opacité, sans flou derrière la fiche. Si la page est recréée, elle récupère aussitôt jauges, réglages et suivi.
 
 ## Comment t’en servir
 
@@ -116,8 +128,8 @@ Même clé, même ligne : si tu l’envoies à nouveau, elle remplace l’ancien
 | Élément | À quoi il sert |
 | --- | --- |
 | HUD | Qui tu es, ta bourse, ta santé, ton souffle, où tu es, l’heure et ce qui est en cours. Se met à jour tout seul. |
-| Notifications | Des toasts en trois saveurs : `info`, `success` et `error`. |
-| Menu | Une liste avec un titre. Le joueur choisit une option ou la ferme. |
+| Notifications | Quatre types, `info`, `success`, `warning` (ou `warn`) et `error`. Les répétitions avant disparition affichent ×2, ×3. |
+| Menu | Liste avec titre. Choisis avec la souris, les flèches, Début/Fin ou Entrée, ou ferme la liste. |
 | Saisie | Une ligne de texte avec un libellé. |
 | Barre de progression | Une barre minutée que le joueur peut annuler. |
 

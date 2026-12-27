@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ A tükör alatt van a **gyorssáv**: a táska első öt helye, alapból az **5 6
 | Ctrl + klikk | Gyors mozgatás a másik oldalra (táska ↔ láda, vagy felvétel). |
 | Dupla klikk | Használat, felvétel, levétel vagy felszedés. |
 | Jobb klikk | Minden más: használat, felvétel, szétosztás, átadás, ledobás, vagy végleges eltüntetés (*Evanesco*). |
+| Gyorsbillentyű (5-9) | Nyitott táskánál mutass egy tárgyra, hogy az adott helyre kerüljön. Máshol az oda rendelt tárgyat használod. |
+| `/` vagy Ctrl + F | Keresés név, fajta és leírás alapján. Az Esc törli a keresést. |
+
+A kereső melletti **Rendezés** egyesíti az azonos halmokat, és fajta, majd név szerint rendez. A gyorssáv változatlan marad. Az oldalsó panelen a **Mindet elvesz** mindent átvesz, ami elfér, akár egy túl nehéz halom egy részét is. Itt is van **Rendezés**. Ládáknál a **Egyezők elpakolása** a már meglévő halmokhoz teszi a nálad lévő egyező tárgyakat.
+
+Húzás közben a súlysáv előre jelzi az eredményt („Még 2 kg fér el” vagy pirossal „300 g túlsúly”). A nem megfelelő vagy túlterhelt helyek már elengedés előtt pirosak. Osztáskor és átadáskor az **1**, **Fele** és **Mind** gombbal is választhatsz mennyiséget.
+
+Aki ugyanazt a ládát vagy a földön ugyanazokat a dolgokat nézi, azonnal látja a változásokat. Amit kapsz, rögtön megjelenik a nyitott táskádban.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Jobb klikk egy köpenyen a táskában" loading="lazy">
@@ -79,7 +87,7 @@ Az sb-core `items.json` fájljában bármelyik tárgynak adhatsz egy `gear` mez�
 
 A `personal` azt jelenti, hogy mindenki saját, privát ládát kap azon a helyen. A `shared` egyetlen kincsesláda, amibe mindenki belenyúlhat. A `job=` és a `house=` egy munkához vagy egy házhoz köti, a `stage=student` vagy a `stage=adult` pedig a diákokhoz, vagy azokhoz, akik már elhagyták a Roxfortot (így a hálótermi ládák az iskolában maradnak, a felnőtt tárolók pedig a felnőtteké). Keverd őket, ahogy tetszik. A név az, amit a végére írsz, semmi sem kerül hozzá. A `/stash list` megmutatja őket, a `/stash remove <id>` eltávolít egyet (a tartalma megmarad, így ha ugyanazzal az azonosítóval visszarakod, minden visszajön).
 
-A ládák az adatbázisba mentődnek (`sb_stashes` és `sb_stash_items`). A földön lévő dolgok nem: eltűnnek, ha `ground.minutes` ideig senki sem nyúl hozzájuk, vagy amikor a szerver újraindul.
+A tárolók az adatbázisba kerülnek (`sb_stashes` és `sb_stash_items`). Az első változást azonnal menti, a gyorsan következőket nagyjából 750 ms múlva együtt, így nem ír minden rekesznél külön. Leálláskor minden függő módosítást kiír. Kilépéskor menti a saját ládáidat, majd felszabadítja a memóriájukat. A földön hagyott tárgyak `ground.minutes` perc érintetlenség után vagy újraindításkor eltűnnek.
 
 ## Tárgyképek {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+A `refresh(player)` frissíti a nyitott táskát, ha az erőforrásod észrevétlenül módosítja a tartalmát. A `flush()` kiírja a függő változásokat, mielőtt közvetlenül olvasnád az `sb_stash_items` táblát.
+
+### Saját táskaképernyő készítése
+
+A lap a következő visszahívásokkal éri el a szervert: `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Ha `{ diff: true }` beállítással nyitod meg, műveletenként csak a változásokat kapod (`delta`). Nyitott ablaknál a szerver `inventory:delta` üzenetet is küld közös láda változásakor vagy pénz érkezésekor. A jelző nélkül továbbra is a teljes `view` érkezik a régi képernyőknek. Bezáráskor küldj `close` üzenetet a frissítések leállításához.

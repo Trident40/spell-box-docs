@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Naciśnij **F7** albo wpisz `/admin`. Po lewej otwiera się panel z sześcioma z
 
 | Zakładka | Co na niej jest |
 | --- | --- |
-| **Main** | Przełączniki noclipa, niewidzialności, trybu boga i numerów sesji nad głowami. Wylecz się, teleportuj do znacznika na mapie, skopiuj swoją pozycję. |
+| **Start** | Przełączniki Noclip, Niewidzialność, Tryb boga i numery sesji nad głowami. Ulecz się, teleportuj do znacznika na mapie lub skopiuj pozycję. **Oczekujące zgłoszenia** pokazują trzy najnowsze otwarte sprawy z przyciskiem *Biorę*. |
 | **Players** | Wszyscy online z pingiem i pracą. Kliknij kogoś, żeby otworzyć jego kartę. |
-| **Reports** | To, co gracze wysłali przez `/report`. Weź zgłoszenie, żeby reszta zespołu wiedziała, że się tym zajmujesz, a potem zamknij je z notatką. Gracz dostaje informację. |
+| **Zgłoszenia** | Wiadomości graczy wysłane przez `/report`. Podejmij zgłoszenie, by zespół i gracz wiedzieli, że się nim zajmujesz. Zamknij je z notatką, a gracz dostanie kolejne powiadomienie. |
 | **History** | Każdy ban, ostrzeżenie, kick, notatka i edycja postaci, z wyszukiwaniem. Jest filtr na bany, które wciąż obowiązują. |
 | **Log** | Co robi reszta administracji, na żywo. |
 | **Server** | Ogłoszenia, zaplanowane restarty, czas gry i pogoda. |
+
+Klawisze od `1` do `6` przełączają karty, a `/` przenosi do wyszukiwarki graczy. **Esc** najpierw opuszcza aktywne pole tekstowe, a za drugim razem zamyka menu. Menu skaluje się na ekranach 1440p i 4K.
 
 Karta gracza stoi obok menu. Na górze są przyciski: wiadomość, idź do, przyciągnij, odeślij z powrotem, podgląd, zamrożenie i leczenie, potem wszystko do [edycji postaci](#editing-a-character), a dalej ostrzeżenie, kick, ban i notatka. Pod spodem są jego dane (identyfikator Spell-Box, ping, mapa, postać, pieniądze, historia szkolna, poziom, zaklęcia, IP i pozycja) i cała jego historia.
 
@@ -73,7 +75,23 @@ Panel webowy działa w samym sb-admin. Nie trzeba niczego więcej instalować.
 | **Staff roles** | Kto ma jaką rolę. Rozdawaj role albo je odbieraj (wymaga `admin.roles`). |
 | **Server** | Ogłoszenie, restart za kilka minut, wyrzucenie wszystkich, czas gry i pogoda. |
 
-Sesja trwa `web.sessionHours` (12). Co 15 sekund panel sprawdza, czy dana osoba wciąż ma `admin.panel`, więc odbierz komuś rolę, a od razu wylatuje. Próby logowania mają limit na IP. Adresy IP i identyfikatory sprzętu widzą tylko osoby z `admin.ban`.
+Przeglądarka otrzymuje zmiany pulpitu, licznika zgłoszeń i konsoli na żywo bez ciągłego odpytywania. Dane liczbowe pulpitu docierają co 10 sekund.
+
+**Konsola na żywo** filtruje według poziomu i tekstu, uzupełnia polecenia klawiszem **Tab** i zachowuje historię po odświeżeniu strony. Po przewinięciu w górę zobaczysz przycisk nowych wierszy zamiast powrotu na dół. W całym panelu `/` przenosi do wyszukiwarki, a **Alt+1** do **Alt+8** zmieniają strony.
+
+Sesja trwa `web.sessionHours` godzin (12). Co 15 sekund panel sprawdza `admin.panel`. Po odebraniu roli następna kontrola kończy dostęp i natychmiast zamyka strumienie, tak jak przy wylogowaniu. Liczba prób logowania jest ograniczona dla każdego IP. Tylko osoby z `admin.ban` widzą adresy IP i identyfikatory sprzętu.
+
+### Jak panel się chroni
+
+- Panel sprawdza `Origin` i `Sec-Fetch-Site`, odrzucając żądania z innych stron, aby nie mogły korzystać z sesji członka zespołu.
+- Wysyłaj zmiany jako JSON (inaczej `415`). Treść ponad 64 KB skutkuje `413`. Na sesję przypada 120 zmian na minutę, potem otrzymasz `429` z `Retry-After`.
+- Każda odpowiedź zawiera zaostrzone nagłówki bezpieczeństwa. Gdy `web.publicUrl` zaczyna się od `https://`, ciasteczko sesji otrzymuje atrybut `Secure`, a panel wysyła HSTS.
+- Panel ufa `X-Forwarded-For` tylko przy ustawionym `web.publicUrl` i żądaniu z tego samego komputera (twojego odwrotnego proxy). W przeciwnym razie używa bezpośrednio widocznego adresu.
+- Pliki panelu trafiają do pamięci podręcznej z ETag i są przesyłane po kompresji Brotli lub gzip. Dzięki temu panel otwiera się szybko nawet na wolnym łączu.
+
+::: details Jeśli używasz API panelu
+Strumień wysyła przy połączeniu `hello`, następnie `logs` (wiele wierszy konsoli zamiast pojedynczego `log`), `stats` (dane pulpitu co 10 sekund) i `counts` (otwarte zgłoszenia). `GET /api/counts` zwraca te same liczniki, a `GET /api/dashboard?points=N` dodaje ostatnie `N` punktów wykresu graczy. W grze wywołania zwrotne `sb-admin:open` i `sb-admin:refresh` zawierają teraz `latestReports`.
+:::
 
 ## Edycja postaci
 
@@ -126,7 +144,7 @@ Każdy gracz może wpisać:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Liczba na początku wskazuje tego gracza. Administracja online dostaje zgłoszenie od razu w obu panelach. Jeśli nikogo nie ma, jest zapisywane i czeka w zakładce Reports. Jest cooldown (`reports.cooldownSeconds`), żeby nikt nie spamował.
+Numer na początku wskazuje gracza. Zespół online od razu widzi zgłoszenie w obu panelach. Jeśli nikogo nie ma, czeka ono na karcie Zgłoszenia i w sekcji **Oczekujące zgłoszenia** na karcie Start. Gracz dostaje wiadomość, gdy ktoś podejmie sprawę. Zamkniętego zgłoszenia nie można zamknąć ponownie, nawet przez inną osobę. Przerwa (`reports.cooldownSeconds`) zapobiega spamowi.
 
 ## Restarty
 

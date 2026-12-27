@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: เฟรมเวิร์กโรลเพลย์สำหรับ ArcaneMP
@@ -9,8 +9,8 @@ hero:
   text: เฟรมเวิร์กโรลเพลย์สำหรับ ArcaneMP
   tagline: ทุกตัวละครเริ่มต้นเป็นนักเรียนฮอกวอตส์ ผ่านพิธีคัดสรร เข้าเรียน ฝึกคาถา สอบ N.E.W.T. แล้วออกไปใช้ชีวิตในโลกเวทมนตร์
   image:
-    src: /icon.svg
-    alt: สัญลักษณ์ Spell-Box กล่องทองคำที่เปิดออกและมีประกายพุ่งขึ้นมา
+    src: /spell-box-approved.webp
+    alt: "ตัวอักษร Spell-Box สีทองประดับลวดลายและหีบต้องมนตร์ที่เปล่งแสงเวทสีม่วง"
   actions:
     - theme: brand
       text: เริ่มเลย

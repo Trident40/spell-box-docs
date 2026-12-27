@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Alles wat je ziet terwijl je speelt: de HUD, de meldingen, het zijmenu, de tekst
 
 **Rechtsboven**
 
-- **Waar en wanneer.** Kasteel Zweinstein (en welke verdieping), Zweinsveld of de Hooglanden, afgelezen van de minimap van het spel. Ernaast de kasteelklok, als [`sb-school`](/modules/sb-school#the-school-day) de tijd in het spel regelt, met een zon overdag en een maan 's nachts.
+- **Plaats en tijd.** De minikaart toont kasteel Zweinstein met verdieping, Zweinsveld of de Hooglanden. Als [`sb-school`](/modules/sb-school#the-school-day) de speltijd regelt, zie je daarnaast de kasteelklok met zon of maan. Ze wisselen bij zonsopgang en zonsondergang.
 - **De naamkaart.** Het afdelingswapen (de eigen wapens van Spell-Box, te vervangen met [`crests`](#config)), de naam, het sessienummer (het nummer dat mensen in commando's typen), en dan afdeling en jaar, of voor volwassenen hun baan en een label **In dienst**.
-- **De beurs.** Galjoenen, Sikkels en Knoeten. Geld dat binnenkomt glinstert en zweeft weg als "+ 3S"; geld dat eruit gaat doet hetzelfde in rood. Volwassenen zien hun kluis bij Goudgrijp eronder.
-- **De tracker.** Regels die andere resources met een aftelling op het scherm houden. `sb-school` zet daar de les die bezig is, daarna lunch, vrije tijd en avondklok. Jouw resource kan dat ook, zie [hieronder](#putting-things-on-the-tracker).
+- **De beurs.** Galjoenen, Sikkels en Knoeten. Bij inkomsten loopt de teller op en zweeft het verschil weg als ‘+ 3S’. Bij uitgaven telt hij af in rood. Volwassenen zien daaronder hun kluis bij Goudgrijp.
+- **De tracker.** Andere modules tonen regels met een afteller. `sb-school` toont de les, lunch, vrije tijd en avondklok. Regels schuiven in en uit. [Hieronder](#putting-things-on-the-tracker) lees je hoe je eigen regels toevoegt.
 
 **Midden onder**, uit de buurt van de minimap van het spel
 
@@ -34,7 +34,11 @@ Alles wat je ziet terwijl je speelt: de HUD, de meldingen, het zijmenu, de tekst
   <figcaption>Een Schouwer op patrouille, op een bezem.</figcaption>
 </figure>
 
-Ga je neer, dan wordt het scherm donker en staat er **Zwaargewond** tot je weer overeind bent. De hele HUD vervaagt zolang het pauzemenu van het spel open is, zolang het personagescherm te zien is, en zolang het scherm van een andere resource open staat (de tas, een winkel: alles wat het scherm claimt met `createManagedView`). Hij schaalt mee met de hoogte van het scherm.
+Als je neervalt wordt het scherm donker en zie je **Zwaargewond** tot je opstaat. Het kaartje vervaagt en alleen je gezondheid blijft zichtbaar. Adem, bezem en rijdier verdwijnen tijdelijk. Het HUD verdwijnt bij pauze, personagekeuze en schermen zoals tas en winkel die `createManagedView` gebruiken. Een zijmenu schuift de naamkaart weg en een tekstveld dimt het HUD. De grootte volgt de schermhoogte en op smalle schermen ook de breedte.
+
+Bij volle gezondheid en adem, zonder rijdier of vlucht en zonder nieuws in beurs of tracker vervagen de meters en naamkaart na `fadeWhenIdle` seconden. Zodra iets verandert komen ze terug.
+
+De voortgangsbalk staat boven de meters en schuift mee omhoog tijdens het rijden. Identieke meldingen krijgen een teller (×3) zolang de eerste zichtbaar is.
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Weinig gezondheid, buiten adem, op een Terzieler" loading="lazy">
@@ -58,7 +62,8 @@ Ga je neer, dan wordt het scherm donker en staat er **Zwaargewond** tot je weer 
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Een paar die handig zijn om te weten:
 - `vitals: "bottom-left"` zet de meters in de hoek, voor als je spelers de minimap uitzetten.
 - `crests` is waar de afdelingswapens vandaan komen, met `{house}` erin. Standaard zijn dat de vier wapens die in `dist/ui/crests/` van sb-ui zitten (personagekeuze en de editor gebruiken dezelfde afbeeldingen). Zet je eigen bestanden eroverheen, of laat het naar een webadres wijzen. Laadt een afbeelding niet, dan verschijnt er een getekend schild.
 - `hideGameHud` verbergt onderdelen van de eigen HUD van het spel tijdens het spelen. Als een personage laadt, somt de clientconsole de namen op die het spel kent.
+- `fadeWhenIdle` bepaalt na hoeveel rustige seconden de meters en kaart vervagen (0 tot 600). Met `0` blijven ze volledig zichtbaar.
+
+### Licht en snel
+
+Het HUD leest het spel tien keer per seconde tijdens sprinten, op adem komen, rijden of vlak na een treffer. Anders vijf keer en tijdens pauze nog minder. Adem volgt de verstreken tijd tussen metingen en blijft onafhankelijk van de beeldsnelheid.
+
+De pagina ontvangt alleen wijzigingen en werkt bestaande onderdelen bij. Animaties verschuiven of vervagen ze zonder achtergrondvervaging achter de kaart. Bij herbouw ontvangt de pagina meteen de meters, instellingen en tracker.
 
 ## Hoe je het gebruikt
 
@@ -116,8 +128,8 @@ Zelfde sleutel, zelfde regel: stuur je hem nog een keer, dan vervangt hij de oud
 | Onderdeel | Waar het voor is |
 | --- | --- |
 | HUD | Wie je bent, je beurs, gezondheid, adem, waar je bent, de tijd en wat er bezig is. Werkt zichzelf bij. |
-| Meldingen | Pop-ups in drie smaken: `info`, `success` en `error`. |
-| Menu | Een lijst met een titel. De speler kiest er één of sluit hem. |
+| Meldingen | Vier soorten berichten, `info`, `success`, `warning` (of `warn`) en `error`. Herhalingen tijdens de weergave krijgen ×2, ×3 enzovoort. |
+| Menu | Een lijst met titel. Kies met muis, pijlen, Home/End en Enter of sluit het menu. |
 | Invoer | Eén regel tekst met een label. |
 | Voortgangsbalk | Een balk met een timer die de speler kan annuleren. |
 

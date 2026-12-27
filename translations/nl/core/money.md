@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Geld
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Een negatief bedrag haalt juist geld weg. Het geeft `false` terug als het niet kan (geen personage, geen rekening met die naam, of er staat niet genoeg op).
+
+Wordt het personage na het uitloggen nog opgeslagen, dan wacht `addOffline` met schrijven tot dat klaar is. Zo gaat de betaling niet verloren. Dat duurt meestal enkele milliseconden.
 
 Voor een echte overboeking van kluis naar kluis, met de kosten van de kobolden en een notitie op beide afschriften, gebruik je liever [`sb-gringotts`](/modules/sb-gringotts).
 

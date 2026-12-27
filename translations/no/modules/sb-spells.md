@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Som standard kan karakterer bare kaste det de faktisk har lært. `sb-spells` bruker spillets egne formellåser til dette, så en formel du ikke kan er rett og slett ikke der, akkurat som tidlig i enspillerspillet.
 
-Tar du bort en formel, låses den igjen og fjernes fra formelsettene til karakteren.
+Når du trekker tilbake en formel, låses den igjen og fjernes fra figurens formelsett. Spilleren ser «Accio har gått i glemmeboka.» Ved figurbytte låses formler bare den forrige kjente. Laster spillet fortsatt, aktiveres låsene straks det er klart.
+
+Når du lærer en formel, spilles spillets egen leksjon av. Tre formler fra én bok spilles i tur og orden. Under en filmsekvens eller med en meny åpen venter leksjonen til det er over.
 
 Det er dette som gjør at skolen *betyr noe*. En førsteklassing kan virkelig ikke kaste Stupefy før noen har lært dem det.
 
 ## Formelnavn
 
 Formler har de navnene spillet gir dem: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco` og så videre. Bruk de samme navnene i `subjects.json`, i `starterSpells` og i kode.
+
+Stabskommandoer skiller ikke mellom store og små bokstaver. `/teachspell 3 accio` lærer bort samme Accio som timen i Formler, uten dubletter.
 
 ## Config
 

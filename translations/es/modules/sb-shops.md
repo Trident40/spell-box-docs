@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Mostradores a los que los jugadores se acercan para gastarse sus galeones. Hay tres tipos:
 
 - **Tiendas del Ministerio.** Las pone el staff y llena los estantes a partir de una lista de precios. El género nunca se agota y las monedas salen de la economía, así que van bien para lo básico: dulces, pergamino, alguna que otra Wiggenweld.
-- **Tiendas de oficio.** Las lleva un trabajo de `jobs.json` (el Boticario, Las Tres Escobas, el Fabricante de varitas). Cualquiera con ese trabajo llena los estantes desde su morral, los rangos altos ponen los precios y el jefe se queda la recaudación. Para contratar en estas se usa el propio menú `/boss` del trabajo en sb-jobs.
+- **Tiendas de oficio.** Las lleva un trabajo de `jobs.json` (el Boticario, Las Tres Escobas, el Fabricante de varitas). Cualquiera con ese trabajo llena los estantes desde su morral, los rangos altos ponen los precios y el jefe se queda la recaudación. Desde la pestaña **Personal** del mostrador, el jefe contrata, asciende, degrada y despide con las mismas reglas que en `/boss` de sb-jobs.
 - **Tiendas con escritura.** Locales vacíos con una escritura a la venta. Quien la compra pasa a ser el **Propietario**: llena los estantes, pone los precios, contrata a su propio personal y se queda la caja. Puede traspasar la escritura a otra persona por un precio o revendérsela al Ministerio.
 
 Cada venta en una tienda de oficio o con escritura va a la caja de la propia tienda, menos la tasa comercial del Ministerio (un 5 % por defecto). La caja tiene un libro de cuentas, así el dueño ve quién vendió qué y quién sacó dinero.
@@ -26,6 +26,12 @@ Mantén Alt izquierdo y mira el mostrador (sb-3rdeye), o quédate allí y escrib
 | Leer la escritura | Todo el mundo, en locales que están en venta |
 
 La página del mostrador tiene pestañas para todo lo que se te permite hacer: **Estantes** (una cesta, pagando desde tu monedero o tu cámara de Gringotts), **Compramos**, **Trastienda** (género desde tu morral, precios, la lista de "compramos", el cartel de Abierto/Cerrado), **Caja**, **Personal** y **Escritura**.
+
+Los precios se ven en galeones de oro, sickles de plata y knuts de bronce. El campo muestra lo que has escrito («5 galeones, 3 sickles») antes de guardar.
+
+Haz clic en un artículo para añadir uno a la cesta, Mayús y clic para cinco o clic derecho para quitar uno. Cada fila tiene **−** / **+** y un campo de cantidad. Ves cuánto te quedará o te falta. **Compramos** ofrece el mismo selector con **Todo** y el botón de venta indica cuánto cobrarás.
+
+Con `1` a `6` cambias de pestaña, con `/` buscas en los estantes y con `Esc` cierras el mostrador. Todos los que lo tengan abierto ven al instante las compras, ventas y reposiciones.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="El mostrador: estantes y una cesta" loading="lazy">
@@ -44,12 +50,14 @@ La página del mostrador tiene pestañas para todo lo que se te permite hacer: *
 | Poner género en los estantes y retirarlo | ✓ | ✓ | ✓ | ✓ |
 | Poner precios y la lista de "compramos", girar el cartel | | ✓ | ✓ | ✓ |
 | Ver la caja y su libro de cuentas, ingresar dinero | | | ✓ | ✓ |
-| Contratar, ascender, degradar y despedir (por debajo de su propio rango) | | | ✓ | ✓ |
+| Contratar, ascender, degradar y despedir (rangos inferiores) | | | ✓ | ✓ (jefes de oficio mediante sb-jobs) |
 | Sacar dinero de la caja, traspasar o vender la escritura | | | | ✓ |
 
 En las tiendas de oficio los rangos salen del trabajo: el rango 0 es dependiente, los rangos superiores son tenderos y el rango `isBoss` del trabajo es el jefe. El staff con `admin.shops` puede llevar los estantes y el personal de cualquier tienda, pero no puede vaciar la caja de nadie.
 
-El personal nuevo siempre empieza como Dependiente y tiene que aceptar la oferta. Cualquiera puede dejar su puesto desde la pestaña Personal.
+El personal nuevo empieza como Dependiente y debe aceptar la oferta. Todos pueden dimitir en Personal. En las tiendas de oficio los dependientes solo pueden consultar la lista y usar su propio botón de dimisión.
+
+Cada venta, pago y cambio de escritura se guarda junto a su apunte en una sola transacción. Así cuadran la caja y su historial. Solo puede haber una oferta abierta por escritura.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="La caja y su libro de cuentas" loading="lazy">
@@ -102,3 +110,5 @@ Las listas de precios iniciales venden algunas cosas que no están en el `items.
 ## Para desarrolladores
 
 Otros recursos pueden llenar estantes, ingresar en cajas, frenar una venta o cambiar un precio. Mira la [API de tiendas](/api/shops) para el export `shops`, y la [referencia de eventos](/reference/events#shops) para `shop:purchased`, `shop:sold` y `shop:deedChanged`.
+
+Si creas tu propio mostrador, el servidor envía `shops:refresh` con la vista actualizada a quienes tengan la tienda abierta cada vez que cambian los estantes, la caja o el personal.

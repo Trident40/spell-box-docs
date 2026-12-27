@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Instalación
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning No cambies el nombre de las carpetas
-Los módulos encuentran `sb-core` por su nombre, y está configurado para arrancar antes que todo lo demás. Si lo renombras, nada lo encuentra.
+Los módulos buscan `sb-core` por nombre y este arranca primero. Si le cambias el nombre, nada lo encontrará. Lo mismo pasa con `sb-ui`. `sb-jobs`, `sb-gringotts` y `sb-shops` arrancan después y no funcionan sin él.
 :::
 
 No tienes por qué usar los quince. Solo `sb-core` es obligatorio. En [los módulos](/modules/) verás qué pasa si dejas fuera cada uno.

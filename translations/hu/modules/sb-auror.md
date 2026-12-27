@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Alapból két munka a `jobs.json`-ból bűnüldözés. Minden jogkör egy rangt�
 | Elfogatóparancs kiadása | Rangidős auror (2) | Járőrkapitány (2) |
 | Ügy megkegyelmezése | Az Auror Parancsnokság vezetője (3) | soha |
 
-A tiszteknek szolgálatban kell lenniük (`/duty`), hacsak ki nem kapcsolod a `dutyRequired` beállítást. Mindkét testület legfelső rangja a főnök, így ők vesznek fel, bocsátanak el és léptetnek elő a szokásos [főnöki menüből](/modules/sb-jobs#running-a-workplace).
+A tiszteknek szolgálatban kell lenniük (`/duty`), hacsak ki nem kapcsolod a `dutyRequired` beállítást. Minden testületet a legmagasabb rangú tag vezet. A [vezetői oldalon](/modules/sb-jobs#running-a-workplace) (`/boss`) vagy az Auror Főparancsnokság **Személyzet** lapján vehet fel, bocsáthat el és léptethet elő embereket.
 
 ## Az utcán
 
@@ -39,16 +39,17 @@ Parancsok is vannak, arra az esetre, ha a szem épp nincs kéznél: `/incarcerou
 
 ## Az Auror Parancsnokság
 
-Az **F5** (vagy a `/auror`) nyitja meg a tiszteknek. A játékosok átállíthatják a gombot a játék Controls menüjében.
+A tisztek az **F5** billentyűvel vagy a `/auror` paranccsal nyitják meg. A billentyű a játék vezérlési beállításainál módosítható. Az **1** és **5** közötti számok lapot váltanak, a **/** a keresőre ugrik, az **Enter** jóváhagyja, az **Esc** bezárja a párbeszédablakot.
 
-- **Ügyirat**: válaszd ki a gyanúsítottat (bárkit a városban, vagy egy állampolgári azonosítót annak, aki nincs itt), jelöld be a vádpontokat, írj jegyzetet, és válassz: figyelmeztetés, bírság, fogdacella vagy Azkaban. A bírság és az idő a vádpontokból adódik össze. A bírság előbb az erszényből jön, aztán a széfből. Amit nem tud kifizetni, az fel van jegyezve az ügyben.
+- **Ügyirat**. Válassz gyanúsítottat a városban lévők közül, távollévőnél add meg a polgárazonosítót vagy az ügyszámot. Jelöld be a vádpontokat, írj megjegyzést, majd válassz figyelmeztetést, bírságot, fogdát vagy azkabani büntetést. A bírság és a két büntetési idő menet közben összeadódik. Az ügyet csak az **ítéletlap** ellenőrzése után rögzíti a rendszer. A bírságot távollétben is először az erszényből, majd a széfből vonja le, szükség esetén mindkettőből. A tartozás bekerül az aktába. A távollévőt figyelmeztetheted vagy megbírságolhatod. Elzárás helyett az **Inkább körözést adok ki** lehetőséget kapod.
 - **Körözött**: a nyitott elfogatóparancsok pergamenplakátokként. Adj ki újat indokkal és opcionális jutalommal, vagy vonj vissza egyet. Ha ügyet nyitsz valaki ellen, az elfogatóparancsai teljesülnek.
-- **Nyilvántartás**: egy ember minden ügye és elfogatóparancsa, az összes bírsággal és azkabani büntetéssel. A Parancsnokság vezetői itt megkegyelmezhetnek egy ügyet: aktában marad, megkegyelmezettként jelölve, és ha még bent ül, kiengedik.
+- **Nyilvántartás**. Név, polgárazonosító, ügyszám vagy körözési szám alapján a távollévőket is megtalálod. Az adatlap minden ügyet és körözést felsorol, összesíti a bírságokat, tartozásokat és azkabani ítéleteket. A vezetők kegyelmet adhatnak. Az ügy jelöléssel megmarad, a még fogva tartott személy kiszabadul.
 - **Őrizet**: mindenki, aki cellában vagy Azkabanban van, mennyi idejük van még hátra, és egy gomb a korábbi szabadításhoz.
+- **Személyzet** (csak a testület vezetőjének). Látod a városban lévő tagok rangját és szolgálati állapotát. Módosíthatod beosztottjaid rangját, elbocsáthatod őket, vagy a kezdő rangot ajánlhatod fel valakinek a városban. Ő a saját képernyőjén válaszol. A szokásos feltételek érvényesek, és futnia kell az [sb-jobs](/modules/sb-jobs) modulnak.
 
 ## Cellák és Azkaban
 
-Az idő csak akkor telik, ha a fogoly a városban van, így senki sem tudja kilépéssel kivárni a büntetését. Aki túl messzire kóborol, azt visszahúzza. Amikor letelt az idő, a szabadulási ponton engedik ki.
+A büntetés csak a városban telik, így a kilépés nem segít. Aki túl messzire megy, azt visszaviszi a játék, és szól neki. A büntetés végén a szabadulási pontra kerül. Akit távollétében korábban kiengednek (kegyelem, **Őrizet**, `/release`), visszatéréskor ott találja magát a pálcájával.
 
 A helyeket a stáb állítja be a játékban. Állj oda, ahova szeretnéd, és írd be:
 
@@ -96,5 +97,7 @@ A `config/auror.json` a szerver első indításakor íródik meg. Alább azok a 
 ## Fejlesztőknek
 
 Más erőforrások a [`getAuror()`](/api/auror) segítségével férnek hozzá mindehhez: megnézhetik, meg van-e kötözve valaki, ügyet nyithatnak, elfogatóparancsot adhatnak ki, nyilvántartást olvashatnak. Az [események](/reference/events#auror) szólnak, amikor valakit megkötöznek, vád alá helyeznek, bezárnak vagy kiengednek.
+
+A hivatal visszahívásokkal éri el a szervert. A 0.2.35 új hívásai a `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` és `sb-auror:recruit`. Az adatlap az `online` és `totals` mezőt is visszaadja. Két migráció automatikusan lefut. A `006_lookups` indexeli a keresést és a körözési listát, a `007_pending` megjegyzi a távollétben szabadultakat.
 
 Minden tiszti művelet bekerül az [sb-admin](/modules/sb-admin) tevékenységnaplójába is, a [`getAdmin().log()`](/api/admin#log) hívással.

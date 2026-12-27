@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Quattro file in `sb-core/config/`. Tutti i dettagli nel [riferimento della confi
 
 | Comando | Cosa fa |
 | --- | --- |
-| `spellbox save` | Salva subito ogni personaggio in gioco. |
+| `spellbox save` | Salva subito i personaggi in gioco con modifiche in sospeso e indica quanti e in quanto tempo. |
+| `spellbox stats` | Giocatori attivi, code dei salvataggi e del registro monetario, contatori dei limiti di frequenza e memoria usata. |
 | `spellbox players` | Elenca chi è in gioco, con i numeri di sessione. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Gli stessi strumenti per gli account che hai in gioco. |
 | `sbcheck [session]` | Chiede al gioco dei giocatori [chi ha il loro mouse e la loro tastiera](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | Gli ultimi [errori](/core/error-box), o uno completo. |
+
+## Cosa vedi nella console
+
+Oltre agli errori, sb-core registra in breve l’attività del server.
+
+- Quale personaggio viene caricato per chi, quando esce e quanto ha giocato.
+- Un avviso se il salvataggio al minuto rallenta e per [ogni query lenta](/core/database#slow-queries).
+- Quanti personaggi salva allo spegnimento.
+- La causa precisa quando [MySQL è irraggiungibile](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) o una migrazione fallisce.
+
+Un callback rifiuta dati non validi con un breve avviso nella console senza mostrare il riquadro rosso di errore.
 
 ## Cosa esporta
 

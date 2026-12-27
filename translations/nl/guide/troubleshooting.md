@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Er is iets stuk
@@ -8,7 +8,18 @@ De gebruikelijke verdachten, en wat je aan elk kunt doen.
 
 ## sb-core zegt dat hij niet kan inloggen op MySQL
 
-Bij een gloednieuwe installatie is dat normaal, zie [stap 3 van installeren](/guide/installation#_3-start-once-it-s-meant-to-complain). Controleer anders het `database.mysql`-blok in `sb-core/config/core.json`:
+Bij een nieuwe installatie is dat normaal, zie [stap 3 van de installatie](/guide/installation#_3-start-once-it-s-meant-to-complain). Het bericht geeft de MySQL-code en de gebruikelijke betekenis.
+
+| Code | Gebruikelijke oorzaak |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Onjuiste gebruikersnaam of onjuist wachtwoord, of die gebruiker mag vanaf deze computer geen verbinding maken. |
+| `ER_BAD_DB_ERROR` | De database bestaat nog niet. Maak die eerst aan. |
+| `ER_DBACCESS_DENIED_ERROR` | De gebruiker bestaat maar heeft geen toegang tot die database. Geef daar `GRANT ALL` op. |
+| `ECONNREFUSED` | Op dat adres en die poort luistert niets. Draait MySQL? |
+| `ENOTFOUND` | De hostnaam kan niet worden omgezet. Controleer `host` op typefouten. |
+| `ETIMEDOUT` | De verbinding verliep, mogelijk door een firewall of de verkeerde host. |
+
+Bij een fout die niet vanzelf overgaat, zoals een verkeerd wachtwoord, ontbrekende database of onjuiste hostnaam, stopt het meteen zonder nieuwe poging. Controleer anders het blok `database.mysql` in `sb-core/config/core.json`.
 
 - Klopt het wachtwoord? De standaard `change-me` is maar een opvuller.
 - Staat MySQL op een andere machine? Dan moet de gebruiker toegestaan zijn vanaf het adres van de gameserver, niet alleen vanaf `localhost`.

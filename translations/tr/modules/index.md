@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # Modüller
@@ -30,13 +30,13 @@ Spell-Box on beş resource'tan oluşur. Biri çekirdek, diğer on dördü onun �
 
 | Olmadan | Kaybettiğin | Bilmeye değer |
 | --- | --- | --- |
-| `sb-ui` | HUD (can, nefes, kese, saat, takipçi), bildirimler, menüler, metin girişi ve ilerleme çubukları. | Menü açan her şey iki dakika sonra `null` alır. Kendi arayüzünle değiştir ve aynı export'u koru. |
+| `sb-ui` | HUD (sağlık, nefes, kese, saat, takip), bildirimler, menüler, giriş alanları ve ilerleme çubukları. | Menü açan her çağrı iki dakika sonra `null` alır. `sb-jobs`, `sb-gringotts` ve `sb-shops`, adı `sb-ui` olan bir kaynağa bağlıdır ve onsuz başlamaz. Kendi arayüzünle değiştirirsen adı ve dışa aktarımı koru. |
 | `sb-login` | Giriş sayfası. | `core.json` içinde `accounts.login` değerini de `false` yap, yoksa oyuncuların giriş yapacak bir şeyi olmaz. |
 | `sb-characters` | Karakter seçimi ve oluşturucu. | Karakter seçmek için *bir şeye* ihtiyacın var. `sb.characters` üzerine kendininkini yaz. |
 | `sb-school` | Hogwarts'la ilgili her şey. | Sadece yetişkinlere yönelik bir sunucu için `characters.startingStage` değerini `"graduate"` yap. |
 | `sb-spells` | Büyü takibi ve kilitler. | Herkes her şeyi yapabilir ve dersler büyü öğretmeyi bırakır. |
 | `sb-jobs` | Görev, maaşlar, iş panosu, patron araçları. | Meslekler çekirdekte veri olarak hâlâ var, yani `player.setJob` hâlâ çalışır. |
-| `sb-gringotts` | Banka komutları ve menüsü. | Kasa bakiyeleri hâlâ var, sadece gidilecek bir gişe yok. |
+| `sb-gringotts` | Banka komutları ve gişe sayfası. | Kasa bakiyeleri kalır, yalnızca gidilecek bir gişe olmaz. |
 | `sb-inventory` | Çanta ekranı, kıyafetler, zulalar ve `/give`. | Eşyalar hâlâ var ve API üzerinden kullanılabilir. |
 | `sb-leveling` | Seviyeler, XP çubuğu, `/level` ve seviye atlama anı. | Herkes 1. seviye sayılır, yani daha yüksek bir `requires.level` isteyen mesleklere ulaşılamaz. |
 | `sb-billboards` | Dünyadaki panolar ve `/billboard`. | Başka hiçbir şey kullanmıyor. Zaten asılı panolar, modül geri geldiğinde kullanılmak üzere kayıtlı kalır. |
@@ -50,6 +50,7 @@ Spell-Box on beş resource'tan oluşur. Biri çekirdek, diğer on dördü onun �
 Her modül `sb-core`'a bağlıdır. Bunun ötesinde:
 
 - Menü ya da ilerleme çubuğu açan her şey onu çizmesi için `sb-ui` ister.
+- `sb-jobs`, `sb-gringotts` ve `sb-shops` modüllerinin Spell-Box tarzında kendi sayfaları vardır. `sb-ui` çalışır durumda olmalıdır. Ardından otomatik olarak başlarlar.
 - `sb-school`, `sb-spells` varsa büyüleri onun üzerinden öğretir.
 - `sb-3rdeye`'ın oyuncu seçenekleri `sb-inventory`, `sb-jobs` ve `sb-school`'a dayanır ve her biri yalnızca ihtiyaç duyduğu modül çalışıyorsa görünür.
 - `sb-jobs`, `sb-gringotts` çalışsa da çalışmasa da maaşları kasaya öder.

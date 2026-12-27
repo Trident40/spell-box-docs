@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Alt du ser mens du spiller: HUD-en, varslene, sidemenyen, tekstfeltet og fremdri
 
 **Øverst til høyre**
 
-- **Hvor og når.** Galtvort slott (og hvilken etasje), Galtvang eller Høylandet, lest av spillets minikart. Ved siden av står slottsklokken, når [`sb-school`](/modules/sb-school#the-school-day) styrer tiden i spillet, med en sol om dagen og en måne om natten.
+- **Sted og tid.** Minikartet viser Galtvort slott og etasjen du er i, Galtvang eller Høylandet. Når [`sb-school`](/modules/sb-school#the-school-day) styrer tiden, vises slottsklokka ved siden av. Sol og måne bytter plass ved daggry og skumring.
 - **Navnekortet.** Husvåpenet (Spell-Box sin egen våpenkunst, som kan byttes ut med [`crests`](#config)), navnet, øktnummeret (det folk skriver i kommandoer), og så hus og årstrinn, eller for voksne jobben og et **På vakt**-merke.
-- **Pungen.** Galleoner, sigder og knuter. Penger som kommer inn glimter og svever bort som "+ 3S"; penger som går ut gjør det samme i rødt. Voksne får hvelvet sitt i Flirgots under.
-- **Følgelista.** Linjer andre ressurser holder på skjermen med en nedtelling. `sb-school` setter timen som pågår der, og så lunsj, fritid og portforbud. Din ressurs kan også gjøre det, se [lenger ned](#putting-things-on-the-tracker).
+- **Pungen.** Galleoner, sigder og knuter. Når penger kommer inn, teller myntene opp og forskjellen flyter bort som «+ 3S». Når du betaler, teller de ned og forskjellen vises i rødt. Voksne ser hvelvet sitt i Flirgots under.
+- **Sporing.** Andre ressurser viser linjer med nedtelling. `sb-school` viser timen, lunsj, fritid og portforbud. Linjene glir inn og ut. Se [nedenfor](#putting-things-on-the-tracker) for å legge til dine egne.
 
 **Nederst i midten**, unna spillets minikart
 
@@ -34,7 +34,11 @@ Alt du ser mens du spiller: HUD-en, varslene, sidemenyen, tekstfeltet og fremdri
   <figcaption>En auror på patrulje, på sopelime.</figcaption>
 </figure>
 
-Når du går i bakken, blir skjermen mørkere og viser **Alvorlig skadet** til du er oppe igjen. Hele HUD-en tones ut mens spillets pausemeny er åpen, mens karakterskjermen vises, og mens en annen ressurs sin skjerm er oppe (vesken, en butikk: alt som tar skjermen med `createManagedView`), og den skalerer med skjermhøyden.
+Når du faller om, blir skjermen mørkere og viser **Alvorlig skadet** til du er på beina igjen. Kortet tones ned, og bare helsen er synlig. Målerne for pust, sopelime og ridedyr skjules. HUD-en forsvinner i pausemenyen, ved figurvalg og når andre skjermer som vesken eller en butikk bruker `createManagedView`. Sidemenyen skyver navnekortet unna, og et tekstfelt demper HUD-en. Størrelsen følger skjermhøyden og på smale skjermer også bredden.
+
+Til fots med full helse og pust og uten endringer i pungen eller sporingen tones målerne og navnekortet ned etter `fadeWhenIdle` sekunder. De kommer tilbake straks noe endrer seg.
+
+Fremdriftslinja ligger over målerne og flytter seg opp med dem når du rir. Like meldinger som kommer mens varselet vises, telles på samme varsel (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Lite helse, andpusten, på en testral" loading="lazy">
@@ -58,7 +62,8 @@ Når du går i bakken, blir skjermen mørkere og viser **Alvorlig skadet** til d
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Noen som er verdt å kjenne:
 - `vitals: "bottom-left"` flytter målerne til hjørnet, hvis spillerne dine slår av minikartet.
 - `crests` er hvor husvåpnene hentes fra, med `{house}` i seg. Standard er de fire våpnene som følger med i `dist/ui/crests/` i sb-ui (karaktervalget og karakterskaperen bruker den samme kunsten). Legg dine egne filer over dem, eller pek den til en adresse. Lastes ikke et bilde, vises et tegnet skjold.
 - `hideGameHud` skjuler deler av spillets egen HUD mens du spiller. Når en karakter lastes, lister klientkonsollen navnene spillet kjenner til.
+- `fadeWhenIdle` angir hvor mange rolige sekunder det går før målerne og kortet dempes (0 til 600). Med `0` vises de alltid med full styrke.
+
+### Lav belastning
+
+HUD-en leser spillet ti ganger i sekundet når du spurter, henter deg inn, rir eller nettopp er truffet. Ellers fem ganger i sekundet og enda sjeldnere på pause. Pusten følger faktisk tid mellom avlesningene, uavhengig av bildefrekvensen.
+
+Siden får bare endringer og oppdaterer det som allerede er tegnet. Animasjonene flytter og toner elementer uten å gjøre bakgrunnen bak kortet uskarp. Bygges siden opp igjen, får den straks tilbake målere, innstillinger og sporing.
 
 ## Slik bruker du den
 
@@ -116,8 +128,8 @@ Samme nøkkel, samme linje: sender du den igjen, erstattes den. Med `startsInMs`
 | Del | Hva den er til |
 | --- | --- |
 | HUD | Hvem du er, pungen, helse, pust, hvor du er, klokka og hva som pågår. Oppdaterer seg selv. |
-| Varsler | Små meldinger i tre varianter: `info`, `success` og `error`. |
-| Meny | En liste med tittel. Spilleren velger én eller lukker den. |
+| Varsler | Fire typer, `info`, `success`, `warning` (eller `warn`) og `error`. Gjentakelser mens varselet vises, telles med ×2, ×3. |
+| Meny | Liste med tittel. Velg med mus, piltaster, Home/End og Enter eller lukk listen. |
 | Tekstfelt | Én tekstlinje med en etikett. |
 | Fremdriftslinje | En tidsstyrt linje spilleren kan avbryte. |
 

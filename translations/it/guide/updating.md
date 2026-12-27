@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Aggiornare
@@ -12,7 +12,7 @@ Le nuove versioni escono su [GitHub Releases](https://github.com/Trident40/spell
 
 1. Ferma il server.
 2. Fai un backup del database. (Dovresti farlo comunque. `mysqldump spellbox > backup.sql` ci mette pochi secondi.)
-3. In ogni cartella `sb-*`, sostituisci la cartella `dist/` e il `package.json` con quelli della cartella `resources` della nuova versione.
+3. In ogni cartella `sb-*` sostituisci la cartella `dist/` e il file `package.json` con quelli della cartella `resources` della nuova versione. Sostituiscili entrambi ogni volta e ovunque, perché `package.json` indica al server anche gli script e le pagine della risorsa.
 4. **Tieni le tue cartelle `config/`.** Non sovrascriverle.
 5. Avvia il server.
 
@@ -45,6 +45,12 @@ Le impostazioni nuove prendono in automatico il loro valore predefinito anche se
 ## Riavvia il server, non solo la risorsa
 
 Dopo l’aggiornamento, riavvia tutto il server e fai rientrare i giocatori. Riavviare singole risorse mentre la gente è connessa può lasciare il loro client con gli script vecchi.
+
+## Quando un modulo riceve una pagina
+
+A volte un modulo che girava solo sul server riceve uno script client e una pagina propria. Nella 0.2.35 succede a sb-gringotts e sb-jobs. Non serve altro. I nuovi file sono già in `dist/` ed elencati nel nuovo `package.json`. Se copi solo `dist/` e tieni il vecchio `package.json`, il server non carica mai la pagina e `/gringotts` o `/job` non mostrano nulla, senza avvisi.
+
+Queste pagine richiedono `sb-ui`, quindi lascialo in esecuzione.
 
 ## Risorse nuove in una versione
 

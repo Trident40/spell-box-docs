@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: Le framework de roleplay pour ArcaneMP
@@ -9,8 +9,8 @@ hero:
   text: Le framework de roleplay pour ArcaneMP
   tagline: Chaque personnage commence comme élève de Poudlard. Passe la Répartition, va en cours, apprends tes sorts, décroche tes ASPIC, puis lance-toi dans le monde des sorciers.
   image:
-    src: /icon.svg
-    alt: L’emblème de Spell-Box, une boîte dorée ouverte d’où jaillit une étincelle
+    src: /spell-box-approved.webp
+    alt: "Lettrage doré ornementé de Spell-Box et coffre enchanté baigné de lumière magique violette"
   actions:
     - theme: brand
       text: Commencer

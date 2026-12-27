@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Aperte **F7** ou digite `/admin`. Um painel abre à esquerda com seis abas:
 
 | Aba | O que tem nela |
 | --- | --- |
-| **Principal** | Botões para noclip, invisível, modo deus e números de sessão sobre as cabeças. Curar a si mesmo, teleportar para o marcador no mapa, copiar sua posição. |
+| **Início** | Ative ou desative Noclip, Invisível, Modo deus e os números de sessão sobre as cabeças. Cure-se, teletransporte-se até o marcador do mapa ou copie sua posição. **Denúncias aguardando** mostra as três denúncias abertas mais recentes, cada uma com o botão *Assumir*. |
 | **Jogadores** | Todo mundo online com ping e emprego. Clique em um para abrir o cartão dele. |
-| **Denúncias** | O que os jogadores enviaram com `/report`. Assuma uma para o resto da equipe saber que está com você, depois feche com uma nota. O jogador é avisado. |
+| **Denúncias** | O que os jogadores enviaram com `/report`. Assuma uma denúncia para avisar a equipe e o jogador. Encerre com uma nota para que o jogador receba outro aviso. |
 | **Histórico** | Todo banimento, aviso, kick, nota e edição de personagem, com busca. Tem um filtro para banimentos ainda valendo. |
 | **Log** | O que o resto da staff fez, ao vivo. |
 | **Servidor** | Anúncios, reinícios agendados, horário do jogo e clima. |
+
+As teclas de `1` a `6` mudam de aba e `/` leva à busca de jogadores. **Esc** sai primeiro do campo de texto ativo e fecha o menu no segundo toque. O menu se ajusta a telas 1440p e 4K.
 
 O cartão do jogador fica ao lado do menu. Em cima ficam os botões: mensagem, ir até, trazer, mandar de volta, espectar, congelar e curar, depois tudo para [editar o personagem](#editing-a-character), depois avisar, kickar, banir e nota. Abaixo ficam os dados (id do Spell-Box, ping, mapa, personagem, dinheiro, ficha escolar, nível, feitiços, IP e posição) e o histórico inteiro.
 
@@ -73,7 +75,23 @@ O painel web roda dentro do próprio sb-admin. Não tem mais nada para instalar.
 | **Cargos da staff** | Quem tem qual cargo. Dê ou tire cargos (precisa de `admin.roles`). |
 | **Servidor** | Anunciar, reiniciar em alguns minutos, kickar todo mundo, horário do jogo e clima. |
 
-Uma sessão dura `web.sessionHours` (12). A cada 15 segundos o painel confere se a pessoa ainda tem `admin.panel`, então se você tirar o cargo de alguém, ela sai na hora. As tentativas de login têm limite de frequência por IP. IPs e ids de hardware só aparecem para quem tem `admin.ban`.
+O navegador recebe as mudanças do painel geral, do contador de denúncias e do console ao vivo assim que ocorrem. Os números do painel chegam a cada 10 segundos, sem consultas repetidas.
+
+O **console ao vivo** filtra por nível e texto, completa comandos com **Tab** e mantém o histórico ao recarregar. Se você rolar para cima, aparece um botão de novas linhas sem levar você de volta ao fim. Em todo o painel, `/` leva à busca e **Alt+1** a **Alt+8** mudam de página.
+
+Cada sessão dura `web.sessionHours` horas (12). A cada 15 segundos o painel verifica `admin.panel`. Se você retirar a função, a próxima verificação encerra o acesso e fecha as transmissões imediatamente, como ao sair da conta. As tentativas de login são limitadas por IP. Só quem tem `admin.ban` vê os IPs e IDs de hardware.
+
+### Como o painel se protege
+
+- O painel verifica `Origin` e `Sec-Fetch-Site` e recusa solicitações de outros sites para impedir que usem a sessão de alguém da equipe.
+- Envie alterações em JSON (caso contrário, `415`). Corpos acima de 64 KB recebem `413`. Cada sessão permite 120 alterações por minuto, depois retorna `429` com `Retry-After`.
+- Cada resposta traz cabeçalhos de segurança mais rígidos. Se `web.publicUrl` começar com `https://`, o cookie da sessão recebe o atributo `Secure` e o painel envia HSTS.
+- O painel só confia em `X-Forwarded-For` quando `web.publicUrl` está definido e a solicitação vem da mesma máquina (seu proxy reverso). Caso contrário, usa o endereço que vê diretamente.
+- Os arquivos do painel ficam em cache com ETag e são enviados compactados com Brotli ou gzip para abrir rápido mesmo em conexões lentas.
+
+::: details Para quem usa a API do painel
+A transmissão envia `hello` ao conectar, `logs` (várias linhas do console em vez da linha única de `log`), `stats` (números do painel a cada 10 segundos) e `counts` (denúncias abertas). `GET /api/counts` retorna as mesmas contagens e `GET /api/dashboard?points=N` acrescenta os últimos `N` pontos do gráfico de jogadores. No jogo, os callbacks `sb-admin:open` e `sb-admin:refresh` agora incluem `latestReports`.
+:::
 
 ## Editando um personagem
 
@@ -126,7 +144,7 @@ Qualquer jogador pode digitar:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Um número no começo aponta aquele jogador. A staff online recebe na hora, nos dois painéis. Se não tiver ninguém, fica salva esperando na aba Denúncias. Tem um cooldown (`reports.cooldownSeconds`) para ninguém fazer spam.
+Um número no início indica o jogador. A equipe online recebe a denúncia na hora nos dois painéis. Se ninguém estiver online, ela fica salva na aba Denúncias e em **Denúncias aguardando** na aba Início. O jogador é avisado quando alguém assume. Não dá para encerrar uma denúncia já encerrada, mesmo que duas pessoas tentem. Um intervalo (`reports.cooldownSeconds`) evita spam.
 
 ## Reinícios
 

@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Cuatro archivos en `sb-core/config/`. Todos los detalles en la [referencia de co
 
 | Comando | Hace |
 | --- | --- |
-| `spellbox save` | Guarda ahora mismo todos los personajes en juego. |
+| `spellbox save` | Guarda de inmediato los personajes activos con cambios pendientes e indica cuántos y cuánto ha tardado. |
+| `spellbox stats` | Jugadores activos, colas de guardado y registro monetario, contadores de límites de frecuencia y uso de memoria. |
 | `spellbox players` | Lista quién está en juego, con los números de sesión. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Las mismas herramientas de cuentas que en el juego. |
 | `sbcheck [session]` | Pregunta a los juegos de los jugadores [qué tiene su ratón y su teclado](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | Los últimos [errores](/core/error-box), o uno completo. |
+
+## Qué aparece en la consola
+
+Además de los errores, sb-core registra brevemente la actividad del servidor.
+
+- Qué personaje carga cada jugador, cuándo se va y cuánto ha jugado.
+- Un aviso si tarda el guardado de cada minuto y por [cada consulta lenta](/core/database#slow-queries).
+- Cuántos personajes guarda al apagar.
+- La causa concreta si [no conecta con MySQL](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) o falla una migración.
+
+Si un callback recibe datos no válidos, los rechaza con un breve aviso en la consola sin mostrar un recuadro rojo de error.
 
 ## Qué exporta
 

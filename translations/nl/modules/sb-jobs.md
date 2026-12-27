@@ -1,10 +1,10 @@
 ---
-source: a7c2cd8c71
+source: e0fb8cf167
 ---
 
 # sb-jobs
 
-<div class="api-meta"><span class="tag server">Server</span></div>
+<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
 In dienst gaan en betaald worden. Om de paar minuten krijgt iedereen met een betaalde baan zijn loon in zijn kluis bij Goudgrijp. Banen met `dutyRequired` betalen alleen als je in dienst bent.
 
@@ -12,19 +12,33 @@ De banen zelf staan in `jobs.json` van `sb-core`, zodat elke resource dezelfde l
 
 De standaardset is echt tovenaarswerk: het Schouwersbureau, de Magische Wetshandhaving, Sint-Holisto, het Ministerie, Goudgrijp, een apotheker, een toverstokmaker, De Drie Bezemstelen en het personeel van Zweinstein.
 
+De eigen pagina’s in Spell-Box-stijl hebben [sb-ui](/modules/sb-ui) nodig. Deze module start erna.
+
+## Je baan
+
+Met `/job` open je Je baan. Ga in of uit dienst, bekijk je loon, de tijd tot je volgende betaling en alle rangen op je werk. Tijdens je dienst toont de HUD-tracker je status en de tijd tot je loon.
+
+`/duty` werkt ook via de chat. Zonder baan (standaard) krijg je een melding en kun je geen dienst beginnen.
+
 ## Het vacaturebord
 
-Banen met `"open": true` in `jobs.json` komen op het vacaturebord van het Ministerie (`/jobs`). Iedereen die aan de eisen voldoet, kan zich met `/applyjob` inschrijven op de laagste rang.
+Banen met `"open": true` in `jobs.json` hangen als perkament aan het prikbord van het Ministerie (`/jobs`), met beginrang en loon. Je ziet of je voldoet en wat er eventueel ontbreekt (een SLIJMBAL, een PUIST, een niveau). Wie voldoet, begint op de laagste rang via het briefje of `/applyjob`.
 
 Standaard zijn dat de Patrouille, het Ministerie, de apotheker, de toverstokmaker en De Drie Bezemstelen. Het Schouwersbureau, Sint-Holisto en Goudgrijp nemen mensen aan via hun bazen.
 
 ## Een werkplek runnen
 
-Elke baan heeft een hoogste rang die als `isBoss` gemarkeerd is: Hoofd van het Schouwersbureau, de waard van De Drie Bezemstelen, enzovoort. Vergeet de eigen `jobs.json` van een server er een te markeren, dan wordt de hoogste rang toch de baas, zodat elke werkplek altijd iemand heeft die kan aannemen, ontslaan en promoveren.
+Elke rang met `isBoss` heeft de leiding, net als de hoogste rang (Hoofd van het Schouwersbureau, waard van De Drie Bezemstelen enz.). Zelfs zonder markering in de eigen `jobs.json` kan de hoogste rang aannemen, ontslaan en bevorderen. De console meldt elke vergeten markering eenmaal bij het opstarten zodat je die kunt toevoegen.
 
-Bazen krijgen `/boss`, een menu met hun personeel dat in de stad is. Van daaruit kunnen ze iemand promoveren of degraderen naar elke rang onder hun eigen, iemand ontslaan of iemand nieuw aannemen.
+Als baas open je met `/boss` de personeelspagina. Je ziet het hele team, ook wie weg is, wie dienst heeft en wanneer de rest er voor het laatst was. Je kunt ondergeschikten bevorderen, terugzetten of ontslaan (twee keer bevestigen) en iemand in de stad aannemen.
 
-Een baanaanbod verschijnt bij de andere speler, die het kan accepteren of afslaan, dus niemand wordt bij verrassing aangenomen. En de eisen van de baan gelden nog steeds: zelfs het Hoofd van het Schouwersbureau kan niemand aannemen die de PUISTen niet heeft.
+De andere speler krijgt een aanbod om te aanvaarden of af te slaan. Voor verzending worden de eisen gecontroleerd en hoort de baas precies wat ontbreekt. Zelfs het Hoofd van het Schouwersbureau kan niemand zonder PUISTen aannemen. Per persoon kan één aanbod openstaan.
+
+### Afwezig personeel
+
+Ook afwezige medewerkers beheer je via de personeelspagina of met `/promote` en `/fire` en hun burger-ID. De wijziging wacht in het **personeelsboek** en gaat bij de volgende speelsessie in. Een uil vertelt van wie ze komt. Bij promotie blijft je dienst doorlopen.
+
+De tabel `sb_jobs_roster` voor het personeelsboek ontstaat bij de eerste start. Je hoeft niets in te stellen.
 
 ## Loon
 
@@ -47,13 +61,14 @@ Leerlingen krijgen geen loon. Ze krijgen in plaats daarvan [zakgeld](/modules/sb
 
 | Commando | Wie |
 | --- | --- |
-| `/job` | Je baan en loon. |
-| `/duty` | Afgestudeerden: in of uit dienst. |
-| `/jobs` | Het vacaturebord van het Ministerie. |
+| `/job` | Opent je baan, loon en dienst. |
+| `/duty` | Afgestudeerden met een baan gaan in of uit dienst. |
+| `/jobs` | Opent het prikbord van het Ministerie. |
 | `/applyjob <job>` | Afgestudeerden: schrijf je in voor een baan op het bord. |
 | `/quitjob` | Ontslag nemen. |
-| `/boss` | Bazen: beheer je personeel. |
-| `/hire <id>`, `/promote <id> <grade>`, `/fire <id>` | Bazen. |
+| `/boss` | Opent de personeelspagina voor bazen. |
+| `/hire <id>` | Bazen bieden iemand in de stad werk aan. |
+| `/promote <id or citizen id> <grade>`, `/fire <id or citizen id>` | Bazen bereiken afwezigen via hun burger-ID. |
 | `/setjob <id> <job> <grade>` | `admin.jobs` |
 | `/setgang <id> <gang> <grade>` | `admin.jobs` |
 
@@ -70,6 +85,12 @@ await jobs?.hire(boss, target);             // resolves once they've answered th
 jobs?.setGrade(boss, target, 1);
 jobs?.fire(boss, target);
 jobs?.payday();                             // run one round of wages right now
+
+// New in 0.2.35 (not on the SDK's type yet, see the API page)
+jobs?.isBoss(player);                       // runs their workplace?
+await jobs?.manage(boss, 'AB12CD34', { grade: 2 });   // in town or not
+await jobs?.open(player, 'board');          // 'job', 'board' or 'staff'
+jobs?.nextPayday();                         // ms until the next wages
 ```
 
 Een baan veranderen vuurt `player:jobChanged` uit de kern af, en in of uit dienst gaan vuurt `player:dutyChanged` af. Meer op de [API-pagina over banen](/api/jobs).

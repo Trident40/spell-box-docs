@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Coś się zepsuło
@@ -8,7 +8,18 @@ Zwykli podejrzani i co z każdym zrobić.
 
 ## sb-core mówi, że nie może zalogować się do MySQL
 
-Przy świeżej instalacji to normalne, zobacz [krok 3 instalacji](/guide/installation#_3-start-once-it-s-meant-to-complain). W przeciwnym razie sprawdź blok `database.mysql` w `sb-core/config/core.json`:
+To normalne przy nowej instalacji, zobacz [krok 3 instrukcji instalacji](/guide/installation#_3-start-once-it-s-meant-to-complain). Komunikat podaje kod MySQL i jego typowe znaczenie.
+
+| Kod | Typowa przyczyna |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Błędna nazwa użytkownika lub hasło albo użytkownik nie może łączyć się z tego komputera. |
+| `ER_BAD_DB_ERROR` | Baza danych jeszcze nie istnieje. Najpierw ją utwórz. |
+| `ER_DBACCESS_DENIED_ERROR` | Użytkownik istnieje, ale nie ma dostępu do tej bazy. Nadaj mu do niej uprawnienia przez `GRANT ALL`. |
+| `ECONNREFUSED` | Pod tym adresem i portem nic nie nasłuchuje. Czy MySQL działa? |
+| `ENOTFOUND` | Nie można rozpoznać nazwy hosta. Sprawdź, czy w `host` nie ma literówki. |
+| `ETIMEDOUT` | Przekroczono czas połączenia. Sprawdź zaporę i nazwę hosta. |
+
+Przy błędnym haśle, brakującej bazie lub złej nazwie hosta próby kończą się od razu. W pozostałych przypadkach sprawdź sekcję `database.mysql` w `sb-core/config/core.json`.
 
 - Czy hasło jest dobre? Domyślne `change-me` to tylko zapychacz.
 - Czy MySQL stoi na innej maszynie? Wtedy użytkownik musi mieć dostęp z adresu serwera gry, a nie tylko z `localhost`.

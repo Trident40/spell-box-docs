@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Aktualizacja
@@ -12,7 +12,7 @@ Nowe wersje lądują na [GitHub Releases](https://github.com/Trident40/spell-box
 
 1. Zatrzymaj serwer.
 2. Zrób kopię zapasową bazy danych. (I tak powinieneś to robić. `mysqldump spellbox > backup.sql` trwa kilka sekund.)
-3. W każdym folderze `sb-*` podmień folder `dist/` i `package.json` na te z folderu `resources` nowej wersji.
+3. W każdym folderze `sb-*` zastąp katalog `dist/` i plik `package.json` ich odpowiednikami z folderu `resources` nowego wydania. Zawsze wymieniaj oba w każdym folderze, bo `package.json` określa też, jakie skrypty i strony zasobu ładuje serwer.
 4. **Zachowaj swoje foldery `config/`.** Nie nadpisuj ich.
 5. Uruchom serwer.
 
@@ -45,6 +45,12 @@ Nowe ustawienia same dostają wartości domyślne, nawet jeśli jeszcze ich nie 
 ## Restartuj serwer, a nie tylko zasób
 
 Po aktualizacji zrestartuj cały serwer i niech gracze wejdą ponownie. Restartowanie pojedynczych zasobów, gdy ludzie są połączeni, może zostawić ich klienta na starych skryptach.
+
+## Gdy moduł dostaje własną stronę
+
+Czasem moduł działający dotąd tylko na serwerze dostaje skrypt klienta i własną stronę. W wersji 0.2.35 dotyczy to sb-gringotts i sb-jobs. Nie potrzeba dodatkowych kroków. Nowe pliki są w `dist/` i wymienia je nowy `package.json`. Jeśli skopiujesz tylko `dist/` i zachowasz stary `package.json`, serwer nigdy nie załaduje strony, a `/gringotts` lub `/job` nic nie wyświetlą, nawet błędu.
+
+Te strony wymagają `sb-ui`, więc pozostaw ten zasób włączony.
 
 ## Nowe zasoby w wydaniu
 

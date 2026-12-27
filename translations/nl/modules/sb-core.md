@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Vier bestanden in `sb-core/config/`. Alle details staan in het [configoverzicht]
 
 | Commando | Doet |
 | --- | --- |
-| `spellbox save` | Slaat elk personage in het spel meteen op. |
+| `spellbox save` | Slaat meteen alle actieve personages met onopgeslagen wijzigingen op en meldt aantal en duur. |
+| `spellbox stats` | Actieve spelers, wachtrijen voor opslaan en geldlog, bijgehouden limietgroepen en geheugengebruik. |
 | `spellbox players` | Toont wie er in het spel is, met sessienummers. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Dezelfde accounttools als in het spel. |
 | `sbcheck [session]` | Vraagt het spel van spelers [wat hun muis en toetsenbord heeft](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | De laatste [fouten](/core/error-box), of één volledig. |
+
+## Wat je in de console ziet
+
+Naast fouten houdt sb-core kort bij wat er op de server gebeurt.
+
+- Welk personage voor wie laadt, wanneer die vertrekt en hoelang die speelde.
+- Een waarschuwing bij traag opslaan per minuut en [elke trage query](/core/database#slow-queries).
+- Het aantal opgeslagen personages bij afsluiten.
+- De precieze oorzaak als [MySQL onbereikbaar is](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) of een migratie mislukt.
+
+Een callback weigert ongeldige invoer met een korte waarschuwing in de console. Er verschijnt geen rood foutvenster.
 
 ## Wat het exporteert
 

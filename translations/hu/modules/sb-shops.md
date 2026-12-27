@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Pultok, amikhez a játékosok odasétálnak, és elköltik a galleonjaikat. Háromféle van:
 
 - **Minisztériumi boltok.** A stáb helyezi ki őket, és egy árlistából töltik fel a polcokat. Az áru sosem fogy el, a pénz pedig kikerül a gazdaságból, így az alapvető dolgokra jók: édesség, pergamen, egy-két Wiggenweld.
-- **Munkához kötött boltok.** Egy munka viszi őket a `jobs.json`-ból (a Patika, a Három Seprű, a pálcakészítő). Bárki, aki abban a munkában van, feltöltheti a polcokat a táskájából, a magasabb rangúak állítják az árakat, a bevétel pedig a főnöké. Ezekhez a felvétel a munka saját `/boss` menüjén keresztül megy az sb-jobsban.
+- **Munkához kötött boltok.** Egy munka viszi őket a `jobs.json`-ból (a Patika, a Három Seprű, a pálcakészítő). Bárki, aki abban a munkában van, feltöltheti a polcokat a táskájából, a magasabb rangúak állítják az árakat, a bevétel pedig a főnöké. A főnök a pult **Személyzet** lapján vehet fel, léptethet elő, fokozhat le és bocsáthat el embereket az sb-jobs `/boss` oldalával azonos szabályok szerint.
 - **Okirattal vett boltok.** Üres üzlethelyiségek, amelyeknek az okirata eladó. Aki megveszi, az lesz a **Tulajdonos**: ő tölti fel, ő állítja az árakat, saját személyzetet vesz fel, és övé a kassza. Az okiratot továbbadhatja valaki másnak egy áron, vagy visszaadhatja a Minisztériumnak.
 
 Egy munkához kötött vagy okirattal vett boltban minden eladás a bolt saját kasszájába kerül, a Minisztérium kereskedelmi illetékével csökkentve (alapból 5%). A kasszához napló tartozik, így a tulajdonos látja, ki mit adott el, és ki vett ki pénzt.
@@ -26,6 +26,12 @@ Tartsd lenyomva a bal Altot, és nézz a pultra (sb-3rdeye), vagy állj oda, és
 | Okirat elolvasása | Mindenki, eladó helyiségekben |
 
 A pult oldalán annyi fül van, amennyihez jogod van: **Polcok** (egy kosár, fizetés az erszényedből vagy a Gringotts-széfedből), **Felvásárlás**, **Hátsó szoba** (áru a táskádból, árak, a felvásárlási lista, a Nyitva/Zárva tábla), **Kassza**, **Személyzet** és **Okirat**.
+
+Az árak aranygalleonban, ezüstsarlóban és bronzknútban látszanak. Az ármező mentés előtt kiírja a megadott összeget („5 galleon, 3 sarló”).
+
+Kattintással egyet, Shift-kattintással ötöt teszel a kosárba, jobb kattintással egyet visszateszel. Soronként van **−** / **+** és mennyiségmező. A kosár jelzi a maradékot vagy a hiányt. A **Felvásárlás** lapon ugyanez a választó van **Mind** gombbal. Az eladás gomb mutatja a bevételt.
+
+Az `1` és `6` közötti számok lapot váltanak, a `/` a polcokon keres, az `Esc` bezárja a pultot. Akinél nyitva van, azonnal lát minden vételt, eladást és feltöltést.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="A pult: polcok és egy kosár" loading="lazy">
@@ -44,12 +50,14 @@ A pult oldalán annyi fül van, amennyihez jogod van: **Polcok** (egy kosár, fi
 | Áru polcra tétele, visszavétele | ✓ | ✓ | ✓ | ✓ |
 | Árak és a felvásárlási lista beállítása, a tábla megfordítása | | ✓ | ✓ | ✓ |
 | A kassza és a naplója megtekintése, befizetés | | | ✓ | ✓ |
-| Felvétel, előléptetés, lefokozás, elbocsátás (a saját rangjuk alatt) | | | ✓ | ✓ |
+| Felvétel, előléptetés, lefokozás, elbocsátás (saját fokozat alatt) | | | ✓ | ✓ (munkahelyi főnökök az sb-jobs révén) |
 | Pénz kivétele a kasszából, az okirat továbbadása vagy eladása | | | | ✓ |
 
 A munkához kötött boltokban a rangok a munkából jönnek: a 0-s rang kisegítő, a magasabbak boltosok, a munka `isBoss` rangja pedig a főnök. Az `admin.shops` jogosultsággal rendelkező stáb bármelyik bolt polcait és személyzetét kezelheti, de senkinek a kasszáját nem ürítheti ki.
 
-Az új személyzet mindig Bolti kisegítőként kezd, és el kell fogadnia az ajánlatot. Bárki felmondhat a Személyzet fülön.
+Az új dolgozók Bolti kisegítő fokozaton kezdenek, és el kell fogadniuk az ajánlatot. A Személyzet lapon bárki felmondhat. A munkához kötött boltokban a kisegítők csak olvashatják a listát, és saját felmondásgombjuk van.
+
+Minden eladás, kifizetés és okiratmódosítás a könyvelési sorával egy tranzakcióban kerül az adatbázisba. Így a kassza és az előzmények egyeznek. Okiratonként egy ajánlat lehet nyitva.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="A kassza és a naplója" loading="lazy">
@@ -102,3 +110,5 @@ A kezdő árlisták pár olyan dolgot is árulnak, ami nincs benne az sb-core `i
 ## Fejlesztőknek
 
 Más erőforrások feltölthetik a polcokat, fizethetnek a kasszákba, megállíthatnak egy eladást vagy módosíthatnak egy árat. A `shops` exporthoz lásd a [boltok API-t](/api/shops), a `shop:purchased`, `shop:sold` és `shop:deedChanged` eseményekhez pedig az [események kézikönyvét](/reference/events#shops).
+
+Ha saját pultoldalt írsz, a polcok, kassza vagy személyzet változásakor a szerver `shops:refresh` üzenettel friss nézetet küld mindenkinek, akinél nyitva van a bolt.

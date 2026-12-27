@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Você também pode colocar modelos no `config/billboards.json` se quiser que fiq
 
 Seu personagem não anda nem lança feitiços enquanto você posiciona (a câmera continua se mexendo), então os cliques não disparam feitiços na parede.
 
+O contorno fica dourado num bom lugar, vermelho sem apoio e violeta se você desligou o encaixe de propósito. Ao mover uma placa, uma linha discreta aponta para a posição atual.
+
 ## O painel
 
-`/billboard` abre o painel. **Quadros** lista tudo que está colocado, do mais perto para o mais longe, com Editar, Mover e Retirar. **Novo quadro** é onde você preenche um e vê ao vivo antes de colocar. **Modelos** é a lista de malhas que os quadros podem usar.
+`/billboard` abre o painel. **Boards** lista as placas por proximidade, com Edit, Move, Copy e Take down. A busca (`/`) verifica nome, conteúdo, modelo, ID e mapa. Em **New board** você preenche os dados e vê o resultado ao vivo antes de colocar a placa. **Models** lista as malhas disponíveis.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="O painel de quadros" loading="lazy">
@@ -80,6 +82,14 @@ Seu personagem não anda nem lança feitiços enquanto você posiciona (a câmer
   <figcaption>Editando um quadro, com prévia ao vivo à direita.</figcaption>
 </figure>
 
+### Alterar placas já instaladas
+
+- **Edit** (ou olhe para a placa e digite `/billboard`) muda o conteúdo, o nome e o tamanho. **Adjust where it hangs** gira a placa 15° para cada lado, vira de costas ou sobe e desce 10 cm sem tirar do lugar.
+- **Move** pega a placa com a ferramenta de posicionamento. **Copy** coloca outra igual.
+- **Undo** (no topo ou Ctrl+Z no painel) desfaz suas últimas ações uma a uma, incluindo colocar, editar, mover e retirar. A placa recuperada mantém o ID. Cada membro da equipe tem seu histórico de `undoSteps` ações, apagado ao sair ou reiniciar o servidor.
+- O formulário valida enquanto você digita e mantém o rascunho quando o painel é redesenhado ou você troca de aba.
+- Ao colar um link, o painel carrega a imagem, informa se funciona e quais são as dimensões e escolhe o formato ideal. Ele avisa sobre links temporários (Discord) ou indiretos (resultados do Google, Pinterest, Drive).
+
 ## Comandos
 
 | Comando | Quem | O quê |
@@ -89,6 +99,12 @@ Seu personagem não anda nem lança feitiços enquanto você posiciona (a câmer
 | `sbbillboards remove <id>` | console do servidor | Retira um |
 
 O cargo `admin` já tem `admin.*`, então os admins têm essa permissão.
+
+## Como as placas chegam aos jogadores
+
+Ao entrar, o jogo recebe todas as placas e depois só as alteradas. Desenha primeiro as mais próximas, em pequenos grupos, para evitar travadas nas ruas movimentadas. As imagens do servidor chegam até `drawDistance` e as placas ao vivo até `webRange`. Os limites simultâneos são `clientBudget` placas e `maxLivePages` páginas ativas. As placas visíveis ganham uma margem extra para não piscar no limite do alcance.
+
+Ao mover ou redimensionar uma placa, a malha se desloca sem perder a imagem. Só uma rotação ou mudança de mapa recria a malha.
 
 ## Config
 
@@ -105,6 +121,9 @@ O cargo `admin` já tem `admin.*`, então os admins têm essa permissão.
 | `collision` | `true` | Os jogadores esbarram nos quadros. |
 | `ghostMesh` | `true` | Mostra a malha de verdade para quem está posicionando enquanto mira, não só o contorno. |
 | `houseCupSeconds` | `60` | De quanto em quanto tempo os quadros da Taça das Casas conferem o placar. `0` desliga. |
+| `clientBudget` | `200` | Máximo de placas visíveis por jogador, das mais próximas em diante. Reserve espaço para outros recursos, pois todos compartilham o limite de 256 texturas próprias por jogador. |
+| `maxLivePages` | `24` | Máximo de placas ao vivo simultâneas (artes, links de imagens, páginas web) por jogador, começando pelas mais próximas. |
+| `undoSteps` | `20` | Quantas alterações próprias cada membro da equipe pode desfazer. `0` desativa a opção. |
 | `models` | `{}` | Modelos de quadro por nome: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Os quadros e modelos escolhidos no jogo ficam no banco de dados (`sb_billboards`, `sb_billboard_models`). A referência completa da config está na [página de config](/reference/config#billboards-json).

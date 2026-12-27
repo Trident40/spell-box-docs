@@ -1,16 +1,28 @@
 ---
-source: 147fec7e56
+source: 8359cc29a9
 ---
 
 # sb-gringotts
 
-<div class="api-meta"><span class="tag server">Szerver</span></div>
+<div class="api-meta"><span class="tag server">Szerver</span><span class="tag client">Kliens</span></div>
 
 A bank. Amint elhagytad Roxfortot, van egy széfed, és így használhatod.
 
-Írd be a `/gringotts` parancsot a pulthoz (egy menü: befizetés, felvétel, pénz küldése, kivonat), vagy használd közvetlenül a parancsokat.
+A pultot a `/gringotts` paranccsal nyithatod meg, vagy használhatod közvetlenül a többi parancsot.
 
 Az elküldött pénz azonnal a másik ember széfjébe kerül, akkor is, ha nincs online, és ha a közelben van, kap róla egy baglyot. Az átutalásokból a koboldok lecsípnek egy kis részt, mert hát persze.
+
+A Spell-Box stílusú pulthoz futnia kell az [sb-ui](/modules/sb-ui) erőforrásnak, ezért utána indítsd.
+
+## A pult
+
+A `/gringotts` egymás mellett mutatja a széfedet és az erszényedet. Rögtön látod a fizetést, a bolti eladást és a barátod utalását. Három fül közül választhatsz.
+
+- **Pénztár** a be- és kifizetéshez. Gyorsan választhatsz összeget (1G, 10G, 50G, 100G, Mind). Jóváhagyás előtt a mező alatt kiírva is látod az összeget („5 galleon, 3 sarló”).
+- **Utalás** esetén add meg a széf számát (polgárazonosító), az összeget és ha szeretnél, közleményt. Ellenőrizd a bizonylaton a címzettet, a koboldok díját és a fennmaradó egyenleget. A pénz csak a pecsét ráütésekor indul el. A legutóbbi címzetteket egy kattintással eléred.
+- **Kivonat** a legutóbbi tételeket mutatja dátummal és a tétel utáni egyenleggel.
+
+A `/gringotts send` (vagy `transfer`) és a `/gringotts statement` rögtön a megfelelő fület nyitja meg.
 
 ## Hogyan működik az átutalás
 
@@ -23,6 +35,9 @@ Egy **polgári azonosítóra** küldesz, ami egy karakter állandó azonosítój
 - A díjat a küldőtől vonják le, az összegen felül.
 - Mindkét fél kivonatán megjelenik egy sor.
 - Ha a másik karakter nem létezik, vagy még diák, és nincs széfje, a tiédből semmi sem megy el.
+- Az utalás csak egyben teljesülhet. Ha a másik széf nem fogadja, a díjjal együtt mindent visszakapsz.
+- Feldolgozás közben dupla kattintással sem indíthatod újra ugyanazt az utalást.
+- Az összeg utáni közlemény mindkét kivonaton megjelenik, például `/transfer AB12CD34 10g rent for May`.
 
 ## Config
 
@@ -39,10 +54,10 @@ Csak végzetteknek. A diákoknak még nincs széfjük.
 
 | Parancs | Mit csinál |
 | --- | --- |
-| `/gringotts` | A pult menüje. |
+| `/gringotts [send\|statement]` | A pult megnyitása akár a kívánt fülön. |
 | `/deposit <amount>` | Erszényből a széfbe, például `/deposit 5g 3s`. |
 | `/withdraw <amount>` | Széfből az erszénybe. |
-| `/transfer <citizen id> <amount>` | Pénz küldése valakinek a széfjébe. |
+| `/transfer <citizen id> <amount> [note]` | Pénzküldés egy széfbe, tetszés szerint közleménnyel. |
 | `/statement` | Az utolsó néhány széftranzakciód. |
 
 ## Fejlesztőknek
@@ -58,6 +73,8 @@ await bank?.transfer(player, 'AB12CD34', coins(25), 'rent for the flat above the
 bank?.fee(coins(100));   // what the goblins would take on 100 Galleons
 ```
 
-Mindegyik `{ ok: true, message }` vagy `{ ok: false, reason }` értéket ad vissza, mindkettő kész arra, hogy megmutasd a játékosnak.
+Az eredmény `{ ok: true, message }` vagy `{ ok: false, reason }`, azonnal megmutathatod a játékosnak. Csak egész számú knútot adhatsz meg.
+
+Az export része még a `quote(player, to, amount)` (címzett és költség utalás nélkül), a `statement(player, limit)` (a legfrissebb tételek elöl) és az `open(player, tab)` (pultnyitás). Lásd az [API leírását](/api/gringotts#quote).
 
 Ha olyasvalakinek akarsz fizetni, aki lehet, hogy nincs online, és ez *nem* széfből széfbe történő átutalás (bér, egy bolti eladás, egy bírság), inkább a mag [`sb.money.addOffline`](/core/money#paying-someone-who-s-offline) függvényét használd. Bővebben a [Gringotts API oldalán](/api/gringotts).

@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Már alapból is tud egy csomó mindent, így a szervereden az első naptól van
 | **Házpontok adása / levonása** | Prefektusok (legfeljebb 5) és a `school.points` jogosultsággal rendelkező stáb (legfeljebb 50) | Válaszd ki, mennyit, írd le, miért, és kész. Bekerül a Házkupa nyilvántartásába. Kell hozzá az sb-school. |
 | **Ki ez? (stáb)** | Az `admin.lookup` jogosultsággal rendelkező stáb | Munkamenet-szám, Spell-Box azonosító, állampolgári azonosító, évfolyam vagy munka, erszény. Messzebbről is működik. |
 
-A bemutatkozásnak és az iratoknak páronként van egy rövid várakozási ideje, így senki sem tudja teleszemetelni a másik képernyőjét. Minden lehetőség kikapcsolható a configban, vagy egyszerre mind, ha inkább a sajátjaidat hoznád.
+A bemutatkozás és az iratok bemutatása után páronként rövid várakozás következik, hogy senki se árassza el a másik képernyőjét. Az opció szürkén látszik, alatta a „Várj egy kicsit” üzenettel. A beállításokban egyenként vagy egyszerre is kikapcsolhatod az összes opciót, ha sajátokat szeretnél.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="A harmadik szem menüje nyitva, számozott lehetőségekkel" loading="lazy">
@@ -43,8 +43,12 @@ A bemutatkozásnak és az iratoknak páronként van egy rövid várakozási idej
 | --- | --- |
 | A szem kinyitása | Tartsd lenyomva a **bal Altot**. A játékosok átállíthatják a játék Controls menüjében, a szervered neve alatt. |
 | A menü megnyitása | **Bal klikk** |
-| Választás | Kattints rá, vagy **1-től 9-ig**, vagy **↑/↓** (vagy W/S), aztán **Enter** |
+| Kiválasztás | Kattints, nyomj egy számot **1 és 9 között**, vagy használd a **↑/↓** billentyűket (W/S, Tab és Shift+Tab is jó), majd az **Entert**. A **Home** és az **End** az első és utolsó elemre ugrik. A nyilak körbejárnak és kihagyják a szürke elemeket. |
 | Bezárás | Engedd el az Altot, **Esc**, **jobb klikk**, vagy kattints bárhova máshova |
+
+Ha a célhoz tartoznak opciók, de túl messze van, a szem félig kinyílik. Megjelenik a **Menj közelebb** felirat és a hozzávetőleges távolság méterben. A szem alatt látszik, mit nézel. Ha nyitott menüvel távolodsz valakitől, az elérhetetlen opciók elszürkülnek, amíg vissza nem térsz.
+
+Egyes opciók szürkén maradnak, alattuk az indokkal („Várj egy kicsit”, „Nincs elég pénzed”). Csak az ok megszűnése után választhatod őket.
 
 Amíg a szem nyitva van, csak a varázslás szünetel, hogy a kattintás ne dobjon el egy varázslatot is. Sétálhatsz és körülnézhetsz közben. A szem zárva marad, amíg a táska, egy menü vagy a chat használja a billentyűzetet, és amíg nincs játékban karakter.
 
@@ -59,6 +63,8 @@ Amíg a szem nyitva van, csak a varázslás szünetel, hogy a kattintás ne dobj
 | `selectKey` | `"mouse1"` | Ez nyitja meg a menüt. |
 | `rayLength` | `1500` | Milyen messzire lát a szem, centiméterben. |
 | `defaultDistance` | `300` | Milyen közel kell lenned egy olyan lehetőséghez, ami nem ad meg saját távolságot, centiméterben. |
+| `traceIntervalMs` | `50` | A szem ellenőrzései közti idő mozgó kameránál, ms-ban. |
+| `idleTraceMs` | `250` | Az ellenőrzések közti idő álló kameránál, ms-ban. |
 | `freezeMovement` | `false` | A játékos ne tudjon sétálni, amíg a szem nyitva van. |
 | `interactions` | | A beépített játékos-lehetőségek: mindegyik ki- vagy bekapcsolva, hatótáv, pénzkorlát, pontkorlátok, várakozási idő. |
 
@@ -76,10 +82,11 @@ Ugyanez a kettő a szerverkonzolban is működik, `3rdeye list` és `3rdeye debu
 - A szerverkonzolnak ki kell írnia: `[sb-3rdeye] ready`.
 - Nézd meg, hogy a játékos gépén semmi más nem használja-e a bal Altot. Vagy állítsd a `key` értékét valami másra (`"g"`, `"mouse4"`), vagy a `mode` értékét `"toggle"`-re.
 - A szem zárva marad, amíg a chat, a táska vagy bármelyik Spell-Box menü használja a billentyűzetet.
+- A szem csak olyan céltípusokról kérdez a szervertől, amelyekhez regisztráltak opciókat (játékosok, NPC-k, pályaobjektumok, zónák stb.). A csupasz padlót pásztázva opciók híján nem küld semmit, ez normális.
 - Semmi sincs valakin? Kapcsold be a `/3rdeye debug` parancsot, nézz rá, és figyeld a konzolt. A `0 option(s)` azt jelenti, hogy semmi sem illett rá: túl messze van, vagy minden `canInteract` nemet mondott.
 
 ## Fejlesztőknek
 
-A [harmadik szem API](/api/thirdeye) segítségével saját lehetőségeket tehetsz játékosokra, NPC-kre, lényekre, tárgyakra, a pálya objektumaira és zónákra. Minden lehetőség futhat a szerveren, kiválthat egy eseményt, vagy szólhat a játékos kliensének, hogy nyissa meg a saját képernyődet. Add meg a `{ resource: 'your-resource' }` értéket, és a lehetőségeid maguktól eltűnnek, amikor az erőforrásod leáll.
+A [harmadik szem API-jával](/api/thirdeye) saját opciókat adhatsz játékosokhoz, NPC-khez, lényekhez, kellékekhez, térképobjektumokhoz és zónákhoz. Egy opció futhat a szerveren, eseményt indíthat vagy megnyithatja a saját felületedet a kliensen. A `{ resource: 'your-resource' }` átadásával az opciók az erőforrás leállásakor eltűnnek. Elrejtés helyett [szürkén, indoklással](/api/thirdeye#greyed-out-options) is megjelenítheted őket.
 
 Esemény: `3rdeye:selected`.

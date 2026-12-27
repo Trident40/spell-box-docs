@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Geld
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Ein negativer Betrag nimmt stattdessen Geld weg. Es gibt `false` zurück, wenn es nicht geht (kein solcher Charakter, kein solches Konto oder nicht genug drauf).
+
+Wird der Charakter nach dem Abmelden gerade gespeichert, wartet `addOffline` vor dem Schreiben auf den Abschluss. So geht die Zahlung nicht verloren. Das dauert meist nur wenige Millisekunden.
 
 Für eine richtige Überweisung von Verlies zu Verlies, mit der Gebühr der Kobolde und einer Notiz auf beiden Kontoauszügen, nimm stattdessen [`sb-gringotts`](/modules/sb-gringotts).
 

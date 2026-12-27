@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Banconi a cui i giocatori si avvicinano per spendere i loro Galeoni. Ce ne sono di tre tipi:
 
 - **Negozi del Ministero.** Lo staff li mette su e riempie gli scaffali da un listino prezzi. La merce non finisce mai e le monete escono dall’economia, quindi sono ottimi per le cose di base: dolciumi, pergamena, una o due Pozioni Wiggenweld.
-- **Negozi di mestiere.** Gestiti da un lavoro di `jobs.json` (lo speziale, i Tre Manici di Scopa, il fabbricante di bacchette). Chiunque abbia quel lavoro riempie gli scaffali dalla sua bisaccia, i gradi più alti decidono i prezzi e il capo si tiene l’incasso. Le assunzioni passano dal menu `/boss` del lavoro stesso in sb-jobs.
+- **Negozi di mestiere.** Gestiti da un lavoro di `jobs.json` (lo speziale, i Tre Manici di Scopa, il fabbricante di bacchette). Chiunque abbia quel lavoro riempie gli scaffali dalla sua bisaccia, i gradi più alti decidono i prezzi e il capo si tiene l’incasso. Dalla scheda **Personale** del banco il capo assume, promuove, retrocede e licenzia con le stesse regole della pagina `/boss` di sb-jobs.
 - **Negozi con atto.** Locali vuoti con un atto di proprietà in vendita. Chi lo compra diventa il **Proprietario**: rifornisce il negozio, decide i prezzi, assume il suo personale e tiene la cassa. Può cedere l’atto a qualcun altro per un prezzo, o rivenderlo al Ministero.
 
 Ogni vendita in un negozio di mestiere o con atto finisce nella cassa del negozio, meno la tassa commerciale del Ministero (5% di default). La cassa ha un libro dei conti, così il proprietario vede chi ha venduto cosa e chi ha prelevato denaro.
@@ -26,6 +26,12 @@ Tieni premuto Alt sinistro e guarda il bancone (sb-3rdeye), oppure mettiti lì e
 | Leggi l’atto | Tutti, nei locali in vendita |
 
 La pagina del bancone ha una scheda per ogni cosa che puoi fare: **Scaffali** (un cestino, da pagare col borsellino o con la tua camera blindata alla Gringott), **Compriamo**, **Retrobottega** (merce dalla tua bisaccia, prezzi, la lista "compriamo", il cartello Aperto/Chiuso), **Cassa**, **Personale** e **Atto**.
+
+I prezzi appaiono in Galeoni d’oro, Falci d’argento e Zellini di bronzo. Il campo mostra il valore inserito («5 Galeoni, 3 Falci») prima del salvataggio.
+
+Fai clic per aggiungere un articolo al cestino, Maiusc e clic per cinque, clic destro per toglierne uno. Ogni riga ha **−** / **+** e un campo quantità. Vedi quanto ti resterà o ti manca. **Compriamo** offre lo stesso selettore con **Tutto**. Il pulsante di vendita indica l’incasso.
+
+Da `1` a `6` cambi scheda, `/` cerca sugli scaffali e `Esc` chiude il banco. Chi lo tiene aperto vede subito gli effetti di acquisti, vendite e rifornimenti.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="Il bancone: scaffali e un cestino" loading="lazy">
@@ -44,12 +50,14 @@ La pagina del bancone ha una scheda per ogni cosa che puoi fare: **Scaffali** (u
 | Mettere merce sugli scaffali e riprenderla | ✓ | ✓ | ✓ | ✓ |
 | Decidere i prezzi e la lista "compriamo", girare il cartello | | ✓ | ✓ | ✓ |
 | Vedere la cassa e il libro dei conti, versare denaro | | | ✓ | ✓ |
-| Assumere, promuovere, retrocedere, licenziare (sotto il proprio grado) | | | ✓ | ✓ |
+| Assumere, promuovere, retrocedere, licenziare (gradi inferiori) | | | ✓ | ✓ (capi di mestiere tramite sb-jobs) |
 | Prelevare denaro dalla cassa, cedere o vendere l’atto | | | | ✓ |
 
 Nei negozi di mestiere i gradi vengono dal lavoro: il grado 0 è un commesso, i gradi più alti sono negozianti e il grado `isBoss` del lavoro è il capo. Lo staff con `admin.shops` può gestire scaffali e personale di qualsiasi negozio, ma non può svuotare la cassa di nessuno.
 
-Il nuovo personale parte sempre come Commesso e deve accettare l’offerta. Chiunque può licenziarsi dalla scheda Personale.
+Le nuove reclute iniziano come Commesso e devono accettare l’offerta. Tutti possono dimettersi da Personale. Nei negozi di mestiere i commessi possono solo consultare l’elenco e usare il proprio pulsante per dimettersi.
+
+Ogni vendita, pagamento e modifica dell’atto viene salvata con la sua registrazione in una sola transazione. Cassa e storico coincidono sempre. Ogni atto può avere una sola offerta aperta.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="La cassa e il suo libro dei conti" loading="lazy">
@@ -102,3 +110,5 @@ I listini iniziali vendono alcune cose che `items.json` di sb-core non ha, quind
 ## Per gli sviluppatori
 
 Altre risorse possono riempire scaffali, versare nelle casse, bloccare una vendita o cambiare un prezzo. Vedi l’[API dei negozi](/api/shops) per l’export `shops`, e il [riferimento degli eventi](/reference/events#shops) per `shop:purchased`, `shop:sold` e `shop:deedChanged`.
+
+Se crei il tuo banco, il server invia `shops:refresh` con la vista aggiornata a chi ha il negozio aperto ogni volta che cambiano scaffali, cassa o personale.

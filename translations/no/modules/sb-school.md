@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ Spillets egen klokke følger med. ArcaneMP lar serveren styre sola, så morgenti
 Voksne ute i Galtvang ser den samme sola som elevene. Vil du heller styre din egen dag og natt, sett `day.syncGameClock` til `false`.
 :::
 
-På HUD-en ser elevene hva som pågår under pungen, med en nedtelling: timen og rommet ("starter om", så "igjen"), og så Lunsj, Fritid eller Portforbud. Alle ser slottsklokka ved siden av hvor de er. Begge kommer fra `sb-school`, gjennom [`player.ui.track`](/api/player#player-ui-track) og klokka i sb-ui.
+Under pungen på HUD-en ser elevene hva som skjer med nedtelling. Først vises timen og rommet («starter om», så «igjen»), deretter Lunsj, Fritid eller Portforbud. Kortet viser «Gå til formelklasserommet» og deretter «På plassen din» med emnet for timen. I fritimer og på fritiden viser det neste time etter slottsklokka («Neste: Eliksirer kl. 14:00»). Alle ser slottsklokka ved siden av stedet de er. Begge deler kommer fra `sb-school` via [`player.ui.track`](/api/player#player-ui-track) og klokka til sb-ui.
 
 ### Grupper
 
@@ -42,7 +42,7 @@ Hundrevis av elever får ikke plass i ett klasserom for Formler, så hvert år d
 
 For hver timeplass roterer timeplanen hvert år gjennom fagene sine. Et klasserom tar ett år om gangen, og som standard deler begge halvdelene av et år rommet (`day.sectionsPerRoom: 2`), akkurat som i bøkene. Har et år ingenting ledig, får den gruppen en fritime: et godt tidspunkt for biblioteket.
 
-`/timetable` viser en elev gruppen sin, tiden i spillet og de neste timene.
+`/timetable` viser gruppa di, tiden i spillet og de neste timene. Tegnet » markerer gjeldende tidsrom.
 
 ### Timene går av seg selv
 
@@ -66,7 +66,7 @@ Hvert fag har et **sted**: et klasserom, Drivhus tre, rumpeldunkbanen for Flygin
 
 Ved lunsj blir elevene vist til Storsalen. Ved portforbud sendes de tilbake til sitt eget oppholdsrom. Fem minutter inn (`curfew.graceMinutes`) er alle som fortsatt vandrer i korridorene **ute av sengen**. Prefekter og stab kan se hvem med `/outofbed`, og det er opp til dem hva som skjer videre. Sett `curfew.autoPoints` hvis du heller vil at slottet trekker poeng av seg selv.
 
-Astronomi er unntaket: det holdes om natten, ved starten av portforbudet, ett år per natt etter tur.
+Astronomi er unntaket. Timen begynner ved portforbudet om natta, ett årstrinn hver natt på omgang. Etterpå får elevene fristen og veien tilbake til oppholdsrommet før de regnes som ute av senga.
 
 ## Finne veien til timen
 
@@ -146,7 +146,7 @@ Slå av øving med `learning.practice: false`, så lærer teorien alene bort for
 
 ## Gå opp gjennom årene
 
-Med `progression.mode: "auto"` (standard) går en elev opp et år etter å ha vært på 4 timer i det (`progression.classesPerYear`). Så:
+Med `progression.mode: "auto"` (standard) rykker du opp etter 4 timer på årstrinnet (`progression.classesPerYear`). Etter hver time og med `/school` ser du framgangen («2 av 4 timer fullført i 3. klasse.»). Så skjer følgende.
 
 - På slutten av **femte år** tar de **O.W.L.**, og på slutten av **sjuende år** **N.E.W.T.**, i hvert fag de har. Karakteren kommer fra hvor mye av faget de mestrer: 90 % av leksjonene er O, 70 % E, 50 % A, og så videre ned til T. En karakter en professor allerede har gitt med `/exam` blir stående. Resultatene kommer med ugle. (`progression.autoExams`)
 - Etter sjuende år blir de **uteksaminert** automatisk, så lenge de oppfyller `graduation`-reglene (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Hver karakter bærer Galtvort-historikken sin hele livet: hus, hvor langt de kom
 
 ## Timeglassene
 
-De fire store timeglassene i Mottakshallen fylles etter serverens huspoeng, likt for alle. Når spillet prøver å dele ut egne poeng (et oppdrag fra enspillerdelen, for eksempel), blir det avvist som standard, så bare Spell-Box sine poeng teller. Sett `hourglasses.gameAwards` til `"count"` for å slippe de gjennom også.
+De fire store timeglassene i inngangshallen viser alle de samme huspoengene fra serveren. Mange tildelinger samtidig (førti elever slutter timen sammen) beveger timeglassene én gang og gir én skriving til databasen per hus. Som standard teller bare Spell-Box-poeng. Sett `hourglasses.gameAwards` til `"count"` for også å telle spillets egne poeng, for eksempel fra enspilleroppdrag.
 
 Når et semester ender med en klar vinner, henges bannerne deres opp i Storsalen.
 

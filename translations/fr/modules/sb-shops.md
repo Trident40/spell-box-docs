@@ -1,5 +1,5 @@
 ---
-source: 56ccf98819
+source: 6bc6db8e11
 ---
 
 # sb-shops
@@ -9,7 +9,7 @@ source: 56ccf98819
 Des comptoirs où les joueurs viennent dépenser leurs Gallions. Il y en a de trois sortes :
 
 - **Les boutiques du Ministère.** Le staff les installe et remplit les rayons à partir d’une liste de prix. Le stock ne s’épuise jamais et les pièces sortent de l’économie, donc elles sont parfaites pour les bases : des bonbons, du parchemin, une ou deux Wiggenweld.
-- **Les boutiques de métier.** Tenues par un métier de `jobs.json` (l’Apothicaire, les Trois Balais, le fabricant de baguettes). Tous ceux qui ont ce métier remplissent les rayons depuis leur besace, les grades supérieurs fixent les prix, et le patron encaisse la recette. L’embauche passe par le menu `/boss` du métier, dans sb-jobs.
+- **Les boutiques de métier.** Tenues par un métier de `jobs.json` (l’Apothicaire, les Trois Balais, le fabricant de baguettes). Tous ceux qui ont ce métier remplissent les rayons depuis leur besace, les grades supérieurs fixent les prix, et le patron encaisse la recette. Depuis l’onglet **Personnel** du comptoir, le patron peut embaucher, promouvoir, rétrograder et renvoyer selon les mêmes règles que sur la page `/boss` de sb-jobs.
 - **Les boutiques avec acte.** Des locaux vides avec un acte de propriété à vendre. Celui qui l’achète devient le **Propriétaire** : il remplit les rayons, fixe les prix, embauche son propre personnel et garde la caisse. Il peut céder l’acte à quelqu’un d’autre contre un prix, ou le revendre au Ministère.
 
 Chaque vente dans une boutique de métier ou avec acte va dans la caisse de la boutique, moins la taxe commerciale du Ministère (5 % par défaut). La caisse a un registre, donc le propriétaire voit qui a vendu quoi et qui a retiré de l’argent.
@@ -26,6 +26,12 @@ Maintiens Alt gauche et regarde le comptoir (sb-3rdeye), ou mets-toi devant et t
 | Lire l’acte | Tout le monde, dans des locaux à vendre |
 
 La page du comptoir a un onglet pour chaque chose que tu as le droit de faire : **Rayons** (un panier, payé depuis ta bourse ou ton coffre à Gringotts), **Nous achetons**, **Arrière-boutique** (la marchandise depuis ta besace, les prix, la liste « Ce que nous achetons », la pancarte Ouvert/Fermé), **Caisse**, **Personnel** et **Acte**.
+
+Les prix apparaissent en Gallions d’or, Mornilles d’argent et Noises de bronze. Le champ réaffiche ta saisie (« 5 Gallions, 3 Mornilles ») avant l’enregistrement.
+
+Clique sur un article pour en ajouter un au panier, Maj-clic pour cinq et clic droit pour en retirer un. Chaque ligne propose **−** / **+** et un champ de quantité. Le panier indique ce qui te restera ou te manque. L’onglet **Nous achetons** offre le même sélecteur avec **Tout**. Le bouton de vente indique la somme à recevoir.
+
+De `1` à `6`, tu changes d’onglet. `/` lance une recherche dans les rayons et `Esc` ferme le comptoir. Tous ceux qui l’ont ouvert voient immédiatement les achats, ventes et réassorts.
 
 <figure>
   <img src="/img/shop-shelves.jpg" alt="Le comptoir : les rayons et un panier" loading="lazy">
@@ -44,12 +50,14 @@ La page du comptoir a un onglet pour chaque chose que tu as le droit de faire : 
 | Mettre de la marchandise en rayon, la reprendre | ✓ | ✓ | ✓ | ✓ |
 | Fixer les prix et la liste « Ce que nous achetons », tourner la pancarte | | ✓ | ✓ | ✓ |
 | Voir la caisse et son registre, verser de l’argent | | | ✓ | ✓ |
-| Embaucher, promouvoir, rétrograder, renvoyer (en dessous de son propre rang) | | | ✓ | ✓ |
+| Embaucher, promouvoir, rétrograder, renvoyer (grades inférieurs) | | | ✓ | ✓ (patrons de métier via sb-jobs) |
 | Retirer de l’argent de la caisse, céder ou vendre l’acte | | | | ✓ |
 
 Dans les boutiques de métier, les rangs viennent du métier : le grade 0 est vendeur, les grades au-dessus sont commerçants, et le grade `isBoss` du métier est le patron. Le staff avec `admin.shops` peut gérer les rayons et le personnel de n’importe quelle boutique, mais ne peut vider la caisse de personne.
 
-Les nouveaux employés commencent toujours comme Vendeur et doivent accepter l’offre. Tout le monde peut donner sa démission depuis l’onglet Personnel.
+Les recrues commencent au grade Vendeur et doivent accepter l’offre. Tout le monde peut démissionner dans Personnel. Dans les boutiques de métier, les vendeurs voient la liste en lecture seule et leur bouton de démission.
+
+Chaque vente, versement ou changement d’acte est enregistré avec son écriture dans une seule transaction. La caisse et son historique concordent donc toujours. Une seule offre peut être en cours par acte.
 
 <figure>
   <img src="/img/shop-till.jpg" alt="La caisse et son registre" loading="lazy">
@@ -102,3 +110,5 @@ Les listes de prix de départ vendent quelques articles qui ne sont pas dans le 
 ## Pour les développeurs
 
 D’autres ressources peuvent remplir les rayons, verser dans les caisses, bloquer une vente ou changer un prix. Voir l’[API des boutiques](/api/shops) pour l’export `shops`, et la [référence des événements](/reference/events#shops) pour `shop:purchased`, `shop:sold` et `shop:deedChanged`.
+
+Si tu crées ton propre comptoir, le serveur envoie `shops:refresh` avec la vue actualisée à tous ceux qui ont la boutique ouverte dès que les rayons, la caisse ou le personnel changent.

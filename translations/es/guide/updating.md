@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Actualizar
@@ -12,7 +12,7 @@ Las nuevas versiones se publican en [GitHub Releases](https://github.com/Trident
 
 1. Para el servidor.
 2. Haz una copia de seguridad de tu base de datos. (Deberías hacerlo de todas formas. `mysqldump spellbox > backup.sql` tarda segundos.)
-3. En cada carpeta `sb-*`, sustituye la carpeta `dist/` y el `package.json` por los de la carpeta `resources` de la nueva versión.
+3. En cada carpeta `sb-*`, sustituye la carpeta `dist/` y el archivo `package.json` por los de la carpeta `resources` de la nueva versión. Sustituye ambos siempre y en todas las carpetas, porque en `package.json` cada recurso también indica al servidor qué scripts y páginas tiene.
 4. **Conserva tus carpetas `config/`.** No las sobrescribas.
 5. Arranca el servidor.
 
@@ -45,6 +45,12 @@ Los ajustes nuevos reciben su valor por defecto automáticamente aunque todavía
 ## Reinicia el servidor, no solo el recurso
 
 Después de actualizar, reinicia el servidor entero y haz que los jugadores vuelvan a entrar. Reiniciar recursos sueltos con gente conectada puede dejar su cliente ejecutando los scripts viejos.
+
+## Cuando un módulo incorpora una página
+
+A veces un módulo que solo se ejecutaba en el servidor recibe un script de cliente y una página propia. En la versión 0.2.35 les toca a sb-gringotts y sb-jobs. No hay pasos extra. Los archivos nuevos ya están en `dist/` y figuran en el nuevo `package.json`. Si solo copias `dist/` y conservas el antiguo `package.json`, el servidor nunca carga la página y `/gringotts` o `/job` no muestran nada ni avisan.
+
+Estas páginas necesitan `sb-ui`, así que déjalo en marcha.
 
 ## Recursos nuevos en una versión
 

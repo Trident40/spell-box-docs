@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Ekranın alt kenarı boyunca, solda seviyenle birlikte ince altın bir XP çubu�
 
 `/level` kendi sayfanı açar: seviyen ve unvanın, sıradaki unvan ve ne zaman geleceği, bir sonraki seviyeye ne kadar kaldığı, toplam XP, oynama süresi, bu ziyarette kazandıkların, unvan merdiveni ve sunucunun ilk onunu gösteren bir Şöhretler Galerisi.
 
+Sayfa açıkken kendini günceller. `1` `2` `3` veya ok tuşlarıyla sekme değiştir, `Esc` ile kapat. Şöhretler Galerisi herkesin unvanını gösterir, ilk üçe taç takar ve ilk onda değilsen sıranı altta belirtir. Son XP listesinde kazanma zamanı yazar (“2 dk önce”). Aradan sonra “Tekrar hoş geldin” mesajı görünür. Art arda gelen XP bildirimleri birleşir.
+
 <figure>
   <img src="/img/level-page.jpg" alt="/level sayfası" loading="lazy">
   <figcaption>/level sayfası.</figcaption>
@@ -46,12 +48,14 @@ Ekranın alt kenarı boyunca, solda seviyenle birlikte ince altın bir XP çubu�
 
 Her dakika iki tür sinyale göre değerlendirilir:
 
-- **Gerçek sinyaller.** Sesli konuşmak, bir sohbet satırı, bir komut, büyü yapmak, bir Spell-Box tuşu, bir eşya kullanmak, bir kapı açmak, ganimet toplamak, bir ders, bir dövüş. Bir fare titreticisi bunları taklit edemez.
+- **Gerçek eylemler.** Sesli konuşma, sohbet mesajı, komut, büyü yapma, eşya kullanma, kapı veya sandık açma, ganimet toplama, jest, iksir hazırlama, bitki bakımı, mektup okuma, ders, dövüş ve herhangi bir Spell-Box ekranında yazma veya tıklama (çanta, dükkân, menü). Otomatik fare oynatıcı bunları taklit edemez.
 - **Hafif sinyaller.** Etrafta yürümek (sunucu konumunu kendisi kontrol eder) ve etrafa bakmak (kameranın dönmesi).
 
 Gerçek sinyali olan bir dakika her zaman sayılır. Yalnızca hafif sinyalleri olan bir dakika, son 15 dakika içinde gerçek bir şey yaptıysan sayılır (`afk.proofMinutes`). Keşif yaparak etrafta uçan biri kazanmaya devam eder. Bir duvara otomatik yürümek, daireler çizerek koşmak, üzerine ağırlık konmuş bir tuş ya da bir titretici birkaç dakika sonra kazandırmayı bırakır.
 
 Üç sessiz dakika (`afk.awayAfterMinutes`) ve **uzakta** olarak işaretlenirsin. Gerçek herhangi bir şey yap, anında geri dönersin.
+
+Ses için bir istisna var. Televizyon veya müzik yanında açık kalan mikrofon kesintisiz ses gönderir. Üst üste `afk.proofMinutes` dakika başka etkinlik olmazsa başka bir şey yapana kadar ses sayılmaz. Duraklamalı normal konuşmalar etkilenmez.
 
 ::: details Birinin bunu istemcisinden taklit etmesini ne engelliyor?
 İstemci dakikada bir küçük bir rapor gönderir (kameranın ne kadar döndüğü, ne kadar hareket ettiğin, ses, eylemler). Hareket yalnızca sunucu da seni hareket ederken gördüyse sayılır, her sayı sınırlanır, raporlar hız sınırına tabidir ve yalnızca en yenisi kullanılır. Komutları, eşya kullanımını, dersleri ve oyunun kendi olaylarını (kapılar, ganimet, büyüler, dövüşler) sunucu doğrudan görür, yani uydurulamazlar.
@@ -124,3 +128,5 @@ Herhangi bir meslek ya da çete `requires.level` ile bir seviye isteyebilir. Bkz
 [Seviye API'si](/api/leveling) XP verir, gelen XP'yi değiştirir, seviye atlamalara bağlanır ve çevrimiçi olsun olmasın herkesin seviyesini okur. Olaylar: `player:xpGained`, `player:levelChanged` ve `player:awayChanged`.
 
 Seviye karakterin metadata'sında tutulur (`leveling`: `{ level, xp, minutes }`), `sb_leveling` tablosu da aramalar ve Şöhretler Galerisi için bir kopyasını saklar.
+
+Dakikalık denetimin yükünü azaltmak için süre XP’si karaktere beş dakikada bir eklenir. Seviye değişiklikleri, `addXp` ile gelen XP ve ekip müdahaleleri anında uygulanır. Böylece iş şartları için meta verideki `level` güncel kalır. Çıkarken sıralama satırı kaydedilir, girişte daha ileri olan kopya yüklenir. İki kayıt arasında çıkmak kayıp yaratmaz. Şöhretler Galerisi 30 saniye önbellekte kalır. XP’yi doğrudan meta veriden okumak yerine her zaman `getLeveling().get(player)` kullan.

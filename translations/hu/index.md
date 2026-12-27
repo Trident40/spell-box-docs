@@ -1,5 +1,5 @@
 ---
-source: 6b464f310c
+source: 1fcf261246
 layout: home
 title: Spell-Box
 titleTemplate: Szerepjáték-keretrendszer az ArcaneMP-hez
@@ -9,8 +9,8 @@ hero:
   text: Szerepjáték-keretrendszer az ArcaneMP-hez
   tagline: Minden karakter roxforti diákként kezd. Átesel a beosztáson, órákra jársz, megtanulod a varázslataidat, leteszed a RAVASZ-t, aztán kilépsz a varázsvilágba.
   image:
-    src: /icon.svg
-    alt: A Spell-Box jele, egy nyitott arany doboz, amelyből szikra száll fel
+    src: /spell-box-approved.webp
+    alt: "Díszes arany Spell-Box felirat és ibolyaszínű varázsfényben ragyogó elbűvölt láda"
   actions:
     - theme: brand
       text: Kezdjük

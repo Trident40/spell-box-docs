@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Vier Dateien in `sb-core/config/`. Alle Details in der [Config-Referenz](/refere
 
 | Befehl | Macht |
 | --- | --- |
-| `spellbox save` | Speichert sofort jeden Charakter im Spiel. |
+| `spellbox save` | Speichert sofort alle aktiven Charaktere mit ungespeicherten Änderungen und meldet Anzahl und Dauer. |
+| `spellbox stats` | Zeigt aktive Charaktere, Warteschlangen für Speichervorgänge und Geldprotokoll, vorgehaltene Rate-Limit-Buckets und Speicherverbrauch. |
 | `spellbox players` | Listet, wer im Spiel ist, mit Sitzungsnummern. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Dieselben Konto-Werkzeuge wie im Spiel. |
 | `sbcheck [session]` | Fragt das Spiel der Spieler, [was ihre Maus und Tastatur hat](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | Die letzten [Fehler](/core/error-box), oder einen vollständig. |
+
+## Meldungen in der Konsole
+
+Neben Fehlern protokolliert sb-core kurz das Servergeschehen.
+
+- Welcher Charakter für wen geladen wird, wann er geht und wie lange er gespielt hat.
+- Warnungen bei langsamer Minutenspeicherung und [jeder langsamen Abfrage](/core/database#slow-queries).
+- Die Anzahl beim Herunterfahren gespeicherter Charaktere.
+- Die konkrete Ursache, wenn [MySQL unerreichbar ist](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) oder eine Migration scheitert.
+
+Ungültige Callback-Eingaben werden mit einer kurzen Konsolenwarnung abgewiesen. Ein rotes Fehlerfenster erscheint dabei nicht.
 
 ## Was es exportiert
 

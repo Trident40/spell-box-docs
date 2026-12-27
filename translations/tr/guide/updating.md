@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Güncelleme
@@ -12,7 +12,7 @@ Yeni sürümler [GitHub Releases](https://github.com/Trident40/spell-box/release
 
 1. Sunucuyu durdur.
 2. Veritabanının yedeğini al. (Bunu zaten yapıyor olmalısın. `mysqldump spellbox > backup.sql` saniyeler sürer.)
-3. Her `sb-*` klasöründe `dist/` klasörünü ve `package.json`'u yeni sürümün `resources` klasöründekilerle değiştir.
+3. Her `sb-*` klasöründe `dist/` klasörünü ve `package.json` dosyasını yeni sürümün `resources` klasöründekilerle değiştir. Her seferinde her klasörde ikisini de değiştir, çünkü `package.json` kaynağın betiklerini ve sayfalarını da sunucuya bildirir.
 4. **`config/` klasörlerini koru.** Üzerlerine kopyalama.
 5. Sunucuyu başlat.
 
@@ -45,6 +45,12 @@ Yeni ayarlar, henüz dosyanda olmasalar bile varsayılanlarını otomatik olarak
 ## Sadece resource'u değil, sunucuyu yeniden başlat
 
 Güncellemeden sonra tüm sunucuyu yeniden başlat ve oyuncular yeniden bağlansın. İnsanlar bağlıyken tek tek resource'ları yeniden başlatmak, istemcilerinin eski betikleri çalıştırmaya devam etmesine yol açabilir.
+
+## Bir modüle sayfa eklendiğinde
+
+Bazen yalnızca sunucuda çalışan bir modüle istemci betiği ve kendi sayfası eklenir. 0.2.35 sürümünde sb-gringotts ve sb-jobs böyle oldu. Ek işlem gerekmez. Yeni dosyalar `dist/` içinde ve yeni `package.json` dosyasında listeleniyor. Yalnızca `dist/` klasörünü kopyalayıp eski `package.json` dosyasını tutarsan sunucu sayfayı yüklemez. `/gringotts` veya `/job` kullandığında ekranda hiçbir şey görünmez, uyarı da çıkmaz.
+
+Bu sayfalar için `sb-ui` gerekli, çalışır durumda bırak.
 
 ## Bir sürümdeki yeni resource'lar
 

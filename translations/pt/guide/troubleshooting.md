@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Algo quebrou
@@ -8,7 +8,18 @@ Os suspeitos de sempre, e o que fazer com cada um.
 
 ## O sb-core diz que não consegue entrar no MySQL
 
-Numa instalação novinha isso é normal, veja o [passo 3 da instalação](/guide/installation#_3-start-once-it-s-meant-to-complain). Se não for o caso, confira o bloco `database.mysql` em `sb-core/config/core.json`:
+Isso é normal em uma instalação nova, como mostra a [etapa 3 da instalação](/guide/installation#_3-start-once-it-s-meant-to-complain). A mensagem indica o código do MySQL e o que ele costuma significar.
+
+| Código | Causa comum |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Usuário ou senha incorretos, ou o usuário não pode se conectar deste computador. |
+| `ER_BAD_DB_ERROR` | O banco ainda não existe. Crie-o primeiro. |
+| `ER_DBACCESS_DENIED_ERROR` | O usuário existe, mas não tem acesso a esse banco. Conceda `GRANT ALL` nele. |
+| `ECONNREFUSED` | Nada está escutando nesse endereço e porta. O MySQL está rodando? |
+| `ENOTFOUND` | Não foi possível resolver o nome do host. Veja se há erro de digitação em `host`. |
+| `ETIMEDOUT` | A conexão expirou. Verifique o firewall e o endereço do host. |
+
+Erros persistentes como senha incorreta, banco inexistente ou nome de host errado interrompem o processo sem novas tentativas. Nos outros casos, confira o bloco `database.mysql` em `sb-core/config/core.json`.
 
 - A senha está certa? O `change-me` padrão é só um marcador.
 - O MySQL está em outra máquina? Então o usuário precisa ter permissão a partir do endereço do servidor do jogo, não só do `localhost`.

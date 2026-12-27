@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ A `sb-core` ezeket soha nem írja felül, ha már léteznek. Ha elrontasz egyet,
 
 | Parancs | Mit csinál |
 | --- | --- |
-| `spellbox save` | Azonnal elment minden játékban lévő karaktert. |
+| `spellbox save` | Azonnal menti az aktív karakterek függő módosításait, és jelzi a karakterek számát és az időtartamot. |
+| `spellbox stats` | Aktív játékosok, mentési és pénznaplózási várólisták, gyakoriságkorlátok számlálói és memóriahasználat. |
 | `spellbox players` | Kilistázza, ki van játékban, a munkamenet-számokkal. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Ugyanazok a fiókeszközök, mint a játékban. |
 | `sbcheck [session]` | Megkérdezi a játékosok játékát, [mi fogja az egerüket és a billentyűzetüket](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | A legutóbbi [hibák](/core/error-box), vagy egy teljes egészében. |
+
+## Mit látsz a konzolon
+
+A hibák mellett az sb-core röviden naplózza a szerver eseményeit.
+
+- Kinek melyik karaktere töltődik be, mikor lép ki és mennyit játszott.
+- Figyelmeztetés, ha elhúzódik a percenkénti mentés, és [minden lassú lekérdezésnél](/core/database#slow-queries).
+- Leálláskor hány karaktert mentett.
+- A pontos ok, ha [nem érhető el a MySQL](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) vagy egy migráció hibázik.
+
+Érvénytelen bemenet esetén a visszahívás rövid konzolfigyelmeztetéssel utasítja el a kérést, piros hibadoboz nélkül.
 
 ## Mit exportál
 

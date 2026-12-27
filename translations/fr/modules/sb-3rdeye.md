@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ D’origine, il en fait déjà pas mal, pour qu’un serveur ait quelque chose d
 | **Donner / Retirer des points de maison** | Les préfets (jusqu’à 5) et le staff avec `school.points` (jusqu’à 50) | Choisis combien, dis pourquoi, c’est fait. Ça va dans l’historique de la Coupe des Quatre Maisons. Nécessite sb-school. |
 | **Qui est-ce ? (équipe)** | Le staff avec `admin.lookup` | Numéro de session, identifiant Spell-Box, citizen id, année ou métier, bourse. Marche de plus loin. |
 
-Les présentations et les papiers ont un court délai entre deux utilisations pour chaque paire de joueurs, pour que personne ne puisse inonder l’écran de quelqu’un. Chaque option peut être désactivée dans la config, ou toutes d’un coup si tu préfères apporter les tiennes.
+Les présentations et les papiers ont un court délai par paire de joueurs pour éviter de saturer l'écran. L'option reste grisée avec la mention « Patiente un instant ». Désactive chaque option séparément dans la configuration ou toutes à la fois pour utiliser les tiennes.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Le menu du troisième œil ouvert, avec des options numérotées" loading="lazy">
@@ -43,8 +43,12 @@ Les présentations et les papiers ont un court délai entre deux utilisations po
 | --- | --- |
 | Ouvrir l’œil | Maintiens **Alt gauche**. Les joueurs peuvent changer la touche dans les Commandes du jeu, sous le nom de ton serveur. |
 | Ouvrir le menu | **Clic gauche** |
-| Choisir | Clique dessus, ou **1 à 9**, ou **↑/↓** (ou W/S) puis **Entrée** |
+| Choisir | Clique, appuie sur **1 à 9** ou utilise **↑/↓** (ou W/S, Tab et Maj+Tab) puis **Entrée**. **Début** et **Fin** vont à la première et à la dernière option. Les flèches parcourent la liste en boucle et sautent les options grisées. |
 | Fermer | Relâche Alt, **Échap**, **clic droit**, ou clique n’importe où ailleurs |
+
+Si la cible propose des options mais reste trop loin, l'œil s'entrouvre et affiche **Approchez-vous** avec la distance approximative en mètres. Une légende indique la cible sous l'œil. Si tu t'éloignes de quelqu'un avec le menu ouvert, les options hors de portée se grisent jusqu'à ton retour.
+
+Certaines options restent grisées avec une explication en dessous (« Patiente un instant », « Pas assez d'argent »). Elles redeviennent disponibles quand le motif disparaît.
 
 Tant que l’œil est ouvert, seuls les sorts sont bloqués, pour que le clic ne lance pas aussi un sort. Tu peux toujours marcher et regarder autour de toi. L’œil reste fermé quand la besace, un menu ou le chat a le clavier, et tant qu’aucun personnage n’est en jeu.
 
@@ -59,6 +63,8 @@ Tant que l’œil est ouvert, seuls les sorts sont bloqués, pour que le clic ne
 | `selectKey` | `"mouse1"` | Ouvre le menu. |
 | `rayLength` | `1500` | Jusqu’où voit l’œil, en cm. |
 | `defaultDistance` | `300` | À quelle distance tu dois être pour une option qui ne précise rien, en cm. |
+| `traceIntervalMs` | `50` | Intervalle entre les vérifications de l'œil quand la caméra bouge, en ms. |
+| `idleTraceMs` | `250` | Intervalle entre les vérifications quand la caméra est immobile, en ms. |
 | `freezeMovement` | `false` | Empêche le joueur de marcher tant que l’œil est ouvert. |
 | `interactions` | | Les options intégrées entre joueurs : chacune activée ou non, portée, limite de pièces, limites de points, délai. |
 
@@ -76,10 +82,11 @@ Les deux mêmes marchent dans la console du serveur sous la forme `3rdeye list` 
 - La console du serveur devrait afficher `[sb-3rdeye] ready`.
 - Vérifie que rien d’autre sur le PC du joueur n’utilise Alt gauche. Ou mets `key` sur autre chose (`"g"`, `"mouse4"`), ou `mode` sur `"toggle"`.
 - L’œil reste fermé quand le chat, la besace ou n’importe quel menu Spell-Box a le clavier.
+- L'œil n'interroge le serveur que pour les types de cibles ayant des options enregistrées (joueurs, PNJ, objets du niveau, zones…). Sur un sol nu sans option, il est normal qu'il n'envoie rien.
 - Rien sur quelqu’un ? Active `/3rdeye debug`, regarde-le et surveille la console. `0 option(s)` veut dire que rien ne correspond : trop loin, ou chaque `canInteract` a dit non.
 
 ## Pour les développeurs
 
-L’[API du troisième œil](/api/thirdeye) place tes propres options sur les joueurs, les PNJ, les créatures, les objets du décor, les objets de la carte et des zones. Chaque option peut s’exécuter sur le serveur, déclencher un événement, ou dire au client du joueur d’ouvrir ton propre écran. Passe `{ resource: 'your-resource' }` et tes options se rangent toutes seules quand ta ressource s’arrête.
+L'[API du troisième œil](/api/thirdeye) ajoute tes options aux joueurs, PNJ, créatures, accessoires, objets de la carte et zones. Une option peut s'exécuter sur le serveur, déclencher un événement ou demander au client d'ouvrir ton écran. Passe `{ resource: 'your-resource' }` pour retirer automatiquement les options à l'arrêt de ta ressource. Tu peux aussi [griser une option en précisant la raison](/api/thirdeye#greyed-out-options) au lieu de la masquer.
 
 Événement : `3rdeye:selected`.

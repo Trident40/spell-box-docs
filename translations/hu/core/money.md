@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Pénz
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Negatív összeggel pénzt von le. `false`-t ad vissza, ha nem lehet végrehajtani (nincs ilyen karakter, nincs ilyen számla, vagy nincs rajta elég).
+
+Ha a karakter épp kilépett és még tart a mentés, az `addOffline` írás előtt megvárja a mentés végét. Így a kifizetés nem vész el. Ez általában néhány ezredmásodperc.
 
 Egy rendes, széfből széfbe történő átutaláshoz a koboldok díjával és egy megjegyzéssel mindkét kivonaton inkább a [`sb-gringotts`](/modules/sb-gringotts)-et használd.
 

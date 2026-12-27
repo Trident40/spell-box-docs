@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # L’argent
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Un montant négatif retire de l’argent à la place. Ça renvoie `false` si ce n’est pas possible (personnage inexistant, compte inexistant, ou pas assez dessus).
+
+Si le personnage vient de se déconnecter et que sa sauvegarde est en cours, `addOffline` attend la fin avant d'écrire. Le paiement est préservé et l'attente ne dure généralement que quelques millisecondes.
 
 Pour un vrai virement de coffre à coffre, avec les frais des gobelins et une note sur les deux relevés, utilise plutôt [`sb-gringotts`](/modules/sb-gringotts).
 

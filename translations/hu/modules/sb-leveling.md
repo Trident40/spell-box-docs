@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ A képernyő alsó szélén egy vékony arany XP-sáv fut, bal oldalon a szinted
 
 A `/level` megnyitja az oldaladat: a szinted és a címed, a következő cím és hogy mikor jön, mennyi idő van még a következő szintig, az összes XP, a játékidő, amit ebben a látogatásban szereztél, a címek létrája, és egy Dicsőségcsarnok a szerver legjobb tíz játékosával.
 
+A megnyitott oldal automatikusan frissül. Az `1` `2` `3` vagy a nyílbillentyűk lapot váltanak, az `Esc` bezárja az oldalt. A Dicsőségcsarnok mindenki címét mutatja, megkoronázza az első hármat, és ha nem vagy az első tízben, alul jelzi a helyezésed. A friss XP mellett ott az időpont („2 perce”). Távollét után „Üdv újra” fogad. A gyors egymásutánban érkező XP-értesítések összeolvadnak.
+
 <figure>
   <img src="/img/level-page.jpg" alt="A /level oldal" loading="lazy">
   <figcaption>A /level oldal.</figcaption>
@@ -46,12 +48,14 @@ A `/level` megnyitja az oldaladat: a szinted és a címed, a következő cím é
 
 Minden percet kétféle jel alapján ítélünk meg:
 
-- **Valódi jelek.** Beszéd hangon, egy chatsor, egy parancs, varázslás, egy Spell-Box billentyű, egy tárgy használata, egy ajtó kinyitása, zsákmányolás, egy óra, egy harc. Ezeket egy egérrázogató nem tudja meghamisítani.
+- **Valódi műveletek.** Hangos beszéd, csevegés, parancs, varázslás, tárgyhasználat, ajtó- és ládanyitás, zsákmánygyűjtés, gesztus, bájitalfőzés, növénygondozás, levélolvasás, tanóra, harc, valamint gépelés vagy kattintás bármely Spell-Box-felületen (táska, bolt, menü). Egy automatikus egérmozgató ezeket nem utánozza.
 - **Könnyű jelek.** Mászkálás (a szerver maga ellenőrzi a helyzetedet) és körülnézés (a kamera fordulása).
 
 Egy perc valódi jellel mindig számít. Egy perc csak könnyű jelekkel addig számít, amíg az elmúlt 15 percben csináltál valami valódit (`afk.proofMinutes`). Aki körberepül és felfedez, az folyamatosan szerez XP-t. Az automatikus séta a falnak, a körbe-körbe futás, egy lenyomva tartott billentyű vagy egy egérrázogató pár perc után már nem fizet.
 
 Három csendes perc (`afk.awayAfterMinutes`), és **távollévőnek** jelölünk. Csinálj bármit valódit, és máris visszakerülsz.
+
+A hangnál van egy kivétel. A tévé vagy zene mellett bekapcsolva hagyott mikrofon folyamatosan közvetít. Ha `afk.proofMinutes` percen át semmi más nem történik, a hang csak akkor számít újra, ha valami mást is csinálsz. A szünetekkel járó rendes beszélgetést ez nem érinti.
 
 ::: details Mi akadályozza meg, hogy valaki a kliensből hamisítsa?
 A kliens percenként egy kis jelentést küld (mennyi ideig fordult a kamera, mennyi ideig mozogtál, hang, műveletek). A mozgás csak akkor számít, ha a szerver is látta, hogy mozogtál, minden szám korlátok közé van szorítva, a jelentések rate limitelve vannak, és mindig csak a legújabbat használjuk. A parancsokat, a tárgyhasználatot, az órákat és a játék saját eseményeit (ajtók, zsákmány, varázslás, harc) a szerver közvetlenül látja, így ezeket nem lehet kitalálni.
@@ -124,3 +128,5 @@ A `celebration.effect` alapból `"auto"`, ami a játék saját katalógusából 
 A [szintezés API](/api/leveling) XP-t ad, módosítja a beérkező XP-t, beakaszkodik a szintlépésekbe, és bárki szintjét kiolvassa, akár online van, akár nem. Események: `player:xpGained`, `player:levelChanged` és `player:awayChanged`.
 
 A szint a karakter metaadataiban van tárolva (`leveling`: `{ level, xp, minutes }`), a `sb_leveling` tábla pedig egy másolatot tart a lekérdezésekhez és a Dicsőségcsarnokhoz.
+
+A percenkénti ellenőrzés terhelésének csökkentésére az időért járó XP ötpercenként kerül a karakterre. A szintváltás, az `addXp` és a stáb módosításai azonnal érvényesek, így a metaadatok `level` értéke mindig naprakész az állásokhoz. Kilépéskor mentődik a ranglistabejegyzés, betöltéskor az előrébb tartó változat számít. Két mentés között sem veszítesz semmit. A Dicsőségcsarnok 30 másodpercig marad a gyorsítótárban. Az XP-t mindig a `getLeveling().get(player)` hívással olvasd ki, ne közvetlenül a metaadatokból.

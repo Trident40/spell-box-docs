@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ O relógio do próprio jogo acompanha. O ArcaneMP deixa o servidor controlar o s
 Os adultos lá em Hogsmeade veem o mesmo sol que os alunos. Se preferir ter seu próprio dia e noite, coloque `day.syncGameClock` como `false`.
 :::
 
-No HUD, os alunos veem o que está rolando embaixo da bolsa de moedas, com uma contagem regressiva: a aula e a sala ("começa em", depois "faltam"), depois Almoço, Tempo livre ou Toque de recolher. Todo mundo vê o relógio do castelo ao lado de onde está. Os dois vêm do `sb-school`, por [`player.ui.track`](/api/player#player-ui-track) e pelo relógio do sb-ui.
+Abaixo da bolsa de moedas no HUD, os alunos veem a atividade com uma contagem regressiva. Primeiro a aula e a sala (“começa em”, depois “faltam”), seguidas de Almoço, Tempo livre ou Toque de recolher. O cartão indica “Vá para Sala de Feitiços” e, na sala, “No seu lugar” com o assunto. Nos horários livres, mostra a próxima aula pelo relógio do castelo (“A seguir: Poções às 14:00”). Todos veem o relógio ao lado da localização. Os dois vêm do `sb-school` por [`player.ui.track`](/api/player#player-ui-track) e pelo relógio do sb-ui.
 
 ### Turmas
 
@@ -42,7 +42,7 @@ Centenas de alunos não cabem numa sala de Feitiços só, então cada ano é div
 
 A cada horário de aula, o horário gira as matérias de cada ano. Uma sala recebe um ano por vez, e por padrão as duas metades de um ano dividem a sala (`day.sectionsPerRoom: 2`), igual nos livros. Se não tiver sala livre para um ano, aquela turma ganha um horário livre: uma boa hora para a biblioteca.
 
-`/timetable` mostra ao aluno a turma dele, o horário no jogo e as próximas aulas.
+`/timetable` mostra sua turma, a hora no jogo e as próximas aulas. O símbolo » marca o período atual.
 
 ### As aulas rodam sozinhas
 
@@ -66,7 +66,7 @@ O `/attend` também continua funcionando. Você precisa estar na sala para usar 
 
 No almoço, os alunos são guiados até o Salão Principal. No toque de recolher, são mandados de volta para o próprio salão comunal. Depois de cinco minutos (`curfew.graceMinutes`), quem ainda estiver andando pelos corredores está **fora da cama**. Monitores e staff veem quem é com `/outofbed`, e o que acontece depois é com eles. Configure `curfew.autoPoints` se preferir que o castelo tire pontos sozinho.
 
-Astronomia é a exceção: a aula é à noite, no começo do toque de recolher, um ano por noite, em rodízio.
+Astronomia acontece à noite, no início do toque de recolher, um ano por noite em rodízio. Ao fim da aula, os alunos recebem o tempo de tolerância e a rota até a sala comunal antes de serem considerados fora da cama.
 
 ## Achando o caminho para a aula
 
@@ -146,7 +146,7 @@ Desligue a prática com `learning.practice: false` e a teoria sozinha ensina o f
 
 ## Passando de ano
 
-Com `progression.mode: "auto"` (o padrão), um aluno passa de ano depois de assistir a 4 aulas naquele ano (`progression.classesPerYear`). Então:
+Com `progression.mode: "auto"` (padrão), você passa de ano após assistir a 4 aulas naquele ano (`progression.classesPerYear`). Após cada aula e com `/school`, vê o progresso (“2 de 4 aulas feitas no 3º ano.”). Depois acontece o seguinte.
 
 - No fim do **5º ano** ele faz os **N.O.M.s**, e no fim do **7º ano** os **N.I.E.M.s**, em todas as matérias que cursa. A nota vem de quanto daquela matéria ele dominou: 90% das lições é um O, 70% um E, 50% um A, e assim por diante até o T. Uma nota que um professor já deu com `/exam` é mantida. Os resultados chegam por coruja. (`progression.autoExams`)
 - Depois do 7º ano ele **se forma** automaticamente, desde que cumpra as regras de `graduation` (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Todo personagem carrega o histórico de Hogwarts para a vida toda: casa, até on
 
 ## As ampulhetas
 
-As quatro ampulhetas gigantes do Salão de Recepção se enchem conforme os pontos das casas do servidor, iguais para todo mundo. Quando o jogo tenta dar pontos por conta própria (uma missão do single-player, por exemplo), isso é recusado por padrão, então só os pontos do Spell-Box contam. Coloque `hourglasses.gameAwards` como `"count"` para deixar esses passarem também.
+As quatro ampulhetas gigantes do Saguão de Entrada mostram a todos os mesmos pontos das casas no servidor. Muitas pontuações juntas (quarenta alunos saindo da aula) movimentam as ampulhetas uma vez e geram uma gravação por casa. Por padrão só contam os pontos do Spell-Box. Defina `hourglasses.gameAwards` como `"count"` para incluir os do próprio jogo, como os de missões individuais.
 
 Quando um período termina com um vencedor claro, os estandartes dele sobem no Salão Principal.
 

@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # Veritabanı
@@ -21,18 +21,32 @@ Kurulum [kurulum rehberinde](/guide/installation#_2-make-a-database), ayarlar [c
 
 - **Her dakika**, oyundaki ve değişmiş her karakter tek bir toplu kayıtla saklanır.
 - **Bir karakter oyundan çıktığında** (bağlantısı koptuğunda ya da `/logout` yaptığında) o anda kaydedilir.
-- **Sunucu durduğunda** herkes kaydedilir.
-- **Para hareket ettiği anda loglanır**, karakter kaydından ayrı olarak.
+- **Sunucu durduğunda** tüm karakterler kaydedilir. sb-core, veritabanı bağlantısını kapatmadan önce süren yazma işlemlerinin bitmesini bekler.
+- **Para hareketleri anında günlüğe yazılır** ve karakter kaydından ayrı tutulur. Peş peşe gelen satırlar tek işlemde topluca eklenir.
 
-Hızlı kalmasını sağlayan toplu kayıt: 300 karakter, standart bir MariaDB'de saniyenin onda birinden çok daha kısa sürede kaydedilir.
+Toplu kayıt işlemi hızlandırır. Her işlemde en fazla 50 karakter kaydedilir, aynı anda üç işlem yürür. Her karakter için yalnızca değişen sütunlar gönderilir. Değişiklik yoksa sorgu da yoktur. Dakikada bir yapılan kayıt yavaşlarsa konsol seni uyarır.
 
-Konsoldan `spellbox save` ile, koddan da `await player.save()` ile kaydı zorlayabilirsin.
+Konsolda `spellbox save` ile hemen kayıt yapabilir, kaç karakterin ne kadar sürede kaydedildiğini görebilirsin. Kodda `await player.save()` kullan. `spellbox stats` kayıt ve para günlüğü kuyruklarının durumunu gösterir.
+
+### Çıkıp hemen geri girmek
+
+Kayıt sırasında karakter kilitlenir. Karakter seçimi (`characters.select`) ve çevrimdışı birine ödeme (`money.addOffline`) kayıt bitene kadar, genellikle birkaç milisaniye bekler. Böylece hemen geri girdiğinde eski bir kopya yüklenmez ve çıkış kaydı ödemenin üzerine yazmaz.
+
+## Yavaş sorgular
+
+Bir sorgu `database.slowQueryMs` değerini (varsayılan 1000 ms) aşarsa konsol süreyi ve sorgunun başlangıcını gösteren bir uyarı verir. Diğer mesajların kaybolmaması için 10 saniyede en fazla bir uyarı ve atlanan uyarıların sayısını görürsün. Uyarıyı kapatmak için değeri `0` yap.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migration'lar
 
 Spell-Box'ı kurmak ya da güncellemek için asla elle SQL çalıştırmazsın. Çekirdek ve her modül kendi migration'larını taşır: her biri tam olarak bir kez çalışan küçük, numaralı adımlar.
 
 Her sahibin migration'ları veritabanında ayrı ayrı takip edilir, böylece `sb-school`, `sb-core` bunu bilmeden ya da umursamadan bir tablo ekleyebilir. Senin resource'un da öyle.
+
+Bir geçiş başarısız olursa konsol geçişin adını ve veritabanı hatasını gösterir. Sonraki geçişler bekler. Sorunu giderip sunucuyu yeniden başlattığında kaldığı yerden devam eder.
 
 ## Tablolar
 

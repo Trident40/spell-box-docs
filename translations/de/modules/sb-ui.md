@@ -1,5 +1,5 @@
 ---
-source: 0003582e1d
+source: 10e220210e
 ---
 
 # sb-ui
@@ -17,10 +17,10 @@ Alles, was du beim Spielen siehst: das HUD, die Benachrichtigungen, das Seitenme
 
 **Oben rechts**
 
-- **Wo und wann.** Schloss Hogwarts (und welches Stockwerk), Hogsmeade oder die Highlands, abgelesen von der Minikarte des Spiels. Daneben die Schlossuhr, wenn [`sb-school`](/modules/sb-school#the-school-day) die Spielzeit steuert, mit einer Sonne am Tag und einem Mond in der Nacht.
+- **Ort und Zeit.** Die Minikarte liefert Schloss Hogwarts mit Stockwerk, Hogsmeade oder die Highlands. Steuert [`sb-school`](/modules/sb-school#the-school-day) die Spielzeit, erscheint daneben die Schlossuhr. Sonne und Mond wechseln bei Morgen- und Abenddämmerung.
 - **Die Namenskarte.** Das Hauswappen (eigene Wappen-Grafiken von Spell-Box, austauschbar mit [`crests`](#config)), der Name, die Sitzungsnummer (die, die man in Befehle tippt), dann Haus und Jahrgang, oder bei Erwachsenen ihr Job und ein **Im Dienst**-Schild.
-- **Der Geldbeutel.** Galleonen, Sickel und Knuts. Geld, das reinkommt, glitzert kurz und schwebt als "+ 3S" davon; Geld, das rausgeht, macht dasselbe in Rot. Erwachsene sehen ihr Gringotts-Verlies darunter.
-- **Der Tracker.** Zeilen, die andere Ressourcen mit einem Countdown auf dem Bildschirm halten. `sb-school` zeigt dort die laufende Stunde, dann Mittagessen, Freizeit und Sperrstunde. Deine Ressource kann das auch, siehe [unten](#putting-things-on-the-tracker).
+- **Der Geldbeutel.** Galleonen, Sickel und Knuts. Bei Einnahmen zählt der Betrag hoch und die Differenz schwebt als „+ 3S“ davon. Bei Ausgaben zählt er herunter und die Differenz erscheint rot. Erwachsene sehen darunter ihr Gringotts-Verlies.
+- **Der Tracker.** Andere Ressourcen blenden hier Zeilen mit Countdown ein. `sb-school` zeigt den Unterricht, danach Mittagessen, Freizeit und Sperrstunde. Neue Zeilen gleiten hinein, erledigte hinaus. Wie du eigene ergänzt, steht [weiter unten](#putting-things-on-the-tracker).
 
 **Unten in der Mitte**, weg von der Minikarte des Spiels
 
@@ -34,7 +34,11 @@ Alles, was du beim Spielen siehst: das HUD, die Benachrichtigungen, das Seitenme
   <figcaption>Ein Auror auf Streife, auf dem Besen.</figcaption>
 </figure>
 
-Wenn du zu Boden gehst, wird der Bildschirm dunkel und zeigt **Schwer verwundet**, bis du wieder auf den Beinen bist. Das ganze HUD blendet sich aus, solange das Pausenmenü des Spiels offen ist, der Charakterbildschirm angezeigt wird oder der Bildschirm einer anderen Ressource offen ist (der Ranzen, ein Laden: alles, was den Bildschirm mit `createManagedView` beansprucht), und es skaliert mit der Bildschirmhöhe.
+Gehst du zu Boden, wird es dunkel und **Schwer verwundet** erscheint, bis du wieder stehst. Die Karte tritt zurück, nur die Gesundheit bleibt. Atem-, Besen- und Reittieranzeigen verschwinden. Das ganze HUD verschwindet im Pausenmenü, bei der Charakterauswahl und auf Seiten anderer Ressourcen (Ranzen, Laden, alles mit `createManagedView`). Seitenmenüs schieben die Namenskarte beiseite, Textfelder dimmen das HUD. Es skaliert mit der Bildschirmhöhe, bei schmalen Bildschirmen auch mit der Breite.
+
+Bei voller Gesundheit und Luft, ohne Ritt und ohne Änderungen im Geldbeutel oder Tracker verblassen Anzeigen und Namenskarte nach `fadeWhenIdle` Sekunden. Die nächste Änderung bringt sie sofort zurück.
+
+Der Fortschrittsbalken steht über den Anzeigen und rückt beim Reiten mit ihnen nach oben. So überlappt nichts. Wiederholungen einer sichtbaren Meldung werden darin gezählt (×3).
 
 <figure>
   <img src="/img/hud-low.jpg" alt="Wenig Gesundheit, außer Atem, auf einem Thestral" loading="lazy">
@@ -58,7 +62,8 @@ Wenn du zu Boden gehst, wird der Bildschirm dunkel und zeigt **Schwer verwundet*
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": []
+  "hideGameHud": [],
+  "fadeWhenIdle": 12
 }
 ```
 
@@ -69,6 +74,13 @@ Ein paar, die man kennen sollte:
 - `vitals: "bottom-left"` schiebt die Anzeigen in die Ecke, falls deine Spieler die Minikarte ausschalten.
 - `crests` gibt an, woher die Hauswappen kommen, mit `{house}` darin. Standard sind die vier Wappen, die in `dist/ui/crests/` von sb-ui mitkommen (Charakterauswahl und -erstellung nutzen dieselben Grafiken). Leg deine eigenen Dateien darüber oder lass es auf eine Adresse zeigen. Lädt ein Bild nicht, erscheint ein gezeichneter Schild.
 - `hideGameHud` blendet Teile des spieleigenen HUDs beim Spielen aus. Wenn ein Charakter lädt, listet die Client-Konsole die Namen, die das Spiel kennt.
+- `fadeWhenIdle` bestimmt die Ruhezeit in Sekunden bis zum Verblassen von Anzeigen und Karte (0 bis 600). Mit `0` bleiben sie immer voll sichtbar.
+
+### Weniger Last
+
+Das HUD liest das Spiel nur bei Bewegung zehnmal pro Sekunde aus (Sprint, Atemholen, Ritt, frischer Treffer). Sonst sind es fünfmal, im Pausenmenü noch weniger. Der Atem richtet sich nach der tatsächlich verstrichenen Zeit und leert und füllt sich bei jeder Bildrate gleich schnell.
+
+Nur Änderungen gehen an die Seite, die bestehende Elemente aktualisiert. Animationen beschränken sich auf Bewegung und Überblendungen. Hinter der Karte gibt es keinen Weichzeichner. Nach einem Neuaufbau bekommt die Seite Anzeigen, Einstellungen und Tracker sofort zurück.
 
 ## So benutzt du es
 
@@ -116,8 +128,8 @@ Gleicher Schlüssel, gleiche Zeile: Schickst du ihn noch einmal, wird sie ersetz
 | Baustein | Wofür er da ist |
 | --- | --- |
 | HUD | Wer du bist, dein Geldbeutel, Gesundheit, Atem, wo du bist, die Uhrzeit und was gerade läuft. Aktualisiert sich selbst. |
-| Benachrichtigungen | Toasts in drei Sorten: `info`, `success` und `error`. |
-| Menü | Eine Liste mit Titel. Der Spieler wählt etwas aus oder schließt sie. |
+| Benachrichtigungen | Toasts in vier Varianten, `info`, `success`, `warning` (oder `warn`) und `error`. Wiederholungen erscheinen im sichtbaren Toast als ×2, ×3. |
+| Menü | Liste mit Titel. Wähle einen Eintrag (Maus, Pfeile, Pos1/Ende, Eingabe) oder schließe sie. |
 | Eingabe | Eine Textzeile mit Beschriftung. |
 | Fortschrittsbalken | Ein zeitgesteuerter Balken, den der Spieler abbrechen kann. |
 

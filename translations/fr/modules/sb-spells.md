@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Par défaut, les personnages ne peuvent lancer que ce qu’ils ont vraiment appris. `sb-spells` utilise pour ça les verrous de sorts du jeu lui-même, donc un sort que tu ne connais pas n’est tout simplement pas là, comme au début du jeu solo.
 
-Retire un sort et il est de nouveau verrouillé et enlevé des sets de sorts du personnage.
+Un sort retiré se verrouille et disparaît des ensembles de sorts. Le joueur voit « Accio s'est effacé de ta mémoire. » Changer de personnage verrouille les sorts que seul le précédent connaissait. Si le jeu charge encore, le verrouillage intervient dès qu’il est prêt.
+
+Apprendre un sort lance la leçon du jeu. Trois sorts d’un même livre passent à tour de rôle. Pendant une cinématique ou avec un menu ouvert, la leçon attend la fin.
 
 C’est ce qui donne de l’*importance* à l’école. Un première année ne peut vraiment pas lancer Stupéfix tant que personne ne le lui a appris.
 
 ## Les noms des sorts
 
 Les sorts sont nommés comme le jeu les nomme : `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, et ainsi de suite. Utilise les mêmes noms dans `subjects.json`, dans `starterSpells` et dans le code.
+
+Les commandes du staff ignorent la casse. `/teachspell 3 accio` enseigne le même Accio que le cours de Sortilèges, sans doublon.
 
 ## Config
 

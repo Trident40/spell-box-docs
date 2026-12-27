@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Installation
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Benenne die Ordner nicht um
-Die Module finden `sb-core` über den Namen, und es ist so eingestellt, dass es vor allem anderen startet. Benennst du es um, findet es nichts mehr.
+Die Module finden `sb-core` am Namen. Es startet zuerst. Benennst du es um, findet es keiner mehr. Dasselbe gilt für `sb-ui`. `sb-jobs`, `sb-gringotts` und `sb-shops` starten erst danach und ohne diese Ressource gar nicht.
 :::
 
 Du musst nicht alle fünfzehn laufen lassen. Nur `sb-core` ist Pflicht. Unter [die Module](/modules/) steht, was passiert, wenn du eins weglässt.

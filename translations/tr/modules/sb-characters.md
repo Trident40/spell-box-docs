@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Sunucu</span><span class="tag client">İstemci</span></div>
 
-Karakter seçimi ve oluşturma. Biri sunucuya girdiğinde (ya da `/logout` yazdığında) karakterlerinin kartlar hâlinde durduğu tam ekran bir sayfa açılır. Birini seçebilir, birini silebilir (iki kez sorar) ya da dört adımda yeni bir tane yapabilir: kim olduğu, görünüşü, Seçme Töreni ve Hogwarts mektubu. Sunucun olgun öğrencilerin okulu atlamasına izin veriyorsa, bir Bakanlık mektubu.
+Karakter seçimi ve oluşturma. Oyuna girince veya `/logout` yazınca karakter kartlarını tam ekranda görürsün. Son oynadığın karakter seçilidir. Oklarla, rakamlarla, Home/End veya fareyle seç. Silmek için ✕ veya `Delete` tuşuna basıp dört saniye içinde tekrarla. Oluşturma dört aşamalıdır. Kimlik, görünüş ve Seçme Töreni sonrasında Hogwarts mektubu gelir. Sunucun yaşı büyük öğrencilerin okulu atlamasına izin veriyorsa mektup Bakanlıktan gelir.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Karakter seçimi" loading="lazy">
@@ -15,7 +15,7 @@ Karakter seçimi ve oluşturma. Biri sunucuya girdiğinde (ya da `/logout` yazd�
 
 ## Ayna
 
-Görünüş adımı ekranın ortasını boy aynasına çevirir ve oyun kamerasını oyuncunun kendi karakterine çevirir, böylece her seçim anında karakterin üzerinde görünür. Döndürmek için sürükle (ya da `Q` / `E`'ye basılı tut), boydan görünümden yüze yakın plana geçmek için kaydır, ya da *Beni şaşırt*'a bas.
+**Görünüşün** adımında ekranın ortası boy aynasına dönüşür. Kamera her değişikliği karakterinde anında gösterir. Döndürmek için sürükle veya `Q` / `E` tuşunu basılı tut. Tekerlekle tam boydan yüze yaklaş ya da *Beni şaşırt* seçeneğini kullan. *Geri al* (veya `Ctrl+Z`) ile 40 adıma kadar geri dönersin. *Baştan başla* ilk görünüşü geri getirir.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="Ayna, saç stili seçilirken" loading="lazy">
@@ -40,7 +40,7 @@ Bitmiş görünüş yeni karakterle birlikte gönderilir ve `sb-core` tarafında
   <figcaption>Seçme Töreni.</figcaption>
 </figure>
 
-Seçme Töreni adımında ne görüneceği [`school.json`](/reference/config#school-json) içindeki `sorting` ayarına bağlı: Şapka'nın kararı, dört bina arasından bir seçim ya da bir profesörün onları bizzat seçeceğine dair bir not. Sonra mektup gelir ve içeridedirler.
+`sorting` ayarının [`school.json`](/reference/config#school-json) dosyasındaki değerine göre **Seçme Töreni** adımında Seçmen Şapka’nın kararını, seçebileceğin dört binayı veya bir profesörün seni bizzat yerleştireceğini görürsün. Ardından mektup gelir. *Kabul et ve başla* ile karta tekrar tıklamadan doğrudan uyanacağın yeri seçersin.
 
 <figure>
   <img src="/img/letter.jpg" alt="Hogwarts mektubu" loading="lazy">
@@ -66,7 +66,7 @@ Oyuncular bir karakter seçtikten sonra nerede uyanacaklarını seçer.
 - **Ortak salonun**, binalara ayrılmış öğrenciler için.
 - **Kurduğun herhangi bir nokta**: adıyla bir Floo Alevi ya da tam bir yer. Kutudan çıktığı gibi herkes için Hogsmeade, öğrenciler için de Büyük Salon var.
 
-Tek bir seçenek varsa ekran atlanır. [sb-auror](/modules/sb-auror) tarafından nezarethanede ya da Azkaban'da tutulan biri de atlar, çünkü hücresine geri döner. Bir Floo noktası yalnızca oyuncunun oyunu o Floo Alevi'ni haritasında bulabiliyorsa görünür.
+Her karakterin son uyandığı yer seçilidir. Rakamlar hemen seçim yapar, Backspace veya Esc karakterlere döner. Tek seçenek varsa ekran atlanır. [sb-auror](/modules/sb-auror) tarafından nezarethanede veya Azkaban’da tutulanlar da doğrudan hücrelerine döner. Uçuş noktası yalnızca oyun ilgili Uçuş Alevi’ni haritada bulursa görünür.
 
 Sohbetten `/play <slot>` onları kaldıkları yerde uyandırır, `/play <slot> <where>` ise kimliğiyle başka bir nokta seçer: `last`, `common_room` ya da senin Floo olmayan noktalarından biri.
 
@@ -111,4 +111,8 @@ Dosyanın tamamı [config başvurusunda](/reference/config#creator-json).
 
 ## Değiştirmek
 
-Kurallar (yuvalar, isim kontrolleri, bina, kaydetme) tamamen `sb-core` ve `sb-school` içinde durur. Bu resource sadece ekranları gösterir ve seçimleri iletir, yani farklı bir görünüş istiyorsan yeniden yazmak için güzel bir aday. [Yerleşik bir modülü değiştirmek](/build/replacing-a-module) sayfasında nasıl yapılacağı anlatılıyor.
+Yuva, ad denetimi, bina ve kayıt kurallarını `sb-core` ve `sb-school` yönetir. Bu kaynak yalnızca ekranları gösterip seçimleri iletir. Başka bir görünüş istersen kolayca yeniden yazabilirsin.
+
+İstemci betiğini tutup yalnızca sayfayı değiştirirsen ayna üç ek mesaj kullanır. Sayfa `creatorUndo` ve `creatorReset` gönderir. İstemci düğmeleri etkinleştirebilmen için `creatorHistory` ile yanıtlar (`{ undo, changed }` kaç adımın geri alınabildiğini ve görünüşün değişip değişmediğini bildirir).
+
+Karakter listesi bu ekranda 30 saniye önbellekte tutulur ve değişiklikte hemen silinir. Uyanma yerleri bir kez sorgulanır, böylece seçim sırasında aynı satırlar üç kez okunmaz. Bkz. [Yerleşik modülü değiştirme](/build/replacing-a-module).

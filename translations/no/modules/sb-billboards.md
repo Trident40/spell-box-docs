@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ Du kan også legge modeller i `config/billboards.json` hvis du vil ha dem i vers
 
 Karakteren din beveger seg ikke og kaster ikke formler mens du plasserer (kameraet gjør det fortsatt), så klikk sender ikke formler i veggen.
 
+Omrisset er gyllent på et godt sted, rødt uten feste og fiolett når du selv har slått av automatisk feste. Når du flytter en tavle, peker en svak strek tilbake til der den henger nå.
+
 ## Panelet
 
-`/billboard` åpner det. **Boards** lister alt som er oppe, nærmeste først, med Edit, Move og Take down. **New board** er der du fyller ut en og ser den direkte før den settes opp. **Models** er listen over modeller tavlene kan bruke.
+`/billboard` åpner panelet. **Boards** viser alle tavlene med de nærmeste først og valgene Edit, Move, Copy og Take down. Søkefeltet (`/`) søker i navn, innhold, modell, ID og kart. I **New board** fyller du ut opplysningene og ser resultatet direkte før oppheng. **Models** viser tilgjengelige 3D-modeller.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="Tavlepanelet" loading="lazy">
@@ -80,6 +82,14 @@ Karakteren din beveger seg ikke og kaster ikke formler mens du plasserer (kamera
   <figcaption>Redigere en tavle, med forhåndsvisning direkte til høyre.</figcaption>
 </figure>
 
+### Endre tavler som allerede henger oppe
+
+- **Edit** (eller se på en tavle og skriv `/billboard`) endrer innhold, navn og størrelse. Med **Adjust where it hangs** kan du vri den 15° i begge retninger, snu den eller flytte den 10 cm opp eller ned uten å ta den ned.
+- **Move** plukker opp tavlen med plasseringsverktøyet. **Copy** setter opp en lik tavle.
+- **Undo** (øverst eller Ctrl+Z i panelet) angrer dine siste endringer trinnvis, enten du har hengt opp, redigert, flyttet eller tatt ned en tavle. Tavler du gjenoppretter, beholder ID-en. Hvert stabsmedlem har en egen historikk på `undoSteps` trinn som slettes ved utlogging eller omstart av serveren.
+- Skjemaet sjekker mens du skriver og beholder utkastet når panelet tegnes på nytt eller du bytter fane.
+- Når du limer inn en bildelenke, laster panelet bildet, viser om det virker og hvor stort det er, og velger riktig format. Det advarer mot midlertidige lenker (Discord) og indirekte lenker (Google-søk, Pinterest, Drive).
+
 ## Kommandoer
 
 | Kommando | Hvem | Hva |
@@ -89,6 +99,12 @@ Karakteren din beveger seg ikke og kaster ikke formler mens du plasserer (kamera
 | `sbbillboards remove <id>` | serverkonsollen | Tar ned en |
 
 `admin`-rollen har allerede `admin.*`, så admins har den.
+
+## Slik når tavlene spillerne
+
+Ved innlogging mottar spillet hele tavlelisten én gang, deretter bare endrede tavler. Det tegner de nærmeste først i små grupper så travle gater ikke hakker. Serverbilder vises ut til `drawDistance` og direktetavler til `webRange`. Spillet viser høyst `clientBudget` tavler og kjører høyst `maxLivePages` direktesider samtidig. Synlige tavler får litt ekstra rekkevidde så de ikke blinker ved grensen.
+
+Flytting og endring av størrelse forskyver modellen og beholder bildet. Bare rotasjon eller kartbytte oppretter modellen på nytt.
 
 ## Config
 
@@ -105,6 +121,9 @@ Karakteren din beveger seg ikke og kaster ikke formler mens du plasserer (kamera
 | `collision` | `true` | Spillere støter borti tavler. |
 | `ghostMesh` | `true` | Viser den som plasserer selve modellen mens de sikter, ikke bare omrisset. |
 | `houseCupSeconds` | `60` | Hvor ofte Huspokal-tavler sjekker stillingen. `0` slår det av. |
+| `clientBudget` | `200` | Maksimalt antall synlige tavler per spiller, de nærmeste først. Sett av plass til andre ressurser ettersom de deler en grense på 256 egne teksturer per spiller. |
+| `maxLivePages` | `24` | Maksimalt antall samtidige direktetavler (design, bildelenker, nettsider) per spiller, de nærmeste først. |
+| `undoSteps` | `20` | Hvor mange egne endringer hvert stabsmedlem kan angre. `0` slår av angring. |
 | `models` | `{}` | Tavlemodeller etter navn: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 Tavler og modeller valgt i spillet ligger i databasen (`sb_billboards`, `sb_billboard_models`). Hele config-oppslaget står på [config-siden](/reference/config#billboards-json).

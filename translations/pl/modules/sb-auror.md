@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Domyślnie dwie prace z `jobs.json` to organy ścigania. Każde uprawnienie odbl
 | Wystawianie nakazów | Starszy auror (2) | Kapitan patrolu (2) |
 | Ułaskawienie w sprawie | Szef Biura Aurorów (3) | nigdy |
 
-Funkcjonariusze muszą być na służbie (`/duty`), chyba że wyłączysz `dutyRequired`. Najwyższy stopień każdej formacji to jej szef, więc zatrudnia, zwalnia i awansuje ze zwykłego [menu szefa](/modules/sb-jobs#running-a-workplace).
+Funkcjonariusze muszą być na służbie (`/duty`), chyba że wyłączysz `dutyRequired`. Najwyższy rangą w każdej formacji zatrudnia, zwalnia i awansuje przez [stronę szefa](/modules/sb-jobs#running-a-workplace) (`/boss`) lub zakładkę **Kadry** w Biurze Aurorów.
 
 ## Na ulicy
 
@@ -39,16 +39,17 @@ Są też komendy, na wypadek gdy oko nie jest pod ręką: `/incarcerous <id>`, `
 
 ## Biuro Aurorów
 
-**F5** (albo `/auror`) otwiera je funkcjonariuszom. Gracze mogą zmienić klawisz w ustawieniach sterowania gry.
+**F5** (lub `/auror`) otwiera Biuro funkcjonariuszom. Klawisz zmienisz w ustawieniach sterowania. **1** do **5** przełączają strony, **/** przenosi do wyszukiwarki, **Enter** zatwierdza okno dialogowe, a **Esc** je zamyka.
 
-- **Akta sprawy**: wybierz podejrzanego (kogokolwiek w mieście albo citizen id kogoś, kogo nie ma), zaznacz zarzuty, dodaj notatki i wybierz: upomnienie, grzywna, cela aresztu albo Azkaban. Grzywna i czas sumują się z zarzutów. Grzywny są pobierane najpierw z sakiewki, a potem ze skrytki. Wszystko, czego ktoś nie może zapłacić, jest odnotowywane w sprawie.
+- **Akta sprawy**. Wybierz podejrzanego w mieście lub podaj ID obywatela albo numer sprawy nieobecnej osoby. Zaznacz zarzuty, dodaj notatki i wybierz upomnienie, grzywnę, celę lub Azkaban. Grzywna i oba czasy odsiadki sumują się na bieżąco. Sprawa zostaje zapisana po sprawdzeniu **karty wyroku**. Nawet u nieobecnych grzywnę pobiera się najpierw z sakiewki, potem ze skrytki, w razie potrzeby z obu. Zaległość trafia do akt. Nieobecnym możesz udzielić upomnienia lub nałożyć grzywnę. Zamiast uwięzienia Biuro proponuje **Zamiast tego wydaj list gończy**.
 - **Poszukiwani**: otwarte nakazy jako pergaminowe plakaty. Wystaw nowy z powodem i opcjonalną nagrodą albo wycofaj istniejący. Założenie komuś sprawy wykonuje jego nakazy.
-- **Kartoteki**: każda sprawa i każdy nakaz danej osoby, z sumą grzywien i wyroków w Azkabanie. Szefowie Biura mogą tu ułaskawić w sprawie: zostaje ona w aktach, oznaczona jako ułaskawiona, i wypuszcza osobę, jeśli ta jeszcze siedzi.
+- **Kartoteki**. Szukaj także nieobecnych po nazwisku, ID obywatela, numerze sprawy lub listu gończego. Kartoteka zawiera wszystkie sprawy i listy oraz sumy grzywien, zaległości i wyroków w Azkabanie. Kierownictwo może ułaskawić skazanego. Sprawa pozostaje w aktach z adnotacją, a osoba nadal odbywająca karę wychodzi na wolność.
 - **Areszt**: wszyscy w celach albo w Azkabanie, ile im zostało i przycisk, żeby wypuścić ich wcześniej.
+- **Kadry** (tylko szef formacji). Sprawdź, kto jest w mieście, jaki ma stopień i czy pełni służbę. Możesz zmienić stopień podwładnego, zwolnić go lub zaproponować komuś w mieście najniższy stopień. Kandydat odpowiada na swoim ekranie i musi spełniać zwykłe wymagania. Potrzebny jest działający [sb-jobs](/modules/sb-jobs).
 
 ## Cele i Azkaban
 
-Czas leci tylko wtedy, gdy więzień jest w mieście, więc nikt nie przeczeka wyroku, wylogowując się. Kto oddali się za bardzo, zostaje ściągnięty z powrotem. Gdy czas minie, więzień jest wypuszczany w punkcie zwolnienia.
+Czas kary płynie tylko w mieście, więc wylogowanie nie pomaga. Kto odejdzie za daleko, zostaje cofnięty i dostaje powiadomienie. Po odbyciu kary więzień trafia do punktu zwolnienia. Zwolniony wcześniej pod nieobecność (ułaskawienie, **Areszt**, `/release`) pojawia się tam przy następnym wejściu z odzyskaną różdżką.
 
 Administracja ustawia te miejsca w grze. Stań tam, gdzie ma być, i wpisz:
 
@@ -96,5 +97,7 @@ Jeśli działa sb-billboards, każda tablica, której nazwa zawiera `wanted`, po
 ## Dla twórców
 
 Inne zasoby dostają się do tego wszystkiego przez [`getAuror()`](/api/auror): sprawdzają, czy ktoś jest związany, zakładają sprawę, wystawiają nakaz, czytają kartotekę. [Eventy](/reference/events#auror) mówią ci, kiedy ktoś zostaje związany, oskarżony, zamknięty albo wypuszczony.
+
+Biuro używa wywołań zwrotnych serwera. Wersja 0.2.35 dodaje `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` i `sb-auror:recruit` oraz pola `online` i `totals` w kartotece. Dwie migracje uruchamiają się automatycznie. `006_lookups` tworzy indeksy do przeszukiwania kartotek i listy poszukiwanych, a `007_pending` zapamiętuje zwolnionych pod ich nieobecność.
 
 Każda akcja funkcjonariusza trafia też do dziennika aktywności [sb-admin](/modules/sb-admin), przez [`getAdmin().log()`](/api/admin#log).

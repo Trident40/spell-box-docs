@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Fire filer i `sb-core/config/`. Alle detaljer står i [config-oppslaget](/refere
 
 | Kommando | Gjør |
 | --- | --- |
-| `spellbox save` | Lagrer hver karakter i spill, med en gang. |
+| `spellbox save` | Lagrer straks alle aktive karakterer med ulagrede endringer og oppgir antall og tidsbruk. |
+| `spellbox stats` | Aktive spillere, køer for lagring og pengelogg, tellere for frekvensbegrensning og minnebruk. |
 | `spellbox players` | Lister hvem som er i spill, med øktnumre. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | De samme kontoverktøyene som i spillet. |
 | `sbcheck [session]` | Spør spillet til spillerne [hva som har musen og tastaturet deres](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck). |
 | `sberrors [ref]` | De siste [feilene](/core/error-box), eller én i sin helhet. |
+
+## Dette ser du i konsollen
+
+Ved siden av feil gir sb-core et kort løpende sammendrag av serveraktiviteten.
+
+- Hvilken karakter som lastes for hvem, når de drar og hvor lenge de spilte.
+- Varsel når minuttlagringen går tregt og ved [hver trege spørring](/core/database#slow-queries).
+- Antall karakterer lagret ved avslutning.
+- Den konkrete årsaken når [MySQL ikke kan nås](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) eller en migrering mislykkes.
+
+Et tilbakekall avviser ugyldige inndata med et kort varsel i konsollen uten å vise en rød feilboks.
 
 ## Hva den eksporterer
 

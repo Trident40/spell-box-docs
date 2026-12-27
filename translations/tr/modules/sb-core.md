@@ -1,5 +1,5 @@
 ---
-source: 88b97d373c
+source: a422737257
 ---
 
 # sb-core
@@ -54,11 +54,23 @@ Her parçanın [Çekirdek nasıl çalışır](/core/overview) bölümünde kendi
 
 | Komut | Ne yapar |
 | --- | --- |
-| `spellbox save` | Oyundaki her karakteri hemen şimdi kaydeder. |
+| `spellbox save` | Kaydedilmemiş değişikliği olan aktif karakterleri hemen kaydeder, sayıyı ve süreyi bildirir. |
+| `spellbox stats` | Aktif oyuncular, kayıt ve para günlüğü kuyrukları, tutulan hız sınırı sayaçları ve bellek kullanımı. |
 | `spellbox players` | Oyunda kimlerin olduğunu oturum numaralarıyla listeler. |
 | `sbaccount info\|unlock\|reset\|unlink <who>` | Oyundakiyle aynı hesap araçları. |
 | `sbcheck [session]` | Oyuncuların oyunlarına [fare ve klavyelerinin kimde olduğunu](/core/focus-manager#when-a-cursor-does-get-stuck-sbcheck) sorar. |
 | `sberrors [ref]` | Son [hatalar](/core/error-box) ya da tek bir hatanın tamamı. |
+
+## Konsolda neler görürsün?
+
+sb-core hataların yanında sunucu etkinliğini de kısaca kaydeder.
+
+- Kime hangi karakterin yüklendiği, ne zaman çıktığı ve ne kadar oynadığı.
+- Dakikalık kayıt yavaşladığında ve [her yavaş sorguda](/core/database#slow-queries) bir uyarı.
+- Kapanışta kaç karakter kaydedildiği.
+- [MySQL’e erişilemediğinde](/guide/troubleshooting#sb-core-says-it-can-t-log-in-to-mysql) veya bir geçiş başarısız olduğunda sorunun açık nedeni.
+
+Geri çağrı geçersiz girdiyi konsolda kısa bir uyarıyla reddeder. Kırmızı hata kutusu açılmaz.
 
 ## Ne export eder
 

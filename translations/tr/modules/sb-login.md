@@ -1,5 +1,5 @@
 ---
-source: 949093c7b4
+source: 5e14fec721
 ---
 
 # sb-login
@@ -16,13 +16,17 @@ source: 949093c7b4
 ## Oyuncular ne görür
 
 - **İlk ziyaret:** "Kabul Defteri". Bir hesap adı ve şifre seç, sonra bir PIN (iki kez yazılır).
-- **Aynı bilgisayardan dönüş:** adları ve bir PIN tuş takımı. Fare de olur, rakam tuşları da.
+- **Aynı bilgisayardan dönüş.** Adın ve PIN tuş takımı görünür. Fareyle veya sayı tuşlarıyla girebilir, PIN’i yapıştırabilirsin.
 - **Yeni bir bilgisayarda:** ad ve şifreyle giriş. O bilgisayar hatırlanır.
 - **PIN'i unuttun mu:** şifre, sonra yeni bir PIN.
 - **Ekip hesabını sıfırladıysa ya da girişi yeni açtıysan:** hesaplarını ve karakterlerini korurlar, sadece bir şifre ve PIN seçerler.
 - **Dil:** bir dil seçici (küçük dünya simgesi) tüm ekranı (ve Spell-Box'ın geri kalanını) başka bir dile çevirir. Seçimleri hesaba kaydedilir. Bkz. [Diller](/core/languages).
 
-Yanlış cevaplar kartı sallar ve hesap kilitlenmeden önce kaç deneme hakkı kaldığını söyler. Oturum numaraları ve Spell-Box kimlikleri alt köşede durur, bir de *Sunucudan ayrıl* bağlantısı var.
+Yanlış girişte kart titrer ve hesap kilitlenmeden önce kaç deneme kaldığını gösterir. Hatalar ilgili kutunun altında görünür (geçersiz ad, kısa parola, uyuşmayan parolalar). Onay kutusu Caps Lock açıksa uyarır. PIN adımında sb-core adı reddederse tüm bilgiler korunarak ilk adıma dönersin.
+
+PIN için sayıları, Backspace ve Delete tuşlarını kullan (Delete tümünü temizler). Enter gönderir, Tab kutular ve bağlantılar arasında geçer, Escape bir adım geri gider. Birkaç hatadan sonra kısa bir geri sayım normal oyuncuların sunucunun yavaşlama uyarısına takılmasını önler. Alt köşede oturum numaran ve Spell-Box kimliğin bulunur. Ayrıca *Sunucudan ayrıl* bağlantısı var.
+
+Sayfanın boyutu eskisinin yarısından küçük ve artık arma görsellerini içermiyor. Bu sayede oyun yüklenirken giriş hızla açılıyor.
 
 <figure>
   <img src="/img/login-register.jpg" alt="Kabul Defteri" loading="lazy">
@@ -60,10 +64,12 @@ Sayfan sunucuya `spellbox:auth` göndererek cevap verir:
 `sb-core` de `spellbox:authr` üzerinden yanıtlar:
 
 ```ts
-{ id, ok, error?, field? }
+{ id, ok, error?, field?, retryAfter? }
 ```
 
-`error` oyuncu için zaten yazılmıştır, `field` ise hangi kutuyla ilgili olduğunu söyler.
+`error` oyuncuya hazır mesajı içerir, `field` kutuyu belirtir. İsteğe bağlı `retryAfter` sonraki denemeye kadar kaç saniye geri sayılacağını bildirir.
+
+Sayfa, kendi istemci betiğine gönderdiği her `auth` isteğini `rid` ile numaralandırabilir. Karşılık gelen `authResult` aynı `rid` değerini döndürür, böylece geç gelen yanıtlar karışmaz. Betik aynı anda tek istek gönderir. Beklerken gelen ikinci isteğe boş hata döner.
 
 ::: tip Oyunu başlatmadan bir ekrana bak
 `dist/ui/index.html?screen=pin` dosyasını normal bir tarayıcıda aç. Ekranlar şunlar: `welcome`, `register`, `signin`, `pin`, `forgot`, `setup`, `choosepin` ve `opening`.

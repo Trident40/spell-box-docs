@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Mettre à jour
@@ -12,7 +12,7 @@ Les nouvelles versions sont publiées sur [GitHub Releases](https://github.com/T
 
 1. Arrête le serveur.
 2. Fais une sauvegarde de ta base de données. (Tu devrais le faire de toute façon. `mysqldump spellbox > backup.sql` prend quelques secondes.)
-3. Dans chaque dossier `sb-*`, remplace le dossier `dist/` et le `package.json` par ceux du dossier `resources` de la nouvelle version.
+3. Dans chaque dossier `sb-*`, remplace le dossier `dist/` et le fichier `package.json` par ceux du dossier `resources` de la nouvelle version. Remplace les deux à chaque fois et partout, car `package.json` indique aussi au serveur les scripts et les pages de la ressource.
 4. **Garde tes dossiers `config/`.** Ne les écrase pas.
 5. Démarre le serveur.
 
@@ -45,6 +45,12 @@ Les nouveaux réglages prennent automatiquement leur valeur par défaut, même s
 ## Redémarre le serveur, pas juste la ressource
 
 Après une mise à jour, redémarre tout le serveur et fais revenir les joueurs. Redémarrer des ressources une par une pendant que des gens sont connectés peut laisser leur client faire tourner les anciens scripts.
+
+## Quand un module reçoit une page
+
+Un module auparavant réservé au serveur peut recevoir un script client et sa propre page. En 0.2.35, c'est le cas de sb-gringotts et sb-jobs. Les nouveaux fichiers sont déjà dans `dist/` et figurent dans le nouveau `package.json`. Si tu copies seulement `dist/` en gardant l'ancien `package.json`, le serveur ne charge jamais la page et `/gringotts` ou `/job` n'affichent rien, sans avertissement.
+
+Ces pages nécessitent `sb-ui`, donc laisse-le tourner.
 
 ## Les nouvelles ressources d’une version
 
