@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # I moduli
@@ -30,13 +30,13 @@ Tutto tranne `sb-core` è facoltativo, e gli altri sono scritti per cavarsela qu
 
 | Senza | Perdi | Da sapere |
 | --- | --- | --- |
-| `sb-ui` | L’HUD (salute, fiato, borsellino, orologio, tracker), notifiche, menu, inserimento di testo e barre di avanzamento. | Qualsiasi cosa apra un menu riceve `null` dopo due minuti. Sostituiscilo con una tua interfaccia e tieni lo stesso export. |
+| `sb-ui` | HUD (salute, fiato, borsello, orologio, indicatore), notifiche, menu, campi di inserimento e barre di avanzamento. | Chi apre un menu riceve `null` dopo due minuti. `sb-jobs`, `sb-gringotts` e `sb-shops` dipendono da una risorsa chiamata `sb-ui` e non partono senza. Se usi la tua interfaccia, mantieni nome ed export. |
 | `sb-login` | La pagina di accesso. | Imposta anche `accounts.login` a `false` in `core.json`, altrimenti i giocatori non avranno niente con cui accedere. |
 | `sb-characters` | La scelta del personaggio e l’editor. | Ti serve *qualcosa* per scegliere un personaggio. Scrivine uno tuo su `sb.characters`. |
 | `sb-school` | Tutto ciò che riguarda Hogwarts. | Imposta `characters.startingStage` a `"graduate"` per un server solo per adulti. |
 | `sb-spells` | Il tracciamento e il blocco degli incantesimi. | Tutti possono lanciare tutto, e le lezioni smettono di insegnare incantesimi. |
 | `sb-jobs` | Servizio, stipendi, la bacheca dei lavori, gli strumenti per i capi. | I lavori esistono ancora come dati nel nucleo, quindi `player.setJob` funziona ancora. |
-| `sb-gringotts` | I comandi e il menu della banca. | I saldi delle camere blindate esistono ancora, solo che non c’è uno sportello a cui andare. |
+| `sb-gringotts` | Comandi bancari e pagina dello sportello. | I saldi delle camere blindate restano, manca solo lo sportello. |
 | `sb-inventory` | La schermata della bisaccia, i vestiti, i nascondigli e `/give`. | Gli oggetti esistono ancora e si possono usare tramite l’API. |
 | `sb-leveling` | I livelli, la barra dell’esperienza, `/level` e il momento della salita di livello. | Tutti contano come livello 1, quindi i lavori che chiedono un `requires.level` più alto restano irraggiungibili. |
 | `sb-billboards` | Le bacheche nel mondo e `/billboard`. | Nient’altro lo usa. Le bacheche già piazzate restano salvate per quando torna. |
@@ -50,6 +50,7 @@ Tutto tranne `sb-core` è facoltativo, e gli altri sono scritti per cavarsela qu
 Ogni modulo dipende da `sb-core`. Oltre a questo:
 
 - Qualsiasi cosa apra un menu o una barra di avanzamento vuole `sb-ui` per disegnarli.
+- `sb-jobs`, `sb-gringotts` e `sb-shops` hanno pagine in stile Spell-Box e richiedono `sb-ui` in esecuzione. Si avviano automaticamente dopo.
 - `sb-school` insegna gli incantesimi tramite `sb-spells`, quando c’è.
 - Le opzioni per i giocatori di `sb-3rdeye` si appoggiano a `sb-inventory`, `sb-jobs` e `sb-school`, e ognuna compare solo quando il modulo che le serve è in esecuzione.
 - `sb-jobs` versa gli stipendi nella camera blindata che `sb-gringotts` sia in esecuzione o no.

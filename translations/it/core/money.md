@@ -1,5 +1,5 @@
 ---
-source: 219c84b57a
+source: b0177ca0e1
 ---
 
 # Denaro
@@ -87,6 +87,8 @@ await sb.money.addOffline(citizenId, 'gringotts', coins(5), 'rent: flat above th
 ```
 
 Un importo negativo invece toglie denaro. Restituisce `false` se non si può fare (personaggio inesistente, conto inesistente, o non abbastanza denaro lì dentro).
+
+Se il personaggio si è appena disconnesso e il salvataggio è in corso, `addOffline` attende che finisca prima di scrivere. Così il pagamento non va perso. Di solito bastano pochi millisecondi.
 
 Per un vero bonifico tra camere blindate, con la commissione dei goblin e una nota su tutti e due gli estratti conto, usa invece [`sb-gringotts`](/modules/sb-gringotts).
 

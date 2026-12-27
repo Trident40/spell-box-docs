@@ -1,5 +1,5 @@
 ---
-source: 8d9cef3dd0
+source: b01ca2cf27
 ---
 
 # sb-leveling
@@ -32,6 +32,8 @@ Lungo il bordo inferiore dello schermo c’è una sottile barra dorata degli XP 
 
 `/level` apre la tua pagina: livello e titolo, il prossimo titolo e quando arriva, quanto manca al prossimo livello, XP totali, tempo giocato, cosa hai guadagnato in questa visita, la scala dei titoli e un Albo d’onore con i primi dieci del server.
 
+La pagina si aggiorna finché resta aperta. Cambia scheda con `1` `2` `3` o le frecce e chiudi con `Esc`. L’Albo d'onore mostra i titoli di tutti, incorona i primi tre e indica sotto la tua posizione se non sei nei primi dieci. L’elenco degli XP recenti riporta quando li hai ottenuti («2 min fa»). Dopo un’assenza appare «Bentornato». Gli avvisi XP ravvicinati si uniscono.
+
 <figure>
   <img src="/img/level-page.jpg" alt="La pagina /level" loading="lazy">
   <figcaption>La pagina /level.</figcaption>
@@ -46,12 +48,14 @@ Lungo il bordo inferiore dello schermo c’è una sottile barra dorata degli XP 
 
 Ogni minuto viene giudicato su due tipi di segnale:
 
-- **Quelli veri.** Parlare in voce, una riga in chat, un comando, lanciare incantesimi, un tasto di Spell-Box, usare un oggetto, aprire una porta, raccogliere bottino, una lezione, un combattimento. Un mouse jiggler non può fingerli.
+- **Azioni reali.** Parlare a voce, scrivere in chat, usare comandi, lanciare incantesimi, usare oggetti, aprire porte o bauli, raccogliere bottino, usare emote, preparare pozioni, curare erbe, leggere lettere, seguire lezioni, combattere, scrivere o fare clic nelle schermate di Spell-Box (bisaccia, negozio, menu). Un simulatore di movimento del mouse non può imitarle.
 - **Quelli leggeri.** Andare in giro (il server controlla da solo la tua posizione) e guardarti intorno (la telecamera che gira).
 
 Un minuto con un segnale vero conta sempre. Un minuto con solo segnali leggeri conta purché tu abbia fatto qualcosa di vero negli ultimi 15 minuti (`afk.proofMinutes`). Chi vola in giro a esplorare continua a guadagnare. Camminata automatica contro un muro, correre in cerchio, un tasto bloccato con un peso o un jiggler smettono di rendere dopo qualche minuto.
 
 Tre minuti di silenzio (`afk.awayAfterMinutes`) e vieni segnato come **assente**. Fai qualsiasi cosa vera e torni subito attivo.
+
+Per la voce c’è un’eccezione. Un microfono aperto vicino alla TV o alla musica trasmette ininterrottamente. Dopo `afk.proofMinutes` minuti consecutivi senza altre attività, la voce smette di contare finché non fai altro. Le normali conversazioni con pause contano sempre.
 
 ::: details Cosa impedisce a qualcuno di fingere dal suo client?
 Il client manda un piccolo rapporto al minuto (per quanto la telecamera ha girato, per quanto ti sei mosso, voce, azioni). Il movimento conta solo se anche il server ti ha visto muovere, ogni numero ha un limite, i rapporti hanno un rate limit e viene usato solo il più recente. Comandi, uso degli oggetti, lezioni e gli eventi del gioco stesso (porte, bottino, incantesimi, combattimenti) il server li vede direttamente, quindi non si possono inventare.
@@ -124,3 +128,5 @@ Qualsiasi lavoro o banda può chiedere un livello con `requires.level`. Vedi [la
 L’[API dei livelli](/api/leveling) dà XP, modifica gli XP in arrivo, si aggancia ai passaggi di livello e legge il livello di chiunque, online o no. Eventi: `player:xpGained`, `player:levelChanged` e `player:awayChanged`.
 
 Il livello è salvato sul personaggio nei metadata (`leveling`: `{ level, xp, minutes }`), e la tabella `sb_leveling` ne tiene una copia per le ricerche e l’Albo d’onore.
+
+Per alleggerire il controllo al minuto, il personaggio riceve gli XP del tempo ogni cinque minuti. I cambi di livello, gli XP di `addXp` e le modifiche dello staff valgono subito. Così `level` nei metadati resta aggiornato per i requisiti dei lavori. All’uscita viene salvata la riga in classifica e al ritorno vale la copia più avanzata, senza perdite tra due aggiornamenti. L’Albo d'onore resta in cache 30 secondi. Leggi sempre gli XP con `getLeveling().get(player)`, mai direttamente dai metadati.

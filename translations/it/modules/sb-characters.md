@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Scelta e creazione del personaggio. Quando qualcuno entra (o scrive `/logout`) trova una pagina a tutto schermo con i suoi personaggi come carte. Può sceglierne uno, eliminarne uno (lo chiede due volte) o crearne uno nuovo in quattro passi: chi è, il suo aspetto, lo Smistamento e la sua lettera da Hogwarts. Oppure una lettera del Ministero, se il tuo server permette agli studenti adulti di saltare la scuola.
+Scelta e creazione del personaggio. All’ingresso o dopo `/logout` trovi le carte dei personaggi a schermo intero con l’ultimo già selezionato. Scegli con frecce, numeri, Home/Fine o mouse. Per eliminare premi ✕ o `Delete` e ripeti entro quattro secondi. La creazione ha quattro fasi. Dopo identità, aspetto e Smistamento arriva la lettera di Hogwarts o del Ministero se il server permette agli studenti adulti di saltare la scuola.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Scelta del personaggio" loading="lazy">
@@ -15,7 +15,7 @@ Scelta e creazione del personaggio. Quando qualcuno entra (o scrive `/logout`) t
 
 ## Lo specchio
 
-Il passo dell’aspetto trasforma il centro dello schermo in uno specchio a figura intera e punta la telecamera del gioco sul personaggio stesso del giocatore, così ogni scelta gli compare addosso dal vivo. Trascina (o tieni premuto `Q` / `E`) per farlo girare, usa la rotellina per passare dalla figura intera a un primo piano del viso, oppure premi *Sorprendimi*.
+In **Il tuo aspetto** il centro dello schermo diventa uno specchio a figura intera. La telecamera mostra ogni modifica sul personaggio in tempo reale. Trascina o tieni premuto `Q` / `E` per ruotarlo, scorri per avvicinarti al volto o scegli *Sorprendimi*. Con *Annulla* (o `Ctrl+Z`, fino a 40 passaggi) torni indietro. *Ricomincia da capo* ripristina l’aspetto iniziale.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="Lo specchio, mentre si sceglie un taglio di capelli" loading="lazy">
@@ -40,7 +40,7 @@ L’aspetto finito viene inviato insieme al nuovo personaggio e salvato da `sb-c
   <figcaption>Lo Smistamento.</figcaption>
 </figure>
 
-Cosa mostra il passo dello Smistamento dipende da `sorting` in [`school.json`](/reference/config#school-json): la decisione del Cappello, una scelta fra quattro case, oppure un avviso che un professore li smisterà di persona. Poi arriva la lettera, e sono dentro.
+A seconda di `sorting` in [`school.json`](/reference/config#school-json), **Lo Smistamento** mostra la decisione del Cappello Parlante, quattro case tra cui scegliere o un avviso che un professore ti smisterà di persona. Poi arriva la lettera. *Accetta e inizia* porta direttamente alla scelta del risveglio senza ricliccare sulla carta.
 
 <figure>
   <img src="/img/letter.jpg" alt="La lettera da Hogwarts" loading="lazy">
@@ -66,7 +66,7 @@ Dopo aver scelto un personaggio, i giocatori decidono dove svegliarsi.
 - **La tua sala comune**, per gli studenti già smistati.
 - **Qualsiasi posto che hai impostato**: una Fiamma della Metropolvere per nome, oppure un punto esatto. Di base c’è Hogsmeade per tutti e la Sala Grande per gli studenti.
 
-Se c’è una sola scelta la schermata viene saltata. Anche chi è tenuto in una cella o ad Azkaban da [sb-auror](/modules/sb-auror) la salta, perché torna nella sua cella. Un posto con la Metropolvere compare solo quando il gioco del giocatore riesce a trovare quella Fiamma sulla sua mappa.
+Per ogni personaggio è preselezionato l’ultimo luogo di risveglio. I numeri scelgono subito, Backspace o Esc torna ai personaggi. Con una sola scelta salti la schermata. Chi è in cella o ad Azkaban tramite [sb-auror](/modules/sb-auror) torna direttamente in cella. Compaiono solo le Fiamme della Metropolvere che il gioco trova sulla mappa.
 
 Dalla chat, `/play <slot>` lo fa svegliare dove si era fermato, e `/play <slot> <where>` sceglie un altro posto tramite il suo id: `last`, `common_room` o uno dei tuoi che non sia una Fiamma della Metropolvere.
 
@@ -111,4 +111,8 @@ Tutti tranne `/logout` e `/spawnspot` funzionano prima di aver scelto un persona
 
 ## Sostituirlo
 
-Le regole (slot, controlli sui nomi, la casa, il salvataggio) stanno tutte in `sb-core` e `sb-school`. Questa risorsa mostra solo le schermate e passa avanti le scelte, quindi è una bella candidata da riscrivere se vuoi un aspetto diverso. C’è una guida in [Sostituire un modulo integrato](/build/replacing-a-module).
+`sb-core` e `sb-school` gestiscono slot, controlli sui nomi, casa e salvataggio. Questa risorsa mostra solo le schermate e inoltra le scelte. Puoi riscriverla facilmente per cambiare stile.
+
+Se mantieni lo script client e sostituisci solo la pagina, lo specchio ha altri tre messaggi. La pagina invia `creatorUndo` e `creatorReset` e il client risponde con `creatorHistory` (`{ undo, changed }` indica quanti passaggi puoi annullare e se l’aspetto è cambiato) per permetterti di abilitare i pulsanti.
+
+L’elenco dei personaggi resta in cache per 30 secondi sulla schermata e scade a ogni modifica. I luoghi di risveglio si cercano una volta sola, evitando di leggere tre volte le stesse righe alla selezione. Vedi [Sostituire un modulo integrato](/build/replacing-a-module).

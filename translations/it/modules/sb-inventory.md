@@ -1,5 +1,5 @@
 ---
-source: 74de0d47a0
+source: f9ae81db8f
 ---
 
 # sb-inventory
@@ -30,6 +30,14 @@ Sotto lo specchio c’è la **barra rapida**: i primi cinque slot della bisaccia
 | Ctrl + clic | Spostamento rapido dall’altra parte (bisaccia ↔ deposito, oppure indossalo). |
 | Doppio clic | Usalo, indossalo, toglilo o raccoglilo. |
 | Clic destro | Tutto il resto: usa, indossa, dividi, dai, lascia cadere, o fallo sparire per sempre (*Evanesco*). |
+| Tasto rapido (da 5 a 9) | A bisaccia aperta, punta un oggetto per assegnarlo allo spazio. Altrove usi quello assegnato. |
+| `/` o Ctrl + F | Cerca per nome, tipo e descrizione. Esc cancella la ricerca. |
+
+**Riordina**, accanto alla ricerca, unisce le pile uguali e ordina la bisaccia per tipo e nome senza cambiare le scorciatoie. Il pannello laterale offre **Prendi tutto** per prendere tutto ciò che entra, anche parte di una pila troppo pesante, e **Riordina**. Per bauli e casse, **Riponi uguali** aggiunge i tuoi oggetti alle pile corrispondenti già presenti.
+
+Mentre trascini, la barra del peso mostra «Spazio per altri 2 kg» o «Troppo pesante di 300 g» in rosso. Gli spazi incompatibili e le destinazioni sovraccariche diventano rossi prima del rilascio. Quando dividi o regali, scegli la quantità con **1**, **Metà** e **Tutto**.
+
+Chi guarda la stessa cassa o gli stessi oggetti a terra vede subito le modifiche. I regali appaiono all’istante nella bisaccia aperta.
 
 <figure>
   <img src="/img/satchel-menu.jpg" alt="Clic destro su un mantello nella bisaccia" loading="lazy">
@@ -79,7 +87,7 @@ Mettiti dove ne vuoi uno e scrivi:
 
 `personal` vuol dire che ognuno ha il suo baule privato in quel punto. `shared` è una cassa unica in cui tutti possono mettere le mani. `job=` e `house=` lo riservano a un lavoro o a una casa, e `stage=student` o `stage=adult` agli studenti o a chi ha lasciato Hogwarts (così i bauli del dormitorio restano a scuola e i depositi da adulti sono per gli adulti). Combinali come vuoi. Il nome è quello che scrivi alla fine, non viene aggiunto niente. `/stash list` li mostra, `/stash remove <id>` ne toglie uno (quello che c’è dentro viene conservato, quindi rimettendolo con lo stesso id torna tutto).
 
-I depositi vengono salvati nel database (`sb_stashes` e `sb_stash_items`). Le cose per terra no: spariscono dopo `ground.minutes` senza che nessuno le tocchi, o quando il server si riavvia.
+I depositi sono nel database (`sb_stashes` e `sb_stash_items`). La prima modifica al baule viene salvata subito, quelle ravvicinate insieme circa 750 ms dopo, evitando una scrittura per spazio. All’arresto la risorsa salva tutto ciò che resta. Alla disconnessione salva i tuoi bauli e li rimuove dalla memoria. Gli oggetti a terra spariscono dopo `ground.minutes` minuti senza interazioni o al riavvio.
 
 ## Immagini degli oggetti {#item-pictures}
 
@@ -142,4 +150,13 @@ inv.weight(player);                 // grams
 inv.defineStash({ id: 'vault_713', label: 'Vault 713', personal: true, slots: 20 });
 await inv.openStash(player, 'vault_713');
 inv.closeStash(player, 'vault_713'); // when they walk away from the counter
+
+inv.refresh(player);                // your resource changed their satchel: show it if it's open
+await inv.flush();                  // write every trunk that's waiting to be saved
 ```
+
+`refresh(player)` aggiorna la bisaccia aperta quando la tua risorsa ne cambia il contenuto senza che lo rilevi. `flush()` salva le modifiche in sospeso prima che tu legga `sb_stash_items` direttamente.
+
+### Creare la tua schermata della bisaccia
+
+La pagina usa le callback `sb-inventory:open`, `move`, `quick`, `use`, `unequip`, `give`, `drop`, `destroy`, `side`, `sort`, `takeAll`, `stow`, `close`. Aprendola con `{ diff: true }` ricevi solo le modifiche (`delta`) dopo ogni azione. A pagina aperta il server invia anche `inventory:delta` per casse condivise o denaro ricevuto. Senza questa opzione ogni risposta contiene la `view` completa per le vecchie schermate. Invia `close` alla chiusura per fermare gli aggiornamenti.

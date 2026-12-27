@@ -1,5 +1,5 @@
 ---
-source: fd9f9c5a67
+source: 8c5af1fc6c
 ---
 
 # sb-3rdeye
@@ -30,7 +30,7 @@ Già di base fa parecchio, così un server ha qualcosa fin dal primo giorno. Gua
 | **Assegna / Togli punti alla Casa** | Prefetti (fino a 5) e staff con `school.points` (fino a 50) | Scegli quanti, di’ il perché, fatto. Finisce nel registro della Coppa delle Case. Serve sb-school. |
 | **Chi è? (staff)** | Staff con `admin.lookup` | Numero di sessione, id Spell-Box, citizen id, anno o lavoro, borsellino. Funziona anche da più lontano. |
 
-Presentazioni e documenti hanno una breve attesa per ogni coppia di giocatori, così nessuno può intasare lo schermo di qualcun altro. Ogni opzione si può disattivare nella config, o anche tutte insieme se preferisci portare le tue.
+Tra presentazioni e richieste di documenti c'è una breve attesa per coppia, per evitare di sommergere lo schermo di messaggi. L'opzione resta in grigio con «Aspetta un momento» sotto. Puoi disattivare le opzioni nella configurazione una per volta o tutte insieme per usare le tue.
 
 <figure>
   <img src="/img/eye-menu.jpg" alt="Il menu del terzo occhio aperto, con le opzioni numerate" loading="lazy">
@@ -43,8 +43,12 @@ Presentazioni e documenti hanno una breve attesa per ogni coppia di giocatori, c
 | --- | --- |
 | Aprire l’occhio | Tieni premuto **Alt sinistro**. I giocatori possono cambiarlo nei Controlli del gioco, sotto il nome del tuo server. |
 | Aprire il menu | **Clic sinistro** |
-| Scegliere | Cliccala, oppure **da 1 a 9**, oppure **↑/↓** (o W/S) e poi **Invio** |
+| Scegliere | Fai clic, premi da **1 a 9** o usa **↑/↓** (anche W/S, Tab e Maiusc+Tab) e poi **Invio**. **Home** e **Fine** vanno alla prima e all'ultima voce. Le frecce scorrono in ciclo e saltano le opzioni in grigio. |
 | Chiudere | Lascia Alt, **Esc**, **clic destro** o clicca da qualsiasi altra parte |
+
+Se guardi un obiettivo con opzioni ma troppo lontano, l'occhio si socchiude e mostra **Avvicinati** e la distanza approssimativa in metri. Sotto trovi una breve descrizione di ciò che guardi. Se ti allontani da qualcuno col menu aperto, le opzioni fuori portata diventano grigie finché non torni.
+
+Alcune opzioni restano in grigio con la motivazione sotto («Aspetta un momento», «Non bastano i soldi»). Puoi sceglierle solo quando la causa scompare.
 
 Mentre l’occhio è aperto viene bloccato solo il lancio degli incantesimi, così il clic non lancia anche una magia. Puoi comunque camminare e guardarti intorno. L’occhio resta chiuso mentre la bisaccia, un menu o la chat hanno la tastiera, e prima che un personaggio sia in gioco.
 
@@ -59,6 +63,8 @@ Mentre l’occhio è aperto viene bloccato solo il lancio degli incantesimi, cos
 | `selectKey` | `"mouse1"` | Apre il menu. |
 | `rayLength` | `1500` | Fin dove vede l’occhio, in cm. |
 | `defaultDistance` | `300` | Quanto devi essere vicino per un’opzione che non specifica una distanza, in cm. |
+| `traceIntervalMs` | `50` | Intervallo in ms tra i controlli dell'occhio con la visuale in movimento. |
+| `idleTraceMs` | `250` | Intervallo in ms tra i controlli con la visuale ferma. |
 | `freezeMovement` | `false` | Impedisce al giocatore di camminare mentre l’occhio è aperto. |
 | `interactions` | | Le opzioni integrate per i giocatori: ognuna attiva o no, portata, limite di monete, limiti di punti, attesa. |
 
@@ -76,10 +82,11 @@ Gli stessi due funzionano nella console del server come `3rdeye list` e `3rdeye 
 - La console del server dovrebbe dire `[sb-3rdeye] ready`.
 - Controlla che nient’altro sul PC del giocatore usi Alt sinistro. Oppure imposta `key` su un altro tasto (`"g"`, `"mouse4"`), o `mode` su `"toggle"`.
 - L’occhio resta chiuso mentre la chat, la bisaccia o un qualsiasi menu di Spell-Box hanno la tastiera.
+- L'occhio interroga il server solo sui tipi di obiettivi con opzioni registrate (giocatori, PNG, oggetti del livello, zone...). È normale che sul pavimento vuoto senza opzioni non invii nulla.
 - Nessuna opzione su qualcuno? Attiva `/3rdeye debug`, guardalo e tieni d’occhio la console. `0 option(s)` vuol dire che non corrispondeva niente: troppo lontano, oppure ogni `canInteract` ha detto di no.
 
 ## Per gli sviluppatori
 
-L’[API del terzo occhio](/api/thirdeye) mette le tue opzioni su giocatori, PNG, creature, oggetti di scena, oggetti della mappa e zone. Ogni opzione può girare sul server, lanciare un evento o dire al client del giocatore di aprire una tua schermata. Passa `{ resource: 'your-resource' }` e le tue opzioni si tolgono di mezzo da sole quando la tua risorsa si ferma.
+Con l'[API del terzo occhio](/api/thirdeye) aggiungi opzioni a giocatori, PNG, creature, elementi di scena, oggetti della mappa e zone. Ogni opzione può essere eseguita sul server, generare un evento o far aprire al client la tua schermata. Passa `{ resource: 'your-resource' }` per rimuovere le opzioni automaticamente quando la risorsa si ferma. Puoi anche [mostrarle in grigio con una motivazione](/api/thirdeye#greyed-out-options) invece di nasconderle.
 
 Evento: `3rdeye:selected`.

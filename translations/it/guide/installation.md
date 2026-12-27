@@ -1,5 +1,5 @@
 ---
-source: 77d1baa6a4
+source: a3684ba098
 ---
 
 # Installazione
@@ -36,7 +36,7 @@ resources/
 ```
 
 ::: warning Non rinominare le cartelle
-I moduli trovano `sb-core` per nome, ed è impostato per avviarsi prima di tutto il resto. Rinominalo e niente lo troverà più.
+I moduli trovano `sb-core` per nome e questo si avvia per primo. Se lo rinomini, nessuno lo trova. Lo stesso vale per `sb-ui`. `sb-jobs`, `sb-gringotts` e `sb-shops` si avviano dopo e non partono senza di esso.
 :::
 
 Non devi per forza usarle tutte e quindici. Solo `sb-core` è obbligatoria. In [i moduli](/modules/) trovi cosa succede quando ne lasci fuori una.

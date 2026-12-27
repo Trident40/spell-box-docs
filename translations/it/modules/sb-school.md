@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ L’orologio del gioco va di pari passo. ArcaneMP lascia al server il controllo 
 Gli adulti in giro per Hogsmeade vedono lo stesso sole degli studenti. Se preferisci gestire giorno e notte a modo tuo, imposta `day.syncGameClock` a `false`.
 :::
 
-Nell’HUD, sotto il borsellino, gli studenti vedono cosa c’è in corso con un conto alla rovescia: la lezione e la sua aula ("inizia tra", poi "ancora"), poi Pranzo, Tempo libero o Coprifuoco. Tutti vedono l’orologio del castello accanto alla loro posizione. Entrambi vengono da `sb-school`, tramite [`player.ui.track`](/api/player#player-ui-track) e l’orologio di sb-ui.
+Sotto il borsellino nell’HUD gli studenti vedono l’attività con il conto alla rovescia. Prima lezione e aula («inizia tra», poi «ancora»), quindi Pranzo, Tempo libero o Coprifuoco. La scheda indica «Vai a aula di Incantesimi» e, all’arrivo, «Al tuo posto» con l’argomento. Nelle ore libere indica la prossima lezione secondo l’orologio del castello («Prossima: Pozioni alle 14:00»). Tutti vedono l’ora accanto alla posizione. Entrambe le informazioni arrivano da `sb-school` tramite [`player.ui.track`](/api/player#player-ui-track) e l’orologio di sb-ui.
 
 ### Gruppi
 
@@ -42,7 +42,7 @@ Centinaia di studenti non ci stanno tutti in un’aula di Incantesimi, quindi og
 
 A ogni ora di lezione, l’orario fa ruotare ogni anno tra le sue materie. Un’aula ospita un anno alla volta, e di default entrambe le metà di un anno la condividono (`day.sectionsPerRoom: 2`), proprio come nei libri. Se per un anno non c’è niente di libero, quel gruppo ha un’ora libera: un buon momento per la biblioteca.
 
-`/timetable` mostra a uno studente il suo gruppo, l’ora in gioco e le sue prossime lezioni.
+`/timetable` mostra sezione, ora di gioco e prossime lezioni. » indica la fascia attuale.
 
 ### Le lezioni vanno avanti da sole
 
@@ -66,7 +66,7 @@ Funziona ancora anche `/attend`. Devi essere in aula per usarlo (`classes.attend
 
 A pranzo gli studenti vengono indirizzati alla Sala Grande. Al coprifuoco vengono rimandati nella loro sala comune. Dopo cinque minuti (`curfew.graceMinutes`), chi gira ancora per i corridoi è **fuori dal letto**. Prefetti e staff possono vedere chi è con `/outofbed`, e sta a loro decidere cosa succede dopo. Imposta `curfew.autoPoints` se preferisci che il castello tolga punti da solo.
 
-Astronomia è l’eccezione: si tiene di notte, all’inizio del coprifuoco, un anno a notte a turno.
+Astronomia si tiene di notte all’inizio del coprifuoco, un anno a notte a rotazione. Alla fine gli studenti ricevono il tempo di tolleranza e il percorso verso la sala comune prima di essere considerati fuori dal letto.
 
 ## Trovare la strada per la lezione
 
@@ -146,7 +146,7 @@ Disattiva la pratica con `learning.practice: false` e basta la teoria per impara
 
 ## Passare da un anno all’altro
 
-Con `progression.mode: "auto"` (il predefinito), uno studente passa all’anno successivo dopo aver frequentato 4 lezioni in quell’anno (`progression.classesPerYear`). Poi:
+Con `progression.mode: "auto"` (predefinito) passi all’anno successivo dopo 4 lezioni nell’anno (`progression.classesPerYear`). Dopo ogni lezione e con `/school` vedi i progressi («2 lezioni su 4 fatte al 3° anno.»). Poi succede questo.
 
 - Alla fine del **quinto anno** sostiene i **G.U.F.O.**, e alla fine del **settimo anno** i **M.A.G.O.**, in ogni materia che segue. Il voto dipende da quanto di quella materia ha padroneggiato: il 90% delle sue lezioni vale una O, il 70% una E, il 50% una A, e così via fino alla T. Un voto già dato da un professore con `/exam` viene mantenuto. I risultati arrivano via gufo. (`progression.autoExams`)
 - Dopo il settimo anno si **diploma** in automatico, purché rispetti le regole di `graduation` (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Ogni personaggio si porta dietro per tutta la vita il suo registro di Hogwarts: 
 
 ## Le clessidre
 
-Le quattro clessidre giganti della Sala d’Ingresso si riempiono in base ai punti della casa del server, uguali per tutti. Quando il gioco prova a dare punti per conto suo (una missione del gioco in singolo, per esempio), di default viene rifiutato, così contano solo i punti di Spell-Box. Imposta `hourglasses.gameAwards` a `"count"` per far passare anche quelli.
+Le quattro clessidre giganti nella Sala d’Ingresso mostrano a tutti gli stessi punti delle Case del server. Molte assegnazioni simultanee (quaranta studenti a fine lezione) muovono le clessidre una volta e generano una scrittura per Casa. Di norma valgono solo i punti di Spell-Box. Imposta `hourglasses.gameAwards` su `"count"` per includere quelli del gioco, per esempio da missioni in solitaria.
 
 Quando un trimestre finisce con un vincitore chiaro, i suoi stendardi vengono appesi in Sala Grande.
 

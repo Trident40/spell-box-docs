@@ -1,5 +1,5 @@
 ---
-source: eb18e49486
+source: dbdda2ab43
 ---
 
 # sb-auror
@@ -20,7 +20,7 @@ Di default due lavori di `jobs.json` sono forze dell’ordine. Ogni potere si sb
 | Emettere mandati | Auror anziano (2) | Capitano di pattuglia (2) |
 | Concedere la grazia per un fascicolo | Capo dell’Ufficio Auror (3) | mai |
 
-Gli agenti devono essere in servizio (`/duty`), a meno che tu non disattivi `dutyRequired`. Il grado più alto di ogni corpo è il suo capo, quindi assume, licenzia e promuove dal solito [menu del capo](/modules/sb-jobs#running-a-workplace).
+Gli agenti devono essere in servizio (`/duty`) salvo se disattivi `dutyRequired`. Il grado più alto di ogni corpo assume, licenzia e promuove dalla [pagina del responsabile](/modules/sb-jobs#running-a-workplace) (`/boss`) o da **Personale** nell’Ufficio degli Auror.
 
 ## In strada
 
@@ -39,16 +39,17 @@ Ci sono anche dei comandi, per quando l’occhio non è a portata di mano: `/inc
 
 ## L’Ufficio Auror
 
-**F5** (o `/auror`) lo apre per gli agenti. I giocatori possono cambiare il tasto nei Controlli del gioco.
+**F5** (o `/auror`) apre l’Ufficio agli agenti. Puoi cambiare il tasto nei comandi di gioco. Da **1** a **5** cambi pagina, **/** porta alla ricerca, **Invio** conferma una finestra di dialogo ed **Esc** la chiude.
 
-- **Fascicolo**: scegli il sospettato (chiunque sia in città, o un citizen id per chi non c’è), spunta i capi d’accusa, aggiungi note e scegli: ammonizione, multa, cella o Azkaban. La multa e il tempo si sommano dai capi d’accusa. Le multe escono prima dal borsellino e poi dalla camera blindata. Quello che non riesce a pagare viene annotato nel fascicolo.
+- **Fascicolo**. Scegli un sospettato in città o indica l’ID cittadino o il numero del caso di chi è assente. Spunta le accuse, aggiungi note e scegli fra ammonimento, multa, cella e Azkaban. La multa e i tempi di detenzione si sommano a ogni spunta. Controlla il **foglio della sentenza** prima della registrazione. Anche per gli assenti si preleva prima dal borsellino, poi dalla camera blindata, combinandoli se serve. Il debito resta agli atti. Puoi ammonire o multare un assente. Al posto della detenzione l’Ufficio propone **Emetti invece un mandato**.
 - **Ricercati**: i mandati aperti come manifesti di pergamena. Emettine uno nuovo con un motivo e una ricompensa facoltativa, oppure ritirane uno. Aprire un fascicolo contro qualcuno esegue i suoi mandati.
-- **Fedine**: ogni fascicolo e mandato di una persona, con il totale delle multe e delle condanne ad Azkaban. I Capi dell’Ufficio possono concedere la grazia per un fascicolo qui: resta archiviato, segnato come graziato, e se la persona è ancora dentro la fa uscire.
+- **Fedine**. Cerca anche gli assenti per nome, ID cittadino o numero del caso o mandato. Ogni fedina riporta casi e mandati con i totali di multe, debiti e condanne ad Azkaban. La direzione può concedere la grazia. Il caso resta agli atti con la relativa annotazione e chi è ancora detenuto viene liberato.
 - **Custodia**: tutti quelli in cella o ad Azkaban, quanto gli manca e un pulsante per rilasciarli in anticipo.
+- **Personale** (solo per il capo del corpo). Vedi chi è in città, con grado e stato di servizio. Puoi cambiare il grado dei sottoposti, licenziarli o offrire il grado iniziale a qualcuno in città. Risponderà dal suo schermo e dovrà soddisfare i soliti requisiti. Occorre [sb-jobs](/modules/sb-jobs) attivo.
 
 ## Celle e Azkaban
 
-Il tempo scorre solo mentre il prigioniero è in città, così nessuno sconta la pena stando offline. Chi si allontana troppo viene riportato indietro. Quando il tempo è finito viene liberato al punto di rilascio.
+La pena scorre solo in città, quindi disconnettersi non serve. Chi si allontana troppo viene riportato indietro e avvisato. A fine pena si esce al punto di rilascio. Chi viene liberato in anticipo mentre è assente (grazia, **Custodia**, `/release`) ci arriva con la bacchetta al prossimo accesso.
 
 Lo staff imposta i posti in gioco. Mettiti dove lo vuoi e scrivi:
 
@@ -96,5 +97,7 @@ Se gira sb-billboards, ogni tabellone il cui nome contiene `wanted` mostra i man
 ## Per gli sviluppatori
 
 Altre risorse arrivano a tutto questo tramite [`getAuror()`](/api/auror): controllare se qualcuno è legato, aprire un fascicolo, emettere un mandato, leggere una fedina. Gli [eventi](/reference/events#auror) ti dicono quando qualcuno viene immobilizzato, accusato, rinchiuso o rilasciato.
+
+L’Ufficio usa callback del server. La versione 0.2.35 aggiunge `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` e `sb-auror:recruit` e restituisce `online` e `totals` nella fedina. Due migrazioni automatiche completano l’aggiornamento. `006_lookups` indicizza la ricerca e l’elenco dei ricercati, `007_pending` ricorda i rilasci in assenza.
 
 Ogni azione di un agente finisce anche nel registro delle attività di [sb-admin](/modules/sb-admin), tramite [`getAdmin().log()`](/api/admin#log).

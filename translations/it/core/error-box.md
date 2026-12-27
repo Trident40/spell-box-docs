@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # Il riquadro errori
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-È racchiuso in un blocco di codice, così si incolla pulito su Discord. **Copia tutto** copia ogni errore del registro, **Dettagli** mostra lo stack ed **Esc** (o di nuovo F10) lo chiude. I giocatori possono cambiare il tasto in Controlli, nella sezione col nome del tuo server. Mentre il registro è aperto, il menu di pausa del gioco resta chiuso, quindi Esc chiude solo il registro.
+Il blocco di codice si incolla facilmente su Discord. **Copia tutto** copia tutti gli errori del registro, **Dettagli** mostra lo stack e **Esc** o un altro tocco di F10 chiude il registro.
+
+Con **↑** e **↓** scorri gli errori, con **Home** e **Fine** vai al primo e all'ultimo. **Invio** copia l'errore selezionato, **→** e **←** mostrano o nascondono i dettagli. I giocatori possono riassegnare il tasto in Comandi, sotto il nome del tuo server. Il menu di pausa resta bloccato finché il registro è aperto, quindi Esc chiude solo il registro.
 
 ## Cosa viene intercettato
 

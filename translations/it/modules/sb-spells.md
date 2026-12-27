@@ -1,5 +1,5 @@
 ---
-source: b097bbcf10
+source: b723fe07b2
 ---
 
 # sb-spells
@@ -20,13 +20,17 @@ getSpells()?.grant(player, 'Accio');
 
 Di default un personaggio può lanciare solo ciò che ha davvero imparato. `sb-spells` usa per questo i blocchi degli incantesimi del gioco stesso, quindi un incantesimo che non conosci semplicemente non c’è, proprio come all’inizio del gioco in singolo.
 
-Revoca un incantesimo e torna bloccato, e viene tolto dai set di incantesimi del personaggio.
+Un incantesimo revocato si blocca di nuovo e sparisce dai set del personaggio. Appare «Accio è svanito dalla tua memoria.» Cambiando personaggio si bloccano gli incantesimi che conosceva solo il precedente. Se il gioco sta caricando, i blocchi scattano appena è pronto.
+
+Quando impari un incantesimo parte la lezione del gioco. Tre incantesimi di un libro partono in sequenza. Durante una scena o con un menu aperto la lezione aspetta che finiscano.
 
 È questo che rende la scuola *importante*. Uno del primo anno non può davvero lanciare Stupeficium finché qualcuno non glielo insegna.
 
 ## I nomi degli incantesimi
 
 Gli incantesimi si chiamano come li chiama il gioco: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco` e così via. Usa gli stessi nomi in `subjects.json`, in `starterSpells` e nel codice.
+
+I comandi dello staff ignorano le maiuscole. `/teachspell 3 accio` insegna lo stesso Accio della lezione di Incantesimi, senza doppioni.
 
 ## Config
 
