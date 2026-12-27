@@ -37,14 +37,20 @@ Introductions and papers have a short cooldown per pair, so nobody can spam some
 
 | Action | Default |
 | --- | --- |
-| Open the eye | Hold **Left Alt**. Players can move it in the game's Controls, under your server's name. |
+| Open the eye | Hold **Left Alt**. Players can move it in the game's Controls, under your server's name. **Tap it twice** and the eye stays open until you press it again, so nobody has to hold a key down. |
+| Pick straight away | **1 to 9** pick from the list beside the eye, no menu needed. With only one thing to do, a **left-click** does it. |
 | Open the menu | **Left-click** |
-| Pick | Click it, or **1 to 9**, or **↑/↓** (or W/S, Tab and Shift+Tab) then **Enter**. **Home** and **End** jump to the first or last. The arrows wrap round and skip greyed-out options. |
+| Pick from the menu | Click it, or **1 to 9**, or **↑/↓** (or W/S, Tab and Shift+Tab) then **Enter**. **Home** and **End** jump to the first or last. The arrows wrap round and skip greyed-out options. |
+| Sub-menus | An option with a **›** opens more options. **→** or Enter goes in, **Backspace**, **←** or a right-click comes back out. |
 | Close | Let go of Alt, **Esc**, **right-click**, or click anywhere else |
 
 Look at something that has options but is too far off and the eye half wakes, with **Draw nearer** and roughly how many metres. Under the eye a short caption says what you're looking at. Walk away from someone with the menu open and the options you're now out of reach for grey out, then come back as you return.
 
-Some options stay on the menu greyed out, with a reason underneath ("Give it a moment", "Not enough coin"). They can't be picked until the reason goes away.
+When several resources add options to the same thing, they sit under small headings (**School staff**, **Patrol**, **Gringotts**), so a long list still reads at a glance. The option you pick flashes gold for a moment before the eye shuts, so you can see it landed.
+
+Some options stay on the menu greyed out, with a reason underneath ("Ready again in 12 seconds", "Not enough coin"). They can't be picked until the reason goes away, and one that was only cooling down comes back by itself while you're looking.
+
+Some options ask something first: how much coin, how many, which one, who nearby, or just "are you sure?". Close the question and nothing happens.
 
 While the eye is open only casting is held off, so the click doesn't also throw a spell. You can still walk and look about. The eye stays shut while the satchel, a menu or the chat has the keyboard, and before a character is in play.
 
@@ -61,6 +67,9 @@ While the eye is open only casting is held off, so the click doesn't also throw 
 | `defaultDistance` | `300` | How close you have to be for an option that doesn't say, in cm. |
 | `traceIntervalMs` | `50` | How often the eye looks again while the camera moves, in ms. |
 | `idleTraceMs` | `250` | How often it looks again while the camera is still, in ms. |
+| `quickPick` | `true` | With exactly one option under the eye, the click runs it instead of opening a one-row menu. |
+| `numberKeys` | `true` | 1 to 9 pick from the list beside the eye without opening the menu. |
+| `doubleTapLatch` | `true` | In hold mode, two quick taps keep the eye open until the next press. |
 | `freezeMovement` | `false` | Stop the player walking while the eye is open. |
 | `interactions` | | The built-in player options: each one on or off, reach, coin limit, point limits, cooldown. |
 
@@ -83,6 +92,10 @@ The same two work in the server console as `3rdeye list` and `3rdeye debug`.
 
 ## For developers
 
-The [3rd eye API](/api/thirdeye) puts your own options on players, NPCs, beasts, props, the map's objects and zones. Each option can run on the server, fire an event, or tell the player's client to open your own screen. Pass `{ resource: 'your-resource' }` and your options tidy themselves away when your resource stops. An option can also be shown [greyed out with a reason](/api/thirdeye#greyed-out-options) instead of hidden.
+Adding your own options is one call on the server. Options can sit under a heading, open a sub-menu, ask for an amount, some text, a choice, a nearby player or a yes before they run, and hold themselves off with a cooldown. All of it is on the [3rd eye API page](/api/thirdeye):
 
-Event: `3rdeye:selected`.
+- [Targets](/api/thirdeye#targets): players, NPCs, beasts, props, the map's own objects, and spots in the world with a radius.
+- [Headings and order](/api/thirdeye#headings-and-order) for when several resources add to the same thing.
+- [Sub-menus](/api/thirdeye#sub-menus), [asking first](/api/thirdeye#asking-first) and [cooldowns](/api/thirdeye#cooldowns).
+- [Greyed-out options](/api/thirdeye#greyed-out-options) with a reason.
+- [How it stays honest](/api/thirdeye#how-it-stays-honest): what the server checks itself.
