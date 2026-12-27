@@ -38,7 +38,8 @@ Every config file in Spell-Box, and every field in them.
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
-| [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants |
+| [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
+| [`crime.json`](#crime-json) | sb-crime | Who can take part, illicit goods, fences and the market, brewing, binding ropes, robbery, smuggling |
 
 ### Writing money
 
@@ -723,8 +724,14 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `restrain.clip` | `""` | An animation to hold tied-up players in, or `""` for none. |
 | `restrain.keepOnLogout` | `true` | Logging out doesn't untie you. You come back tied up where you were. |
 | `escort.distance` | `140` | How far behind the officer they walk, in cm. |
-| `search.contraband` | `["dark_artefact"]` | Items any officer can seize. Everything else is only looked at. |
+| `search.contraband` | `["dark_artefact"]` | Items any officer can seize. Everything else is only looked at. Other resources add to this while they run ([sb-crime](/modules/sb-crime) flags all its goods). |
 | `search.seizeAnythingFrom` | `2` | Officers of this grade or higher can seize anything. `-1` for nobody. |
+| `search.bounty.enabled` | `true` | Seizing contraband pays a bounty. |
+| `search.bounty.payTo` | `"officer"` | `"officer"` pays it into the officer's vault. `"treasury"` pays the Ministry treasury. |
+| `search.bounty.classC` / `classB` / `classA` | `"1g"` / `"3g"` / `"8g"` | The bounty for each class of contraband. |
+| `search.bounty.cooldownMinutes` | `30` | How long before the same suspect is worth another bounty to the same officer. |
+| `investigations.enabled` | `true` | Crime reports and the evidence locker, and the Investigations page in the Office. Off, seized goods still go to the locker but nothing is reported. |
+| `investigations.maxOpen` | `60` | Most reports open at once. Past that, the oldest goes cold. |
 | `cells.maxMinutes` | `15` | Longest stay in a holding cell. |
 | `cells.defaultMinutes` | `5` | How long a cell holds someone when the officer doesn't say. |
 | `cells.radius` | `180` | How far a prisoner can wander from the middle of the cell, in cm. |
@@ -733,7 +740,7 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `fines.max` | `"1000g"` | Biggest fine on one case. |
 | `fines.mode` | `"vanish"` | `"vanish"` takes fines out of the game. `"treasury"` keeps them in a Ministry treasury the Office can see. |
 | `fines.fromVault` | `true` | Take what's missing from the Gringotts vault when the purse runs short. |
-| `charges` | 12 charges | Each one is `{ "label": "Theft", "fine": "40g", "minutes": 5 }`. Fines and minutes add up across a case. Add your own, or rename ours (a renamed label isn't translated any more). |
+| `charges` | 18 charges | Each one is `{ "label": "Theft", "fine": "40g", "minutes": 5 }`. Fines and minutes add up across a case. Add your own, or rename ours (a renamed label isn't translated any more). |
 | `warrants.maxReward` | `"500g"` | Biggest reward a warrant can carry. |
 | `warrants.announceArrivals` | `true` | On-duty officers hear when someone wanted comes into town. |
 | `billboards.enabled` | `true` | Put wanted posters on sb-billboards boards. |
@@ -742,9 +749,69 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 | `backup.seconds` | `180` | How long a call for backup stays on officers' maps. |
 | `backup.cooldown` | `30` | Seconds between calls from the same officer. |
 
-The charges that ship: disturbing the peace (10g), hexing (25g), apparating without a licence (20g), misuse of Muggle artefacts (30g), theft (40g, 5 min), resisting arrest (20g, 5 min), cursing someone (50g, 10 min), a dark artefact (75g, 10 min), impersonating a Ministry official (60g, 10 min), an unregistered Animagus (100g, 15 min), breaching the Statute of Secrecy (150g, 20 min) and an Unforgivable Curse (500g, 60 min).
+The charges that ship: disturbing the peace (10g), hexing (25g), apparating without a licence (20g), misuse of Muggle artefacts (30g), theft (40g, 5 min), resisting arrest (20g, 5 min), cursing someone (50g, 10 min), a dark artefact (75g, 10 min), impersonating a Ministry official (60g, 10 min), an unregistered Animagus (100g, 15 min), breaching the Statute of Secrecy (150g, 20 min) and an Unforgivable Curse (500g, 60 min). Six more go with [sb-crime](/modules/sb-crime): possession of Non-Tradeable Goods, trading in them, brewing illicit potions, smuggling, unlawfully binding a witch or wizard, and robbery. An `auror.json` written before 0.2.37 doesn't have those six, so sb-crime adds them while it runs.
 
 The places (Azkaban, the release point and holding cells) aren't in this file. Staff set them in game with [`/aurorplace`](/reference/commands#auror-office).
+
+## sb-crime
+
+### crime.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `adultsOnly` | `true` | Only graduated characters can deal, brew, tie, be tied, rob, run crates or drink the potions. |
+| `blockOnDuty` | `true` | Aurors and the Patrol can't take part while on duty. |
+| `reach` | `300` | How close you have to be to a place or a person, in cm. |
+| `safeZones.regions` | `["hogwarts", "hog_"]` | Ropes and robbery don't work where the game's region name contains one of these (any case). `[]` for nowhere. |
+| `goods` | 12 goods | Each one is `{ "label", "description", "weight", "category", "severity", "value", "sell", "drink" }`. `severity` is 1 (Class C) to 3 (Class A). `value` is what a fence pays, `sell` what a fence charges (`0` for not sold). `drink: true` makes it a potion that can be drunk. A new name here becomes a new item. |
+| `gather.enabled` | `true` | Gather spots work. |
+| `gather.ms` | `6000` | How long picking takes, in ms. |
+| `gather.cooldownSeconds` | `300` | How long a spot is picked clean for the character who picked it. |
+| `gather.min` / `max` | `1` / `2` | How many come up. |
+| `brewing.enabled` | `true` | Hidden cauldrons work. |
+| `brewing.recipes` | 3 recipes | Each one is `{ "output", "count", "inputs": { "item": 2 }, "seconds", "failChance" }`. |
+| `brewing.reportChance` | `0.1` | Chance a finished batch gets reported to the Office, 0 to 1. |
+| `brewing.effects` | no effects | Per potion, `{ "effect": "", "seconds": 60 }`. Name a game effect and it's applied on drinking. Empty means words only. |
+| `fences.enabled` | `true` | Fences deal. |
+| `fences.rotateMinutes` | `45` | How often the dealing moves to the next fence. `0` keeps them all open. |
+| `fences.openAtOnce` | `1` | How many fences deal at the same time. |
+| `fences.hours` | `{ "from": 0, "to": 24 }` | Server-time hours they deal in. `{ "from": 20, "to": 6 }` is nights only. |
+| `fences.sells` | `{ "binding_rope": "2g" }` | Other things fences sell, with their price. |
+| `fences.dropPerSale` | `0.04` | How much less the next one is worth after each one sold. |
+| `fences.floor` | `0.35` | The least a fence ever pays, as a share of `value`. |
+| `fences.recoverPerHour` | `6` | How many sales' worth of glut the market forgets each hour. |
+| `fences.maxPerDeal` | `10` | Most of one thing in a single deal. |
+| `fences.reportChance` | `0.05` | Chance a deal gets reported, 0 to 1. |
+| `restraint.enabled` | `true` | Binding ropes work. |
+| `restraint.item` | `"binding_rope"` | The item that's used up. |
+| `restraint.tieMs` / `untieMs` | `4000` / `3000` | How long tying and cutting take, in ms. |
+| `restraint.maxSeconds` | `300` | A rope falls away after this long. |
+| `restraint.cooldownSeconds` | `600` | Wait before the same character can tie someone again. |
+| `restraint.protectMinutes` | `30` | After a rope comes off, how long before anyone can tie them again. |
+| `restraint.consentSeconds` | `20` | How long the other character has to answer. No answer is a no. |
+| `restraint.yieldSeconds` | `120` | How long hands stay up. |
+| `restraint.yieldKey` | `"h"` | The hands-up key. Players can move it in Controls. |
+| `restraint.allowForce` | `false` | `true` ties anyone without asking. |
+| `robbery.enabled` | `true` | Roped characters can be robbed. |
+| `robbery.ms` | `3000` | How long rummaging takes before the menu opens, in ms. |
+| `robbery.maxCoin` | `"15g"` | Most coin one robbery takes. |
+| `robbery.maxCoinShare` | `0.5` | And never more than this share of the purse. |
+| `robbery.maxItems` | `2` | Most items one robbery takes. |
+| `robbery.victimCooldownMinutes` | `120` | How long before the same victim can be robbed again by anyone. |
+| `robbery.pairCooldownHours` | `24` | How long before the same robber can rob the same victim. |
+| `robbery.cooldownMinutes` | `20` | Wait before the robber can rob anyone else. |
+| `robbery.protectedCategories` | `["wand", "document", "clothing"]` | Item categories that can't be taken. |
+| `robbery.protectedItems` | `[]` | Item names that can't be taken. |
+| `smuggling.enabled` | `true` | Fences hand out runs. |
+| `smuggling.item` | `"smuggler_crate"` | The crate. |
+| `smuggling.minutes` | `8` | Time to deliver. |
+| `smuggling.pay` / `payPer100m` / `maxPay` | `"12g"` / `"4s"` / `"40g"` | The pay: a base, plus distance, up to a cap. |
+| `smuggling.cooldownMinutes` | `20` | Wait between runs. |
+| `smuggling.tipChance` | `0.5` | Chance officers on duty are tipped off, 0 to 1. |
+| `smuggling.tipDelaySeconds` | `90` | How far into the run the tip goes out. |
+| `smuggling.minDistance` | `3000` | A drop point has to be at least this far from the fence, in cm. |
+
+The fences, cauldrons, gather spots and drop points aren't in this file. Staff set them in game with [`/crimeplace`](/modules/sb-crime#setting-it-up).
 
 ## sb-billboards
 

@@ -97,12 +97,26 @@ Fired by [`sb-auror`](/modules/sb-auror).
 | Event | Arguments | When |
 | --- | --- | --- |
 | `auror:restrained` | `target, by` | Incarcerous landed. `by` is the officer, or `null` when a resource did it. |
-| `auror:released` | `target, by, how` | The ropes came off. `how` is `'released'` (an officer), `'escaped'` (a struggle worked), `'custody'` (they were locked up) or `'staff'`. |
+| `auror:released` | `target, by, how` | The ropes came off. `how` is `'released'` (an officer, or someone cutting a rope), `'escaped'` (a struggle worked), `'custody'` (they were locked up), `'expired'` (a rope with a time limit gave out) or `'staff'`. |
 | `auror:charged` | `record` | A case file was written. `record` is an [`AurorCase`](/api/auror#cases). |
 | `auror:custody` | `custody` | Someone went into a holding cell or Azkaban. |
 | `auror:freed` | `citizenId, kind, early` | Someone came out. `kind` is `'cell'` or `'azkaban'`, `early` is true for a pardon or staff. |
 | `auror:warrant` | `warrant` | A warrant was issued, or closed (`closedAt` is set). Filing a case that serves a warrant and `/clearrecord` both fire it for each warrant they close. |
 | `auror:backup` | `officer, at` | An officer called for backup at `{ x, y, z }`. |
+| `auror:reported` | `report` | A crime report was opened. `report` is an [`AurorReport`](/api/auror#reports-and-evidence). |
+| `auror:reportClosed` | `report` | A report was closed: charged, gone cold, or closed by an officer. |
+| `auror:seized` | `evidence, officer` | Something was seized in a search and put in the evidence locker. |
+
+## Crime
+
+Fired by [`sb-crime`](/modules/sb-crime). More on the [crime API page](/api/crime#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `crime:robbed` | `robber, victim, taken` | A robbery ended with something taken. `taken` is `{ coin, items: { name, count }[] }`, coin in Knuts. |
+| `crime:brewed` | `player, recipe, ok` | A batch of illicit potion finished. `ok` is false when it was ruined. |
+| `crime:fenced` | `player, fence, side, item, count, total` | A deal at a fence. `side` is `'sold'` or `'bought'`. |
+| `crime:smuggled` | `player, outcome, pay` | A smuggling run ended: `'delivered'`, `'late'` or `'lost'`. |
 
 ## Admin
 

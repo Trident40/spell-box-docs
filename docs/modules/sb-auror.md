@@ -25,7 +25,7 @@ Hold the 3rd eye on someone within reach:
 - **Incarcerous (restrain)**: a short cast, then ropes. They can't walk, cast, or touch their satchel. If they log out tied up, they come back tied up where they were.
 - **Relashio (release)**: off come the ropes.
 - **Lead them by the arm**: they walk behind you until you let go.
-- **Search them**: you see their purse and satchel. Contraband (a Cursed Artefact by default) can be seized as evidence. Senior officers can seize anything.
+- **Search them**: you see their purse and satchel. Contraband is at the top of the list, worst first, marked ⚠ with its class (A, B or C), and when there's more than one piece a single row seizes all of it. Senior officers can seize anything. What's seized goes to the **evidence locker**, not in the bin, and if there are open reports you're asked whether it belongs on one.
 - **Confiscate their wand / Give it back**: no wand, no spells.
 - **Open a case file / Check their record**: jumps straight into the Office with them picked.
 
@@ -35,13 +35,38 @@ There are commands too, for when the eye isn't handy: `/incarcerous <id>`, `/rel
 
 ## The Auror Office
 
-**F5** (or `/auror`) opens it for officers. Players can move the key under the game's Controls. Inside, **1** to **5** switch pages, **/** jumps to the search box, **Enter** confirms a dialog and **Esc** closes it.
+**F5** (or `/auror`) opens it for officers. Players can move the key under the game's Controls. Inside, **1** to **6** switch pages, **/** jumps to the search box, **Enter** confirms a dialog and **Esc** closes it.
 
 - **Case file**: pick the suspect (anyone in town, or a citizen id or case reference for someone who isn't), tick the charges, add notes, and choose: caution, fine, holding cell or Azkaban. The fine, the cell time and the Azkaban time add up as you tick, and nothing is filed until you've checked the **sentence sheet**. Fines come out of the purse first and then the vault, even for someone who isn't in town (split across both if neither covers it alone). Anything they can't pay is noted on the case. Someone who isn't in town can be cautioned or fined, but not locked up: the Office offers to **issue a warrant instead**.
 - **Wanted**: open warrants as parchment posters. Issue a new one with a reason and an optional reward, or withdraw one. Filing a case against someone serves their warrants.
 - **Records**: search everyone on file by name, citizen id or case / warrant reference, in town or not. A record shows every case and warrant, with totals over the whole record (fines, what's still owed, Azkaban sentences). Heads of the Office can pardon a case here: it stays on file, marked as pardoned, and lets them out if they're still inside.
 - **Custody**: everyone in a cell or Azkaban, how long they've got left, and a button to let them out early.
+- **Investigations**: open crime reports and the evidence locker. More [below](#investigations).
 - **Personnel** (the head of a force only): who's in town from the force, with their rank and duty. Set anyone below you to another rank, dismiss them, or offer someone in town a post at the lowest rank. They answer on their own screen, and the usual job requirements apply. This goes through [sb-jobs](/modules/sb-jobs), so it needs that running.
+
+## Investigations
+
+Crimes leave a **report** by themselves. [sb-crime](/modules/sb-crime) files one for a robbery, an unlawful binding, a smuggling tip-off and the odd back-alley deal, and any resource can file its own with [`getAuror().report()`](/api/auror#reports-and-evidence). A report says what happened, where, when, and what a witness could say about who did it. It never names anyone. That part is the officers' job.
+
+On the **Investigations** page, officers with the `records` power can:
+
+- read the open reports, newest first, and write one up themselves (**Write up a report**)
+- **link a suspect** to a report, from anyone in town or by citizen id
+- see the **evidence locker**: everything seized in searches, who it came from and who took it. Each piece can be attached to a report from the list beside it
+- **open a case file** from a report. The suspect and the report's reference are filled in, and filing the case closes the report as charged, with the case reference on it. From there it's the usual fines, cells and records
+- issue a **warrant** for the linked suspect, or **close** a report without charges, with a line saying why
+
+Officers who can issue warrants can also **destroy** a piece of evidence or **hand it back** to its owner when they're in town. Contraband is never handed back.
+
+The Office keeps 60 reports open at most. When a new one would go over, the oldest goes cold and closes by itself.
+
+### Seizure bounty
+
+Seizing contraband pays a small bounty: 1 Galleon for Class C, 3 for Class B, 8 for Class A. It goes into the officer's vault, or into the Ministry treasury with `search.bounty.payTo: "treasury"`. An officer earns one bounty per suspect every 30 minutes, so two friends can't pass a bottle back and forth for coin.
+
+## Binding ropes
+
+Other resources can tie someone up with an ordinary rope where a full Incarcerous would be wrong ([sb-crime](/modules/sb-crime#binding-ropes) does). A rope holds the same way, and the roped character can still struggle. It has a time limit, anyone may cut it, and it comes back after a relog with whatever time it had left.
 
 ## Cells and Azkaban
 
@@ -80,12 +105,14 @@ If sb-billboards is running, every board whose name contains `wanted` shows the 
 | `restrain.keepOnLogout` | `true` | Logging out doesn't untie you. |
 | `search.contraband` | `["dark_artefact"]` | Items any officer can seize. |
 | `search.seizeAnythingFrom` | `2` | Grade that can seize anything. `-1` for nobody. |
+| `search.bounty` | on, to the officer | What seizing contraband pays, by class, and who gets it. |
+| `investigations.enabled` / `maxOpen` | `true` / `60` | Crime reports and the evidence locker. |
 | `cells.maxMinutes` / `defaultMinutes` | `15` / `5` | Holding cell limits. |
 | `azkaban.maxMinutes` | `60` | Longest Azkaban sentence. |
 | `fines.max` | `"1000g"` | Biggest fine on one case. |
 | `fines.mode` | `"vanish"` | `"vanish"` takes fines out of the game, `"treasury"` keeps them in a Ministry treasury the Office can see. |
 | `fines.fromVault` | `true` | Take the rest from Gringotts when the purse runs dry. |
-| `charges` | 12 charges | Every charge with its fine and Azkaban minutes. Add your own. |
+| `charges` | 18 charges | Every charge with its fine and Azkaban minutes. Add your own. |
 | `warrants.maxReward` | `"500g"` | Biggest reward on a warrant. |
 | `billboards.enabled` / `match` | `true` / `"wanted"` | Posters on sb-billboards boards. |
 | `backup.seconds` | `180` | How long a backup marker stays on the map. |
@@ -95,5 +122,7 @@ If sb-billboards is running, every board whose name contains `wanted` shows the 
 Other resources get at all of this through [`getAuror()`](/api/auror): check whether someone's tied up, file a case, issue a warrant, read a record. The [events](/reference/events#auror) tell you when someone's restrained, charged, locked up or let out.
 
 The Office talks to the server through callbacks; 0.2.35 adds `sb-auror:search`, `sb-auror:promote`, `sb-auror:dismiss` and `sb-auror:recruit`, and a record now comes back with `online` and `totals`. Two migrations come with it: `006_lookups` (indexes for the record search and wanted list) and `007_pending` (remembers who was let out while away). They run on their own.
+
+0.2.37 adds crime reports, the evidence locker and contraband classes: `report()`, `reports()`, `closeReport()`, `evidence()`, `contraband.flag()`, `addCharge()` and `restraint()` on the API, the `auror:reported`, `auror:reportClosed` and `auror:seized` events, and two migrations, `008_reports` and `009_evidence`.
 
 Every officer action also lands in the [sb-admin](/modules/sb-admin) activity log, through [`getAdmin().log()`](/api/admin#log).

@@ -34,6 +34,14 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/work` | Do the task at the stop you're standing at. **H** does the same. | sb-jobs |
 | `/level` | Your level page: level, title, time played, titles, Hall of Fame. Keys 1 2 3 switch tabs. | sb-leveling |
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
+| `/yield` (or **H**) | Put your hands up, or down again. Adults only. | sb-crime |
+| `/tie <id>` | Tie someone up with a binding rope. They're asked first unless their hands are up. | sb-crime |
+| `/untie <id>` | Cut someone's rope. | sb-crime |
+| `/rob <id>` | Go through the satchel of someone who's roped. | sb-crime |
+| `/fence` | Deal with the fence you're standing by. | sb-crime |
+| `/brew` | Use the hidden cauldron you're standing by. | sb-crime |
+| `/gather` | Pick what grows where you're standing. | sb-crime |
+| `/smuggle` | Take a crate from a fence, or hand it over at the drop. | sb-crime |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
 | `/school [timetable\|cup\|record\|staff]` (or **F3**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
@@ -152,6 +160,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/admin` (or **F7**) | `admin.panel` | sb-admin |
 | `/aurorplace cell <name> [label]\|azkaban\|release\|remove <name>\|list` | `admin.auror` | sb-auror |
 | `/release <id>` | `admin.auror` | sb-auror |
+| `/crimeplace fence\|still\|gather\|drop <id> [label or item]\|remove <id>\|list\|market` | `admin.crime` | sb-crime |
 | `/clearrecord <id or citizen id>` | `admin.auror` | sb-auror |
 | `/panel` | `admin.web` | sb-admin |
 | `/kick <id> <reason>` | `admin.kick` | sb-admin |
@@ -253,6 +262,8 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
 | **F3** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
+| **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 6 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
+| **H** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
 | **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Inside, 1 to 6 switch tabs and `/` finds a player. Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
@@ -265,4 +276,5 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | Number keys, Home/End, Delete | On character select: pick a character, or arm a deletion (press again before the fuse burns down). | |
 | Tab / Shift+Tab, Home/End | In the 3rd eye menu: move through the options. | |
 | `1` to `6`, `/`, Esc | At a shop counter: switch tabs, search the shelves, close. | |
+| `1` `2`, Esc | At a fence: switch pages, close. | |
 | Mouse wheel, `Q` `E`, `Z` `X`, `R` `F`, `G`, `T`, Alt | While placing a board: turn, size, raise and lower, snap, reset, walk. See [sb-billboards](/modules/sb-billboards#controls-while-placing). | |

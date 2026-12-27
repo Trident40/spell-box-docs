@@ -109,6 +109,7 @@ function themeFor(code: string): DefaultTheme.Config {
           ...['sb-core', 'sb-ui', 'sb-login', 'sb-characters', 'sb-school', 'sb-spells', 'sb-jobs', 'sb-gringotts', 'sb-inventory',
             'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-owlpost', 'sb-3rdeye', 'sb-auror', 'sb-admin'].map(mod),
             'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-3rdeye', 'sb-auror', 'sb-admin', 'sb-menu'].map(mod),
+            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-3rdeye', 'sb-auror', 'sb-crime', 'sb-admin'].map(mod),
         ],
       },
       {
@@ -123,6 +124,7 @@ function themeFor(code: string): DefaultTheme.Config {
         items: [
           '/api/', '/api/server', '/api/player', '/api/client', '/api/ui', '/api/school', '/api/spells', '/api/jobs', '/api/gringotts',
           '/api/leveling', '/api/billboards', '/api/shops', '/api/thirdeye', '/api/auror', '/api/admin', '/api/menu', '/api/i18n', '/api/money',
+          '/api/leveling', '/api/billboards', '/api/shops', '/api/thirdeye', '/api/auror', '/api/crime', '/api/admin', '/api/i18n', '/api/money',
           '/api/views-and-focus', '/api/types',
         ].map((l) => page(l)),
       },
