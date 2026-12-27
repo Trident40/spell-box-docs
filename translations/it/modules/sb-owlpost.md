@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Gli uffici collocati dallo staff vengono salvati nel database. Compaiono accanto
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Imposta la tariffa a `0` per la spedizione gratuita. Il raggio è in centimetri. Per ogni ufficio servono un ID univoco, un nome, un’area e le coordinate. Per esempio, sostituisci l’elenco vuoto con un array contenente `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` e inserisci le tue coordinate.
+
+## Gufi veri (facoltativo)
+
+**Richiede ArcaneMP 1.20.0 o una versione successiva. Questa funzione non è ancora stata provata in una partita dal vivo.** Di default è disattivata. Per provarla, copia la sezione `delivery` qui sopra in `config/owlpost.json`, imposta `enabled` su `true` e riavvia la risorsa. I file esistenti mantengono le loro impostazioni.
+
+Quando arriva una lettera mentre il destinatario è in gioco, un gufo può scendere in volo e atterrargli accanto. Il destinatario può aprire subito la lettera, anche se il gufo non atterra mai. Non serve un ufficio. Chi si trova nei paraggi può vedere arrivare il gufo, ma il volatile non rivela né il mittente né il contenuto della spedizione. I giocatori non possono catturarlo. Se accedi e hai lettere da leggere, compare solo il solito avviso.
+
+| Impostazione in `delivery` | Funzione |
+| --- | --- |
+| `areas` | ID esatti delle mappe in cui possono comparire i gufi. Inizia con `Overland`. Prima di aggiungere altre aree, controlla le traiettorie di volo vicino a pareti, soffitti e pendii. Un elenco vuoto disattiva i voli ovunque. |
+| `maxOwls` | Numero massimo di arrivi simultanei su tutto il server, compresi i gufi che stanno per comparire. Il valore predefinito è 8. |
+| `lifetimeSeconds` | Di default ogni gufo scompare dopo un massimo di 12 secondi o, se avviene prima, circa tre secondi dopo l’atterraggio. |
+| `cooldownSeconds` | Tempo minimo tra due arrivi per lo stesso personaggio, di norma 30 secondi. Imposta il valore su 0 per eliminare l’attesa. |
+
+Ogni personaggio può ricevere la visita di un solo gufo alla volta. Le altre lettere arrivano normalmente senza mettere in coda altri gufi. Il gufo se ne va se il destinatario si allontana troppo, cambia zona o si disconnette. Sui server meno recenti e su quelli che non supportano i gufi in volo, la posta continua a funzionare come al solito.
 
 ## API del server
 

@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ Las oficinas que coloca el equipo se guardan en la base de datos. Aparecen junto
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Usa `0` para que el envío sea gratuito. El radio se expresa en centímetros. Cada oficina necesita un identificador único, un nombre, una zona y unas coordenadas. Por ejemplo, sustituye la lista vacía por un array que contenga `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` con tus propias coordenadas.
+
+## Lechuzas de verdad (opcional)
+
+**Requiere ArcaneMP 1.20.0 o posterior. Esta función aún no se ha probado en una partida real.** Está desactivada de forma predeterminada. Para probarla, copia la sección `delivery` del ejemplo anterior en `config/owlpost.json`, cambia el valor de `enabled` a `true` y reinicia el recurso. Los archivos existentes conservan sus ajustes.
+
+Si llega una carta nueva mientras el destinatario está jugando, una lechuza puede bajar volando y posarse a su lado. El destinatario puede abrir la carta de inmediato, aunque la lechuza nunca llegue a posarse. No hace falta una oficina. Quienes estén cerca pueden ver llegar a la lechuza, pero el ave no revela quién escribió la carta ni qué lleva. Los jugadores no pueden capturarla. Si hay cartas sin leer al iniciar sesión, solo aparece el aviso habitual.
+
+| Ajuste de `delivery` | Función |
+| --- | --- |
+| `areas` | Identificadores exactos de los mapas en los que pueden aparecer lechuzas. Empieza con `Overland`. Comprueba las trayectorias de vuelo cerca de paredes, techos y pendientes antes de añadir otras zonas. Una lista vacía desactiva los vuelos en todas partes. |
+| `maxOwls` | Número máximo de lechuzas que pueden llegar a la vez en todo el servidor, incluidas las que están a punto de aparecer. El valor predeterminado es 8. |
+| `lifetimeSeconds` | De forma predeterminada, cada lechuza desaparece al cabo de 12 segundos como máximo o unos tres segundos después de posarse, lo que ocurra antes. |
+| `cooldownSeconds` | Tiempo mínimo entre dos visitas al mismo personaje, normalmente 30 segundos. Usa el valor 0 para eliminar la espera. |
+
+Solo una lechuza a la vez puede visitar a un personaje. Las demás cartas llegan con normalidad sin que se pongan más lechuzas en cola. La lechuza se va si el destinatario se aleja demasiado, cambia de contexto de ubicación o cierra sesión. En los servidores antiguos y en los que no admiten lechuzas en vuelo, el correo sigue funcionando como siempre.
 
 ## API del servidor
 

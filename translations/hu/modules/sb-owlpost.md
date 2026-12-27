@@ -1,5 +1,5 @@
 ---
-source: 0a48a7521c
+source: 92bc5c9b8d
 ---
 
 # sb-owlpost
@@ -60,11 +60,33 @@ A stáb által elhelyezett hivatalokat az adatbázis tárolja. Ezek a `config/ow
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
   "parcel": { "maxStacks": 4 },
+  "delivery": {
+    "enabled": false,
+    "areas": ["Overland"],
+    "maxOwls": 8,
+    "lifetimeSeconds": 12,
+    "cooldownSeconds": 30
+  },
   "offices": []
 }
 ```
 
 Ingyenes postázáshoz állítsd a díjat `0` értékre. A sugarat centiméterben add meg. Minden hivatalhoz egyedi azonosító, név, terület és koordináták kellenek. Az üres lista helyére például olyan tömböt tehetsz, amelynek egyetlen eleme `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }`. Írd át a koordinátákat a sajátjaidra.
+
+## Igazi baglyok (opcionális)
+
+**Legalább az ArcaneMP 1.20.0-s verziója szükséges. Ezt a funkciót még nem próbáltuk ki éles játékban.** Alapértelmezés szerint ki van kapcsolva. A kipróbálásához másold a fenti `delivery` részt a `config/owlpost.json` fájlba, állítsd az `enabled` értékét `true`-ra, majd indítsd újra az erőforrást. A meglévő fájlok beállításai megmaradnak.
+
+Ha a címzett épp játszik, amikor új levelet kap, egy bagoly odarepülhet hozzá, és leszállhat mellette. A levelet azonnal megnyithatja, akkor is, ha a bagoly egyáltalán nem száll le. Ehhez nem kell hivatal. A közelben lévők láthatják a bagoly érkezését, de a madár nem árulja el, ki írta a levelet, vagy mit hozott. A játékosok nem foghatják be. Ha belépéskor olvasatlan leveleid vannak, csak a szokásos értesítést látod.
+
+| Beállítás a `delivery` részben | Hatás |
+| --- | --- |
+| `areas` | Azoknak a térképeknek a pontos azonosítói, ahol baglyok jelenhetnek meg. Kezdd az `Overland` térképpel. Mielőtt további területeket adnál hozzá, ellenőrizd a repülési útvonalakat a falak, mennyezetek és lejtők közelében. Az üres lista mindenhol letiltja a repülést. |
+| `maxOwls` | Az egész szerveren egyszerre érkező baglyok maximális száma, a hamarosan megjelenő madarakat is beleértve. Az alapérték 8. |
+| `lifetimeSeconds` | Alapértelmezés szerint a bagoly a leszállás után körülbelül három másodperccel, de legkésőbb a megjelenése után 12 másodperccel eltűnik. |
+| `cooldownSeconds` | Ugyanahhoz a karakterhez ennyi idő elteltével érkezhet újabb bagoly. Ez általában 30 másodperc. A várakozás kikapcsolásához állítsd 0-ra. |
+
+Egy karaktert egyszerre csak egy bagoly látogathat meg. A további levelek rendben megérkeznek, újabb baglyok nem állnak sorba. A bagoly távozik, ha a címzett túl messzire megy, másik helyszínre kerül vagy kijelentkezik. A régebbi szervereken és azokon, amelyek nem támogatják a repülő baglyokat, a posta továbbra is a megszokott módon működik.
 
 ## Szerveroldali API
 
