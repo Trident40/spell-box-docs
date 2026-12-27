@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Sowy przenoszą listy i paczki między postaciami, nawet gdy adresata nie ma w g
 
 Sowia poczta wymaga działających modułów `sb-core` i `sb-ui`. Dodaj `sb-inventory` do obsługi paczek i `sb-3rdeye`, aby udostępnić skrót w każdej placówce.
 
-Naciśnij **O** lub wpisz `/owl` albo `/letters`, aby otworzyć sowią pocztę. Uczniowie i absolwenci mogą czytać i pisać z dowolnego miejsca. Klawisz zmienisz w ustawieniach sterowania.
+Naciśnij **P** lub wpisz `/owl` albo `/letters`, aby otworzyć sowią pocztę. Uczniowie i absolwenci mogą czytać i pisać z dowolnego miejsca. Klawisz zmienisz w ustawieniach sterowania.
 
 Wpisz `/me`, aby sprawdzić swój numer obywatela. Podpowiedzi obejmują tylko osoby, z którymi zdarzyło ci się wymieniać listy.
 
@@ -56,6 +56,7 @@ Placówki dodane przez administrację są zapisywane w bazie danych. Pojawiają 
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Placówki dodane przez administrację są zapisywane w bazie danych. Pojawiają 
 }
 ```
 
-Ustaw `0`, aby wysyłka była bezpłatna. Promień podajesz w centymetrach. Każda placówka potrzebuje unikalnego identyfikatora, nazwy, obszaru i współrzędnych. Możesz na przykład zastąpić pustą listę tablicą zawierającą `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` i wpisać własne współrzędne.
+`key` to domyślny klawisz otwierający sowią pocztę. Jest nim P, ponieważ O otwiera Szkolny terminarz. Klawisz wybrany przez gracza w ustawieniach sterowania ma pierwszeństwo przed tym ustawieniem. Ustaw `0`, aby wysyłka była bezpłatna. Promień podajesz w centymetrach. Każda placówka potrzebuje unikalnego identyfikatora, nazwy, obszaru i współrzędnych. Możesz na przykład zastąpić pustą listę tablicą zawierającą `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` i wpisać własne współrzędne.
 
 ## Prawdziwe sowy (opcjonalnie)
 

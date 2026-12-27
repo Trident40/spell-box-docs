@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ As corujas levam cartas e encomendas de um personagem a outro, mesmo quando o de
 
 O Correio das Corujas precisa de `sb-core` e `sb-ui` em execução. Adicione `sb-inventory` para enviar encomendas e `sb-3rdeye` para ter um atalho em cada agência.
 
-Pressione **O** ou use `/owl` ou `/letters` para abrir o Correio das Corujas. Alunos e formados podem ler e escrever de qualquer lugar. Você pode mudar a tecla nos controles do jogo.
+Pressione **P** ou use `/owl` ou `/letters` para abrir o Correio das Corujas. Alunos e formados podem ler e escrever de qualquer lugar. Você pode mudar a tecla nos controles do jogo.
 
 Use `/me` para ver seu ID de cidadão. Só aparecem nas sugestões as pessoas com quem você já trocou cartas.
 
@@ -56,6 +56,7 @@ O banco de dados guarda as agências criadas pela equipe. Elas aparecem junto da
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ O banco de dados guarda as agências criadas pela equipe. Elas aparecem junto da
 }
 ```
 
-Use `0` para tornar o envio gratuito. O raio é medido em centímetros. Cada agência precisa de um ID exclusivo, nome, área e coordenadas. Por exemplo, substitua a lista vazia por um array que contenha `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` e preencha com suas próprias coordenadas.
+`key` é a tecla padrão que abre o Correio das Corujas. É P porque O abre a Agenda escolar. Uma tecla que o jogador escolheu nos controles do jogo tem prioridade sobre esta configuração. Use `0` para tornar o envio gratuito. O raio é medido em centímetros. Cada agência precisa de um ID exclusivo, nome, área e coordenadas. Por exemplo, substitua a lista vazia por um array que contenha `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` e preencha com suas próprias coordenadas.
 
 ## Corujas de verdade (opcional)
 

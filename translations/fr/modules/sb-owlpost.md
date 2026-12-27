@@ -1,5 +1,5 @@
 ---
-source: 92bc5c9b8d
+source: c57516f714
 ---
 
 # sb-owlpost
@@ -10,7 +10,7 @@ Les hiboux transportent les lettres et les colis d’un personnage à l’autre,
 
 La poste par hibou nécessite `sb-core` et `sb-ui` en cours d’exécution. Ajoute `sb-inventory` pour les colis et `sb-3rdeye` pour accéder directement à la poste au guichet de chaque bureau.
 
-Appuie sur **O** ou utilise `/owl` ou `/letters` pour ouvrir **Poste par hibou**. Les élèves et les diplômés peuvent lire et écrire de partout. Tu peux changer la touche dans les commandes du jeu.
+Appuie sur **P** ou utilise `/owl` ou `/letters` pour ouvrir **Poste par hibou**. Les élèves et les diplômés peuvent lire et écrire de partout. Tu peux changer la touche dans les commandes du jeu.
 
 Utilise `/me` pour connaître ton identifiant de citoyen. Seules les personnes avec qui tu as déjà échangé des lettres apparaissent dans les suggestions.
 
@@ -56,6 +56,7 @@ Les bureaux placés par l’équipe sont enregistrés dans la base de données. 
 
 ```json
 {
+  "key": "p",
   "postage": { "letter": "3s", "parcel": "12s" },
   "limits": { "subject": 60, "body": 1200, "inbox": 50, "perMinute": 4 },
   "office": { "radius": 250 },
@@ -71,7 +72,7 @@ Les bureaux placés par l’équipe sont enregistrés dans la base de données. 
 }
 ```
 
-Utilise `0` pour rendre l’envoi gratuit. Le rayon est exprimé en centimètres. Chaque bureau doit avoir un identifiant unique, un nom, une zone et des coordonnées. Par exemple, remplace la liste vide par un tableau contenant `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` avec tes propres coordonnées.
+`key` est la touche par défaut qui ouvre Poste par hibou. C’est P, car O ouvre l’Agenda scolaire. Une touche choisie par un joueur dans les commandes du jeu passe avant ce réglage. Utilise `0` pour rendre l’envoi gratuit. Le rayon est exprimé en centimètres. Chaque bureau doit avoir un identifiant unique, un nom, une zone et des coordonnées. Par exemple, remplace la liste vide par un tableau contenant `{ "id": "west", "label": "West Tower", "area": "Overland", "x": 100, "y": 200, "z": 300 }` avec tes propres coordonnées.
 
 ## De vrais hiboux (facultatif)
 
