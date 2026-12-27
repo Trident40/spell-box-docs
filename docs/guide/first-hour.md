@@ -9,8 +9,11 @@ Open `sb-school/config/school.json`. The `sorting` setting is the big one:
 | Value | What happens |
 | --- | --- |
 | `"random"` | The Hat decides when the character is made. This is the default. |
+| `"quiz"` | The Hat asks a few questions in the creator and sorts them by their answers. Nobody knows their house until the Hat calls it. |
 | `"choice"` | Players pick their own house in the creator. |
 | `"staff"` | New students arrive unsorted and a professor sorts them in person with `/sortplayer`. Lovely for a proper ceremony. |
+
+With `"quiz"`, the questions are yours to rewrite in `sb-school/config/sorting.json`. See [the Sorting Hat's questions](/modules/sb-school#the-sorting-hat-s-questions).
 
 While you're in there, `allowMatureStudents` lets new characters skip school and start as graduates. It's off by default.
 

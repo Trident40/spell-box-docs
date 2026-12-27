@@ -12,6 +12,39 @@ Exam results stick with the character as their [Hogwarts record](#hogwarts-recor
 Leave this resource out and set `characters.startingStage` to `"graduate"` in `sb-core`'s `core.json`. Everyone starts as an adult.
 :::
 
+## The Sorting Hat's questions
+
+Out of the box the Hat just decides (`"sorting": "random"`). Set `"sorting": "quiz"` in `school.json` and it asks first: a handful of questions in the character creator, then it calls the house the answers point to. Nobody sees their house until that moment.
+
+The questions live in `config/sorting.json`, written on first boot with eight to get you started. Each one looks like this:
+
+```json
+{
+  "id": "table",
+  "question": "Four things sit on a table. Which do you reach for?",
+  "answers": [
+    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
+    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
+    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
+    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
+  ]
+}
+```
+
+- `id` is a short name of your own (lower case letters, numbers and `_`). It has to be unique.
+- `answers` takes 2 to 6. `houses` is how many points an answer is worth to each house, so one answer can lean two ways: `{ "Gryffindor": 2, "Slytherin": 1 }`.
+- Most points at the end wins. If two houses are level at the top, the Hat picks between those two.
+
+`sortingQuiz.questions` in `school.json` is how many each new character is asked (6 by default), drawn at random from the file, so two players rarely get the same sitting. Write as many as you like.
+
+A few things worth knowing:
+
+- The scoring stays on the server. The page only ever gets the questions and the answers, never which house an answer leans towards, and the house a character gets is the one the Hat called.
+- If your file gives a house no answers at all, sb-school refuses to start and tells you which house, rather than quietly never sorting anyone there.
+- The shipped questions come in all twelve languages. A question you rewrite shows as you wrote it.
+- Graduates made with `allowMatureStudents` sit the questions too. It's how the Hat remembers which house they were in.
+- A character made without the creator (`/newchar` in chat) skips the questions and the Hat decides on its own.
+
 ## The school day
 
 A school day is a cycle of blocks that repeats around the clock, so whenever someone logs on there's a lesson coming up. The default day is 4 hours long:
@@ -227,7 +260,9 @@ The subject ids are the ones jobs use in their requirements, so `"newts": { "def
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `sorting` | `"random"` | `random`: the Hat decides on creation. `choice`: players pick in the creator. `staff`: a professor sorts them with `/sortplayer`. |
+| `sorting` | `"random"` | `random`: the Hat decides on creation. `quiz`: the Hat asks [its questions](#the-sorting-hat-s-questions) in the creator and decides from the answers. `choice`: players pick in the creator. `staff`: a professor sorts them with `/sortplayer`. |
+| `sortingQuiz.questions` | `6` | With `quiz`: how many questions each new character gets, drawn at random from `sorting.json`. `0` asks all of them. |
+| `sortingQuiz.shuffle` | `true` | With `quiz`: a different order every time, answers too. |
 | `allowMatureStudents` | `false` | Lets new characters skip school and start as graduates. |
 | `studentAllowance` | `"5s"` | Pocket money for students... |
 | `allowanceMinutes` | `15` | ...paid this often. |
