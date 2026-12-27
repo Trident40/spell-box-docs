@@ -1,12 +1,12 @@
 ---
-source: 6717b21bf6
+source: b413b58c1d
 ---
 
 # sb-characters
 
 <div class="api-meta"><span class="tag server">Szerver</span><span class="tag client">Kliens</span></div>
 
-Karakterválasztás és karakterkészítés. Amikor valaki csatlakozik (vagy beírja a `/logout` parancsot), egy teljes képernyős oldalt kap, ahol a karakterei kártyákként jelennek meg. Kiválaszthat egyet, törölhet egyet (kétszer rákérdez), vagy négy lépésben újat készíthet: ki ő, hogyan néz ki, a Beosztás, és a roxforti levele. Vagy egy minisztériumi levél, ha a szervered engedi, hogy a felnőtt diákok kihagyják az iskolát.
+Karakterválasztás és karakterkészítés. Belépéskor vagy a `/logout` után teljes képernyőn látod a karakterkártyákat, az utoljára használt már ki van jelölve. Nyilakkal, számokkal, Home/End billentyűvel vagy egérrel választhatsz. Törléshez nyomd meg a ✕ vagy a `Delete` gombot, majd négy másodpercen belül újra. A készítés négy lépése az adatok, a külső, a beosztás és a roxforti levél. Ha az idősebb diákok kihagyhatják az iskolát, a Minisztérium ír nekik.
 
 <figure>
   <img src="/img/character-select.jpg" alt="Karakterválasztás" loading="lazy">
@@ -15,7 +15,7 @@ Karakterválasztás és karakterkészítés. Amikor valaki csatlakozik (vagy be�
 
 ## A tükör
 
-A kinézet lépésnél a képernyő közepe egy álló tükörré válik, a játék kamerája pedig a játékos saját karakterére néz, így minden választás élőben látszik rajta. Húzd (vagy tartsd lenyomva a `Q` / `E` gombot) a forgatáshoz, görgess, hogy az egész alakos nézetből az arc közelijére válts, vagy nyomd meg a *Lepj meg* gombot.
+Az „**A kinézeted**” lépésben a képernyő közepe állótükörré válik. A kamera azonnal mutatja a változásokat a karaktereden. Húzással vagy a `Q` / `E` nyomva tartásával forgathatod, görgetéssel az egész alakról az arcra közelíthetsz, vagy válaszd a *Lepj meg* gombot. A *Visszavonás* (vagy `Ctrl+Z`) akár 40 lépést visszavon, a *Kezdjük elölről* visszaállítja az eredeti külsőt.
 
 <figure>
   <img src="/img/looking-glass.jpg" alt="A tükör, frizuraválasztás közben" loading="lazy">
@@ -40,7 +40,7 @@ A kész kinézet az új karakterrel együtt megy el, és a `sb-core` menti. A [k
   <figcaption>A Beosztás.</figcaption>
 </figure>
 
-Hogy a Beosztás lépés mit mutat, az a [`school.json`](/reference/config#school-json) `sorting` beállításától függ: a Süveg döntését, a négy ház közti választást, vagy egy megjegyzést, hogy egy professzor személyesen fogja beosztani őket. Aztán megérkezik a levél, és bent is vannak.
+A `sorting` értékétől függően a [`school.json`](/reference/config#school-json) fájlban az „**A Beosztás**” lépés a Teszlek Süveg döntését, négy választható házat vagy a személyes tanári beosztásról szóló üzenetet mutatja. Ezután jön a levél. Az *Elfogadás és kezdés* közvetlenül az ébredés helyéhez visz, nem kell újra a kártyára kattintani.
 
 <figure>
   <img src="/img/letter.jpg" alt="A roxforti levél" loading="lazy">
@@ -66,7 +66,7 @@ Miután kiválasztották a karaktert, a játékosok eldöntik, hol ébrednek fel
 - **A klubhelyiséged**, azoknak a diákoknak, akiket már beosztottak.
 - **Bármelyik hely, amit beállítasz**: egy Hop-láng a neve alapján, vagy egy pontos hely. Alapból ez Roxmorts mindenkinek, és a Nagyterem a diákoknak.
 
-Ha csak egy lehetőség van, a képernyő kimarad. Akit az [sb-auror](/modules/sb-auror) cellában vagy Azkabanban tart, annál is kimarad, mert ő visszamegy a cellájába. Egy Hop-láng hely csak akkor jelenik meg, ha a játékos játéka megtalálja azt a Hop-lángot a térképen.
+Minden karakternél a legutóbbi ébredési hely van kijelölve. A számok azonnal választanak, a Backspace vagy az Esc visszavisz a karakterekhez. Egyetlen lehetőségnél kimarad ez a képernyő. Az [sb-auror](/modules/sb-auror) fogdájában vagy Azkabanban lévők egyből a cellájukba kerülnek. Csak a térképen megtalált hopp-hálózati lángok jelennek meg.
 
 A chatből a `/play <slot>` ott ébreszti fel őket, ahol abbahagyták, a `/play <slot> <where>` pedig egy másik helyet választ az azonosítója alapján: `last`, `common_room`, vagy egy saját helyed, ami nem Hop-láng.
 
@@ -111,4 +111,8 @@ A `/logout` és a `/spawnspot` kivételével ezek mind működnek, mielőtt kara
 
 ## Lecserélés
 
-A szabályok (helyek, névellenőrzés, a ház, a mentés) mind a `sb-core`-ban és a `sb-school`-ban vannak. Ez az erőforrás csak megjeleníti a képernyőket és továbbadja a választásokat, így remek jelölt az újraírásra, ha más kinézetet szeretnél. Van hozzá útmutató: [Egy beépített modul lecserélése](/build/replacing-a-module).
+A férőhelyeket, névellenőrzést, házat és mentést a `sb-core` és az `sb-school` kezeli. Ez az erőforrás csak a képernyőket mutatja és a választást továbbítja, így könnyen átírhatod más külsőhöz.
+
+Ha megtartod a kliensszkriptet, és csak az oldalt cseréled, a tükör három további üzenetet használ. Az oldal `creatorUndo` és `creatorReset` üzenetet küld. A kliens válasza `creatorHistory` (a `{ undo, changed }` jelzi a visszavonható lépések számát és azt, hogy változott-e a külső), így engedélyezheted a gombokat.
+
+A karakterlista ezen a képernyőn 30 másodpercig marad a gyorsítótárban, változáskor azonnal törlődik. Az ébredési helyeket egyszer kéri le a játék, így választáskor nem olvassa háromszor ugyanazokat a sorokat. Lásd [Beépített modul cseréje](/build/replacing-a-module).

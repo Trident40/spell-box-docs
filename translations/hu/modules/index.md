@@ -1,5 +1,5 @@
 ---
-source: d20d2ea0e6
+source: 926eda9169
 ---
 
 # A modulok
@@ -30,13 +30,13 @@ A `sb-core` kivételével minden opcionális, és a többi úgy van megírva, ho
 
 | Ha kimarad | Ezt veszíted el | Jó tudni |
 | --- | --- | --- |
-| `sb-ui` | A HUD-ot (életerő, lélegzet, erszény, óra, követő), a felugró értesítéseket, menüket, szövegbevitelt és folyamatjelzőket. | Minden, ami menüt nyit, két perc után `null` értéket kap vissza. Cseréld le a saját felületedre, és tartsd meg ugyanazt az exportot. |
+| `sb-ui` | HUD (életerő, levegő, erszény, óra, követő), értesítések, menük, beviteli mezők és folyamatjelzők. | A menüt nyitó hívások két perc után `null` értéket kapnak. Az `sb-jobs`, az `sb-gringotts` és az `sb-shops` nem indul el `sb-ui` nevű erőforrás nélkül. Saját felületnél is tartsd meg a nevet és az exportot. |
 | `sb-login` | A bejelentkezési oldalt. | A `core.json`-ban az `accounts.login` értékét is állítsd `false`-ra, különben a játékosoknak nem lesz mivel bejelentkezniük. |
 | `sb-characters` | A karakterválasztást és a szerkesztőt. | *Valami* kell a karakter kiválasztásához. Írd meg a sajátodat a `sb.characters` használatával. |
 | `sb-school` | Mindent, ami Roxfort. | Csak felnőtteknek szóló szerverhez állítsd a `characters.startingStage` értékét `"graduate"`-re. |
 | `sb-spells` | A varázslatok nyilvántartását és zárolását. | Mindenki mindent elvarázsolhat, és az órák nem tanítanak varázslatokat. |
 | `sb-jobs` | A szolgálatot, a bért, az állásbörzét és a főnöki eszközöket. | A munkák adatként továbbra is léteznek a magban, így a `player.setJob` működik. |
-| `sb-gringotts` | A bank parancsait és menüjét. | A széfegyenlegek megmaradnak, csak nincs pult, ahová el lehetne menni. |
+| `sb-gringotts` | Banki parancsok és a bankpult oldala. | A széfszámlák egyenlege megmarad, csak a pult hiányzik. |
 | `sb-inventory` | A táska képernyőjét, a ruhákat, a rejtekhelyeket és a `/give` parancsot. | A tárgyak megmaradnak, és az API-n keresztül használhatók. |
 | `sb-leveling` | A szinteket, az XP-sávot, a `/level` parancsot és a szintlépési pillanatot. | Mindenki 1-es szintűnek számít, így azok a munkák, amelyek magasabb `requires.level` értéket kérnek, elérhetetlenek. |
 | `sb-billboards` | A világban lévő táblákat és a `/billboard` parancsot. | Semmi más nem használja. A már kihelyezett táblák mentve maradnak arra az időre, amikor visszakerül. |
@@ -50,6 +50,7 @@ A `sb-core` kivételével minden opcionális, és a többi úgy van megírva, ho
 Minden modul a `sb-core`-tól függ. Ezen túl:
 
 - Minden, ami menüt vagy folyamatjelzőt nyit, a `sb-ui`-tól várja, hogy kirajzolja.
+- Az `sb-jobs`, az `sb-gringotts` és az `sb-shops` saját, Spell-Box stílusú oldalt kapott. Kell hozzájuk az `sb-ui`, amely után automatikusan elindulnak.
 - A `sb-school` a `sb-spells`-en keresztül tanít varázslatokat, ha az ott van.
 - A `sb-3rdeye` játékosopciói a `sb-inventory`-ra, a `sb-jobs`-ra és a `sb-school`-ra támaszkodnak, és mindegyik csak akkor jelenik meg, ha a szükséges modul fut.
 - A `sb-jobs` a széfbe fizeti a bért, akár fut a `sb-gringotts`, akár nem.

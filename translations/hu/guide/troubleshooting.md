@@ -1,5 +1,5 @@
 ---
-source: 058bff57b4
+source: de94a3c320
 ---
 
 # Valami elromlott
@@ -8,7 +8,18 @@ A szokásos gyanúsítottak, és hogy mit kezdj velük.
 
 ## Az sb-core azt mondja, nem tud belépni a MySQL-be
 
-Egy vadonatúj telepítésnél ez normális, lásd [a telepítés 3. lépését](/guide/installation#_3-start-once-it-s-meant-to-complain). Egyébként nézd meg a `database.mysql` blokkot a `sb-core/config/core.json` fájlban:
+Friss telepítésnél ez normális, lásd a [telepítés 3. lépését](/guide/installation#_3-start-once-it-s-meant-to-complain). Az üzenet tartalmazza a MySQL hibakódját és annak szokásos jelentését.
+
+| Kód | Gyakori ok |
+| --- | --- |
+| `ER_ACCESS_DENIED_ERROR` | Hibás felhasználónév vagy jelszó, vagy a felhasználó erről a gépről nem csatlakozhat. |
+| `ER_BAD_DB_ERROR` | Az adatbázis még nem létezik. Előbb hozd létre. |
+| `ER_DBACCESS_DENIED_ERROR` | A felhasználó létezik, de nem fér hozzá az adatbázishoz. Add ki rá a `GRANT ALL` parancsot. |
+| `ECONNREFUSED` | Ezen a címen és porton semmi sem figyel. Fut a MySQL? |
+| `ENOTFOUND` | A gépnév nem oldható fel. Nézd meg, nincs-e elírás a `host` értékében. |
+| `ETIMEDOUT` | Lejárt a kapcsolódási idő. Tűzfal vagy hibás gépnév okozhatja. |
+
+Hibás jelszó, hiányzó adatbázis vagy rossz gépnév esetén azonnal leáll a próbálkozás. Máskor ellenőrizd a `database.mysql` blokkot az alábbi fájlban: `sb-core/config/core.json`.
 
 - Jó a jelszó? Az alapértelmezett `change-me` csak helykitöltő.
 - Másik gépen van a MySQL? Akkor a felhasználónak a játékszerver címéről is engedélyezve kell lennie, nem csak a `localhost`-ról.

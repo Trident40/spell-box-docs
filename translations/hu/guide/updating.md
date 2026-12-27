@@ -1,5 +1,5 @@
 ---
-source: 223ce19d8d
+source: a242a9b1f7
 ---
 
 # Frissítés
@@ -12,7 +12,7 @@ Az új kiadások a [GitHub Releases](https://github.com/Trident40/spell-box/rele
 
 1. Állítsd le a szervert.
 2. Ments le az adatbázisodat. (Ezt amúgy is csinálnod kéne. A `mysqldump spellbox > backup.sql` másodpercek alatt megvan.)
-3. Minden `sb-*` mappában cseréld le a `dist/` mappát és a `package.json`-t az új kiadás `resources` mappájában lévőkre.
+3. Minden `sb-*` mappában cseréld le a `dist/` mappát és a `package.json` fájlt az új kiadás `resources` mappájában található változatra. Mindig mindkettőt cseréld, mert a `package.json` sorolja fel a szervernek az erőforrás szkriptjeit és oldalait is.
 4. **A `config/` mappáidat tartsd meg.** Ne írd felül őket.
 5. Indítsd el a szervert.
 
@@ -45,6 +45,12 @@ A `sb-core` és a modulok indításkor lefuttatják a saját migrációikat. Min
 ## A szervert indítsd újra, ne csak az erőforrást
 
 Frissítés után indítsd újra az egész szervert, és a játékosok csatlakozzanak újra. Ha egyes erőforrásokat indítasz újra, miközben emberek fent vannak, a kliensük a régi szkripteket futtathatja tovább.
+
+## Ha egy modul saját oldalt kap
+
+Néha egy korábban csak szerveren futó modul kliensszkriptet és saját oldalt kap. A 0.2.35-ben ilyen az sb-gringotts és az sb-jobs. Nincs külön teendőd. Az új fájlokat a `dist/` tartalmazza, az új `package.json` pedig felsorolja őket. Ha csak a `dist/` mappát másolod át, a régi `package.json` miatt a szerver nem tölti be az oldalt, és a `/gringotts` vagy a `/job` hibaüzenet nélkül üresen hagyja a képernyőt.
+
+Ezekhez az oldalakhoz az `sb-ui` is kell, ezért hagyd futni.
 
 ## Új erőforrások egy kiadásban
 

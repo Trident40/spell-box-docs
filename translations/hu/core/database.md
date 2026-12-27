@@ -1,5 +1,5 @@
 ---
-source: 45305927e7
+source: 94c77328bb
 ---
 
 # Az adatbázis
@@ -21,18 +21,32 @@ A beállítás a [telepítési útmutatóban](/guide/installation#_2-make-a-data
 
 - **Percenként** minden játékban lévő, megváltozott karakter egy kötegben mentődik.
 - **Amikor egy karakter kilép a játékból** (lecsatlakozik vagy `/logout`), azonnal mentődik.
-- **Amikor a szerver leáll**, mindenki mentődik.
-- **A pénz abban a pillanatban naplózódik, amikor mozog**, a karaktermentéstől függetlenül.
+- **A szerver leállásakor** minden karakter adatai mentésre kerülnek. Az sb-core megvárja a folyamatban lévő írások végét, mielőtt bontja az adatbázis-kapcsolatot.
+- **A pénzmozgásokat azonnal naplózza** a rendszer, a karakter mentésétől függetlenül. Az egymáshoz közeli bejegyzéseket egyszerre szúrja be.
 
-A kötegelés miatt gyors: 300 karakter jóval egy tized másodperc alatt mentődik egy alap MariaDB-n.
+A kötegelt mentés gyors. Tranzakciónként legfeljebb 50 karakter adatait menti, egyszerre három tranzakcióban. Karakterenként csak a módosult oszlopokat küldi el. Változás nélkül lekérdezés sincs. Ha a percenkénti mentés lelassul, a konzol jelzi.
 
-Mentést kikényszeríthetsz a konzolból a `spellbox save` paranccsal, kódból pedig az `await player.save()` hívással.
+A konzolon a `spellbox save` azonnal ment, és kiírja a mentett karakterek számát meg az eltelt időt. Kódból használd az `await player.save()` hívást. A `spellbox stats` megmutatja, hogyan halad a mentések és a pénznapló várólistája.
+
+### Kilépés és azonnali visszatérés
+
+Mentés közben a karakter zárolva van. A karakterválasztás (`characters.select`) és az offline kifizetés (`money.addOffline`) megvárja a mentés végét, ami többnyire néhány ezredmásodperc. Így gyors visszalépéskor sem töltődik be régi állapot, és a kilépéskori mentés sem írja felül a kifizetést.
+
+## Lassú lekérdezések
+
+Ha a lekérdezés tovább tart a `database.slowQueryMs` értékénél (alapból 1000 ms), a konzol kiírja az időtartamot és a lekérdezés elejét. Legfeljebb 10 másodpercenként kapsz figyelmeztetést, a kihagyott jelzések számával együtt. Így a többi üzenet is látható marad. A `0` értékkel kikapcsolhatod.
+
+```
+[sb-core] slow query: 1840 ms for select * from `sb_money_log` where ... (and 3 more slow ones since the last warning)
+```
 
 ## Migrációk
 
 A Spell-Box telepítéséhez vagy frissítéséhez soha nem kell kézzel SQL-t futtatnod. A mag és minden modul a saját migrációit hozza magával: kis, számozott lépéseket, amelyek mindegyike pontosan egyszer fut le.
 
 Minden tulajdonos migrációit külön követi az adatbázis, így a `sb-school` felvehet egy táblát anélkül, hogy a `sb-core` tudna róla vagy törődne vele, és ugyanígy a te erőforrásod is.
+
+Ha egy migráció meghiúsul, a konzol kiírja a nevét és az adatbázis hibaüzenetét. A többi migráció vár. Javítsd ki a hibát, majd indítsd újra a szervert a folytatáshoz.
 
 ## A táblák
 

@@ -1,5 +1,5 @@
 ---
-source: 589ac18637
+source: 74ae856ccf
 ---
 
 # A hibadoboz
@@ -32,7 +32,9 @@ Stack:
 ```
 ````
 
-Kódblokkba van csomagolva, így szépen beilleszthető Discordra. Az **Összes másolása** a napló összes hibáját kimásolja, a **Részletek** megmutatja a stacket, az **Esc** (vagy újra az F10) pedig bezárja. A játékosok a gombot áthelyezhetik az Irányítás (Controls) beállításoknál, a szervered nevét viselő részben. Amíg a napló nyitva van, a játék saját szünetmenüje zárva marad, így az Esc csak a naplót zárja be.
+A kódblokkot gond nélkül beillesztheted a Discordba. Az **Összes másolása** minden hibát kimásol, a **Részletek** megmutatja a hívási vermet, az **Esc** vagy ismét az F10 bezárja a naplót.
+
+A **↑** és **↓** a hibák között léptet, a **Home** az elsőre, az **End** az utolsóra ugrik. Az **Enter** kimásolja az aktuális hibát, a **→** és **←** megjeleníti vagy elrejti a részleteket. A játékosok az Irányítás menüben, a szervered neve alatt módosíthatják a billentyűt. A nyitott napló letiltja a szünetmenüt, így az Esc csak a naplót zárja be.
 
 ## Mit kap el
 

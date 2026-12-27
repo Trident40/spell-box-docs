@@ -1,5 +1,5 @@
 ---
-source: 47a1ef1a2a
+source: 602e1ce5ce
 ---
 
 # sb-billboards
@@ -66,9 +66,11 @@ A modelleket a `config/billboards.json` fájlba is beírhatod, ha verziókezelé
 
 A karaktered nem mozog és nem varázsol kihelyezés közben (a kamera igen), így a kattintások nem lőnek varázslatot a falba.
 
+A körvonal jó helyen aranyszínű, rögzítési felület nélkül piros, kézzel kikapcsolt illesztésnél lila. Mozgatáskor halvány vonal mutat a tábla jelenlegi helyére.
+
 ## A panel
 
-A `/billboard` nyitja meg. A **Boards** fül mindent listáz, ami ki van téve, a legközelebbivel kezdve, Edit, Move és Take down gombokkal. A **New board** fülön töltesz ki egy újat, és élőben látod, mielőtt kikerül. A **Models** a modellek listája, amiket a táblák használhatnak.
+A `/billboard` nyitja meg a panelt. A **Boards** távolság szerint listázza a táblákat a legközelebbitől, az Edit, Move, Copy és Take down műveletekkel. A kereső (`/`) név, tartalom, modell, azonosító és térkép alapján keres. A **New board** lapon kitöltheted az adatokat, és kirakás előtt élőben látod az eredményt. A **Models** a használható térhálókat sorolja fel.
 
 <figure>
   <img src="/img/billboard-panel.jpg" alt="A táblák panelje" loading="lazy">
@@ -80,6 +82,14 @@ A `/billboard` nyitja meg. A **Boards** fül mindent listáz, ami ki van téve, 
   <figcaption>Egy tábla szerkesztése, jobb oldalon élő előnézettel.</figcaption>
 </figure>
 
+### Kint lévő táblák módosítása
+
+- **Edit** (vagy nézz a táblára, és írd be a `/billboard` parancsot). Módosíthatod a tartalmat, a nevet és a méretet. Az **Adjust where it hangs** helyben 15°-kal jobbra vagy balra forgatja, megfordítja, illetve 10 cm-rel feljebb vagy lejjebb teszi a táblát.
+- A **Move** felveszi a táblát az elhelyezőeszközzel. A **Copy** egy másolatot helyez el.
+- Az **Undo** (fent vagy Ctrl+Z a panelen) sorban visszavonja a kihelyezést, szerkesztést, mozgatást és levételt. A visszaállított tábla megtartja az azonosítóját. Minden stábtag külön, `undoSteps` hosszú előzménylistát kap, amely kilépéskor vagy szerverújraindításkor törlődik.
+- Az űrlap gépelés közben ellenőriz. A félkész tábla a panel újrarajzolásakor és lapváltáskor is megmarad.
+- A hivatkozás beillesztésekor a panel betölti a képet, jelzi, hogy működik-e és mekkora, majd kiválasztja a megfelelő formát. Figyelmeztet a lejáró (Discord) és a közvetett linkekre (Google-találatok, Pinterest, Drive).
+
 ## Parancsok
 
 | Parancs | Ki | Mit csinál |
@@ -89,6 +99,12 @@ A `/billboard` nyitja meg. A **Boards** fül mindent listáz, ami ki van téve, 
 | `sbbillboards remove <id>` | szerverkonzol | Levesz egyet |
 
 Az `admin` szerepnek már megvan az `admin.*`, így az adminoknak ez is megvan.
+
+## Hogyan jutnak el a táblák a játékosokhoz
+
+Belépéskor a játék egyszer megkapja az összes táblát, utána csak a változásokat. Kis csoportokban rajzolja ki őket a legközelebbitől, így a forgalmas utcák sem akadoznak. A szerverképek hatótávja `drawDistance`, az élő tábláké `webRange`. Egyszerre legfeljebb `clientBudget` tábla látszik és `maxLivePages` élő oldal fut. A már látható táblák kis ráhagyással tűnnek el, így a határon nem villognak.
+
+Mozgatáskor és átméretezéskor a meglévő térháló mozdul, a kép megmarad. Csak forgatáskor vagy térképváltáskor jön létre újra.
 
 ## Config
 
@@ -105,6 +121,9 @@ Az `admin` szerepnek már megvan az `admin.*`, így az adminoknak ez is megvan.
 | `collision` | `true` | A játékosok nekimennek a tábláknak. |
 | `ghostMesh` | `true` | Célzás közben a kihelyező a valódi modellt is lássa, ne csak a körvonalat. |
 | `houseCupSeconds` | `60` | Milyen gyakran nézik meg a Házkupa-táblák az állást. A `0` kikapcsolja. |
+| `clientBudget` | `200` | Az egyszerre kirajzolt táblák felső határa játékosonként, a legközelebbiektől kezdve. Hagyj helyet más erőforrásoknak, mert együtt 256 saját textúrát használhatnak játékosonként. |
+| `maxLivePages` | `24` | Az egyszerre futó élő táblák (tervek, képhivatkozások, weboldalak) maximuma játékosonként, a legközelebbiektől kezdve. |
+| `undoSteps` | `20` | Ennyi saját módosítást vonhat vissza minden stábtag. A `0` kikapcsolja a visszavonást. |
 | `models` | `{}` | Táblamodellek név szerint: `{ "mesh", "slot", "parameter", "size": { "width", "height", "depth" }, "pivotUp", "faceYaw", "material"? }` |
 
 A játékban kihelyezett táblák és kiválasztott modellek az adatbázisban vannak (`sb_billboards`, `sb_billboard_models`). A teljes config kézikönyv [a config oldalon](/reference/config#billboards-json) található.

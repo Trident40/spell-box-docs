@@ -1,5 +1,5 @@
 ---
-source: b92edfb90c
+source: 72709c7adf
 ---
 
 # sb-school
@@ -34,7 +34,7 @@ A játék saját órája együtt halad vele. Az ArcaneMP engedi, hogy a szerver 
 A felnőttek Roxmortsban ugyanazt a napot látják, mint a diákok. Ha inkább saját nappalt és éjszakát szeretnél, állítsd a `day.syncGameClock` értékét `false`-ra.
 :::
 
-A HUD-on a diákok az erszényük alatt látják, mi zajlik épp, visszaszámlálással: az óra és a terme („kezdődik”, aztán „még”), aztán Ebéd, Szabadidő vagy Takarodó. A kastély óráját mindenki látja, ott, ahol a helyük is. Mindkettő a `sb-school`-tól jön, a [`player.ui.track`](/api/player#player-ui-track) és az sb-ui órája segítségével.
+A diákok a HUD-on az erszény alatt látják a programot visszaszámlálással. Először a tanóra és a terem látszik („múlva kezdődik”, majd „még”), utána Ebéd, Szabadidő vagy Takarodó. A kártyán „Irány: a Bűbájtan-terem”, bent pedig „A helyeden” és az óra témája jelenik meg. Lyukasórában és szabadidőben a kastély órája szerint mutatja a következő órát („Következik: Bájitaltan, 14:00”). A helye mellett mindenki látja a kastély óráját. Mindkettőt az `sb-school` adja a [`player.ui.track`](/api/player#player-ui-track) és az sb-ui órája révén.
 
 ### Csoportok
 
@@ -42,7 +42,7 @@ Több száz diák nem fér el egyetlen Bűbájtan-teremben, ezért minden évfol
 
 Minden órasávban az órarend évfolyamonként körbeforgatja a tantárgyakat. Egy teremben egyszerre egy évfolyam lehet, és alapból egy évfolyam két fele osztozik rajta (`day.sectionsPerRoom: 2`), ahogy a könyvekben is. Ha egy évfolyamnak nincs szabad terme, az a csoport lyukasórát kap: jó alkalom a könyvtárra.
 
-A `/timetable` megmutatja a diáknak a csoportját, a játékbeli időt és a következő néhány óráját.
+A `/timetable` mutatja a csoportodat, a játékbeli időt és a következő órákat. Az aktuális idősáv jele ».
 
 ### Az órák maguktól mennek
 
@@ -66,7 +66,7 @@ A `/attend` is működik még. Ehhez a teremben kell lenned (`classes.attendInRo
 
 Ebédnél a diákokat a Nagyterembe irányítjuk. Takarodókor visszaküldjük őket a saját klubhelyiségükbe. Öt perc után (`curfew.graceMinutes`) aki még a folyosókon kóborol, az **ágyon kívül** van. A prefektusok és a stáb a `/outofbed` paranccsal látják, kik azok, és rajtuk múlik, mi történik ezután. Állítsd be a `curfew.autoPoints` értéket, ha inkább azt szeretnéd, hogy a kastély magától vonjon le pontot.
 
-Az Asztronómia a kivétel: éjjel van, a takarodó kezdetén, minden éjjel más évfolyamnak, sorban.
+A Csillagászat kivétel. Takarodókor kezdődik, éjszakánként felváltva egy évfolyamnak. Utána a diákok megkapják a türelmi időt és a klubhelyiségükbe vezető útvonalat, mielőtt szabályszegőnek számítanának.
 
 ## Az út az órára
 
@@ -146,7 +146,7 @@ A gyakorlást a `learning.practice: false` kapcsolja ki, és akkor már az elmé
 
 ## Haladás az évfolyamokon
 
-A `progression.mode: "auto"` mellett (ez az alapértelmezés) a diák egy évfolyamon 4 óra látogatása után lép a következőbe (`progression.classesPerYear`). Aztán:
+A `progression.mode: "auto"` alapbeállítással évente 4 óra látogatása után lépsz feljebb (`progression.classesPerYear`). Minden óra után és a `/school` paranccsal látod a haladást („4 órából 2 kész a(z) 3. évben.”). Ezután a következők történnek.
 
 - Az **5. évfolyam** végén leteszik az **RBF**-et, a **7. évfolyam** végén pedig a **RAVASZ**-t, minden tantárgyból, amit tanulnak. A jegy abból jön, mennyit sajátítottak el abból a tantárgyból: a leckék 90%-a O, a 70% E, az 50% A, és így tovább lefelé T-ig. Ha egy professzor már adott jegyet az `/exam` paranccsal, az megmarad. Az eredmények bagollyal érkeznek. (`progression.autoExams`)
 - A 7. évfolyam után automatikusan **végeznek**, amennyiben teljesítik a `graduation` szabályait (`progression.autoGraduate`).
@@ -179,7 +179,7 @@ Az `<id>` lehet munkamenet-szám, Spell-Box azonosító, vagy állampolgári azo
 
 ## A homokórák
 
-A Fogadócsarnok négy óriási homokórája a szerver házpontjaival telik meg, mindenkinek ugyanúgy. Amikor a játék a saját pontjait próbálja kiosztani (például egy egyjátékos küldetésből), azt alapból elutasítjuk, így csak a Spell-Box pontjai számítanak. Állítsd a `hourglasses.gameAwards` értékét `"count"`-ra, ha azokat is be akarod engedni.
+A fogadócsarnok négy óriási homokórája mindenkinek a szerver házpontjait mutatja. Egyidejű pontozásnál (negyven diák egyszerre végez) a homokórák egyszer mozdulnak, házanként egy adatbázisírással. Alapból csak a Spell-Box pontjai számítanak. Ha a játék saját pontjait, például az egyszemélyes küldetésekét is elfogadnád, az `hourglasses.gameAwards` értéke legyen `"count"`.
 
 Ha egy félév egyértelmű győztessel zárul, a zászlói felkerülnek a Nagyteremben.
 

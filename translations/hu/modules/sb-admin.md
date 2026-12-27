@@ -1,5 +1,5 @@
 ---
-source: 2b2b577cec
+source: 926e16cca2
 ---
 
 # sb-admin
@@ -14,12 +14,14 @@ Nyomd meg az **F7**-et, vagy írd be az `/admin` parancsot. Bal oldalon megnyíl
 
 | Fül | Mi van rajta |
 | --- | --- |
-| **Main** | Kapcsolók a noclip, a láthatatlanság, az isten mód és a fejek fölötti munkamenet-számok számára. Gyógyítsd magad, teleportálj a térképjelölődhöz, másold ki a pozíciódat. |
+| **Főoldal** | Itt kapcsolható a Noclip, a Láthatatlan, az Isten mód és a fejek feletti munkamenetszám. Gyógyítsd meg magad, teleportálj a térképjelzőhöz vagy másold ki a helyzeted. A **Várakozó bejelentések** a három legfrissebb nyitott ügyet mutatja, mindegyiknél *Elvállalom* gombbal. |
 | **Players** | Mindenki, aki online van, a pingjével és a munkájával. Kattints valakire, hogy megnyisd a kártyáját. |
-| **Reports** | Amit a játékosok a `/report` paranccsal küldtek. Vedd magadra, hogy a csapat többi tagja tudja, hogy te intézed, aztán zárd le egy megjegyzéssel. A játékos értesítést kap. |
+| **Bejelentések** | A játékosok `/report` üzenetei. Ha elvállalsz egyet, a csapat és a játékos is értesül róla. Zárd le megjegyzéssel, és a játékos újabb értesítést kap. |
 | **History** | Minden kitiltás, figyelmeztetés, kirúgás, jegyzet és karakterszerkesztés, kereshetően. Van szűrő a még érvényes kitiltásokra. |
 | **Log** | Amit a stáb többi tagja csinált, élőben. |
 | **Server** | Közlemények, ütemezett újraindítások, játékidő és időjárás. |
+
+Az `1` és `6` közötti gombokkal fület válthatsz, a `/` a játékoskeresőhöz ugrik. Az **Esc** először kilép az aktív szövegmezőből, másodszor bezárja a menüt. A menü 1440p és 4K felbontáshoz is igazodik.
 
 A játékoskártya a menü mellett jelenik meg. Fent vannak a gombok: üzenet, odamenés, idehozás, visszaküldés, megfigyelés, lefagyasztás és gyógyítás, aztán minden, ami [a karakter szerkesztéséhez](#editing-a-character) kell, végül figyelmeztetés, kirúgás, kitiltás és jegyzet. Alattuk a részletei (Spell-Box azonosító, ping, pálya, karakter, pénz, iskolai nyilvántartás, szint, varázslatok, IP és pozíció) és a teljes előzménye.
 
@@ -73,7 +75,23 @@ A webes panel magában az sb-adminban fut. Semmi mást nem kell telepíteni.
 | **Staff roles** | Kinek milyen szerepe van. Szerepek kiosztása és elvétele (az `admin.roles` kell hozzá). |
 | **Server** | Közlemény, újraindítás pár perc múlva, mindenki kirúgása, játékidő és időjárás. |
 
-Egy munkamenet `web.sessionHours` ideig tart (12). A panel 15 másodpercenként ellenőrzi, hogy az illetőnek még megvan-e az `admin.panel` jogosultsága, így ha elveszed valakinek a szerepét, azonnal kikerül. A belépési kísérletek IP-nként rate limitelve vannak. Az IP-címeket és a hardverazonosítókat csak az `admin.ban` jogosultsággal rendelkezők látják.
+A böngésző közvetlenül megkapja az áttekintő, a bejelentésszámláló és az élő konzol változásait, az áttekintő számait 10 másodpercenként. Nincs folyamatos lekérdezés.
+
+Az **élő konzol** szint és szöveg szerint szűr, **Tab** lenyomására kiegészíti a parancsokat, újratöltéskor megőrzi az előzményeket. Felfelé görgetve gomb jelzi az új sorokat, nem ugrasz vissza alulra. A panelen bárhol a `/` a keresőhöz ugrik, az **Alt+1** és **Alt+8** közötti kombinációk oldalt váltanak.
+
+Egy munkamenet `web.sessionHours` óráig tart (12). A panel 15 másodpercenként ellenőrzi az `admin.panel` jogosultságot. Visszavonáskor a következő ellenőrzés megszünteti a hozzáférést és azonnal lezárja az élő adatfolyamokat, akárcsak kijelentkezéskor. A belépési próbák száma IP-címenként korlátozott. IP-címeket és hardverazonosítókat csak `admin.ban` jogosultsággal látsz.
+
+### A panel védelme
+
+- A panel ellenőrzi az `Origin` és `Sec-Fetch-Site` fejléceket, és elutasítja más webhelyek kéréseit, hogy ne használhassák a csapattagok munkamenetét.
+- A módosításokat JSON-ként küldd (különben `415`). A 64 KB feletti kéréstörzsre `413` jár. Munkamenetenként percenként 120 módosítás engedélyezett, utána `429` érkezik `Retry-After` fejléccel.
+- Minden válasz szigorúbb biztonsági fejléceket kap. Ha a `web.publicUrl` eleje `https://`, a munkamenetsüti `Secure` jelölést kap, és a panel HSTS-t küld.
+- Az `X-Forwarded-For` csak beállított `web.publicUrl` mellett megbízható, ha a kérés ugyanarról a gépről érkezik (a fordított proxydtól). Egyébként a panel a közvetlenül látott címet használja.
+- A panel fájljai ETaggel kerülnek gyorsítótárba és tömörítve érkeznek (Brotli vagy gzip), így lassú kapcsolattal is gyorsan megnyílik.
+
+::: details Ha a panel API-ját használod
+Az élő adatfolyam kapcsolódáskor `hello` üzenetet küld, majd `logs` (az egysoros `log` helyett több konzolsor), `stats` (áttekintő adatok 10 másodpercenként) és `counts` (nyitott bejelentések) érkezik. A `GET /api/counts` ugyanazokat a számlálókat adja, a `GET /api/dashboard?points=N` hozzáadja a játékosgrafikon utolsó `N` pontját. A játékban az `sb-admin:open` és `sb-admin:refresh` visszahívások mostantól tartalmazzák a `latestReports` mezőt.
+:::
 
 ## Egy karakter szerkesztése
 
@@ -126,7 +144,7 @@ Bármelyik játékos beírhatja:
 /report 4 keeps casting Depulso at people in Hogsmeade
 ```
 
-Ha az elején egy szám áll, az megnevezi azt a játékost. Az online stáb azonnal megkapja mindkét panelen. Ha senki sincs fent, elmentődik, és a Reports fülön vár. Van várakozási idő (`reports.cooldownSeconds`), hogy senki se tudja elárasztani.
+Az első helyen álló szám a játékost jelöli. Az online csapattagok mindkét panelen azonnal látják a bejelentést. Ha senki nincs jelen, megmarad a Bejelentések fülön és a Főoldal **Várakozó bejelentések** részén. A játékos értesül az elvállalásról. Lezárt ügyet más sem zárhat le újra. A várakozási idő (`reports.cooldownSeconds`) megelőzi az üzenetáradatot.
 
 ## Újraindítások
 
