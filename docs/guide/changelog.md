@@ -4,7 +4,7 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ## Next release
 
-Fixes waiting for the next version.
+- [Owl Post](/modules/sb-owlpost) lets students and graduates exchange letters and send parcels from staff-placed offices.
 
 ### Fixes
 
