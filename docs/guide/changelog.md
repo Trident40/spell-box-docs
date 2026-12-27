@@ -4,17 +4,18 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ## 0.2.37
 
-The biggest update yet, and most of it came straight from tester ideas: far fewer chat commands, a HUD that's all ours, real work to do in seven new jobs, clothes and food to buy, and a whole wrong side of the law.
+The biggest update yet, and most of it came straight from community ideas: far fewer chat commands, a HUD that's all ours, real work to do in seven new jobs, clothes and food to buy, and a whole wrong side of the law.
 
 ::: warning You set most of the new places yourself
-Shops, job routes in Hogsmeade, job desks, fences, cauldrons, Gringotts tellers and Owl Post Offices ship **unplaced**, because every server lays its world out differently. Walk to the spot and run one command. [Setting up locations](/guide/setting-up-locations) has the whole list.
+Shops, job routes in Hogsmeade, job desks, fences, cauldrons, Gringotts tellers, Owl Post Offices and creature pens ship **unplaced**, because every server lays its world out differently. Walk to the spot and run one command. [Setting up locations](/guide/setting-up-locations) has the whole list.
 :::
 
 ### New
 
 - **[sb-menu](/modules/sb-menu): the quick menu.** F6 lists everything your character can open right now (satchel, school planner, spellbook, Gringotts, job, level, Auror Office, report to staff, language...) and every Spell-Box key. Arrow keys, Enter, type to filter. Other resources add their own entries.
 - **[sb-crime](/modules/sb-crime): the wrong side of the Ministry.** Contraband in three Ministry classes, gathering and brewing illicit potions at hidden cauldrons, fences that take turns and pay less the more you flood them, binding ropes, robbery of a bound character (with firm anti-grief limits), and smuggling runs that can tip off the Aurors. Adults only by default.
-- **[sb-owlpost](/modules/sb-owlpost): Owl Post.** Letters from anywhere, parcels from staff-placed offices. Optionally a [real owl](/modules/sb-owlpost#real-owls-optional) flies to the recipient (off by default, needs ArcaneMP 1.20.0).
+- **[sb-owlpost](/modules/sb-owlpost): Owl Post.** Letters from anywhere, parcels from staff-placed offices, with its own inbox and writing screen on **P**. Optionally a [real owl](/modules/sb-owlpost#real-owls-optional) flies to the recipient (off by default, needs ArcaneMP 1.20.0).
+- **[sb-creatures](/modules/sb-creatures): magical creature pens.** Staff place a pen with `/creatureplace pen <species>` and an animal appears when someone is nearby (needs ArcaneMP 1.20.0). Feed, groom and muck out from the 3rd eye or with `/creature`. Pens join the creature keeper's rounds and care earns a little XP.
 - **The school planner** ([sb-school](/modules/sb-school#the-school-planner)), on **O**: timetable with countdowns and "show me the way", the House Cup as hourglasses with recent awards, your record, and a staff page where professors start classes, mark students present and award points from drop-downs. `/timetable`, `/housecup`, `/points` and friends open it on the right page.
 - **A school run by staff, in one setting.** `"school": "staff"` in `school.json` hands lessons, years, exams and graduation to professors. `"auto"` (the default) keeps the school running itself. See [A school run by staff](/modules/sb-school#a-school-run-by-staff).
 - **The Sorting Hat can ask first.** `"sorting": "quiz"` has the Hat put a few questions to new characters before it calls a house.
@@ -30,6 +31,7 @@ Shops, job routes in Hogsmeade, job desks, fences, cauldrons, Gringotts tellers 
 **[sb-ui](/modules/sb-ui)**
 
 - The game's own health bar and spell diamond are hidden by default, on new and existing servers. Our HUD has its own **spell row**: the four slotted spells, the spell set and cooldowns.
+- The HUD shows when you're speaking, your voice range and who is speaking nearby. See [Voice chat](/modules/sb-ui#voice-chat).
 - The house is one quiet line now, "Ravenclaw · Year 3", in place of the big crest. `house.style` takes `"text"`, `"crest"` (a small one) or `"off"`.
 - Toasts step aside for an open menu, the progress bar no longer slides in from the side, and the menu highlight stays put under a still mouse.
 
@@ -92,13 +94,13 @@ Shops, job routes in Hogsmeade, job desks, fences, cauldrons, Gringotts tellers 
 
 ### Updating from 0.2.36
 
-1. Copy `dist/` and `package.json` into every `sb-*` folder, and add the new `sb-menu`, `sb-crime` and `sb-owlpost` folders.
+1. Copy `dist/` and `package.json` into every `sb-*` folder, and add the four new folders: `sb-menu`, `sb-crime`, `sb-owlpost` and `sb-creatures`.
 2. **No config needs changing.** Every 0.2.36 config file loads as it is, every new setting has a default and your files are left as they are. New database tables are made on the first start. `sb-school` has a screen now, so it needs `sb-ui` running.
    - Edited the Honeydukes or Three Broomsticks price lists in `shops.json`? Yours are kept. `/shopadmin restock <id>` adds the new food and drink to a shop that's already open.
 3. Existing servers get the seven jobs by themselves. To leave one out, list it in `hideJobs` in `sb-jobs/config/jobs.json`.
 4. The game's health bar and spell diamond are now hidden. To keep them: `"hideGameHud": { "health": false, "spells": false }` in `sb-ui/config/hud.json`.
-5. **Place your locations.** Shops, Hogsmeade job routes, job desks, fences, tellers and post offices are yours to set: [Setting up locations](/guide/setting-up-locations).
-6. New default keys: **F6** quick menu, **O** school planner, **B** spellbook, **J** job page, **H** work at a stop, **L** level page, **Y** hands up. Players can move them in Controls.
+5. **Place your locations.** Shops, Hogsmeade job routes, job desks, fences, tellers, post offices and creature pens are yours to set: [Setting up locations](/guide/setting-up-locations).
+6. New default keys: **F6** quick menu, **O** school planner, **P** Owl Post, **B** spellbook, **J** job page, **H** work at a stop, **L** level page, **Y** hands up. Players can move them in Controls.
 
 ## 0.2.36
 

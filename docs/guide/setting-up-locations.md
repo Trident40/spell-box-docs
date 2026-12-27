@@ -17,6 +17,7 @@ A feature with no place simply stays quiet: a shop that isn't placed has no coun
 | Castle window rounds, greenhouse beds, creature pens (walk them once to check they can be reached) | Fences, hidden cauldrons, gather spots and smuggling drop points ([sb-crime](/modules/sb-crime)) |
 | | Gringotts teller counters ([sb-gringotts](/modules/sb-gringotts)) |
 | | Owl Post Offices ([sb-owlpost](/modules/sb-owlpost)) |
+| | Creature pens with a living animal ([sb-creatures](/modules/sb-creatures)) |
 | | Holding cells and Azkaban ([sb-auror](/modules/sb-auror)) |
 | | Trunks and chests ([sb-inventory](/modules/sb-inventory)), extra wake-up spots ([sb-characters](/modules/sb-characters)), boards and signs ([sb-billboards](/modules/sb-billboards)) |
 
@@ -35,6 +36,7 @@ Stand where the thing should be, facing the way a customer or worker would stand
 | A smuggling drop point | `/crimeplace drop <id> [label]` | `admin.crime` |
 | A Gringotts teller | `/gringotts here`, then paste the line it prints into `counters` in `gringotts.json` | `admin.gringotts` |
 | An Owl Post Office | `/owlpost add <label>` | `admin.owlpost` |
+| A creature pen | `/creatureplace pen <species>`, for example `/creatureplace pen Puffskein` | `admin.creatures` |
 | A holding cell, Azkaban, the release point | `/aurorplace cell <name> [label]`, `/aurorplace azkaban`, `/aurorplace release` | `admin.auror` |
 | A trunk or chest | Satchel, then **Keeper's tools**, then *Trunks & chests* (or `/stash add ...`) | `admin.stashes` |
 | A wake-up spot | `/spawnspot add <id> <name>` | `admin.spawns` |
