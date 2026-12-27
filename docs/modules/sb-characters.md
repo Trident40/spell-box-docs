@@ -64,6 +64,8 @@ After picking a character, players choose where they wake up.
 
 The spot each character woke up at last time is already picked, number keys pick a spot straight away, and Backspace or Esc goes back to the characters. If there's only one choice the screen is skipped. Someone held in a cell or Azkaban by [sb-auror](/modules/sb-auror) skips it too, because they go back to their cell. A Floo spot only shows when the player's game can find that Floo Flame on its map.
 
+Players are set down on the floor right under their spot, and the game holds them there until that room has loaded, so a spot high up in the castle (a dormitory, a tower, a common room) works. Someone who logged off on a broom drops to the ground without fall damage.
+
 From chat, `/play <slot>` wakes them where they left off, and `/play <slot> <where>` picks another spot by its id: `last`, `common_room`, or one of yours that isn't a Floo.
 
 ### Setting up spots
