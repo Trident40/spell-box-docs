@@ -1,12 +1,12 @@
 ---
-source: 10e220210e
+source: 124a6b6adf
 ---
 
 # sb-ui
 
 <div class="api-meta"><span class="tag client">Client</span><span class="tag">Serveur</span></div>
 
-Tout ce que tu vois en jouant : le HUD, les notifications, le menu latéral, la saisie de texte et la barre de progression. Une seule vue web, avec le style minuit et or de Spell-Box. `sb-core` lui dit quoi afficher et elle lui renvoie les réponses. Sa partie serveur se contente de lire `config/hud.json` et de le transmettre au HUD de chaque joueur.
+Tout ce que tu vois en jouant : le HUD, les notifications, le menu latéral, la saisie de texte et la barre de progression. Une seule vue web, avec le style minuit et or de Spell-Box. `sb-core` lui dit quoi afficher et elle lui renvoie les réponses. Le serveur envoie à chaque joueur ses réglages du HUD et filtre la liste des personnes qui parlent à proximité.
 
 <figure>
   <img src="/img/hud.jpg" alt="Le HUD de Spell-Box sur une élève : lieu, horloge, carte de nom, bourse, le cours en cours, santé et souffle" loading="lazy">
@@ -18,12 +18,13 @@ Tout ce que tu vois en jouant : le HUD, les notifications, le menu latéral, la 
 **En haut à droite**
 
 - **Lieu et heure.** La minicarte indique le château de Poudlard et l’étage, Pré-au-Lard ou les Highlands. Si [`sb-school`](/modules/sb-school#the-school-day) gère le temps, l’horloge du château apparaît à côté, avec un soleil ou une lune selon l’heure du lever et du coucher du soleil.
-- **La carte de nom.** Le blason de la maison (les blasons dessinés pour Spell-Box, remplaçables avec [`crests`](#config)), le nom, le numéro de session (celui qu’on tape dans les commandes), puis la maison et l’année, ou pour les adultes leur métier et une étiquette **En service**.
+- **La carte de nom.** Sous le nom et le numéro de session (celui que tu tapes dans les commandes), une ligne discrète indique la maison et l’année des élèves (« Serdaigle · 3e année ») ou le métier des adultes avec la mention **En service**. Tu veux retrouver le blason ? Avec [`house.style`](#the-house-line), un petit blason apparaît à côté de cette ligne.
 - **La bourse.** Gallions, Mornilles et Noises. Les pièces défilent à la hausse quand tu encaisses et la différence flotte (« + 3S »). Les dépenses défilent en sens inverse, en rouge. Les adultes voient dessous leur coffre de Gringotts.
 - **Le suivi.** Les ressources affichent des lignes avec compte à rebours. `sb-school` indique le cours, le déjeuner, le temps libre et le couvre-feu. Les lignes glissent à leur arrivée et à leur départ. Ajoute les tiennes comme expliqué [plus bas](#putting-things-on-the-tracker).
 
 **En bas au milieu**, à l’écart de la minicarte du jeu
 
+- **Tes sorts.** Les quatre sorts équipés s’alignent au-dessus de la barre de santé, avec le jeu de sorts (de I à IV) à côté. Pendant sa recharge, le sort s’assombrit et une fine barre se remplit en dessous. Cette rangée remplace le losange des sorts du jeu, [masqué par défaut](#the-game-s-own-hud).
 - **La santé**, directement depuis le jeu. Un coup laisse une traînée pâle qui se vide après un instant, les soins brillent, et à un quart ou moins le cœur bat et les bords de l’écran pulsent en rouge.
 - **Le souffle** (l’endurance). Propre à Spell-Box : sprinter, sauter et esquiver en consomment, et il revient dès que tu t’arrêtes. Vide-le complètement et tu es **essoufflé**, sans sprint jusqu’à ce qu’environ un tiers soit revenu. Il se range tout seul quand il est plein.
 - **Balai et monture.** La jauge de boost du balai quand tu voles, et la santé de ton Hippogriffe ou de ton Sombral quand tu le montes.
@@ -45,6 +46,12 @@ La barre de progression monte avec les jauges en selle pour rester au-dessus. Un
   <figcaption>Presque plus de santé et à bout de souffle, sur un Sombral.</figcaption>
 </figure>
 
+## Chat vocal
+
+Quand tu parles, une onde sonore dorée apparaît sous ta carte de nom. Si le jeu indique la portée de ta voix, tu vois aussi « Chuchotement », « Voix normale » ou « Cri ». La liste en dessous affiche jusqu’à quatre personnes qui parlent près de toi, en commençant par la plus proche. Seuls les personnages de ta zone et de ton monde virtuel qui sont à portée de voix et que tu peux entendre y figurent. Les personnes mises en sourdine n’y apparaissent pas.
+
+Les deux options sont activées par défaut, même avec une ancienne version de `config/hud.json`. Règle `voice.nearby` sur `false` pour masquer les noms ou `voice.show` sur `false` pour masquer tout l’indicateur. Ces réglages ne concernent que le HUD.
+
 ## Config
 
 `config/hud.json`, écrit avec les valeurs par défaut au premier démarrage. Chaque réglage est dans la [référence de config](/reference/config#hud-json).
@@ -62,7 +69,10 @@ La barre de progression monte avec les jauges en selle pour rester au-dessus. Un
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": [],
+  "house": { "style": "text" },
+  "spells": "auto",
+  "voice": { "show": true, "nearby": true },
+  "hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false },
   "fadeWhenIdle": 12
 }
 ```
@@ -72,9 +82,54 @@ Quelques-uns à connaître :
 - `brand.text`, c’est là que va le nom de ton serveur.
 - `stamina.enabled: false` retire la jauge de souffle et rend le sprint au jeu.
 - `vitals: "bottom-left"` déplace les jauges dans le coin, si tes joueurs désactivent la minicarte.
-- `crests` indique d’où viennent les blasons des maisons, avec `{house}` dedans. Par défaut, ce sont les quatre blasons livrés dans le `dist/ui/crests/` de sb-ui (le choix et la création du personnage utilisent les mêmes images). Remplace-les par tes propres fichiers, ou mets une adresse. Si une image ne se charge pas, un bouclier dessiné s’affiche.
-- `hideGameHud` masque des morceaux du HUD du jeu pendant que tu joues. Quand un personnage se charge, la console du client liste les noms que le jeu connaît.
+- `house.style` détermine comment s’affiche la maison d’un élève. Tu as le choix entre `"text"`, `"crest"` et `"off"`. Consulte [la ligne de la maison](#the-house-line).
+- `crests` indique le chemin des blasons des maisons pour `house.style: "crest"`. Ce chemin contient `{house}`. Par défaut, sb-ui utilise les quatre blasons fournis dans `dist/ui/crests/`. Tu retrouves les mêmes images lors du choix et de la création du personnage. Remplace-les par tes propres fichiers ou indique une adresse web. Si une image ne se charge pas, un bouclier dessiné s’affiche.
+- `hideGameHud` masque la barre de santé et le losange des sorts du jeu puisque nos indicateurs les remplacent. Consulte [le HUD du jeu](#the-game-s-own-hud).
+- `spells` contrôle notre rangée de sorts équipés. Avec `"auto"`, elle apparaît dès que le jeu n’affiche plus ses sorts. Avec `true`, elle reste toujours visible et avec `false`, elle reste masquée.
 - `fadeWhenIdle` règle le délai d’atténuation de la fiche et des jauges (0 à 600 secondes). Avec `0`, elles restent bien visibles.
+
+### La ligne de la maison
+
+Lors des essais, les joueurs ont trouvé que le grand blason attirait un peu trop le regard sur la carte de nom. La maison tient donc désormais sur une ligne sous le nom.
+
+| `house.style` | Ce que voit un élève |
+| --- | --- |
+| `"text"` (par défaut) | `Ravenclaw · Year 3` et un fin liseré aux couleurs de la maison le long de la carte. |
+| `"crest"` | La même ligne avec un petit blason à côté. |
+| `"off"` | Seulement `Year 3`, sans mention de la maison. |
+
+Avant la Répartition, la ligne indique `Year 1 · awaiting the Sorting`. Les adultes ont terminé leurs études. Quel que soit le style choisi, cette ligne indique leur métier (ou « Entre deux emplois »), jamais leur maison.
+
+<figure>
+  <img src="/img/hud-house.png" alt="La carte de nom avec la maison sur une ligne de texte, seule ou accompagnée d’un petit blason" loading="lazy">
+  <figcaption>« text » à gauche, « crest » à droite.</figcaption>
+</figure>
+
+### Le HUD du jeu
+
+Nos jauges et notre rangée de sorts remplacent la barre de santé et le losange des sorts du jeu. Ces deux éléments du jeu sont donc masqués par défaut.
+
+```json
+"hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false }
+```
+
+- `health` et `spells` se règlent séparément. Si tu désactives `spells`, le losange du jeu revient. Avec `"spells": "auto"`, notre rangée disparaît alors pour que tu ne voies pas tes sorts en double.
+- Avec `groups`, tu peux masquer d’autres éléments en indiquant le nom exact que leur donne le jeu.
+- `useGameSettings` est une solution de secours désactivée par défaut. Tu trouveras les détails plus bas.
+
+Le jeu affiche son HUD par groupes nommés et détermine lui-même quels groupes existent. sb-ui demande la liste au jeu et masque les groupes dont le nom évoque la barre de santé ou le losange des sorts. Il laisse intacts ceux dont le nom évoque la barre d’un ennemi, le cours de sorts, la roue des outils ou la minicarte. sb-ui masque les groupes temporairement, sans modifier les options du HUD du joueur. Le jeu annule cet effet à la déconnexion du joueur.
+
+Au chargement d’un personnage, la console du client indique les groupes que sb-ui a trouvés et ceux qu’il a masqués.
+
+```
+[sb-ui] the game's HUD groups: Minimap, PlayerHealth, SpellLoadout, ... Hidden: PlayerHealth, SpellLoadout.
+```
+
+Si aucun nom de la liste ne semble correspondre à la barre de santé ou aux sorts, la même ligne le signale. Choisis les bons noms dans la liste et ajoute-les à `groups`. Si le jeu n’a vraiment aucun groupe pour ces éléments, `"useGameSettings": true` les désactive via les options du HUD du joueur, puis rétablit ces options au départ du personnage. Ce réglage est désactivé par défaut, car le jeu risque d’enregistrer les options pendant qu’elles sont modifiées.
+
+::: tip Mise à jour depuis la version 0.2.36 ou une version antérieure
+Ton fichier `hud.json` contient `"hideGameHud": []`. Cette liste vide correspondait à l’ancien réglage par défaut. Elle applique maintenant le nouveau réglage et masque donc la barre de santé et les sorts du jeu. Si tu avais ajouté des noms de groupes à la liste, seuls ces groupes restent masqués. Pour conserver le HUD du jeu tel quel, utilise `"hideGameHud": { "health": false, "spells": false }`.
+:::
 
 ### Préserver les performances
 

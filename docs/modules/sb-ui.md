@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag client">Client</span><span class="tag">Server</span></div>
 
-Everything you see while playing: the HUD, the notifications, the side menu, the text input and the progress bar. One web view in the midnight-and-gold Spell-Box look. `sb-core` tells it what to show and it sends the answers back. Its server half only reads `config/hud.json` and hands it to each player's HUD.
+Everything you see while playing: the HUD, the notifications, the side menu, the text input and the progress bar. One web view in the midnight-and-gold Spell-Box look. `sb-core` tells it what to show and it sends the answers back. The server sends each player their HUD settings and filters the list of nearby speakers.
 
 <figure>
   <img src="/img/hud.jpg" alt="The Spell-Box HUD on a student: location, clock, name card, purse, the lesson that's on, health and breath" loading="lazy">
@@ -42,6 +42,12 @@ The progress bar sits above the meters and moves up with them while you ride, so
   <figcaption>Low on health and out of breath, on a Thestral.</figcaption>
 </figure>
 
+## Voice chat
+
+When you speak, a gold sound wave appears below your character card. If the game reports your range, you also see Whisper, Normal or Shout. The list below shows up to four nearby speakers, closest first. You only see characters in your area and virtual world who are in range and audible to you. Muted speakers stay off the list.
+
+Both settings default to on, even with an older `config/hud.json`. Set `voice.nearby` to `false` to hide the names or `voice.show` to `false` to hide the whole indicator. These settings only affect the HUD.
+
 ## Config
 
 `config/hud.json`, written with the defaults on first start. Every setting is in the [config reference](/reference/config#hud-json).
@@ -61,6 +67,7 @@ The progress bar sits above the meters and moves up with them while you ride, so
   "crests": "crests/{house}.webp",
   "house": { "style": "text" },
   "spells": "auto",
+  "voice": { "show": true, "nearby": true },
   "hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false },
   "fadeWhenIdle": 12
 }

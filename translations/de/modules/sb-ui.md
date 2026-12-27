@@ -1,12 +1,12 @@
 ---
-source: 10e220210e
+source: 124a6b6adf
 ---
 
 # sb-ui
 
 <div class="api-meta"><span class="tag client">Client</span><span class="tag">Server</span></div>
 
-Alles, was du beim Spielen siehst: das HUD, die Benachrichtigungen, das Seitenmenü, die Texteingabe und der Fortschrittsbalken. Eine einzige Web-Ansicht im mitternachtsblau-goldenen Look von Spell-Box. `sb-core` sagt ihr, was sie zeigen soll, und sie schickt die Antworten zurück. Ihre Serverhälfte liest nur `config/hud.json` und gibt es an das HUD jedes Spielers weiter.
+Alles, was du beim Spielen siehst: das HUD, die Benachrichtigungen, das Seitenmenü, die Texteingabe und der Fortschrittsbalken. Eine einzige Web-Ansicht im mitternachtsblau-goldenen Look von Spell-Box. `sb-core` sagt ihr, was sie zeigen soll, und sie schickt die Antworten zurück. Der Server sendet jedem Spieler seine HUD-Einstellungen und filtert die Liste der Personen, die in der Nähe sprechen.
 
 <figure>
   <img src="/img/hud.jpg" alt="Das Spell-Box-HUD bei einer Schülerin: Ort, Uhr, Namenskarte, Geldbeutel, die laufende Stunde, Gesundheit und Atem" loading="lazy">
@@ -18,12 +18,13 @@ Alles, was du beim Spielen siehst: das HUD, die Benachrichtigungen, das Seitenme
 **Oben rechts**
 
 - **Ort und Zeit.** Die Minikarte liefert Schloss Hogwarts mit Stockwerk, Hogsmeade oder die Highlands. Steuert [`sb-school`](/modules/sb-school#the-school-day) die Spielzeit, erscheint daneben die Schlossuhr. Sonne und Mond wechseln bei Morgen- und Abenddämmerung.
-- **Die Namenskarte.** Das Hauswappen (eigene Wappen-Grafiken von Spell-Box, austauschbar mit [`crests`](#config)), der Name, die Sitzungsnummer (die, die man in Befehle tippt), dann Haus und Jahrgang, oder bei Erwachsenen ihr Job und ein **Im Dienst**-Schild.
+- **Die Namenskarte.** Unter dem Namen und der Sitzungsnummer (die du in Befehle eingibst) steht eine dezente Zeile mit Haus und Jahrgang für Schüler („Ravenclaw · Jahrgang 3“) oder mit dem Beruf und dem Hinweis **Im Dienst** für Erwachsene. Du möchtest das Wappen zurück? Mit [`house.style`](#the-house-line) erscheint ein kleines Wappen neben der Zeile.
 - **Der Geldbeutel.** Galleonen, Sickel und Knuts. Bei Einnahmen zählt der Betrag hoch und die Differenz schwebt als „+ 3S“ davon. Bei Ausgaben zählt er herunter und die Differenz erscheint rot. Erwachsene sehen darunter ihr Gringotts-Verlies.
 - **Der Tracker.** Andere Ressourcen blenden hier Zeilen mit Countdown ein. `sb-school` zeigt den Unterricht, danach Mittagessen, Freizeit und Sperrstunde. Neue Zeilen gleiten hinein, erledigte hinaus. Wie du eigene ergänzt, steht [weiter unten](#putting-things-on-the-tracker).
 
 **Unten in der Mitte**, weg von der Minikarte des Spiels
 
+- **Deine Zauber.** Die vier ausgerüsteten Zauber stehen in einer kleinen Reihe über dem Gesundheitsbalken. Daneben siehst du das Zauberset (I bis IV). Während der Abklingzeit wird der Zauber dunkler und ein feiner Balken darunter füllt sich wieder. Die Reihe ersetzt die spieleigene Zauberraute, die [standardmäßig ausgeblendet ist](#the-game-s-own-hud).
 - **Gesundheit**, direkt aus dem Spiel. Ein Treffer hinterlässt eine blasse Spur, die nach einem Moment abläuft, Heilung leuchtet, und bei einem Viertel oder weniger schlägt das Herz und die Bildschirmränder pulsieren rot.
 - **Atem** (Ausdauer). Das ist Spell-Box' eigener: Sprinten, Springen und Ausweichen verbrauchen ihn, und er kommt zurück, sobald du aufhörst. Ist er leer, bist du **außer Atem** und kannst nicht sprinten, bis etwa ein Drittel zurück ist. Ist er voll, blendet er sich aus.
 - **Besen und Reittier.** Die Boost-Anzeige des Besens, während du fliegst, und die Gesundheit deines Hippogreifs oder Thestrals, während du reitest.
@@ -45,6 +46,12 @@ Der Fortschrittsbalken steht über den Anzeigen und rückt beim Reiten mit ihnen
   <figcaption>Wenig Gesundheit und außer Atem, auf einem Thestral.</figcaption>
 </figure>
 
+## Sprachchat
+
+Wenn du sprichst, erscheint unter deiner Namenskarte eine goldene Schallwelle. Meldet das Spiel deine Sprachreichweite, siehst du außerdem „Flüstern“, „Normale Stimme“ oder „Rufen“. Die Liste darunter zeigt bis zu vier Personen, die in deiner Nähe sprechen. Wer dir am nächsten ist, steht ganz oben. Du siehst nur Charaktere in deinem Gebiet und deiner virtuellen Welt, die in Reichweite sind und die du hören kannst. Stummgeschaltete Personen erscheinen nicht in der Liste.
+
+Beide Einstellungen sind standardmäßig aktiviert, auch mit einer älteren Version von `config/hud.json`. Setze `voice.nearby` auf `false`, um die Namen auszublenden, oder `voice.show` auf `false`, um die gesamte Anzeige auszublenden. Diese Einstellungen wirken sich nur auf das HUD aus.
+
 ## Config
 
 `config/hud.json`, wird beim ersten Start mit den Standardwerten geschrieben. Jede Einstellung steht in der [Config-Referenz](/reference/config#hud-json).
@@ -62,7 +69,10 @@ Der Fortschrittsbalken steht über den Anzeigen und rückt beim Reiten mit ihnen
   "scale": 1,
   "vitals": "bottom-centre",
   "crests": "crests/{house}.webp",
-  "hideGameHud": [],
+  "house": { "style": "text" },
+  "spells": "auto",
+  "voice": { "show": true, "nearby": true },
+  "hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false },
   "fadeWhenIdle": 12
 }
 ```
@@ -72,9 +82,54 @@ Ein paar, die man kennen sollte:
 - In `brand.text` kommt der Name deines Servers.
 - `stamina.enabled: false` entfernt die Atemanzeige und gibt das Sprinten wieder ans Spiel zurück.
 - `vitals: "bottom-left"` schiebt die Anzeigen in die Ecke, falls deine Spieler die Minikarte ausschalten.
-- `crests` gibt an, woher die Hauswappen kommen, mit `{house}` darin. Standard sind die vier Wappen, die in `dist/ui/crests/` von sb-ui mitkommen (Charakterauswahl und -erstellung nutzen dieselben Grafiken). Leg deine eigenen Dateien darüber oder lass es auf eine Adresse zeigen. Lädt ein Bild nicht, erscheint ein gezeichneter Schild.
-- `hideGameHud` blendet Teile des spieleigenen HUDs beim Spielen aus. Wenn ein Charakter lädt, listet die Client-Konsole die Namen, die das Spiel kennt.
+- `house.style` legt fest, wie das Haus eines Schülers angezeigt wird. Zur Wahl stehen `"text"`, `"crest"` und `"off"`. Siehe [die Hauszeile](#the-house-line).
+- `crests` gibt den Pfad zu den Hauswappen für `house.style: "crest"` an. Er enthält `{house}`. Standardmäßig kommen die vier Wappen aus dem Ordner `dist/ui/crests/` von sb-ui zum Einsatz. Die Charakterauswahl und die Charaktererstellung nutzen dieselben Grafiken. Ersetze sie durch eigene Dateien oder gib eine Webadresse an. Lädt ein Bild nicht, erscheint ein gezeichneter Schild.
+- `hideGameHud` blendet den Gesundheitsbalken und die Zauberraute des Spiels aus, da unsere Anzeigen sie ersetzen. Siehe [das spieleigene HUD](#the-game-s-own-hud).
+- `spells` steuert unsere Reihe mit den ausgerüsteten Zaubern. Mit `"auto"` erscheint sie, sobald die Zauberanzeige des Spiels ausgeblendet ist. Mit `true` zeigst du die Reihe immer an, mit `false` nie.
 - `fadeWhenIdle` bestimmt die Ruhezeit in Sekunden bis zum Verblassen von Anzeigen und Karte (0 bis 600). Mit `0` bleiben sie immer voll sichtbar.
+
+### Die Hauszeile
+
+Beim Testen wirkte das große Wappen auf der Namenskarte zu dominant. Deshalb steht das Haus jetzt in einer Zeile unter dem Namen.
+
+| `house.style` | Was Schüler sehen |
+| --- | --- |
+| `"text"` (Standard) | `Ravenclaw · Year 3` und ein schmaler Streifen in der Hausfarbe am Rand der Karte. |
+| `"crest"` | Dieselbe Zeile mit einem kleinen Wappen daneben. |
+| `"off"` | Nur `Year 3`, ohne Angabe des Hauses. |
+
+Vor der Einteilung steht dort `Year 1 · awaiting the Sorting`. Erwachsene haben die Schule hinter sich. Unabhängig vom Stil steht bei ihnen immer der Beruf (oder „Zwischen zwei Jobs“) und nie das Haus.
+
+<figure>
+  <img src="/img/hud-house.png" alt="Die Namenskarte mit dem Haus als Textzeile und mit einem kleinen Wappen daneben" loading="lazy">
+  <figcaption>Links „text“, rechts „crest“.</figcaption>
+</figure>
+
+### Das spieleigene HUD
+
+Unsere Anzeigen und die Zauberreihe ersetzen den Gesundheitsbalken und die Zauberraute des Spiels. Deshalb sind beide standardmäßig ausgeblendet.
+
+```json
+"hideGameHud": { "health": true, "spells": true, "groups": [], "useGameSettings": false }
+```
+
+- `health` und `spells` lassen sich getrennt schalten. Schaltest du `spells` aus, erscheint die Zauberraute des Spiels wieder. Mit `"spells": "auto"` verschwindet dann unsere Reihe, damit du die Zauber nur einmal siehst.
+- Mit `groups` blendest du weitere Elemente aus. Gib dafür die genauen Gruppennamen aus dem Spiel an.
+- `useGameSettings` ist eine Ausweichlösung und standardmäßig deaktiviert. Mehr dazu weiter unten.
+
+Das Spiel legt selbst fest, welche benannten Gruppen sein HUD enthält. sb-ui fragt die Liste ab und blendet Gruppen aus, deren Namen auf den Gesundheitsbalken oder die Zauberraute hinweisen. Gruppen, deren Namen auf gegnerische Lebensbalken, den Zauberunterricht, das Werkzeugrad oder die Minikarte hinweisen, bleiben unverändert. sb-ui blendet die Gruppen nur vorübergehend aus. Die HUD-Einstellungen des Spielers bleiben unverändert und beim Trennen der Verbindung hebt das Spiel die Ausblendung auf.
+
+Beim Laden eines Charakters zeigt die Client-Konsole, welche Gruppen sb-ui gefunden und welche es ausgeblendet hat.
+
+```
+[sb-ui] the game's HUD groups: Minimap, PlayerHealth, SpellLoadout, ... Hidden: PlayerHealth, SpellLoadout.
+```
+
+Findet sich kein passender Name für den Gesundheitsbalken oder die Zauber, steht das in derselben Zeile. Wähle die richtigen Namen aus der Liste und trage sie in `groups` ein. Gibt es dafür wirklich keine Gruppe, blendet `"useGameSettings": true` die Elemente über die HUD-Einstellungen des Spielers aus und stellt diese wieder her, wenn der Charakter das Spiel verlässt. Diese Option ist standardmäßig deaktiviert, weil das Spiel die vorübergehend geänderten Einstellungen speichern kann.
+
+::: tip Update von 0.2.36 oder älter
+In deiner `hud.json` steht `"hideGameHud": []`. Die leere Liste war der bisherige Standard und aktiviert jetzt den neuen Standard. Der Gesundheitsbalken und die Zauberraute des Spiels werden ausgeblendet. Hast du selbst Gruppennamen eingetragen, werden weiterhin nur diese Gruppen ausgeblendet. Damit das HUD des Spiels unverändert bleibt, verwende `"hideGameHud": { "health": false, "spells": false }`.
+:::
 
 ### Weniger Last
 
