@@ -1,5 +1,5 @@
 ---
-source: 2b03b55741
+source: 71355b862c
 ---
 
 # Wat is Spell-Box?
@@ -55,5 +55,5 @@ Hangt ervan af wie je bent:
 - **Je bouwt een resource.** Ga meteen naar [Je eerste resource](/build/your-first-resource). De [API-sectie](/api/) is de volledige lijst van alles wat je kunt aanroepen.
 
 ::: tip Wat je nodig hebt
-Een ArcaneMP-server uit de 1.18-reeks, Node 22.5 of nieuwer voor de serverscripts, en MySQL 8+ of MariaDB 10.6+. Dat is alles.
+Een ArcaneMP-server met versie 1.18.2 of nieuwer, Node 22.5 of nieuwer voor de serverscripts, en MySQL 8+ of MariaDB 10.6+. Dat is alles.
 :::

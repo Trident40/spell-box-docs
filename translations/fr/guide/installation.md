@@ -1,5 +1,5 @@
 ---
-source: a3684ba098
+source: 6ec718063b
 ---
 
 # Installation
@@ -8,7 +8,7 @@ source: a3684ba098
 
 ## Ce qu’il te faut
 
-- **Un serveur ArcaneMP** de la branche 1.18.
+- **Un serveur ArcaneMP**, version 1.18.2 ou plus récente (vérifié avec la 1.20.0).
 - **Node 22.5 ou plus récent** sur ce qui fait tourner les scripts du serveur. (Node 22 est le minimum ; 22.5+ si tu veux l’option SQLite, qui utilise le `node:sqlite` intégré à Node.)
 - **MySQL 8+ ou MariaDB 10.6+.**
 

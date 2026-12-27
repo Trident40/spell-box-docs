@@ -1,5 +1,5 @@
 ---
-source: a3684ba098
+source: 6ec718063b
 ---
 
 # Kurulum
@@ -8,7 +8,7 @@ Yaklaşık on dakika sürer, çoğu da veritabanı oluşturmakla geçer. Sunucud
 
 ## Neye ihtiyacın var
 
-- 1.18 serisinden **bir ArcaneMP sunucusu**.
+- 1.18.2 veya daha yeni sürümde **bir ArcaneMP sunucusu** (1.20.0 ile denetlendi).
 - Sunucu betiklerini çalıştıran makinede **Node 22.5 veya daha yenisi**. (Node 22 en düşük sürüm; Node'un yerleşik `node:sqlite` modülünü kullanan SQLite seçeneğini istiyorsan 22.5+.)
 - **MySQL 8+ veya MariaDB 10.6+.**
 

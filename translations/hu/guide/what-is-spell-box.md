@@ -1,5 +1,5 @@
 ---
-source: 2b03b55741
+source: 71355b862c
 ---
 
 # Mi az a Spell-Box?
@@ -55,5 +55,5 @@ Attól függ, ki vagy:
 - **Erőforrást építesz.** Menj egyenesen [Az első erőforrásod](/build/your-first-resource) oldalra. Az [API szakasz](/api/) mindennek a teljes listája, amit meghívhatsz.
 
 ::: tip Amire szükséged lesz
-Egy 1.18-as ágú ArcaneMP szerver, Node 22.5 vagy újabb a szerver szkriptjeihez, és MySQL 8+ vagy MariaDB 10.6+. Ennyi.
+Egy 1.18.2-es vagy újabb ArcaneMP szerver, Node 22.5 vagy újabb a szerver szkriptjeihez, és MySQL 8+ vagy MariaDB 10.6+. Ennyi.
 :::

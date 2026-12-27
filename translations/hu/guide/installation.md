@@ -1,5 +1,5 @@
 ---
-source: a3684ba098
+source: 6ec718063b
 ---
 
 # Telepítés
@@ -8,7 +8,7 @@ Ez körülbelül tíz perc, és ennek nagy része az adatbázis létrehozása. A
 
 ## Amire szükséged lesz
 
-- **Egy ArcaneMP szerver** az 1.18-as ágból.
+- **Egy ArcaneMP szerver**, 1.18.2-es vagy újabb verzió (1.20.0-val ellenőrizve).
 - **Node 22.5 vagy újabb** azon, ami a szerver szkriptjeit futtatja. (A Node 22 a minimum; 22.5+, ha a SQLite-opciót is szeretnéd, ami a Node beépített `node:sqlite` moduljára épül.)
 - **MySQL 8+ vagy MariaDB 10.6+.**
 
