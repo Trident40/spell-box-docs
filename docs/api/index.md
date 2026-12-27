@@ -28,6 +28,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getShops()`](/api/shops) | Server | `sb-shops`, or `undefined` |
 | [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`getAuror()`](/api/auror) | Server | `sb-auror`, or `undefined` |
+| [`getCrime()`](/api/crime) | Server | `sb-crime`, or `undefined` |
 | [`getAdmin()`](/api/admin) | Server | `sb-admin`, or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
 | [`createManagedView()`](/api/views-and-focus) | Client | A web view that plays by the rules |

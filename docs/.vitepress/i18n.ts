@@ -98,6 +98,7 @@ const en: SiteStrings = {
     '/api/shops': 'Shops',
     '/api/thirdeye': '3rd eye',
     '/api/auror': 'Auror',
+    '/api/crime': 'Crime',
     '/api/admin': 'Admin',
     '/api/i18n': 'Translations',
     '/api/money': 'Money helpers',
