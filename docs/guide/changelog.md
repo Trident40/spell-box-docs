@@ -2,6 +2,16 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## Next release
+
+Fixes waiting for the next version.
+
+### Fixes
+
+**[sb-characters](/modules/sb-characters)**
+
+- Waking up where you left off inside the castle (a dormitory, a common room or a tower) no longer drops you into the lake. The game used to look up to 500 m down for a floor and found the ground under the castle before the room itself had loaded. It now only looks just under the spot and waits for the room. A character who already woke up in the water once can pick their common room or another spot to get back.
+
 ## 0.2.36
 
 Two fixes: text boxes that froze the player, and the satchel's close-up views.
