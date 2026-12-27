@@ -107,7 +107,7 @@ function themeFor(code: string): DefaultTheme.Config {
         items: [
           page('/modules/'),
           ...['sb-core', 'sb-ui', 'sb-login', 'sb-characters', 'sb-school', 'sb-spells', 'sb-jobs', 'sb-gringotts', 'sb-inventory',
-            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-owlpost', 'sb-3rdeye', 'sb-auror', 'sb-crime', 'sb-admin', 'sb-menu'].map(mod),
+            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-owlpost', 'sb-creatures', 'sb-3rdeye', 'sb-auror', 'sb-crime', 'sb-admin', 'sb-menu'].map(mod),
         ],
       },
       {
