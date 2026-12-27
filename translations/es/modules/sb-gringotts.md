@@ -4,7 +4,7 @@ source: 8359cc29a9
 
 # sb-gringotts
 
-<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
+<div class="api-meta"><span class="tag server">Servidor</span><span class="tag client">Cliente</span></div>
 
 El banco. Cuando dejas Hogwarts tienes una cámara, y así es como la usas.
 

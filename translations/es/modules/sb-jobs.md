@@ -4,7 +4,7 @@ source: e0fb8cf167
 
 # sb-jobs
 
-<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
+<div class="api-meta"><span class="tag server">Servidor</span><span class="tag client">Cliente</span></div>
 
 Entrar de servicio y cobrar. Cada pocos minutos, todos los que tienen un trabajo pagado reciben su sueldo en su cámara de Gringotts. Los trabajos con `dutyRequired` solo pagan mientras estás de servicio.
 

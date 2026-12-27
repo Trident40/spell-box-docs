@@ -4,7 +4,7 @@ source: e0fb8cf167
 
 # sb-jobs
 
-<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
+<div class="api-meta"><span class="tag server">Serveur</span><span class="tag client">Client</span></div>
 
 Prendre son service et être payé. Toutes les quelques minutes, tous ceux qui ont un métier payé reçoivent leur salaire sur leur coffre à Gringotts. Les métiers avec `dutyRequired` ne paient que pendant le service.
 

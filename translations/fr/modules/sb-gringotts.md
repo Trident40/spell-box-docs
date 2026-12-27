@@ -4,7 +4,7 @@ source: 8359cc29a9
 
 # sb-gringotts
 
-<div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
+<div class="api-meta"><span class="tag server">Serveur</span><span class="tag client">Client</span></div>
 
 La banque. Une fois que tu as quitté Poudlard, tu as un coffre, et c’est comme ça que tu t’en sers.
 
