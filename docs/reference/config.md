@@ -360,6 +360,8 @@ The full list, with what each one does, is on the [sb-school page](/modules/sb-s
 | `learning.practice` | `true` | Spells need the game's wand lesson after the theory. |
 | `curfew.autoPoints` | `0` | Points the castle takes for being out of bed. |
 | `hourglasses.gameAwards` | `"refuse"` | Whether the game's own point awards count. |
+| `planner.enabled` | `true` | The [school planner](/modules/sb-school#the-school-planner) screen. Off: the commands answer in chat. |
+| `planner.key` | `"f3"` | The default key for it. Players can move it under Controls. |
 | `transcripts.readers` | `["auror", "mlep", "ministry"]` | Jobs that can pull Hogwarts records on duty. |
 | `timetable` | `[]` | Extra classes at fixed times. See below. |
 

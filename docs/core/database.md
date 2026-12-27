@@ -58,6 +58,7 @@ For the curious, and for anyone writing reports against the database:
 | `sb_character_spawns` | sb-characters | Where each character last stood in the open world, for [waking up](/modules/sb-characters#waking-up). |
 | `sb_house_points` | sb-school | This term's house points. |
 | `sb_house_cup` | sb-school | Past House Cup results. |
+| `sb_house_points_log` | sb-school | This term's awards and deductions (who, how many, why), for the planner's House Cup page. Emptied when a term ends. |
 | `sb_migrations_*` | everyone | Which migrations have run, per owner. |
 
 ::: warning Read, don't write

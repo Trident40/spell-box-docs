@@ -46,8 +46,8 @@ Everything except `sb-core` is optional, and the others are written to cope when
 Every module depends on `sb-core`. Beyond that:
 
 - Anything that opens a menu or a progress bar wants `sb-ui` to draw it.
-- `sb-jobs`, `sb-gringotts` and `sb-shops` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
-- `sb-school` teaches spells through `sb-spells` when it's there.
+- `sb-jobs`, `sb-gringotts`, `sb-shops` and `sb-school` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
+- `sb-school` teaches spells through `sb-spells` when it's there, and adds a few staff options to `sb-3rdeye` when that's running.
 - `sb-3rdeye`'s player options lean on `sb-inventory`, `sb-jobs` and `sb-school`, and each one only shows up when the module it needs is running.
 - `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.
 - `sb-shops` stocks shelves from the `sb-inventory` satchel, takes payment from the vault through `sb-gringotts`'s accounts, runs trade shops from `sb-jobs` jobs, and puts its counters on the `sb-3rdeye` eye (`/shop` works without it).

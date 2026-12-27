@@ -24,6 +24,7 @@ Out of the box it already does a fair bit, so a server has something on day one.
 | **Offer them a job** | Bosses | They get the job offer and can say yes or no. Needs sb-jobs. |
 | **Manage employee** | Bosses, looking at their own staff | Promote, demote or let them go. Needs sb-jobs. |
 | **Award / Take house points** | Prefects (up to 5) and staff with `school.points` (up to 50) | Pick how many, say why, done. Goes on the House Cup record. Needs sb-school. |
+| **Mark present**, **Give detention**, **Lift detention**, **Open in the school planner** | Professors and prefects, looking at a student | Added by sb-school itself: see [its page](/modules/sb-school#on-the-3rd-eye). |
 | **Who is this? (staff)** | Staff with `admin.lookup` | Session number, Spell-Box id, citizen id, year or job, purse. Works from further off. |
 
 Introductions and papers have a short cooldown per pair, so nobody can spam someone's screen. While it runs the option stays on the list, greyed out, with "Give it a moment" underneath. Every option can be switched off in config, or all of them at once if you'd rather bring your own.
