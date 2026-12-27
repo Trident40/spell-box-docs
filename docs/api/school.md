@@ -115,6 +115,20 @@ const standings = await school?.housePoints();
 // { Gryffindor: 120, Hufflepuff: 95, Ravenclaw: 140, Slytherin: 110 }
 ```
 
+### `pointsLog`
+
+```ts
+pointsLog(limit?: number): { house: string; citizenId: string; name: string; points: number; reason: string; at: string }[]
+```
+
+This term's latest awards and deductions, newest first: what the planner's House Cup page lists. `points` is negative for points taken, `at` is an ISO time, and `reason` is the text the student was shown (so it's in their language). Up to 60 are kept in memory; the list starts again when a term ends.
+
+```ts
+for (const e of school?.pointsLog(5) ?? []) {
+  console.log(`${e.name} (${e.house}) ${e.points > 0 ? '+' : ''}${e.points}: ${e.reason}`);
+}
+```
+
 ## Classes
 
 ### `classes.start`
@@ -266,6 +280,25 @@ houseCup.history(limit?: number): Promise<{ winners: string[]; standings: Record
 ```
 
 Past results, newest first.
+
+## The school planner
+
+### `planner.open`
+
+```ts
+planner.open(player: SpellBoxPlayer, tab?: 'timetable' | 'cup' | 'record' | 'staff'): Promise<boolean>
+```
+
+Opens the [school planner](/modules/sb-school#the-school-planner) on the player's screen, on that page (the timetable when left out). `staff` falls back to the timetable for anyone who has no staff page.
+
+Resolves `false` when they have no planner: it's switched off in `school.json`, or their page hasn't loaded yet. Say whatever you had to say in chat instead.
+
+```ts
+// A noticeboard in the Entrance Hall that shows the House Cup.
+if (!(await school?.planner.open(player, 'cup'))) {
+  player.notify(player.t('myresource.seeTheHourglasses'));
+}
+```
 
 ## Events
 

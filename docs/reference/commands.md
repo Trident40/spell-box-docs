@@ -30,10 +30,11 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/leveltop` | The top ten levels in chat. | sb-leveling |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
-| `/timetable` | The time at Hogwarts, your section and your next classes. The slot that's on now is marked ». | sb-school |
+| `/school [timetable\|cup\|record\|staff]` (or **F3**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
+| `/timetable` | The planner's timetable. Without the screen: the time at Hogwarts, your section and your next classes in chat, with the slot that's on now marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
-| `/housepoints` | The House Cup standings. | sb-school |
-| `/housecup` | This term's standings and past winners. | sb-school |
+| `/housepoints` | The House Cup standings (the planner's House Cup page, or chat). | sb-school |
+| `/housecup` | This term's standings and past winners (the planner's House Cup page, or chat). | sb-school |
 | `/sbcheck` | What has your mouse and keyboard. Handy for bug reports. | sb-characters |
 | `/report [id] <what happened>` | Tell the staff about a problem. A number first names that player. | sb-admin |
 | `/errors` | Your [error log](/core/error-box): click an error to copy it for the server owner. **F10** does the same. | sb-core |
@@ -52,8 +53,8 @@ These work before you've picked a character. So do `/help`, `/id`, `/language`, 
 
 | Command | Does |
 | --- | --- |
-| `/school` | Your school record, and how many classes you've done this year. |
-| `/subjects` | Classes you can take this year. |
+| `/school` | The school planner. Without the screen: your school record, and how many classes you've done this year. |
+| `/subjects` | Classes you can take this year (the planner's record page, or chat). |
 | `/enroll <subject>` | Join an elective. |
 | `/attend [subject]` | Take your seat in a class that's on (you're seated automatically when you walk in). |
 | `/nextclass [off\|on\|<place>]` | The gold route to your next class, or to `library`, `great_hall`, `common`. |
@@ -119,7 +120,9 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | --- | --- |
 | `/class start <subject> [lesson]` | `school.teach` |
 | `/class end <subject> [pass]` | `school.teach` |
+| `/class present <id> [subject]` | `school.teach` |
 | `/class list` | `school.teach` |
+| `/class` on its own | `school.teach`: the planner's staff page |
 | `/points <id> <+/-n> <reason>` | `school.points` |
 | `/passlesson <id> <subject> <lesson>` | `school.teach` |
 | `/exam <id> owl\|newt <subject> <O\|E\|A\|P\|D\|T>` | `school.exam` |
@@ -234,6 +237,7 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **Left Alt** (hold, or tap twice to keep it open) | Open the [3rd eye](/modules/sb-3rdeye). 1 to 9 pick from the list, a click opens its menu (or runs the only option). | Controls, or `key` in `3rdeye.json` |
 | **L** | Open and close your [level page](/modules/sb-leveling). | Controls |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
+| **F3** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |

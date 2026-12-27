@@ -44,6 +44,60 @@ A few things worth knowing:
 - The shipped questions come in all twelve languages. A question you rewrite shows as you wrote it.
 - Graduates made with `allowMatureStudents` sit the questions too. It's how the Hat remembers which house they were in.
 - A character made without the creator (`/newchar` in chat) skips the questions and the Hat decides on its own.
+## The school planner
+
+Press **F3** (or type `/school`) and the school planner opens. It's one screen for everything players used to read out of the chat, with four pages:
+
+| Page | What's on it |
+| --- | --- |
+| **Timetable** | The rolling day: the class that's on now and your next one picked out, where each is, a countdown to the bell, lunch and curfew. *Show me the way* puts up the gold route (the same as `/nextclass`), *Point Me* casts the Four-Point Spell (`/pointme`), *Take your seat* is `/attend`, and there are one-click routes to your common room, the library and the Great Hall. A switch turns the automatic routes at each bell on or off. |
+| **House Cup** | The four hourglasses with this term's points and who leads, the latest awards and deductions with who got them and why, what you've earned for your house this term and over all your years, and past winners. |
+| **My record** | Your year and how far through it you are, every subject with lessons passed and the one that comes next, O.W.L. and N.E.W.T. grades, spells mastered, any detention, and buttons to practise a spell, study a missed lesson and enrol in an elective. Graduates see the record they left with. |
+| **Staff** | Only shown to people who can already do these things by command: see below. |
+
+The planner stays up to date while it's open: the bell, a class starting, points landing. **1** to **4** switch pages and **Esc** closes it.
+
+### The staff page
+
+Professors and staff (`school.teach`, `school.points`, `school.housecup`) and prefects get a fourth page. What's on it depends on what they're allowed:
+
+- **Classes** (`school.teach`): pick a subject and a lesson from the drop-downs and start the class. Every running class is listed with who's seated and who came late. Dismiss it, or dismiss and pass.
+- **A student**: pick one from the drop-down. Students within 30 metres are listed first, under *Nearby*. Then give or take house points (an amount and a reason), mark them present in a running class wherever they're standing, pass them a lesson, or hand out a detention. Staff can lift a detention too.
+- **Patrol** (prefects and `school.teach`): whether it's curfew, who's out of bed, and who's in detention.
+- **End the term** (`school.housecup`) sits on the House Cup page, behind a second click.
+
+Nothing on the page is trusted. Every button calls the same code as the chat command behind it, on the server, with the same checks: 50 points a go for staff (`maxPointsPerAward`), 5 for prefects (`prefects.maxPoints`), prefects can't give themselves points, only staff lift detention. A prefect sees the page with a prefect's limits and no class controls.
+
+### Commands still work
+
+Every chat command is still there. The ones that only printed information now open the planner on the right page for players who have it, and answer in chat like before for anyone who doesn't:
+
+| Command | Opens |
+| --- | --- |
+| `/school` (or `/school cup`, `/school record`, `/school staff`) | The planner |
+| `/timetable` | Timetable |
+| `/housecup`, `/housepoints` | House Cup |
+| `/subjects`, `/transcript` on its own | My record |
+| `/points` and `/class` on their own | House Cup, and the staff page |
+
+### The key
+
+F3 is the default. Players can move it in the game's Controls, under your server's name. `planner.key` in `school.json` sets a different default for your server (the game keeps `escape`, `f9` and `f12` for itself). Set `planner.enabled` to `false` and there's no screen and no key: the commands answer in chat the way they did before 0.2.37.
+
+The planner needs [sb-ui](/modules/sb-ui), like the other screens.
+
+### On the 3rd eye
+
+If you run [sb-3rdeye](/modules/sb-3rdeye), professors and prefects looking at a student get a few more options, next to the eye's own **Award / Take house points**:
+
+| Option | Who sees it |
+| --- | --- |
+| **Mark present** | `school.teach`, when the student has a class running they aren't seated in yet |
+| **Give detention** | Prefects and `school.teach`. Asks for the reason. |
+| **Lift detention** | `school.teach`, on a student who has one |
+| **Open in the school planner** | Anyone with a staff page: opens it with that student already picked |
+
+sb-3rdeye is optional. Without it the planner and the commands do the same jobs.
 
 ## The school day
 
@@ -185,7 +239,7 @@ Set `progression.mode` to `"staff"` and only `/advanceyear` moves students on, t
 
 ## Professors
 
-A professor is anyone with the `professor` role (from the server console: `sbadmin role add <SB-id> professor`). That gives `/class`, `/points`, `/passlesson` and `/exam`.
+A professor is anyone with the `professor` role (from the server console: `sbadmin role add <SB-id> professor`). That gives `/class`, `/points`, `/passlesson` and `/exam`, and the [staff page](#the-staff-page) of the school planner, where all of this is a drop-down and a button.
 
 A professor can run a class whenever they like:
 
@@ -193,7 +247,7 @@ A professor can run a class whenever they like:
 2. Students in the classroom are seated as they arrive, or type `/attend`.
 3. `/class end charms pass` dismisses the class. Everyone who stayed gets attendance points. With `pass`, they've had the theory, so spell lessons go on to practice and the rest are passed. Leave off `pass` for a class where nobody quite managed it.
 
-`/class list` shows what's running, self-run classes included. If the professor logs off mid-lesson, their class just closes.
+`/class list` shows what's running, self-run classes included. `/class present <id> [subject]` marks a student present wherever they're standing (handy when someone is stuck outside the door). If the professor logs off mid-lesson, their class just closes.
 
 During Defence lessons that teach a spell, the duelling table rises out of the classroom floor (`day.duelingTable`).
 
@@ -216,7 +270,9 @@ When a term ends with a clear winner, their banners go up in the Great Hall.
 
 Points add up over a term. When the term's over, someone with `school.housecup` (the headmaster or an admin) types `/housecup end`. The winner gets announced to everyone online, the result is saved, the hourglasses empty and every house starts again from zero.
 
-`/housecup` shows this term's standings and the last few winners.
+`/housecup` shows this term's standings and the last few winners: on the planner's House Cup page for players who have it, in chat otherwise.
+
+Every award and deduction this term is kept in `sb_house_points_log` (who, how many, why), so the House Cup page can list the latest ones and they're still there after a restart. The list starts again with each new term, and old rows are swept so the table stays small.
 
 ## Prefects
 
@@ -305,6 +361,8 @@ The subject ids are the ones jobs use in their requirements, so `"newts": { "def
 | `transcripts.notify` | `true` | Tell the character when their record is pulled. |
 | `prefects.roles` | `["prefect", "head_student"]` | School roles that count as prefects. |
 | `prefects.maxPoints` | `5` | Most points a prefect can give or take at once. |
+| `planner.enabled` | `true` | The [school planner](#the-school-planner) screen and its key. Off: the commands answer in chat. |
+| `planner.key` | `"f3"` | The default key that opens it. Players can move it under Controls. Not `escape`, `f9` or `f12`. |
 
 A fixed timetable extra looks like this. Add `years` for a class only some years take:
 
@@ -318,7 +376,7 @@ A fixed timetable extra looks like this. Add `years` for a class only some years
 
 | Command | Who |
 | --- | --- |
-| `/school` | Students: your record, what's ready to practise, and classes attended. |
+| `/school [timetable\|cup\|record\|staff]` (or **F3**) | Anyone: the [school planner](#the-school-planner). Without the screen, students get their record in chat. |
 | `/timetable` | The time at Hogwarts, your section and your next classes. |
 | `/nextclass [off\|on\|<place>]` | Students: the gold route to your next class (or a place). |
 | `/pointme` | Students: which way to your next class. |
@@ -336,7 +394,7 @@ A fixed timetable extra looks like this. Add `years` for a class only some years
 | `/prefect <id> <+/-n> <reason>` | Prefects. |
 | `/detention <id> <reason>` | Prefects and `school.teach`. |
 | `/detention clear <id>` | `school.teach` |
-| `/class start <subject> [lesson]`, `/class end <subject> [pass]`, `/class list` | `school.teach` |
+| `/class start <subject> [lesson]`, `/class end <subject> [pass]`, `/class present <id> [subject]`, `/class list` | `school.teach` |
 | `/points <id> <+/-n> <reason>` | `school.points` |
 | `/passlesson <id> <subject> <lesson>` | `school.teach` |
 | `/exam <id> owl\|newt <subject> <grade>` | `school.exam` |
@@ -357,8 +415,9 @@ const school = getSchool();
 school?.awardPoints(player, 10, 'won the duelling club');
 school?.guide(player, 'next');            // the gold route to their next class
 const record = await school?.transcript(citizenId);
+await school?.planner.open(player, 'cup'); // the planner on the House Cup page
 ```
 
 It fires `player:sorted`, `player:lessonPassed`, `player:examRecorded`, `player:yearAdvanced`, `player:graduated`, `school:classStarted`, `school:classEnded` and `school:houseCupWon` on the shared bus.
 
-The school day, next classes, routes, places and records are on the API too, so you could build a proper timetable screen, a Ministry records office or a trophy room on top. Everything is on the [school API page](/api/school).
+The school day, next classes, routes, places, records and the term's list of awards are on the API too, so you could build a Ministry records office, a trophy room or a noticeboard on top. Everything is on the [school API page](/api/school).
