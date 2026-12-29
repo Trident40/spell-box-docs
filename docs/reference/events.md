@@ -70,6 +70,15 @@ Fired by [`sb-menu`](/modules/sb-menu).
 | --- | --- | --- |
 | `menu:ready` | none | sb-menu has started (or restarted). Add your entries now. [`onMenu`](/api/menu#onmenu) listens for you. |
 
+## Creatures
+
+Fired by [`sb-creatures`](/modules/sb-creatures).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `creatures:tamed` | `player, { id, species, count }` | A player won the key game against a wild creature. `count` is how many this character has tamed in all. |
+| `creatures:calmed` | `player, { id, species }` | A player calmed the creature in pen `id`. |
+
 ## Leveling
 
 Fired by [`sb-leveling`](/modules/sb-leveling).
