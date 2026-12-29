@@ -10,6 +10,8 @@ This takes about ten minutes, and most of that is making a database. There's not
 
 ## 1. Drop the resources in
 
+Already running Spell-Box and only need creature pens? See the [standalone download for sb-creatures](/modules/sb-creatures#standalone-download).
+
 Grab the latest `spell-box-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases) (new builds are announced on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6) too). Open it, and copy every `sb-*` folder from its `resources` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
 
 ```
