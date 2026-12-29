@@ -4,6 +4,14 @@
 
 Look after a creature at its pen, calm it when it gets restless, and tame the wild ones out in the world. Stand within three metres of a pen and use `/creature` to check how much food it has left, how well groomed it is and how calm it is. All three meters start at 100%. Food runs out in four hours, grooming in eight and calm in six, even while the pen is empty.
 
+## Standalone download
+
+The full Spell-Box download already includes `sb-creatures`. If you left it out, pick up `sb-creatures-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases). Choose the release that matches your server. The version in the file name is the oldest Spell-Box version it runs on.
+
+Stop the server and back up your data and config. Copy the `sb-creatures` folder into `resources`. Keep your existing config if you're updating. Add `sb-creatures` once to your server's resource list after `sb-core` and `sb-ui` and before `sb-shops`. Start the server and check the log. On first start you'll get `sb-creatures/config/creatures.json`.
+
+Give staff `admin.creatures` and make `creature_feed` available in a shop as described below.
+
 ## Care
 
 With `sb-3rdeye`, look at the pen and choose an action. The commands work with or without it.
