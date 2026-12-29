@@ -8,7 +8,7 @@ The creatures update. Pens were a place to do chores. Now there's a reason to ro
 
 ### New
 
-- **The key game** ([sb-creatures](/modules/sb-creatures#the-key-game)). A ring closes around W, A, S or D and you press that key before it shuts. The order is new every time, your character stands still while it's up, and the server marks the run again before anything is handed out.
+- **The key game** ([sb-creatures](/modules/sb-creatures#the-key-game)). A ring closes around W, A, S or D and you press that key before it shuts. The order is new every time, your character stands still while it's up, and the server marks the run again from your key presses before anything is handed out.
 - **Wild creatures to tame.** Staff mark a wild ground with `/creatureplace wild <species>` and a wild creature roams there (needs ArcaneMP 1.20.0). Get close, `/creature tame` (or the 3rd eye), and win the key game: it walks with you for ten minutes. Lose and it bolts.
 - **Calm a restless creature.** Pens have a third meter, calm, beside food and grooming. `/creature calm` is the key game too.
 - **A level for every species.** A Puffskein is gentle, a Hippogriff wary, a Graphorn fierce. Owners set the levels, the keys (arrow keys if you like) and which species plays at which level in `creatures.json`, or switch the game off for a plain progress bar.
