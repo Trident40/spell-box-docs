@@ -15,7 +15,7 @@ Spell-Box has nineteen resources. One is the core, and the other eighteen sit on
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Levels 1 to 100 from time actually spent playing, with a proper level-up moment.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Signs, posters and live boards anywhere in the world, placed by staff with a ghost outline.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Write letters anywhere and send parcels from an Owl Post Office.</span></a>
-  <a class="card" href="./sb-creatures"><b>sb-creatures</b><span>Place creature pens and care for the animals.</span></a>
+  <a class="card" href="./sb-creatures"><b>sb-creatures</b><span>Creature pens to care for, wild creatures to tame, and the W/A/S/D key game.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Counters to buy and sell at: Ministry shops, shops run by a job, and premises players buy with a deed.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurors and the Patrol: Incarcerous, searches, cells, Azkaban, fines, warrants and criminal records.</span></a>
@@ -42,7 +42,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
-| `sb-creatures` | Creature pens and care. | Animals disappear. Saved pens and care times remain. |
+| `sb-creatures` | Creature pens and care, wild creatures to tame, the key game. | Animals disappear. Saved pens, wild grounds and care times remain. |
 | `sb-shops` | Shop counters, tills, deeds and `/shop`. | Nothing else needs it. Shops, stock and tills stay saved for when it's back. |
 | `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
 | `sb-auror` | Law enforcement: restraining, the Auror Office, cells, Azkaban, fines, warrants and records. | The Auror and Patrol jobs still exist and get paid, they just can't arrest anyone. Other resources check `getAuror()` first. |

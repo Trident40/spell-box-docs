@@ -24,6 +24,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
 | `/spells` | Open your [spellbook](/modules/sb-spells#the-spellbook) (and list the spells you know in chat). **B** does the same. | sb-spells |
 | `/menu` | Open the [quick menu](/modules/sb-menu): everything you can open right now, and the keys. **F6** does the same. | sb-menu |
+| `/creature [feed\|groom\|muck\|calm]` | At a [creature pen](/modules/sb-creatures): check its meters, or care for the creature. `calm` is the [key game](/modules/sb-creatures#the-key-game). | sb-creatures |
+| `/creature tame` | Near a wild creature: try to tame it with the key game. | sb-creatures |
 | `/give <id> <slot> [count]` | Hand something to another player. In the satchel: right-click, **Give to…**. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |

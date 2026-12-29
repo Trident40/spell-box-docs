@@ -37,6 +37,7 @@ Stand where the thing should be, facing the way a customer or worker would stand
 | A Gringotts teller | `/gringotts here`, then paste the line it prints into `counters` in `gringotts.json` | `admin.gringotts` |
 | An Owl Post Office | `/owlpost add <label>` | `admin.owlpost` |
 | A creature pen | `/creatureplace pen <species>`, for example `/creatureplace pen Puffskein` | `admin.creatures` |
+| A wild ground, where a creature roams to be tamed | `/creatureplace wild <species>`, for example `/creatureplace wild Hippogriff` | `admin.creatures` |
 | A holding cell, Azkaban, the release point | `/aurorplace cell <name> [label]`, `/aurorplace azkaban`, `/aurorplace release` | `admin.auror` |
 | A trunk or chest | Satchel, then **Keeper's tools**, then *Trunks & chests* (or `/stash add ...`) | `admin.stashes` |
 | A wake-up spot | `/spawnspot add <id> <name>` | `admin.spawns` |

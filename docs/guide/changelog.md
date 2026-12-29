@@ -2,6 +2,30 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## 0.2.38
+
+The creatures update. Pens were a place to do chores. Now there's a reason to roll your sleeves up.
+
+### New
+
+- **The key game** ([sb-creatures](/modules/sb-creatures#the-key-game)). A ring closes around W, A, S or D and you press that key before it shuts. The order is new every time, your character stands still while it's up, and the server marks the run again before anything is handed out.
+- **Wild creatures to tame.** Staff mark a wild ground with `/creatureplace wild <species>` and a wild creature roams there (needs ArcaneMP 1.20.0). Get close, `/creature tame` (or the 3rd eye), and win the key game: it walks with you for ten minutes. Lose and it bolts.
+- **Calm a restless creature.** Pens have a third meter, calm, beside food and grooming. `/creature calm` is the key game too.
+- **A level for every species.** A Puffskein is gentle, a Hippogriff wary, a Graphorn fierce. Owners set the levels, the keys (arrow keys if you like) and which species plays at which level in `creatures.json`, or switch the game off for a plain progress bar.
+- **For developers:** `getCreatures().play(player, { title, species })` runs the key game for your own resource, `wilds()` lists the wild grounds, and `creatures:tamed` and `creatures:calmed` fire on the shared bus.
+- **sb-creatures is also available as its own download** (`sb-creatures-0.2.38.zip` on the release) for servers that left it out.
+
+### Changed
+
+**[sb-creatures](/modules/sb-creatures)**
+
+- The module has a screen of its own now, so it ships a client script and a page as well as the server script. Nothing to set up: replace the folder as usual.
+- `/creature` shows calm beside food and grooming, and `/creatureplace list` lists wild grounds too.
+
+### Do I need to change my config?
+
+No. An existing `creatures.json` keeps working and the new settings take their defaults. Wild grounds ship unplaced, like pens: see [Setting up locations](/guide/setting-up-locations).
+
 ## 0.2.37
 
 The biggest update yet, and most of it came straight from community ideas: far fewer chat commands, a HUD that's all ours, real work to do in seven new jobs, clothes and food to buy, and a whole wrong side of the law.
