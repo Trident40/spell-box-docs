@@ -50,6 +50,14 @@ Make feed available in a shop or have an administrator with `admin.items` use `/
 
 One animal appears when a player comes within 50 metres in the same area and virtual world. It disappears when the last visitor leaves. Players cannot capture it. The pen and its care times stay in `sb_creatures_pens` across restarts.
 
+## Standalone download
+
+The full Spell-Box download already includes `sb-creatures`. If you left it out, pick up `sb-creatures-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases). Choose the release that matches your server. The version in the file name is the oldest Spell-Box version it runs on.
+
+Stop the server and back up your data and config. Copy the `sb-creatures` folder into `resources`. Keep your existing config if you're updating. Add `sb-creatures` once to your server's resource list after `sb-core` and `sb-ui` and before `sb-shops`. Start the server and check the log. On first start you'll get `sb-creatures/config/creatures.json`.
+
+Give staff `admin.creatures` and make `creature_feed` available in a shop as described under [Set up a pen](#set-up-a-pen).
+
 ## Server settings
 
 The first start writes `config/creatures.json`. Missing settings inherit these defaults. Your file stays as you wrote it.
