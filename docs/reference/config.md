@@ -41,6 +41,7 @@ Every config file in Spell-Box, and every field in them.
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 | [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
+| [`court.json`](#court-json) | sb-wizengamot | Powers by rank, the defence, courtrooms, summonses, votes, sentences, contempt, appeals, the court list |
 | [`crime.json`](#crime-json) | sb-crime | Who can take part, illicit goods, fences and the market, brewing, binding ropes, robbery, smuggling |
 
 ### Writing money
@@ -769,6 +770,49 @@ No config file. The login screen's settings are in [`core.json` under `accounts`
 The charges that ship: disturbing the peace (10g), hexing (25g), apparating without a licence (20g), misuse of Muggle artefacts (30g), theft (40g, 5 min), resisting arrest (20g, 5 min), cursing someone (50g, 10 min), a dark artefact (75g, 10 min), impersonating a Ministry official (60g, 10 min), an unregistered Animagus (100g, 15 min), breaching the Statute of Secrecy (150g, 20 min) and an Unforgivable Curse (500g, 60 min). Six more go with [sb-crime](/modules/sb-crime): possession of Non-Tradeable Goods, trading in them, brewing illicit potions, smuggling, unlawfully binding a witch or wizard, and robbery. An `auror.json` written before 0.2.37 doesn't have those six, so sb-crime adds them while it runs.
 
 The places (Azkaban, the release point and holding cells) aren't in this file. Staff set them in game with [`/aurorplace`](/reference/commands#auror-office).
+
+## sb-wizengamot
+
+### court.json
+
+Money is written [the usual way](#writing-money).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `key` | `"f4"` | Opens the court screen. Players can move it in Controls. F9 and F12 can't be used. |
+| `dutyRequired` | `true` | Members and advocates only have their powers while on duty. |
+| `court.job` | `"wizengamot"` | The job that sits on the bench. |
+| `court.powers` | `record` 0, `prosecute` 1, `preside` 2, `overturn` 3 | The lowest grade of that job that gets each power. |
+| `defence.job` | `"advocate"` | The job that defends. It can't be the same as `court.job`. |
+| `defence.grade` | `0` | The lowest grade that can take a case. |
+| `defence.legalAid` | `"15g"` | Paid into the defender's vault when their case closes. `"0"` for none. |
+| `referral.aurorPower` | `"fine"` | Officers with this [Auror power](/modules/sb-auror#who-can-do-what) can send a case up for trial. |
+| `room.label` | `"Courtroom Ten"` | What the first courtroom is called. |
+| `room.radius` | `2500` | How far from the bench still counts as in court, in cm. |
+| `dock.chains` | `true` | The bench can bind the accused in the chair. |
+| `dock.radius` | `150` | How far the chair lets them move, in cm. |
+| `summons.teleport` | `true` | A summons offers to take the accused to the dock. |
+| `summons.answerSeconds` | `60` | How long they have to answer the prompt. |
+| `session.needsProsecutor` | `true` | A trial can't open without a prosecutor. |
+| `session.absentAfterMinutes` | `5` | How long after a summons the bench can hear a case without the accused. |
+| `verdict.mode` | `"auto"` | `"judge"`: the bench decides. `"vote"`: the members in court always vote. `"auto"`: a vote once `quorum` members are in court. |
+| `verdict.quorum` | `3` | Members in court before `"auto"` calls for a vote. |
+| `verdict.voteSeconds` | `45` | How long a vote stays open. |
+| `sentence.maxFine` | `"2500g"` | The most the bench can fine. |
+| `sentence.azkabanMultiplier` | `2` | How many times the charge sheet's Azkaban time the court can hand down. `azkaban.maxMinutes` in `auror.json` still caps it. |
+| `sentence.absentWarrant` | `true` | A verdict given without the accused can put out a warrant. |
+| `contempt.fine` | `"25g"` | The fine for contempt of court. |
+| `contempt.cooldown` | `60` | Seconds before the same person can be fined for it again. |
+| `appeals.enabled` | `true` | Convictions can be appealed. |
+| `appeals.days` | `7` | How old a conviction can be and still be appealed. |
+| `appeals.fee` | `"10g"` | What lodging an appeal costs. It isn't paid back. |
+| `appeals.refundFines` | `true` | An overturned conviction pays the fine back into their vault. |
+| `docket.public` | `true` | Everyone can read the court list and judgments. Off, only the court, advocates, officers and the people named in a case can. |
+| `docket.maxOpen` | `40` | How many cases can be open at once. |
+| `docket.perAccused` | `3` | How many open cases one person can have. |
+| `billboards.enabled` | `true` | Put the court list on [sb-billboards](/modules/sb-billboards) boards. |
+| `billboards.match` | `"court"` | Boards with this in their name get the list. |
+| `addJobs` | `true` | Adds the Wizengamot and Advocates' Chambers jobs when `jobs.json` doesn't have them. |
 
 ## sb-crime
 

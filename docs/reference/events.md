@@ -116,6 +116,19 @@ Fired by [`sb-auror`](/modules/sb-auror).
 | `auror:reported` | `report` | A crime report was opened. `report` is an [`AurorReport`](/api/auror#reports-and-evidence). |
 | `auror:reportClosed` | `report` | A report was closed: charged, gone cold, or closed by an officer. |
 | `auror:seized` | `evidence, officer` | Something was seized in a search and put in the evidence locker. |
+| `auror:pardoned` | `record` | A case was struck from someone's record, by an officer, the court or a resource. `record.pardonedAt` is set. |
+
+## Wizengamot
+
+Fired by [`sb-wizengamot`](/modules/sb-wizengamot). `courtCase` is a [`CourtCase`](/api/wizengamot#cases).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `wizengamot:filed` | `courtCase` | A case went on the court list: a trial, or an appeal. |
+| `wizengamot:session` | `courtCase, what` | A hearing `'opened'`, or was `'adjourned'` without a verdict. |
+| `wizengamot:stage` | `courtCase, stage` | The hearing moved on: `opening`, `plea`, `prosecution`, `defence`, `closing` or `deliberation`. |
+| `wizengamot:plea` | `courtCase, plea` | The accused answered the charges: `'guilty'` or `'not_guilty'`. |
+| `wizengamot:closed` | `courtCase` | A case closed. `courtCase.verdict` says how: `guilty`, `not_guilty`, `dismissed`, `withdrawn`, `upheld` or `overturned`. |
 
 ## Crime
 

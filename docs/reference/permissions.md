@@ -44,6 +44,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
 | `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
 | `admin.auror` | `/aurorplace`, `/release`, `/clearrecord` | sb-auror |
+| `admin.court` | `/courtplace`: place and remove courtroom points. `/courtdismiss`: strike a case from the court list | sb-wizengamot |
 | `admin.crime` | `/crimeplace`: put down and remove fences, hidden cauldrons, gather spots and drop points | sb-crime |
 | `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
 | `admin.3rdeye` | `/3rdeye list`, `/3rdeye debug` | sb-3rdeye |
