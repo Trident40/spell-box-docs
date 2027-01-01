@@ -12,6 +12,7 @@ O Spell-Box são dezesseis resources. Um é o núcleo, e os outros quinze ficam 
   <a class="card" href="./sb-login"><b>sb-login</b><span>O portão do castelo: entrada, cadastro e o teclado do PIN.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>A seleção de personagem e o criador do espelho.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>A Seleção, as aulas, os pontos das casas, os exames e a formatura.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>O Chapéu Seletor escolhe a casa por sorteio, por perguntas ou pela preferência do aluno. A compra de material pode ser obrigatória.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Quais feitiços cada personagem conhece, e o bloqueio do resto.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Plantão, salário, o quadro de empregos do Ministério e os chefes.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>O banco: depósitos, saques, transferências, extratos.</span></a>
@@ -36,6 +37,7 @@ Tudo menos o `sb-core` é opcional, e os outros foram escritos para se virar qua
 | `sb-login` | A página de entrada. | Coloque também `accounts.login` como `false` no `core.json`, senão os jogadores não vão ter onde entrar. |
 | `sb-characters` | A seleção de personagem e o criador. | Você precisa de *alguma coisa* para escolher um personagem. Escreva a sua em cima do `sb.characters`. |
 | `sb-school` | Tudo de Hogwarts. | Coloque `characters.startingStage` como `"graduate"` para um servidor só de adultos. |
+| `sb-sorting` | O Chapéu Seletor, `/sort`, `/supplies` | Alunos chegam sem casa. Use `/sortplayer` ou sua própria cerimônia. |
 | `sb-spells` | O acompanhamento e o bloqueio de feitiços. | Todo mundo lança tudo, e as lições param de ensinar feitiços. |
 | `sb-jobs` | Plantão, salário, o quadro de empregos, as ferramentas de chefe. | Os empregos continuam existindo como dados no núcleo, então o `player.setJob` continua funcionando. |
 | `sb-gringotts` | Os comandos bancários e a página do balcão. | Os saldos dos cofres continuam lá, mas não há balcão para visitar. |

@@ -29,6 +29,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`getAuror()`](/api/auror) | Server | `sb-auror`, or `undefined` |
 | [`getCrime()`](/api/crime) | Server | `sb-crime`, or `undefined` |
+| [`getStMungos()`](/api/stmungos) | Server | `sb-stmungos`, or `undefined` |
 | [`getAdmin()`](/api/admin) | Server | `sb-admin`, or `undefined` |
 | [`getMenu()`, `onMenu()`](/api/menu) | Server | `sb-menu` (the quick menu), or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
@@ -148,7 +149,7 @@ Every other type is on the [types page](/api/types).
   <a class="card" href="./player"><b>The player</b><span>Money, items, job, metadata, school record, look, notify, menus, push.</span></a>
   <a class="card" href="./client"><b>Client</b><span>Player data, pushes, callbacks, focus.</span></a>
   <a class="card" href="./ui"><b>UI</b><span>Notify, menu, input, progress.</span></a>
-  <a class="card" href="./school"><b>School</b><span>Sorting, lessons, exams, points, classes, the House Cup.</span></a>
+  <a class="card" href="./school"><b>School</b><span>Houses, lessons, exams, points, classes, the House Cup.</span></a>
   <a class="card" href="./spells"><b>Spells</b><span>List, has, grant, revoke.</span></a>
   <a class="card" href="./jobs"><b>Jobs</b><span>Apply, quit, hire, promote, fire, payday.</span></a>
   <a class="card" href="./gringotts"><b>Gringotts</b><span>Deposit, withdraw, transfer, fee.</span></a>

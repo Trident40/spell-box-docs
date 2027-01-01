@@ -12,6 +12,7 @@ Spell-Box er seksten ressurser. Én er kjernen, og de andre femten ligger oppå 
   <a class="card" href="./sb-login"><b>sb-login</b><span>Slottsporten: innlogging, registrering og PIN-tastaturet.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Karaktervalg og speilskaperen.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>Sorteringen, timer, huspoeng, eksamener og avgang.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>Valghatten velger hus ved loddtrekning, spørsmål eller elevens eget valg. Du kan kreve skolesaker.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Hvilke formler hver karakter kan, og låsing av resten.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Vakt, lønn, Departementets jobbtavle og sjefer.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>Banken: innskudd, uttak, overføringer, kontoutskrifter.</span></a>
@@ -36,6 +37,7 @@ Alt bortsett fra `sb-core` er valgfritt, og de andre er skrevet for å klare seg
 | `sb-login` | Innloggingssiden. | Sett også `accounts.login` til `false` i `core.json`, ellers har spillerne ingenting å logge inn med. |
 | `sb-characters` | Karaktervalget og skaperen. | Du trenger *noe* for å velge en karakter. Skriv ditt eget mot `sb.characters`. |
 | `sb-school` | Alt som har med Galtvort å gjøre. | Sett `characters.startingStage` til `"graduate"` for en server bare for voksne. |
+| `sb-sorting` | Valghatten, `/sort`, `/supplies` | Elevene kommer uten hus. Bruk `/sortplayer` eller din egen seremoni. |
 | `sb-spells` | Sporing og låsing av formler. | Alle kan kaste alt, og timene slutter å lære bort formler. |
 | `sb-jobs` | Vakt, lønn, jobbtavlen, sjefsverktøy. | Jobber finnes fortsatt som data i kjernen, så `player.setJob` virker fortsatt. |
 | `sb-gringotts` | Bankkommandoene og skrankesiden. | Saldoene i hvelvene finnes fortsatt, men du har ingen skranke å gå til. |

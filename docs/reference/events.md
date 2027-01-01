@@ -44,7 +44,8 @@ Fired by [`sb-school`](/modules/sb-school).
 
 | Event | Arguments | When |
 | --- | --- | --- |
-| `player:sorted` | `player, house` | The Sorting, or a staff re-sort. |
+| `player:sorted` | `player, house` | The Sorting (by `sb-sorting`, staff or your own resource), or a staff re-sort. |
+| `player:needsSorting` | `player` | An unsorted student's character loaded. Fired every time until they have a house. |
 | `player:lessonPassed` | `player, subject, lessonId, practised` | A lesson went on their record. `practised` is true when they just did the game's wand lesson for it. |
 | `player:examRecorded` | `player, kind, subject, grade` | `kind` is `'owl'` or `'newt'`. |
 | `player:yearAdvanced` | `player, year` | Moved up a year. |
@@ -126,6 +127,19 @@ Fired by [`sb-crime`](/modules/sb-crime). More on the [crime API page](/api/crim
 | `crime:brewed` | `player, recipe, ok` | A batch of illicit potion finished. `ok` is false when it was ruined. |
 | `crime:fenced` | `player, fence, side, item, count, total` | A deal at a fence. `side` is `'sold'` or `'bought'`. |
 | `crime:smuggled` | `player, outcome, pay` | A smuggling run ended: `'delivered'`, `'late'` or `'lost'`. |
+
+## St Mungo's
+
+Fired by [`sb-stmungos`](/modules/sb-stmungos). More on the [St Mungo's API page](/api/stmungos#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `stmungos:ready` | | sb-stmungos is up, or up again. Resources register their [remedies](/api/stmungos#remedies) here. |
+| `stmungos:wounded` | `player, cause` | Someone fell and is waiting for a Healer. `cause` is `'creature'`, `'curse'` or `'accident'`. |
+| `stmungos:revived` | `player, by, remedy` | Someone was brought round where they lay. `by` is the Healer, or `null` when a resource or staff did it. `remedy` is the item, `'rennervate'`, or `null`. |
+| `stmungos:treated` | `player, by, remedy, healed` | Someone was treated. `healed` is the share of full health they got back. |
+| `stmungos:admitted` | `player, bed, why` | Someone woke in the ward. `bed` is the bed's name or `null`. `why` is `'gaveUp'`, `'bledOut'`, `'healer'` or `'returned'`. |
+| `stmungos:discharged` | `citizenId, early` | Someone left the ward. `early` is true when a Healer or staff let them go. |
 
 ## Admin
 

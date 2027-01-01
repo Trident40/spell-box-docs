@@ -6,6 +6,14 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### New
 
+- **[sb-stmungos](/modules/sb-stmungos): St Mungo's Healers.** A new optional resource. Go down and you lie gravely wounded while every Healer on duty gets the call and a marker on their map. They bring you round with Rennervate or a potion, patch you up with Episkey, and keep notes on everyone they treat. Nobody comes? You wake in a ward bed, a few Galleons lighter.
+- **The Healer's Office (K).** The wounded, the ward and its beds, patient notes, the hospital stores, and a Staff page where the Healer-in-Charge takes people on, sets grades and dismisses.
+- **Hospital wing for students**, first aid with a phial of dittany when no Healer is on duty, and curse wounds reported to the Auror Office. Nobody gets out of ropes or a cell by fainting.
+- **For developers:** [`getStMungos()`](/api/stmungos) (`remedies.register`, `revive`, `treat`, `admit`, `discharge`, `isWounded`, `exempt`) and the `stmungos:*` events. A potions resource can teach the hospital new remedies in one line.
+- **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
+- **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
+- **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
+- **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
 - **[Two-way mirrors](/modules/sb-mirrors)** let students and graduates exchange names nearby, leave written messages for friends who are away and answer written calls. Use a mirror or type `/mirror`.
 
 ### Changed
@@ -16,13 +24,20 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 - **A move that doesn't land is made again.** If the game can't finish the move across the map, the open world is loaded with you standing on your spot instead of leaving you where you were.
 - The server console says how long each wake-up took, and warns about any over 20 seconds.
 
+**[sb-school](/modules/sb-school)**
+
+- The school no longer sorts anybody itself. `sorting` and `sortingQuiz` in `school.json` and `config/sorting.json` aren't read any more; `/sort` moved to `sb-sorting`.
+- The quiz callbacks the character creator calls are now `sb-sorting:quiz` and `sb-sorting:answer`. Creators that read the names from `sb.characters.options().sortingQuiz` need no change.
+
 ### Fixed
 
 - **Clothes bought at a clothier could get stuck on you** ([sb-inventory](/modules/sb-inventory), [sb-shops](/modules/sb-shops)). After a server restart, a piece from a shop's price list that isn't in `wardrobe.json` wasn't an item again until somebody opened that shop. Anyone already wearing one couldn't take it off or drop it, and was told their satchel was full when it wasn't. Shops now make every piece on their price lists an item as they start, and the satchel knows the game's clothing by itself, so a worn piece can always come off. "Your satchel is full" is only said when it is.
 
 ### Do I need to change my config?
 
-No. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+
+Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 
 ## 0.2.38
 

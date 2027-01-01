@@ -19,10 +19,11 @@ Every config file in Spell-Box, and every field in them.
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
 | [`creator.json`](#creator-json) | sb-characters | The character screen's camera and scene |
 | [`spawns.json`](#spawns-json) | sb-characters | Where players can wake up after picking a character |
-| [`school.json`](#school-json) | sb-school | Sorting, the school day, pacing, points, records |
+| [`school.json`](#school-json) | sb-school | The school day, pacing, points, records |
 | [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
-| [`sorting.json`](#sorting-json) | sb-school | The Sorting Hat's questions, for `"sorting": "quiz"` |
+| [`sorting.json`](#sorting-json) | sb-sorting | How and when the Sorting Hat sorts, and the school supplies list |
+| [`questions.json`](#questions-json) | sb-sorting | The Sorting Hat's questions, for `"mode": "quiz"` |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks, starter spells and the spellbook key |
 | [`menu.json`](#menu-json) | sb-menu | The quick menu's key, hidden entries and your own entries |
@@ -41,6 +42,7 @@ Every config file in Spell-Box, and every field in them.
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 | [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
 | [`crime.json`](#crime-json) | sb-crime | Who can take part, illicit goods, fences and the market, brewing, binding ropes, robbery, smuggling |
+| [`stmungos.json`](#stmungos-json) | sb-stmungos | Which jobs are Healers, powers by grade, the wounded wait, Rennervate and Episkey, remedies, the ward, fees, Healer pay, the stores |
 
 ### Writing money
 
@@ -359,8 +361,6 @@ The full list, with what each one does, is on the [sb-school page](/modules/sb-s
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `school` | `"auto"` | Who runs the school. `auto`: the settings below are used as written (out of the box, a school that runs itself). `staff`: professors and staff run it. Classes only happen when someone teaches them, and years, exams and graduation wait for staff. It switches `day.autoLessons` off, `progression.mode` to `staff`, and `progression.autoExams` and `autoGraduate` off, whatever those four say. |
-| `sorting` | `"random"` | `random`, `quiz`, `choice` or `staff`. |
-| `sortingQuiz.questions` | `6` | With `quiz`: questions asked per character, drawn from [`sorting.json`](#sorting-json). `0` is all of them. |
 | `progression.classesPerYear` | `4` | Classes before a student moves up a year. All seven years take about 8 to 10 hours of play. |
 | `progression.mode` | `"auto"` | `staff` to move students up only with `/advanceyear`. |
 | `progression.leaveFromYear` | `5` | When `/leaveschool` opens. `0` turns it off. |
@@ -427,7 +427,20 @@ The subject's key (`charms`) is its id. That's what goes in timetables, in job r
 
 ### sorting.json
 
-The Sorting Hat's questions, used when `school.json` has `"sorting": "quiz"`. A list of questions:
+In `sb-sorting`. How the Sorting Hat sorts. The full write-up is on the [sb-sorting page](/modules/sb-sorting).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `mode` | `"random"` | `random`, `quiz`, `choice` or `off` (this resource sorts nobody). |
+| `when` | `"creation"` | `creation`: in the character creator. `arrival`: in game with `/sort`. |
+| `quiz.questions` | `6` | With `quiz`: questions asked per sitting, drawn from [`questions.json`](#questions-json). `0` is all of them. |
+| `quiz.shuffle` | `true` | With `quiz`: a different order every time, answers too. |
+| `supplies.required` | `false` | Nobody is sorted until they carry everything in `supplies.items`. Sorting then happens in game. |
+| `supplies.items` | quill, parchment, ink bottle | `{ "item": "<name>", "count": 1 }` each. |
+
+### questions.json
+
+In `sb-sorting`. The Sorting Hat's questions, used when `sorting.json` has `"mode": "quiz"`. A list of questions:
 
 | Setting | What it does |
 | --- | --- |
@@ -436,7 +449,7 @@ The Sorting Hat's questions, used when `school.json` has `"sorting": "quiz"`. A 
 | `answers` | 2 to 6 answers, each with `text` and `houses`. |
 | `answers[].houses` | Points the answer gives each house, like `{ "Ravenclaw": 1 }`. Most points wins. |
 
-More on how it plays on the [sb-school page](/modules/sb-school#the-sorting-hat-s-questions).
+More on how it plays on the [sb-sorting page](/modules/sb-sorting#the-sorting-hat-s-questions).
 
 ### places.json
 
@@ -817,6 +830,50 @@ The places (Azkaban, the release point and holding cells) aren't in this file. S
 | `smuggling.minDistance` | `3000` | A drop point has to be at least this far from the fence, in cm. |
 
 The fences, cauldrons, gather spots and drop points aren't in this file. Staff set them in game with [`/crimeplace`](/modules/sb-crime#setting-it-up).
+
+## sb-stmungos
+
+### stmungos.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `key` | `"k"` | Opens the Healer's Office. Players can move it under Controls. |
+| `dutyRequired` | `true` | Healers only have their powers while on duty. |
+| `staff` | `{ "healer": { ... } }` | Which jobs are Healers, and the lowest grade that gets each power: `treat`, `revive`, `records`, `dispensary` (grade 0 by default), `admit`, `discharge`, `report` (grade 1). Leave a power out and nobody in that job has it. |
+| `reach` | `300` | How close a Healer has to be, in cm. |
+| `wounded.enabled` | `true` | People who go down wait for a Healer. Off: the game respawns them as it always did, and Healers only treat the injured. |
+| `wounded.bleedOutSeconds` | `300` | How long someone lies wounded before they're carried to the ward anyway. |
+| `wounded.waitSeconds` | `120` | How long before they can ask for the ward themselves while a Healer is on duty. |
+| `wounded.waitSecondsNoHealers` | `20` | The same wait when no Healer is on duty. |
+| `wounded.students` | `true` | Students wait for help too, and wake in the hospital wing. Off: students respawn the game's way. |
+| `wounded.logout` | `"ward"` | Logging out while wounded: `"ward"` wakes them in the ward when they're back, with the bill. `"forgive"` lets it go. |
+| `revive.castMs` | `8000` | How long Rennervate takes, in ms. |
+| `revive.health` | `25` | Share of full health someone stands up with after Rennervate. |
+| `treat.castMs` | `4000` | How long Episkey takes, in ms. |
+| `treat.heal` | `30` | Share of full health Episkey gives back. |
+| `treat.cooldownSeconds` | `45` | Seconds before the same Healer can cast Episkey again. Potions have no wait. |
+| `firstAid.enabled` | `true` | Anyone carrying a remedy that can bring someone round may use it on the wounded. |
+| `firstAid.onlyWithoutHealers` | `true` | Only while no Healer is on duty. |
+| `remedies` | 3 potions | Items Healers can treat with. Each one is `{ "heal", "revive", "castMs" }`: `heal` is the share of full health it gives back, `revive` the share someone stands up with (`null` when it can't bring anyone round). Ships with `wiggenweld_potion` (40, null), `essence_of_dittany` (70, 50) and `blood_replenishing_potion` (100, 80). Items that don't exist on your server are skipped. |
+| `ward.restSeconds` | `45` | How long a patient rests before they're let out. `0` lets them walk straight out. |
+| `ward.health` | `60` | Share of full health they wake with. |
+| `ward.radius` | `250` | How far a resting patient can move from the bed, in cm. |
+| `fees.ward` | `"10g"` | What waking in the ward costs. |
+| `fees.revive` | `"0"` | What being brought round by a Healer costs the patient. |
+| `fees.treat` | `"0"` | What being treated by a Healer costs the patient. |
+| `fees.students` | `false` | Students pay too. |
+| `fees.fromVault` | `true` | Take what the purse can't cover from the Gringotts vault. What's still missing is let go. |
+| `fees.mode` | `"vanish"` | `"vanish"` takes fees out of the game. `"fund"` keeps them in the hospital fund, which the Healer-in-Charge sees on the ward page. |
+| `pay.revive` | `"6g"` | What the hospital pays a Healer for bringing someone round, on top of their wage. |
+| `pay.treat` | `"2g"` | The same for treating someone. |
+| `pay.cooldownMinutes` | `10` | Minutes before the same patient earns the same Healer another payment. |
+| `dispensary` | 3 potions | What Healers can draw from the stores and what each costs them: `{ "wiggenweld_potion": "1g", "essence_of_dittany": "3g", "blood_replenishing_potion": "5g" }`. `{}` closes the stores. |
+| `dispensaryLimit` | `5` | The most of one remedy a Healer can be carrying when they draw more. |
+| `auror.reports` | `true` | Healers with the `report` power can send a patient's curse wounds to the Auror Office. |
+
+The beds and the way out aren't in this file. Staff set them in game with [`/mungoplace`](/modules/sb-stmungos#the-ward).
+
+Essence of Dittany and Blood-Replenishing Potion are added as items when nothing else on the server has defined them already.
 
 ## sb-billboards
 

@@ -12,6 +12,7 @@ Spell-Box on altı resource'tan oluşur. Biri çekirdek, diğer on beşi onun ü
   <a class="card" href="./sb-login"><b>sb-login</b><span>Şato kapısı: giriş, kayıt ve PIN tuş takımı.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Karakter seçimi ve ayna oluşturucu.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>Binalara ayrılma, dersler, bina puanları, sınavlar ve mezuniyet.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>Seçmen Şapka binayı rastgele, sorularla veya öğrencinin tercihiyle belirler. Malzeme alışverişi zorunlu tutulabilir.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Her karakterin hangi büyüleri bildiği ve geri kalanların kilitlenmesi.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Görev, maaşlar, Bakanlık iş panosu ve patronlar.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>Banka: para yatırma, çekme, havaleler, hesap dökümleri.</span></a>
@@ -36,6 +37,7 @@ Spell-Box on altı resource'tan oluşur. Biri çekirdek, diğer on beşi onun ü
 | `sb-login` | Giriş sayfası. | `core.json` içinde `accounts.login` değerini de `false` yap, yoksa oyuncuların giriş yapacak bir şeyi olmaz. |
 | `sb-characters` | Karakter seçimi ve oluşturucu. | Karakter seçmek için *bir şeye* ihtiyacın var. `sb.characters` üzerine kendininkini yaz. |
 | `sb-school` | Hogwarts'la ilgili her şey. | Sadece yetişkinlere yönelik bir sunucu için `characters.startingStage` değerini `"graduate"` yap. |
+| `sb-sorting` | Seçmen Şapka, `/sort`, `/supplies` | Öğrenciler binasız gelir. `/sortplayer` veya kendi törenini kullan. |
 | `sb-spells` | Büyü takibi ve kilitler. | Herkes her şeyi yapabilir ve dersler büyü öğretmeyi bırakır. |
 | `sb-jobs` | Görev, maaşlar, iş panosu, patron araçları. | Meslekler çekirdekte veri olarak hâlâ var, yani `player.setJob` hâlâ çalışır. |
 | `sb-gringotts` | Banka komutları ve gişe sayfası. | Kasa bakiyeleri kalır, yalnızca gidilecek bir gişe olmaz. |
