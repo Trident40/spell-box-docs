@@ -33,6 +33,7 @@ resources/
   sb-owlpost/
   sb-creatures/
   sb-potions/
+  sb-prophet/
   sb-3rdeye/
   sb-auror/
   sb-wizengamot/

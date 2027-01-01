@@ -28,6 +28,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getShops()`](/api/shops) | Server | `sb-shops`, or `undefined` |
 | [`getHousing()`](/api/housing) | Server | `sb-housing`, or `undefined` |
 | [`getPotions()`, `onPotions()`](/api/potions) | Server | `sb-potions`, or `undefined` |
+| [`getProphet()`](/api/prophet) | Server | `sb-prophet`, or `undefined` |
 | [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`getAuror()`](/api/auror) | Server | `sb-auror`, or `undefined` |
 | [`getWizengamot()`](/api/wizengamot) | Server | `sb-wizengamot`, or `undefined` |
@@ -114,6 +115,7 @@ RESOURCES.leveling    // 'sb-leveling'
 RESOURCES.billboards  // 'sb-billboards'
 RESOURCES.shops       // 'sb-shops'
 RESOURCES.potions     // 'sb-potions'
+RESOURCES.prophet     // 'sb-prophet'
 RESOURCES.thirdEye    // 'sb-3rdeye'
 RESOURCES.auror       // 'sb-auror'
 RESOURCES.wizengamot  // 'sb-wizengamot'

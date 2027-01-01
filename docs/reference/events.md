@@ -209,6 +209,17 @@ Fired by [`sb-potions`](/modules/sb-potions). More on the [potions API page](/ap
 | `potions:drunk` | `player, item, by` | A potion took hold on `player`. `by` is who gave it, or `null` when they drank it themselves. |
 | `potions:cured` | `player, tags, item, by` | The potion treats something (`wounds`, `bones`, `poison`...). This is the one a hospital resource listens for. |
 
+## The Daily Prophet
+
+Fired by [`sb-prophet`](/modules/sb-prophet). More on the [Daily Prophet API page](/api/prophet#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `prophet:submitted` | `article` | A reporter handed a story in, or a resource filed one. |
+| `prophet:published` | `edition` | An edition went to press. |
+| `prophet:pulled` | `edition, articleRef, reason` | A printed story was withdrawn. `articleRef` is `null` for a whole edition. |
+| `prophet:bought` | `player, edition, price, standId` | Someone bought a copy. `standId` is `null` for a delivery by owl. Price in Knuts. |
+
 ## Jobs
 
 Fired by [`sb-jobs`](/modules/sb-jobs#rounds-of-work). `round` is a [`JobRoundInfo`](/api/jobs#tasks-active).

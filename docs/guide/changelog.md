@@ -6,6 +6,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### New
 
+- **[sb-prophet](/modules/sb-prophet): the Daily Prophet.** 📰 A new optional resource. Reporters write stories in a newsroom (bold, italics, crossheads, pulled quotes, photographs by link that move like proper Prophet ones), editors approve them and send editions to press, and everyone buys the paper at a newsstand or has it brought by owl. A new job with five ranks from Cub Reporter to Editor-in-Chief, who hires, promotes and dismisses, sets the cover price and keeps the till. Staff get `/prophetadmin` to place newsstands, withdraw printed stories and bar writers.
+- **For developers:** `getProphet()` (`file`, `latest`, `edition`, `editions`, `open`, `give`, `isStaff`, `powers`, `stands`, `price`) and the `prophet:submitted`, `prophet:published`, `prophet:pulled` and `prophet:bought` events.
 - **[sb-stmungos](/modules/sb-stmungos): St Mungo's Healers.** A new optional resource. Go down and you lie gravely wounded while every Healer on duty gets the call and a marker on their map. They bring you round with Rennervate or a potion, patch you up with Episkey, and keep notes on everyone they treat. Nobody comes? You wake in a ward bed, a few Galleons lighter.
 - **The Healer's Office (K).** The wounded, the ward and its beds, patient notes, the hospital stores, and a Staff page where the Healer-in-Charge takes people on, sets grades and dismisses.
 - **Hospital wing for students**, first aid with a phial of dittany when no Healer is on duty, and curse wounds reported to the Auror Office. Nobody gets out of ropes or a cell by fainting.
@@ -51,6 +53,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
 
 Want Herbology and Potions? Copy `sb-potions` into your `resources` folder too and start it after `sb-ui`. It's optional. If you already have an apothecary open, run `/shopadmin restock <shop> apothecary` once so the new ingredients show up on its shelves.
+
+`sb-prophet` is new and optional: copy its folder in if you want the Daily Prophet, and it writes its own `config/prophet.json` and adds its own job. Leave it out and nothing changes.
 
 Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 
