@@ -39,6 +39,7 @@ Every config file in Spell-Box, and every field in them.
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
+| [`housing.json`](#housing-json) | sb-housing | Payments, mortgages, keys, the chest, forcing doors, homes written in config |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 | [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
 | [`court.json`](#court-json) | sb-wizengamot | Powers by rank, the defence, courtrooms, summonses, votes, sentences, contempt, appeals, the court list |
@@ -1013,3 +1014,67 @@ A whole file with one shop of each kind:
 ```
 
 Shops put up in game with `/shopadmin create` live in the database, not in this file. A config shop with the same id as one put up in game wins.
+
+## sb-housing
+
+### housing.json
+
+How homes are bought, rented and paid for. The homes themselves are put up in game with [`/homeadmin`](/modules/sb-housing#putting-up-a-home), or written under `homes`.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `reach` | `300` | How close to the door you have to stand, in cm (50 to 5000), unless a home says otherwise. |
+| `maxHomes` | `1` | How many homes one character may hold at once: bought, mortgaged or rented (0 to 20). |
+| `maxKeys` | `6` | How many keys a home can have out at once (0 to 30). |
+| `graduatesOnly` | `true` | Only those who've left Hogwarts may buy or rent. |
+| `paymentHours` | `168` | Hours of real time between payments, for rent and mortgage instalments (0.01 to 2160). 168 is a week. |
+| `warnings` | `2` | Missed payments that only bring a warning. The one after that loses the home (0 to 20). |
+| `mortgage.enabled` | `true` | Whether the goblins lend on houses at all. |
+| `mortgage.deposit` | `0.2` | The share of the price paid on the day, 0 to 0.9. `0.2` is a fifth. |
+| `mortgage.interest` | `0.1` | What the goblins add to the rest, 0 to 2. `0.1` is 10% on top. |
+| `mortgage.instalments` | `8` | How many instalments the rest is paid in (1 to 520). |
+| `sellBack` | `0.5` | How much of what was paid towards a home the Ministry gives back when its owner sells up, 0 to 1. |
+| `allowTransfer` | `true` | Owners can hand the deed on to another character for a price they agree. |
+| `viewings` | `true` | A home nobody lives in can be walked into, so buyers can look around. |
+| `showResident` | `true` | The notice on the door says who lives there. |
+| `alohomora` | `false` | Alohomora and the game's lockpicking work on a home's real door. The resident hears about it. |
+| `forceEntry.jobs` | `["auror"]` | Jobs that may force a locked door while on duty. An empty list turns it off. |
+| `forceEntry.minGrade` | `0` | The lowest grade in those jobs that may do it. |
+| `chest.enabled` | `true` | Homes have a storage chest (needs sb-inventory). |
+| `chest.slots` | `40` | How many slots a chest has (1 to 200), unless staff set it for that home. |
+| `chest.maxWeight` | `0` | The most a chest can hold, in grams. `0` is no limit. |
+| `chest.keysOpen` | `true` | Keyholders can open the chest too, not just the resident. |
+| `chest.keepDays` | `7` | Days of real time someone who lost a home can still collect what was in its chest (0 to 365). `0` is no grace. |
+| `worldBase` | `5200` | Virtual worlds for homes with a private inside are numbered up from here (1 to 1000000). |
+| `letterFrom` | `"Gringotts Wizarding Bank"` | Who the owls about rent and mortgages come from. Up to 60 letters. |
+| `defaultPrice` | `"400g"` | The price of a home in `homes` that doesn't give one. |
+| `defaultRent` | `"12g"` | The rent of a home in `homes` that doesn't give one. |
+| `homes` | `[]` | Homes written into config instead of put up in game. |
+
+Each entry in `homes`:
+
+| Field | What it does |
+| --- | --- |
+| `id` | Required. Lower-case letters, digits, `_` and `-`, up to 32. |
+| `label` | Required. The name on the notice, up to 64 letters. |
+| `spot` | Required. The front door: `{ "area": "Overland", "x": 0, "y": 0, "z": 0 }`. Stand there and use `/getloc`. `area` is `Overland` when left out. |
+| `price`, `rent` | Amounts like `"400g"` or `"12g 8s"`. `0` is not for sale, or not to let. A home needs at least one of the two. |
+| `reach` | How close you have to stand at this home, in cm (50 to 5000). |
+| `door` | One of the game's own doors to lock for real: its id, actor name or asset path. `/homeadmin door` shows the ones nearby. |
+| `inside` | Where "Go inside" arrives: a spot like `spot`, with an optional `yaw`. |
+| `world` | A virtual world for the inside, so several homes can share one set of rooms. Needs `inside`. |
+| `chest` | Where the chest stands. Without one it's opened from just inside the door. |
+| `chestSlots` | How many slots this home's chest has (1 to 200). |
+
+```json
+{
+  "paymentHours": 168,
+  "mortgage": { "deposit": 0.25, "instalments": 12 },
+  "homes": [
+    { "id": "rose_cottage", "label": "Rose Cottage", "spot": { "area": "Overland", "x": 0, "y": 0, "z": 0 }, "price": "650g", "rent": 0 },
+    { "id": "room_above_the_inn", "label": "The Room above the Inn", "spot": { "area": "Overland", "x": 0, "y": 0, "z": 0 }, "price": 0, "rent": "8g" }
+  ]
+}
+```
+
+You only write what you want to change. Anything left out of `mortgage`, `forceEntry` or `chest` keeps its default.

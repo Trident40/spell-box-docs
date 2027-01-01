@@ -141,7 +141,7 @@ waitForSpellBox().then((sb) => {
 
 ## Midnight and gold, everywhere
 
-<p class="lede">Every screen shares one look, so your server feels like one game and not fifteen plugins.</p>
+<p class="lede">Every screen shares one look, so your server feels like one game and not twenty-two plugins.</p>
 
 <div class="shots">
   <figure><img src="/img/login-pin.jpg" alt="The Spell-Box PIN screen" loading="lazy"></figure>

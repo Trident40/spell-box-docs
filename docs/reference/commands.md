@@ -48,6 +48,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/rennervate <id>` | Bring a gravely wounded person round. Healers, or anyone with the right potion when no Healer is on duty. | sb-stmungos |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
+| `/home` | Read the notice on the front door you're standing at: buy, rent, pay, keys, the lock. Holding Left Alt and looking at the door does the same. | sb-housing |
+| `/myhome` | Your [home](/modules/sb-housing) from anywhere: payments, keys and what's owed. Also lists homes you hold a key to. | sb-housing |
 | `/school [timetable\|cup\|record\|staff]` (or **O**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
 | `/timetable` | The planner's timetable. Without the screen: the time at Hogwarts, your section and your next classes in chat, with the slot that's on now marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
@@ -232,6 +234,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
 | `/shopadmin create\|list\|open\|move\|rename\|type\|supplier\|restock\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
+| `/homeadmin create\|list\|info\|move\|inside\|chest\|door\|price\|rent\|rename\|reach\|setowner\|evict\|collect\|goto\|remove` | `admin.housing` | sb-housing |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/gringotts here` | `admin.gringotts` | sb-gringotts |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |

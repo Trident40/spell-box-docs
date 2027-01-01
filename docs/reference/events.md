@@ -182,6 +182,21 @@ Fired by [`sb-shops`](/modules/sb-shops). More on the [shops API page](/api/shop
 | `shop:sold` | `player, shopId, item, count, total` | A player sold something to a shop's "we buy" list. |
 | `shop:deedChanged` | `shopId, owner, previous` | A deed shop changed hands. Citizen ids, `null` for the Ministry. |
 
+## Housing
+
+Fired by [`sb-housing`](/modules/sb-housing). More on the [housing API page](/api/housing#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `housing:movedIn` | `homeId, citizenId, tenure` | A character bought, mortgaged or rented a home, or was handed its deed. `tenure` is `'owned'`, `'mortgage'` or `'rent'`. |
+| `housing:vacated` | `homeId, citizenId, reason` | A home stands empty again, or changed hands. `reason` is `'sold'`, `'transferred'`, `'ended'`, `'evicted'`, `'repossessed'` or `'staff'`. |
+| `housing:paidOff` | `homeId, citizenId` | The last of a mortgage was paid. |
+| `housing:payment` | `homeId, citizenId, amount, ok` | A rent or mortgage payment came due. `ok` false is a missed one. Knuts. |
+| `housing:keyChanged` | `homeId, citizenId, given` | A key was handed out (`given` true) or taken back. |
+| `housing:locked` | `homeId, locked, by, how` | The front door was locked or unlocked. `by` is `null` for a resource; `how` is `'key'`, `'forced'` (Alohomora or the Ministry) or `'system'`. |
+| `housing:entered` | `player, homeId` | Someone walked in through "Go inside". |
+| `housing:left` | `player, homeId` | Someone stepped back outside. |
+
 ## Jobs
 
 Fired by [`sb-jobs`](/modules/sb-jobs#rounds-of-work). `round` is a [`JobRoundInfo`](/api/jobs#tasks-active).

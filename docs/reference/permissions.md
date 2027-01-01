@@ -48,6 +48,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.crime` | `/crimeplace`: put down and remove fences, hidden cauldrons, gather spots and drop points | sb-crime |
 | `admin.stmungos` | `/mungoplace`: put down and remove ward beds, hospital wing beds and the way out. `/mend` | sb-stmungos |
 | `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
+| `admin.housing` | `/homeadmin`: put up, move and take down homes, set prices and rents, hand out deeds and evict; walk into any home and work the lock of any home somebody lives in | sb-housing |
 | `admin.3rdeye` | `/3rdeye list`, `/3rdeye debug` | sb-3rdeye |
 | `admin.gringotts` | `/gringotts here`: prints where you stand as a line for `counters` in `gringotts.json` | sb-gringotts |
 | `admin.lookup` | **Who is this? (staff)** on the 3rd eye: session number, ids, job and purse of the player you're looking at | sb-3rdeye |
