@@ -374,7 +374,7 @@ characters.setOption(key: string, value: unknown): void
 characters.options(): Record<string, unknown>
 ```
 
-Settings the character creator should know about. `sb-school` sets `sorting` and `allowMatureStudents`, plus `sortingQuiz` when the Hat asks questions.
+Settings the character creator should know about. `sb-school` sets `allowMatureStudents` and `sorting` (to `'staff'`). `sb-sorting` sets `sorting` to its own mode, plus `sortingQuiz` when the Hat asks questions in the creator.
 
 ## Money
 

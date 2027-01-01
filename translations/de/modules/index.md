@@ -12,6 +12,7 @@ Spell-Box besteht aus sechzehn Ressourcen. Eine ist der Kern, die anderen fünfz
   <a class="card" href="./sb-login"><b>sb-login</b><span>Das Schlosstor: Anmeldung, Registrierung und das PIN-Feld.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Charakterauswahl und der Spiegel-Editor.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>Die Einteilung, Unterricht, Hauspunkte, Prüfungen und der Abschluss.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>Der Sprechende Hut wählt das Haus per Zufall, mit Fragen oder nach Wunsch. Eine Einkaufsliste ist optional.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Welche Zauber jeder Charakter kennt, und das Sperren der übrigen.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Dienst, Lohn, die Jobbörse des Ministeriums und Chefs.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>Die Bank: Einzahlungen, Abhebungen, Überweisungen, Kontoauszüge.</span></a>
@@ -35,6 +36,7 @@ Alles außer `sb-core` ist optional, und die anderen sind so geschrieben, dass s
 | `sb-login` | Die Anmeldeseite. | Setz auch `accounts.login` in `core.json` auf `false`, sonst haben Spieler nichts, womit sie sich anmelden können. |
 | `sb-characters` | Charakterauswahl und den Editor. | Du brauchst *irgendetwas*, um einen Charakter zu wählen. Schreib dein eigenes gegen `sb.characters`. |
 | `sb-school` | Alles rund um Hogwarts. | Setz `characters.startingStage` auf `"graduate"` für einen Server nur für Erwachsene. |
+| `sb-sorting` | Der Sprechende Hut, `/sort`, `/supplies` | Neue Schüler haben noch kein Haus. Nutze `/sortplayer` oder eine eigene Zeremonie. |
 | `sb-spells` | Das Verfolgen und Sperren von Zaubern. | Jeder kann alles zaubern, und der Unterricht bringt keine Zauber mehr bei. |
 | `sb-jobs` | Dienst, Lohn, die Jobbörse, Chef-Werkzeuge. | Jobs gibt es als Daten weiterhin im Kern, `player.setJob` funktioniert also noch. |
 | `sb-gringotts` | Bankbefehle und Schalterseite. | Die Guthaben in den Verliesen bleiben erhalten, nur der Schalter fehlt. |

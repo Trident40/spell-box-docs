@@ -12,6 +12,7 @@ Spell-Box consta de dieciséis recursos. Uno es el núcleo y los otros quince fu
   <a class="card" href="./sb-login"><b>sb-login</b><span>La puerta del castillo: inicio de sesión, registro y el teclado del PIN.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>La selección de personaje y el creador del espejo.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>La Selección, las clases, los puntos de casa, los exámenes y la graduación.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>El Sombrero Seleccionador asigna casa al azar, con preguntas o por elección. Puedes exigir la compra de material escolar.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Qué hechizos conoce cada personaje, y el bloqueo del resto.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Servicio, sueldos, el tablón de empleo del Ministerio y los jefes.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>El banco: ingresos, retiradas, transferencias, extractos.</span></a>
@@ -35,6 +36,7 @@ Todo excepto `sb-core` es opcional, y los demás están escritos para apañárse
 | `sb-login` | La página de inicio de sesión. | Pon también `accounts.login` a `false` en `core.json`, o los jugadores no tendrán dónde iniciar sesión. |
 | `sb-characters` | La selección de personaje y el creador. | Necesitas *algo* para elegir personaje. Escribe el tuyo con `sb.characters`. |
 | `sb-school` | Todo lo de Hogwarts. | Pon `characters.startingStage` a `"graduate"` para un servidor solo de adultos. |
+| `sb-sorting` | El Sombrero Seleccionador, `/sort`, `/supplies` | Los alumnos llegan sin casa. Usa `/sortplayer` o una ceremonia propia. |
 | `sb-spells` | El seguimiento y los bloqueos de hechizos. | Todo el mundo puede lanzarlo todo, y las lecciones dejan de enseñar hechizos. |
 | `sb-jobs` | El servicio, los sueldos, el tablón de empleo, las herramientas de jefe. | Los trabajos siguen existiendo como datos en el núcleo, así que `player.setJob` sigue funcionando. |
 | `sb-gringotts` | Los comandos del banco y la página del mostrador. | Los saldos de las cámaras siguen ahí, pero no hay mostrador al que acudir. |

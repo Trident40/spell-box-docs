@@ -67,11 +67,12 @@ That's it. Slot limits, name checks, the Sorting, starting money and saving all 
 
 ### What the creator should know
 
-`sb.characters.options()` returns settings other modules have published for the creator. `sb-school` sets two:
+`sb.characters.options()` returns settings other modules have published for the creator. `sb-school` and `sb-sorting` set two between them:
 
 ```ts
 const { sorting, allowMatureStudents } = sb.characters.options();
-// sorting: 'random' | 'quiz' | 'choice' | 'staff'
+// sorting: 'random' | 'quiz' | 'choice' (sb-sorting sorts in the creator)
+//        | 'arrival' (the Hat is waiting in game) | 'staff' (no sb-sorting: a professor sorts them)
 ```
 
 So your creator can show a house picker only when the server's set to `choice`.
@@ -80,7 +81,7 @@ With `quiz` there's a third setting, `sortingQuiz`, holding the names of two cal
 
 ```ts
 const { sortingQuiz } = sb.characters.options();
-// { ask: 'sb-school:sorting:quiz', answer: 'sb-school:sorting:answer' }
+// { ask: 'sb-sorting:quiz', answer: 'sb-sorting:answer' }
 
 // from your client script
 const paper = await core.callbacks.trigger(sortingQuiz.ask);
@@ -107,7 +108,7 @@ sb.characters.onCreate((draft, input) => {
 
 Hooks run in order, before the character is saved. Return a string to refuse with that message, or return the draft. They can be `async`.
 
-This is exactly how `sb-school` sorts new characters and enrols them in first-year classes. It doesn't have special access. It's a hook.
+This is exactly how `sb-sorting` sorts new characters and `sb-school` enrols them in first-year classes. It doesn't have special access. It's a hook.
 
 ## Exporting an API of your own
 

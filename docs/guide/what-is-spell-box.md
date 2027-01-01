@@ -28,7 +28,8 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-ui`](/modules/sb-ui) | The HUD (health, breath, purse, location, clock and the lesson that's on), notifications, menus, text input and progress bar. |
 | [`sb-login`](/modules/sb-login) | The full-screen sign-in, registration and PIN screen. |
 | [`sb-characters`](/modules/sb-characters) | Character select and the looking-glass creator. |
-| [`sb-school`](/modules/sb-school) | Hogwarts: the Sorting, classes, exams, house points and graduation. |
+| [`sb-school`](/modules/sb-school) | Hogwarts: classes, exams, house points and graduation. |
+| [`sb-sorting`](/modules/sb-sorting) | The Sorting Hat: random, by its questions or by choice, with an optional school supplies list. Leave it out for your own ceremony. |
 | [`sb-spells`](/modules/sb-spells) | Which spells each character knows, and locking the ones they don't. |
 | [`sb-jobs`](/modules/sb-jobs) | Duty and wages, the Ministry job board, and bosses running their workplace. |
 | [`sb-gringotts`](/modules/sb-gringotts) | The bank: deposits, withdrawals, transfers between vaults, statements. |

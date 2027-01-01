@@ -240,7 +240,7 @@ Fires `player:stageChanged`.
 setHouse(house: House): void
 ```
 
-Sets the house on the character and on the game's own player. Fires nothing: `sb-school` is what fires `player:sorted`.
+Sets the house on the character and on the game's own player. Fires nothing: use [`getSchool().sort`](/api/school#sort), which also fires `player:sorted`.
 
 ### `player.updateSchool`
 

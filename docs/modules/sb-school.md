@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Hogwarts. Every new character arrives as a first year and gets sorted. From there it's a living school day: bells, classes in real classrooms, lunch in the Great Hall, curfew in your common room. Along the way students pick up spells, house points, O.W.L.s and N.E.W.T.s, then graduate into adult life.
+Hogwarts. Every new character arrives as a first year. From there it's a living school day: bells, classes in real classrooms, lunch in the Great Hall, curfew in your common room. Along the way students pick up spells, house points, O.W.L.s and N.E.W.T.s, then graduate into adult life.
 
 School is the opening chapter, not the whole book. Out of the box a student gets through all seven years in about 8 to 10 hours of play, which is a day or two for most people. Every bit of that pacing is in the config.
 
@@ -12,38 +12,20 @@ Exam results stick with the character as their [Hogwarts record](#hogwarts-recor
 Leave this resource out and set `characters.startingStage` to `"graduate"` in `sb-core`'s `core.json`. Everyone starts as an adult.
 :::
 
-## The Sorting Hat's questions
+## The Sorting
 
-Out of the box the Hat just decides (`"sorting": "random"`). Set `"sorting": "quiz"` in `school.json` and it asks first: a handful of questions in the character creator, then it calls the house the answers point to. Nobody sees their house until that moment.
+The school keeps each student's house, but it doesn't choose it. New students arrive unsorted, and one of three things sorts them:
 
-The questions live in `config/sorting.json`, written on first boot with eight to get you started. Each one looks like this:
+- **[`sb-sorting`](/modules/sb-sorting), the Sorting Hat.** At random, by the Hat's questions or by the student's own choice, in the character creator or in game, with an optional school supplies list to buy first. Run it and you don't have to think about any of this.
+- **Staff**, in person, with `/sortplayer <id> <house>`. Lovely for a proper ceremony.
+- **Your own resource.** `getSchool().sort(player, house)` is the whole Sorting as far as the school is concerned, and `player:needsSorting` fires each time an unsorted student's character loads. See [Your own Sorting ceremony](/modules/sb-sorting#your-own-sorting-ceremony).
 
-```json
-{
-  "id": "table",
-  "question": "Four things sit on a table. Which do you reach for?",
-  "answers": [
-    { "text": "A sword with a nicked blade", "houses": { "Gryffindor": 1 } },
-    { "text": "A warm loaf, enough to share", "houses": { "Hufflepuff": 1 } },
-    { "text": "A book with no title", "houses": { "Ravenclaw": 1 } },
-    { "text": "A silver ring that fits perfectly", "houses": { "Slytherin": 1 } }
-  ]
-}
-```
+Until they have a house a student has no common room and earns no house points, but they can go to class.
 
-- `id` is a short name of your own (lower case letters, numbers and `_`). It has to be unique.
-- `answers` takes 2 to 6. `houses` is how many points an answer is worth to each house, so one answer can lean two ways: `{ "Gryffindor": 2, "Slytherin": 1 }`.
-- Most points at the end wins. If two houses are level at the top, the Hat picks between those two.
+::: warning Updating from 0.2.38 or older
+The Sorting Hat used to live here. `sorting` and `sortingQuiz` in `school.json` and the questions in `config/sorting.json` aren't read by `sb-school` any more: add the `sb-sorting` folder and it [takes them over](/modules/sb-sorting#updating-from-0-2-38-or-older) on its first start. Without it, new students arrive unsorted and the log tells you so.
+:::
 
-`sortingQuiz.questions` in `school.json` is how many each new character is asked (6 by default), drawn at random from the file, so two players rarely get the same sitting. Write as many as you like.
-
-A few things worth knowing:
-
-- The scoring stays on the server. The page only ever gets the questions and the answers, never which house an answer leans towards, and the house a character gets is the one the Hat called.
-- If your file gives a house no answers at all, sb-school refuses to start and tells you which house, rather than quietly never sorting anyone there.
-- The shipped questions come in all twelve languages. A question you rewrite shows as you wrote it.
-- Graduates made with `allowMatureStudents` sit the questions too. It's how the Hat remembers which house they were in.
-- A character made without the creator (`/newchar` in chat) skips the questions and the Hat decides on its own.
 ## The school planner
 
 Press **O** (or type `/school`) and the school planner opens. It's one screen for everything players used to read out of the chat, with four pages:
@@ -329,9 +311,6 @@ The subject ids are the ones jobs use in their requirements, so `"newts": { "def
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `school` | `"auto"` | Who runs the school. `auto`: the settings below are used as written (out of the box, a school that runs itself). `staff`: professors and staff run it. Classes only happen when someone teaches them, and years, exams and graduation wait for staff. It switches `day.autoLessons` off, `progression.mode` to `staff`, and `progression.autoExams` and `autoGraduate` off, whatever those four say. |
-| `sorting` | `"random"` | `random`: the Hat decides on creation. `quiz`: the Hat asks [its questions](#the-sorting-hat-s-questions) in the creator and decides from the answers. `choice`: players pick in the creator. `staff`: a professor sorts them with `/sortplayer`. |
-| `sortingQuiz.questions` | `6` | With `quiz`: how many questions each new character gets, drawn at random from `sorting.json`. `0` asks all of them. |
-| `sortingQuiz.shuffle` | `true` | With `quiz`: a different order every time, answers too. |
 | `allowMatureStudents` | `false` | Lets new characters skip school and start as graduates. |
 | `studentAllowance` | `"5s"` | Pocket money for students... |
 | `allowanceMinutes` | `15` | ...paid this often. |
@@ -398,7 +377,6 @@ A fixed timetable extra looks like this. Add `years` for a class only some years
 | `/study <subject>` | Students: catch up on a lesson in the library. |
 | `/leaveschool confirm` | Students, from year 5: leave Hogwarts early. |
 | `/subjects`, `/enroll <subject>` | Students: see and join classes. |
-| `/sort <house>` | Students, only with `"sorting": "choice"`. |
 | `/showrecord <id>` | Anyone: hand someone your Hogwarts record. |
 | `/transcript <id>` | Staff, job bosses, and on-duty `transcripts.readers`. |
 | `/outofbed` | Prefects and `school.teach`: who's out after curfew. |

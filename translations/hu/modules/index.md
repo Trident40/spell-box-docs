@@ -12,6 +12,7 @@ A Spell-Box tizenhat erőforrásból áll. Az egyik a mag, a másik tizenöt err
   <a class="card" href="./sb-login"><b>sb-login</b><span>A kastélykapu: bejelentkezés, regisztráció és a PIN-billentyűzet.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Karakterválasztás és a tükrös szerkesztő.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>A beosztás, órák, házpontok, vizsgák és ballagás.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>A Teszlek Süveg sorsolással, kérdésekkel vagy a diák választása szerint oszt be. A tanszerek beszerzése kötelezővé tehető.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Melyik karakter milyen varázslatokat ismer, és a többi zárolása.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Szolgálat, bér, a Minisztérium állásbörzéje és a főnökök.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>A bank: befizetés, felvétel, átutalás, kivonatok.</span></a>
@@ -35,6 +36,7 @@ A `sb-core` kivételével minden opcionális, és a többi úgy van megírva, ho
 | `sb-login` | A bejelentkezési oldalt. | A `core.json`-ban az `accounts.login` értékét is állítsd `false`-ra, különben a játékosoknak nem lesz mivel bejelentkezniük. |
 | `sb-characters` | A karakterválasztást és a szerkesztőt. | *Valami* kell a karakter kiválasztásához. Írd meg a sajátodat a `sb.characters` használatával. |
 | `sb-school` | Mindent, ami Roxfort. | Csak felnőtteknek szóló szerverhez állítsd a `characters.startingStage` értékét `"graduate"`-re. |
+| `sb-sorting` | A Teszlek Süveg, `/sort`, `/supplies` | A diákok ház nélkül érkeznek. Használd a `/sortplayer` parancsot vagy saját ceremóniát. |
 | `sb-spells` | A varázslatok nyilvántartását és zárolását. | Mindenki mindent elvarázsolhat, és az órák nem tanítanak varázslatokat. |
 | `sb-jobs` | A szolgálatot, a bért, az állásbörzét és a főnöki eszközöket. | A munkák adatként továbbra is léteznek a magban, így a `player.setJob` működik. |
 | `sb-gringotts` | Banki parancsok és a bankpult oldala. | A széfszámlák egyenlege megmarad, csak a pult hiányzik. |

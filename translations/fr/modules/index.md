@@ -12,6 +12,7 @@ Spell-Box compte seize ressources. L’une forme le cœur et les quinze autres s
   <a class="card" href="./sb-login"><b>sb-login</b><span>La grille du château : connexion, inscription et pavé du code PIN.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Le choix du personnage et le miroir pour le créer.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>La Répartition, les cours, les points de maison, les examens et la remise des diplômes.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>Le Choixpeau répartit les élèves au hasard, par questionnaire ou selon leur choix. Tu peux exiger des fournitures.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Les sorts que connaît chaque personnage, et le verrouillage des autres.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Le service, les salaires, le tableau des emplois du Ministère et les patrons.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>La banque : dépôts, retraits, virements, relevés.</span></a>
@@ -35,6 +36,7 @@ Tout sauf `sb-core` est facultatif, et les autres sont écrits pour s’en sorti
 | `sb-login` | La page de connexion. | Mets aussi `accounts.login` à `false` dans `core.json`, sinon les joueurs n’auront rien pour se connecter. |
 | `sb-characters` | Le choix du personnage et l’éditeur. | Il te faut *quelque chose* pour choisir un personnage. Écris le tien avec `sb.characters`. |
 | `sb-school` | Tout ce qui touche à Poudlard. | Mets `characters.startingStage` à `"graduate"` pour un serveur réservé aux adultes. |
+| `sb-sorting` | Le Choixpeau, `/sort`, `/supplies` | Les élèves arrivent sans maison. Utilise `/sortplayer` ou ta propre cérémonie. |
 | `sb-spells` | Le suivi et le verrouillage des sorts. | Tout le monde peut tout lancer, et les cours n’apprennent plus de sorts. |
 | `sb-jobs` | Le service, les salaires, le tableau des emplois, les outils des patrons. | Les métiers existent toujours en tant que données dans le cœur, donc `player.setJob` marche toujours. |
 | `sb-gringotts` | Commandes bancaires et page du guichet. | Les soldes des coffres subsistent, seul le guichet disparaît. |

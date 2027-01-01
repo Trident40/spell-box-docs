@@ -78,7 +78,8 @@ These work before you've picked a character. So do `/help`, `/id`, `/language`, 
 | `/practice [spell]` | Practise a spell you've had the theory for. |
 | `/study <subject>` | Catch up on a lesson in the library. |
 | `/leaveschool confirm` | Leave Hogwarts early (from year 5). |
-| `/sort <house>` | Choose your house, on servers with `"sorting": "choice"`. |
+| `/sort` | Sit under the Sorting Hat, while you're unsorted ([sb-sorting](/modules/sb-sorting)). Where students choose, `/sort <house>` works too. |
+| `/supplies` | Your school supplies list and what you're carrying ([sb-sorting](/modules/sb-sorting)). |
 
 ### Prefects
 

@@ -4,6 +4,13 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ## Next release
 
+### New
+
+- **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
+- **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
+- **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
+- **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
+
 ### Changed
 
 **[sb-characters](/modules/sb-characters#waking-up)**
@@ -12,13 +19,20 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 - **A move that doesn't land is made again.** If the game can't finish the move across the map, the open world is loaded with you standing on your spot instead of leaving you where you were.
 - The server console says how long each wake-up took, and warns about any over 20 seconds.
 
+**[sb-school](/modules/sb-school)**
+
+- The school no longer sorts anybody itself. `sorting` and `sortingQuiz` in `school.json` and `config/sorting.json` aren't read any more; `/sort` moved to `sb-sorting`.
+- The quiz callbacks the character creator calls are now `sb-sorting:quiz` and `sb-sorting:answer`. Creators that read the names from `sb.characters.options().sortingQuiz` need no change.
+
 ### Fixed
 
 - **Clothes bought at a clothier could get stuck on you** ([sb-inventory](/modules/sb-inventory), [sb-shops](/modules/sb-shops)). After a server restart, a piece from a shop's price list that isn't in `wardrobe.json` wasn't an item again until somebody opened that shop. Anyone already wearing one couldn't take it off or drop it, and was told their satchel was full when it wasn't. Shops now make every piece on their price lists an item as they start, and the satchel knows the game's clothing by itself, so a worn piece can always come off. "Your satchel is full" is only said when it is.
 
 ### Do I need to change my config?
 
-No. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+
+Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 
 ## 0.2.38
 

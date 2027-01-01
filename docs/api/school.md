@@ -20,7 +20,9 @@ Most of these return a [`Result`](/api/#reading-these-pages): `{ ok: true }` or 
 sort(player: SpellBoxPlayer, house: 'Gryffindor' | 'Hufflepuff' | 'Ravenclaw' | 'Slytherin', force?: boolean): Result
 ```
 
-Applies a house from the Sorting. It works once per character, unless you pass `force` for a staff re-sort. Fires `player:sorted`.
+Puts a student in a house: on the character and on the game's own player. It works once per character, unless you pass `force` for a staff re-sort. Fires `player:sorted`.
+
+This is the whole Sorting as far as the school is concerned. [`sb-sorting`](/modules/sb-sorting) calls it, staff's `/sortplayer` calls it, and so can [a ceremony of your own](/modules/sb-sorting#your-own-sorting-ceremony).
 
 ```ts
 school?.sort(player, 'Ravenclaw');
@@ -305,6 +307,7 @@ if (!(await school?.planner.open(player, 'cup'))) {
 | Event | Arguments |
 | --- | --- |
 | `player:sorted` | `player, house` |
+| `player:needsSorting` | `player` |
 | `player:lessonPassed` | `player, subject, lessonId, practised` |
 | `player:examRecorded` | `player, kind, subject, grade` |
 | `player:yearAdvanced` | `player, year` |

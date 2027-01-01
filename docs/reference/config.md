@@ -19,10 +19,11 @@ Every config file in Spell-Box, and every field in them.
 | [`gangs.json`](#gangs-json) | sb-core | The gang list |
 | [`creator.json`](#creator-json) | sb-characters | The character screen's camera and scene |
 | [`spawns.json`](#spawns-json) | sb-characters | Where players can wake up after picking a character |
-| [`school.json`](#school-json) | sb-school | Sorting, the school day, pacing, points, records |
+| [`school.json`](#school-json) | sb-school | The school day, pacing, points, records |
 | [`places.json`](#places-json) | sb-school | Where the classrooms, Great Hall, library and common rooms are |
 | [`subjects.json`](#subjects-json) | sb-school | Subjects and their lessons |
-| [`sorting.json`](#sorting-json) | sb-school | The Sorting Hat's questions, for `"sorting": "quiz"` |
+| [`sorting.json`](#sorting-json) | sb-sorting | How and when the Sorting Hat sorts, and the school supplies list |
+| [`questions.json`](#questions-json) | sb-sorting | The Sorting Hat's questions, for `"mode": "quiz"` |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks and starter spells |
 | [`spells.json`](#spells-json) | sb-spells | Spell locks, starter spells and the spellbook key |
 | [`menu.json`](#menu-json) | sb-menu | The quick menu's key, hidden entries and your own entries |
@@ -359,8 +360,6 @@ The full list, with what each one does, is on the [sb-school page](/modules/sb-s
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `school` | `"auto"` | Who runs the school. `auto`: the settings below are used as written (out of the box, a school that runs itself). `staff`: professors and staff run it. Classes only happen when someone teaches them, and years, exams and graduation wait for staff. It switches `day.autoLessons` off, `progression.mode` to `staff`, and `progression.autoExams` and `autoGraduate` off, whatever those four say. |
-| `sorting` | `"random"` | `random`, `quiz`, `choice` or `staff`. |
-| `sortingQuiz.questions` | `6` | With `quiz`: questions asked per character, drawn from [`sorting.json`](#sorting-json). `0` is all of them. |
 | `progression.classesPerYear` | `4` | Classes before a student moves up a year. All seven years take about 8 to 10 hours of play. |
 | `progression.mode` | `"auto"` | `staff` to move students up only with `/advanceyear`. |
 | `progression.leaveFromYear` | `5` | When `/leaveschool` opens. `0` turns it off. |
@@ -427,7 +426,20 @@ The subject's key (`charms`) is its id. That's what goes in timetables, in job r
 
 ### sorting.json
 
-The Sorting Hat's questions, used when `school.json` has `"sorting": "quiz"`. A list of questions:
+In `sb-sorting`. How the Sorting Hat sorts. The full write-up is on the [sb-sorting page](/modules/sb-sorting).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `mode` | `"random"` | `random`, `quiz`, `choice` or `off` (this resource sorts nobody). |
+| `when` | `"creation"` | `creation`: in the character creator. `arrival`: in game with `/sort`. |
+| `quiz.questions` | `6` | With `quiz`: questions asked per sitting, drawn from [`questions.json`](#questions-json). `0` is all of them. |
+| `quiz.shuffle` | `true` | With `quiz`: a different order every time, answers too. |
+| `supplies.required` | `false` | Nobody is sorted until they carry everything in `supplies.items`. Sorting then happens in game. |
+| `supplies.items` | quill, parchment, ink bottle | `{ "item": "<name>", "count": 1 }` each. |
+
+### questions.json
+
+In `sb-sorting`. The Sorting Hat's questions, used when `sorting.json` has `"mode": "quiz"`. A list of questions:
 
 | Setting | What it does |
 | --- | --- |
@@ -436,7 +448,7 @@ The Sorting Hat's questions, used when `school.json` has `"sorting": "quiz"`. A 
 | `answers` | 2 to 6 answers, each with `text` and `houses`. |
 | `answers[].houses` | Points the answer gives each house, like `{ "Ravenclaw": 1 }`. Most points wins. |
 
-More on how it plays on the [sb-school page](/modules/sb-school#the-sorting-hat-s-questions).
+More on how it plays on the [sb-sorting page](/modules/sb-sorting#the-sorting-hat-s-questions).
 
 ### places.json
 
