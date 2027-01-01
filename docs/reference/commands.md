@@ -233,6 +233,8 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/jobpoint add <job> <pool> [name]`, `/jobpoint remove <job> <pool> <id>`, `/jobpoint list [job] [pool]` | `admin.jobs` | sb-jobs |
 | `/getloc [note]` | `admin.getloc` | sb-admin |
 | `/noclip` | `admin.noclip` | sb-admin |
+| `/doors [metres]` | `admin.doors` | sb-admin |
+| `/door unlock\|lock\|reset <number>`, `/door held`, `/door area <lock id> open\|shut\|reset` | `admin.doors` | sb-admin |
 | `/creatorspot` | `admin.creator` | sb-characters |
 | `/spawnspot add <id> <name>\|remove <id>\|list` | `admin.spawns` | sb-characters |
 | `/givexp <id> <amount> [reason]` | `admin.leveling` | sb-leveling |

@@ -213,6 +213,10 @@ Every permission sb-admin uses is on the [permissions page](/reference/permissio
 | `/charselect <id>` | `admin.character` |
 | `/getloc [note]` | `admin.getloc` |
 | `/noclip` | `admin.noclip` |
+| `/doors [metres]` | `admin.doors` |
+| `/door unlock\|lock\|reset <number>` | `admin.doors` |
+| `/door held` | `admin.doors` |
+| `/door area <lock id> open\|shut\|reset` | `admin.doors` |
 | `/report [id] <what happened>` | everyone |
 
 Money given, taken or set by staff goes in the money log marked as an admin grant, removal or set, so it's easy to tell apart from what players earned.
@@ -230,6 +234,32 @@ Prints where you stand and which way you face, written the way Spell-Box configs
 ```
 
 It's on your clipboard straight away, and it goes in the server console too, with your note if you gave one. So you can walk round marking spots (`/getloc owlery door`, `/getloc three broomsticks bar`) and copy them out of the log later.
+
+### `/doors` and `/door` {#doors}
+
+Players join without a story save, so every door the story would have opened is locked for all of them. The Hogwarts kitchens are usually the first one people find. These two commands let staff fix that from inside the game.
+
+Stand at the door and type `/doors`. You get a numbered list of the game's doors within 15 metres, nearest first, with whether each one is locked:
+
+```
+1. BP_KitchenDoor_C_2, 1.5 m, locked (Alohomora level 2)
+2. BP_Door_Pantry, 7.3 m, unlocked
+```
+
+The names are the game's own and will look different on your server. `/doors 40` looks further, up to 60 metres. Then:
+
+| Command | What it does |
+| --- | --- |
+| `/door unlock 1` | Unlocks door 1 for everyone |
+| `/door lock 1` | Locks it for everyone. Only doors that carry a lock can be locked |
+| `/door reset 1` | Hands it back to the game |
+| `/door held` | Everything staff are holding, and who set it |
+
+What you choose is saved in the database (`sb_admin_doors`) and put back every time the server starts, and it goes in the staff log. `/door reset` also takes the door's full id as `/door held` prints it, so you don't have to walk back to it.
+
+A few places are shut by one of the game's area locks and not by a lock on the door itself, so `/doors` shows nothing to unlock there. If you know the lock's id, `/door area <lock id> open` opens it for everyone online and everyone who joins later. `shut` closes it, and `reset` stops holding it (players get the game's own setting back the next time they join).
+
+Doors that belong to a home in [sb-housing](/modules/sb-housing) are left alone. The home's keys decide those.
 
 ## Server console
 

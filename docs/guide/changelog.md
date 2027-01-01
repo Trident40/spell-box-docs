@@ -2,6 +2,12 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## Next release
+
+### New
+
+- **Staff can unlock the game's doors.** Players join without a story save, so doors the story would have opened (the Hogwarts kitchens, for one) stay locked for everybody. Stand at the door, type `/doors` for a numbered list of what's near, then `/door unlock 1`. It's unlocked for everyone and stays that way after restarts. `/door lock`, `/door reset` and `/door held` do what they say, and `/door area` handles the few places the game shuts with an area lock. New permission: `admin.doors`. [More](/modules/sb-admin#doors).
+
 ## 0.2.39
 
 The New Years Update. Eight new optional modules: St Mungo's Healers, homes in Hogsmeade, Herbology and Potions, the Daily Prophet, trials before the Wizengamot, two-way mirrors, Ministry licences, and the Sorting Hat as a resource of its own. Each one is its own folder. Run the ones you want and leave the rest out.
