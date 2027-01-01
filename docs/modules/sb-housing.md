@@ -47,6 +47,8 @@ Changing things later:
 
 | Command | Does |
 | --- | --- |
+| `/homeadmin settlements` | List paused payments |
+| `/homeadmin settle <id> <reference> paid` or `unpaid` | Apply or discard the paused change after checking the ledger |
 | `/homeadmin list`, `info <id>` | Every home on one line each, or one home in detail: spots, door, keys, next payment, what's owed |
 | `/homeadmin move <id>` | Moves the front door to where you stand |
 | `/homeadmin inside <id> [private\|shared\|none]` | Where "Go inside" arrives. `shared` is the default. `none` takes it away |
@@ -126,7 +128,13 @@ One character can hold `maxHomes` homes at once (1 by default), counting bought,
 
 Mortgage arrears are part of the remaining balance. Paying the final arrears clears the mortgage. The papers show whether either account can cover the payment.
 
-If a wallet operation has an uncertain outcome, the server logs a settlement reference and pauses further transactions for that home. Reconcile the saved settlement in `sb_home_state` with the wallet ledger and the deed before clearing it with the server stopped. Never repeat a payment on the strength of a missing reply.
+If the server loses a wallet reply, it pauses that home. A staff member with `admin.housing` can resolve it without restarting or editing the database.
+
+1. Run `/homeadmin settlements`. Each entry shows the home, reference, action, payer, account and amount. A transfer also shows the recipient.
+2. Check the wallet ledger. For a transfer, verify the buyer's debit and the seller's credit together. For a sale back to the Ministry, verify the former resident's credit. Leave the home paused if either side is unclear.
+3. Run `/homeadmin settle <id> <reference> paid` to apply the recorded housing change, or use `unpaid` to discard it if the payment never happened or was fully reversed. Neither option moves money. Normal collection resumes after resolution, so an unpaid instalment can still fall due.
+
+The server logs each command. A stale reference cannot clear a later pause. Older records may lack the original terms. If the server cannot reconstruct them, the home stays paused.
 
 Payments come out of the **vault**, never the purse, and they're taken whether the resident is in play or not. The server checks once a minute for payments that have come due.
 
