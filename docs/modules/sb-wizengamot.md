@@ -34,11 +34,17 @@ Every power is a grade number in `config/court.json`, so you can move them. Offi
 
 If the accused never turns up, the bench can hear the case without them after `session.absentAfterMinutes`. They can only be cautioned or fined that way, and a warrant can go out with the verdict.
 
+Where staff have marked a bench, the judge must be within the courtroom radius and the server must be able to locate them. Only one hearing can use a room at a time.
+
 If the presiding member leaves mid-hearing, the court adjourns and the case goes back on the list.
 
 ## Appeals
 
 Anyone with a conviction less than `appeals.days` old can appeal it once, from the court screen or with `/appeal <case reference> <why>`. It costs `appeals.fee`. Only a member with the `overturn` power (the Chief Warlock) can hear it. If the conviction is overturned the Auror record is pardoned, they walk free if that case is holding them, and the fine is paid back to their vault (`appeals.refundFines`).
+
+Two people filing against the same conviction at once can open only one appeal. The court charges the filing fee once.
+
+If a charge, pardon, refund or warrant has an uncertain outcome, use the logged case reference to compare the court audit with the Auror and payment records. The court holds interrupted decisions for review so another ruling cannot repeat an effect. On upgrade, the court keeps the first decided appeal for each conviction, or the first filing if none has been decided. It flags duplicates for fee review and closes any unresolved duplicates.
 
 ## Setting up the courtroom
 

@@ -48,6 +48,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### Fixed
 
+- **Wizengamot** prevents duplicate appeal fees and overlapping hearings in one room, checks attendance at the bench and keeps private drafts inside the current court screen.
+
 - **Potions** protects crops and batches against duplicate collection after interrupted saves, asks before discarding and refreshes first-pick access when the timer ends.
 
 - **Housing** caps mortgage arrears at the unpaid balance, protects deed payments and keeps each former resident’s chest collection window open independently.
