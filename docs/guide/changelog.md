@@ -8,6 +8,10 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 - **Housing** staff can list paused payments and apply or discard a recorded change with `/homeadmin` after checking the ledger.
 
+### Fixed
+
+- **Shops** checks that goods are returned when a seller's payout fails. It retries payment only for missing goods and logs a reference if staff need to check the balance.
+
 ## 0.2.39
 
 The New Years Update. Eight new optional modules: St Mungo's Healers, homes in Hogsmeade, Herbology and Potions, the Daily Prophet, trials before the Wizengamot, two-way mirrors, Ministry licences, and the Sorting Hat as a resource of its own. Each one is its own folder. Run the ones you want and leave the rest out.
