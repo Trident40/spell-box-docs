@@ -61,8 +61,8 @@ features:
       src: /glyphs/box.svg
       width: 48
       height: 48
-    title: Twenty-one resources, not one blob
-    details: A core and twenty modules that only talk through the public API. Swap any of them for your own.
+    title: Twenty-two resources, not one blob
+    details: A core and twenty-one modules that only talk through the public API. Swap any of them for your own.
     link: /modules/
     linkText: The modules
   - icon:
