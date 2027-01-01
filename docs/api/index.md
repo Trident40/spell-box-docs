@@ -30,6 +30,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getAuror()`](/api/auror) | Server | `sb-auror`, or `undefined` |
 | [`getWizengamot()`](/api/wizengamot) | Server | `sb-wizengamot`, or `undefined` |
 | [`getCrime()`](/api/crime) | Server | `sb-crime`, or `undefined` |
+| [`getStMungos()`](/api/stmungos) | Server | `sb-stmungos`, or `undefined` |
 | [`getAdmin()`](/api/admin) | Server | `sb-admin`, or `undefined` |
 | [`getMenu()`, `onMenu()`](/api/menu) | Server | `sb-menu` (the quick menu), or `undefined` |
 | [`coins`, `formatCoins`, ...](/api/money) | Both | Galleons, Sickles and Knuts |
