@@ -7,6 +7,11 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### New
 
 - **Staff can unlock the game's doors.** Players join without a story save, so doors the story would have opened (the Hogwarts kitchens, for one) stay locked for everybody. Stand at the door, type `/doors` for a numbered list of what's near, then `/door unlock 1`. It's unlocked for everyone and stays that way after restarts. `/door lock`, `/door reset` and `/door held` do what they say, and `/door area` handles the few places the game shuts with an area lock. New permission: `admin.doors`. [More](/modules/sb-admin#doors).
+- **Housing** staff can list paused payments and apply or discard a recorded change with `/homeadmin` after checking the ledger.
+
+### Fixed
+
+- **Shops** checks that goods are returned when a seller's payout fails. It retries payment only for missing goods and logs a reference if staff need to check the balance.
 
 ## 0.2.39
 
