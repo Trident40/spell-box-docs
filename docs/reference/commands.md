@@ -133,7 +133,7 @@ From [sb-wizengamot](/modules/sb-wizengamot). What each rank can do is on [its p
 
 | Command | Does |
 | --- | --- |
-| `/court` (or **F4**) | Open the court screen: the court list, your own cases, judgments. Members, advocates and officers get their own pages. Open to everyone, students included. |
+| `/court` (or **U**) | Open the court screen: the court list, your own cases, judgments. Members, advocates and officers get their own pages. Open to everyone, students included. |
 | `/appeal <case reference> <why>` | Appeal one of your convictions to the Chief Warlock. |
 | `/order` | Presiding member: call the courtroom to order. |
 
@@ -275,7 +275,7 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **B** | Open the [spellbook](/modules/sb-spells#the-spellbook). Inside, ↑ ↓ change chapter, ← → filter, typing searches. | Controls, or `key` in `spells.json` |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
 | **O** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
-| **F4** | Open the [court screen](/modules/sb-wizengamot). Inside, 1 to 5 switch pages and Esc goes back. | Controls, or `key` in `court.json` |
+| **U** | Open the [court screen](/modules/sb-wizengamot). Inside, 1 to 5 switch pages and Esc goes back. | Controls, or `key` in `court.json` |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 6 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Y** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
 | **Space** | While tied up: struggle against the ropes. | |

@@ -779,7 +779,7 @@ Money is written [the usual way](#writing-money).
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `key` | `"f4"` | Opens the court screen. Players can move it in Controls. F9 and F12 can't be used. |
+| `key` | `"u"` | Opens the court screen. Players can move it in Controls. F9 and F12 can't be used. |
 | `dutyRequired` | `true` | Members and advocates only have their powers while on duty. |
 | `court.job` | `"wizengamot"` | The job that sits on the bench. |
 | `court.powers` | `record` 0, `prosecute` 1, `preside` 2, `overturn` 3 | The lowest grade of that job that gets each power. |
