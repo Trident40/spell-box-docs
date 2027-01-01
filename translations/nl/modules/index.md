@@ -1,5 +1,5 @@
 ---
-source: 5764874c81
+source: 4abad7a456
 ---
 
 # De modules
@@ -21,6 +21,7 @@ Spell-Box bestaat uit zestien resources. Eén is de kern, en de andere vijftien 
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Borden, posters en live borden overal in de wereld, door het team geplaatst met een spookcontour.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Schrijf overal brieven en verstuur pakjes vanuit een uilenpostkantoor.</span></a>
   <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Wissel namen uit, laat berichten achter en antwoord schriftelijk.</span></a>
+  <a class="card" href="./sb-ministry"><b>sb-ministry</b><span>Geef vergunningen voor Verschijnselen, bezems en handel uit en controleer ze.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Toonbanken om aan te kopen en verkopen: winkels van het Ministerie, winkels van een baan, en panden die spelers kopen met een akte.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hou linker-Alt ingedrukt, kijk naar iemand of iets, kies wat je wilt doen. Inclusief interacties tussen spelers.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Schouwers en de Patrouille: Incarcerous, fouilleren, cellen, Azkaban, boetes, arrestatiebevelen en strafbladen.</span></a>
@@ -46,6 +47,7 @@ Alles behalve `sb-core` is optioneel, en de andere modules zijn zo geschreven da
 | `sb-billboards` | Borden in de wereld en `/billboard`. | Niets anders gebruikt het. Borden die al hangen, blijven bewaard voor als het terug is. |
 | `sb-owlpost` | Brieven en pakjes ophalen. | Bewaarde brieven en pakjes wachten tot de module weer draait. |
 | `sb-mirrors` | Wissel namen uit, laat berichten achter en antwoord schriftelijk. | Oproepen stoppen. Contacten en berichten blijven bewaard. |
+| `sb-ministry` | Geef vergunningen voor Verschijnselen, bezems en handel uit en controleer ze. | De gegevens blijven bewaard. Het register is niet beschikbaar. |
 | `sb-shops` | Toonbanken, kassa's, aktes en `/shop`. | Niets anders heeft het nodig. Winkels, voorraad en kassa's blijven bewaard voor als het terug is. |
 | `sb-3rdeye` | Het oog, en de ingebouwde spelersopties (voorstellen, papieren, geld, voorwerpen, baanaanbiedingen, afdelingspunten). | `/give`, `/hire`, `/prefect` en de andere commando's doen nog steeds hetzelfde werk. Resources die opties aan het oog toevoegen, slaan die over als `getThirdEye()` `undefined` is. |
 | `sb-auror` | Wetshandhaving: vastbinden, het Schouwersbureau, cellen, Azkaban, boetes, arrestatiebevelen en strafbladen. | De banen Schouwer en Patrouille bestaan nog steeds en worden betaald, ze kunnen alleen niemand arresteren. Andere resources checken eerst `getAuror()`. |

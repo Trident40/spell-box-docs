@@ -40,6 +40,7 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-housing`](/modules/sb-housing) | Homes in Hogsmeade: buy outright, take a Gringotts mortgage or rent, with a real lock, keys for friends and a storage chest. |
 | [`sb-owlpost`](/modules/sb-owlpost) | Owl post: write letters anywhere and send parcels from an Owl Post Office. |
 | [`sb-mirrors`](/modules/sb-mirrors) | Two-way mirrors: exchange names with someone nearby, leave written messages for friends who are away and answer written calls. |
+| [`sb-ministry`](/modules/sb-ministry) | Ministry licences: clerks issue Apparition licences, broom licences and trade permits, and Aurors check them. |
 | [`sb-creatures`](/modules/sb-creatures) | Creature pens to care for, wild creatures to tame, and the W/A/S/D key game. |
 | [`sb-potions`](/modules/sb-potions) | Herbology and Potions: herb plots, wild ingredients and cauldrons that brew potions which really do something. |
 | [`sb-prophet`](/modules/sb-prophet) | The Daily Prophet: reporters write, editors send editions to press, and everyone reads it from a newsstand or by owl. |
