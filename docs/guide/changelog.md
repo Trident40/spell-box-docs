@@ -2,6 +2,26 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## 0.2.39
+
+### New
+
+- **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
+- **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
+- **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
+- **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
+
+### Changed
+
+**[sb-school](/modules/sb-school)**
+
+- The school no longer sorts anybody itself. `sorting` and `sortingQuiz` in `school.json` and `config/sorting.json` aren't read any more; `/sort` moved to `sb-sorting`.
+- The quiz callbacks the character creator calls are now `sb-sorting:quiz` and `sb-sorting:answer`. Creators that read the names from `sb.characters.options().sortingQuiz` need no change.
+
+### Do I need to change my config?
+
+Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+
 ## 0.2.38
 
 The creatures update. Pens were a place to do chores. Now there's a reason to roll your sleeves up.

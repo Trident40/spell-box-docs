@@ -148,7 +148,7 @@ Every other type is on the [types page](/api/types).
   <a class="card" href="./player"><b>The player</b><span>Money, items, job, metadata, school record, look, notify, menus, push.</span></a>
   <a class="card" href="./client"><b>Client</b><span>Player data, pushes, callbacks, focus.</span></a>
   <a class="card" href="./ui"><b>UI</b><span>Notify, menu, input, progress.</span></a>
-  <a class="card" href="./school"><b>School</b><span>Sorting, lessons, exams, points, classes, the House Cup.</span></a>
+  <a class="card" href="./school"><b>School</b><span>Houses, lessons, exams, points, classes, the House Cup.</span></a>
   <a class="card" href="./spells"><b>Spells</b><span>List, has, grant, revoke.</span></a>
   <a class="card" href="./jobs"><b>Jobs</b><span>Apply, quit, hire, promote, fire, payday.</span></a>
   <a class="card" href="./gringotts"><b>Gringotts</b><span>Deposit, withdraw, transfer, fee.</span></a>

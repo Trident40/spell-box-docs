@@ -38,9 +38,9 @@ The finished look is sent with the new character and saved by `sb-core`. See [lo
   <figcaption>The Sorting.</figcaption>
 </figure>
 
-What the Sorting step shows depends on `sorting` in [`school.json`](/reference/config#school-json): the Hat's decision, the Hat's questions, a choice of four houses, or a note that a professor will sort them in person. Then the letter arrives. *Accept & begin* goes straight on to choosing where they wake up, no second click on the new card.
+What the Sorting step shows depends on how the server sorts. With [`sb-sorting`](/modules/sb-sorting) it follows `mode` and `when` in [`sorting.json`](/reference/config#sorting-json): the Hat's decision, the Hat's questions, a choice of four houses, or a note that the Hat is waiting at the castle. Without it, a note that a professor will sort them in person. Then the letter arrives. *Accept & begin* goes straight on to choosing where they wake up, no second click on the new card.
 
-With `"sorting": "quiz"` the Hat asks its questions one at a time. Click an answer or press its number, and *Back* goes to the question before. After the last one the Hat thinks it over and calls the house. They can sit under it again if they want another go before the letter.
+With `"mode": "quiz"` the Hat asks its questions one at a time. Click an answer or press its number, and *Back* goes to the question before. After the last one the Hat thinks it over and calls the house. They can sit under it again if they want another go before the letter.
 
 <figure>
   <img src="/img/sorting-quiz.jpg" alt="One of the Sorting Hat's questions" loading="lazy">
@@ -52,7 +52,7 @@ With `"sorting": "quiz"` the Hat asks its questions one at a time. Click an answ
   <figcaption>Better be...</figcaption>
 </figure>
 
-The questions, and which house each answer leans towards, are set in [`sorting.json`](/modules/sb-school#the-sorting-hat-s-questions).
+The questions, and which house each answer leans towards, are set in [`questions.json`](/modules/sb-sorting#the-sorting-hat-s-questions).
 
 <figure>
   <img src="/img/letter.jpg" alt="The Hogwarts letter" loading="lazy">

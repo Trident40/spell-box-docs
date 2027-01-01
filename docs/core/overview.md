@@ -42,7 +42,7 @@ Following one player from joining to playing shows how the pieces hand over to e
 1. **They connect.** `sb-core` gives them a session number and looks up (or makes) their Spell-Box account.
 2. **The gate.** If the login is on, `sb-login` shows the full-screen sign-in. All the checking happens in `sb-core`; the module is only the page.
 3. **`account:connected` fires.** They're signed in. `sb-characters` hears it and shows character select.
-4. **They pick or make a character.** `sb-characters` calls `sb.characters.select(...)` or `create(...)`. On a new character, creation hooks run first, and that's where `sb-school` sorts them and enrols them in their first-year classes.
+4. **They pick or make a character.** `sb-characters` calls `sb.characters.select(...)` or `create(...)`. On a new character, creation hooks run first, and that's where `sb-school` enrols them in their first-year classes and `sb-sorting` sorts them.
 5. **`player:loaded` fires.** The character is in play. `sb-ui` draws the HUD, `sb-spells` applies their spell locks, and your resources get their turn.
 6. **They play.** Every change goes through a method on the player (`player.money.add`, `player.setJob`, ...), which validates it, syncs it to their client and fires an event.
 7. **They leave, or `/logout`.** The character is saved and `player:unloaded` fires.
