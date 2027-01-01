@@ -12,6 +12,7 @@ Spell-Box to szesnaście zasobów. Jeden to rdzeń, a pozostałe piętnaście op
   <a class="card" href="./sb-login"><b>sb-login</b><span>Brama zamku: logowanie, rejestracja i klawiatura PIN-u.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>Wybór postaci i kreator przy lustrze.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>Przydział, zajęcia, punkty domów, egzaminy i ukończenie szkoły.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>Tiara Przydziału losuje dom, zadaje pytania lub pozwala wybrać. Można wymagać zakupu przyborów.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Które zaklęcia zna każda postać i blokowanie reszty.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Służba, pensje, tablica ogłoszeń Ministerstwa i szefowie.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>Bank: wpłaty, wypłaty, przelewy, wyciągi.</span></a>
@@ -35,6 +36,7 @@ Wszystko poza `sb-core` jest opcjonalne, a pozostałe moduły są napisane tak, 
 | `sb-login` | Stronę logowania. | Ustaw też `accounts.login` na `false` w `core.json`, bo inaczej gracze nie będą mieli czym się zalogować. |
 | `sb-characters` | Wybór postaci i kreator. | Potrzebujesz *czegoś* do wyboru postaci. Napisz własny na `sb.characters`. |
 | `sb-school` | Wszystko, co związane z Hogwartem. | Ustaw `characters.startingStage` na `"graduate"` na serwerze tylko dla dorosłych. |
+| `sb-sorting` | Tiara Przydziału, `/sort`, `/supplies` | Uczniowie przybywają bez domu. Użyj `/sortplayer` lub własnej ceremonii. |
 | `sb-spells` | Śledzenie i blokowanie zaklęć. | Każdy może rzucać wszystko, a lekcje przestają uczyć zaklęć. |
 | `sb-jobs` | Służbę, pensje, tablicę ogłoszeń, narzędzia szefa. | Prace dalej istnieją jako dane w rdzeniu, więc `player.setJob` dalej działa. |
 | `sb-gringotts` | Polecenia bankowe i strona okienka. | Salda skrytek pozostają, ale nie ma okienka. |

@@ -12,6 +12,7 @@ Spell-Box bestaat uit zestien resources. Eén is de kern, en de andere vijftien 
   <a class="card" href="./sb-login"><b>sb-login</b><span>De kasteelpoort: inloggen, registreren en het pincodepaneel.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>De personagekeuze en de personage-editor in de spiegel.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>De Indeling, lessen, afdelingspunten, examens en afstuderen.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>De Sorteerhoed kiest een afdeling door loting, met vragen of op verzoek. Je kunt schoolspullen verplicht stellen.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Welke spreuken elk personage kent, en de rest op slot.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Dienst, loon, het vacaturebord van het Ministerie en bazen.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>De bank: storten, opnemen, overboeken, afschriften.</span></a>
@@ -35,6 +36,7 @@ Alles behalve `sb-core` is optioneel, en de andere modules zijn zo geschreven da
 | `sb-login` | De inlogpagina. | Zet dan ook `accounts.login` op `false` in `core.json`, anders hebben spelers niets om mee in te loggen. |
 | `sb-characters` | De personagekeuze en de editor. | Je hebt *iets* nodig om een personage te kiezen. Schrijf je eigen versie tegen `sb.characters`. |
 | `sb-school` | Alles van Zweinstein. | Zet `characters.startingStage` op `"graduate"` voor een server met alleen volwassenen. |
+| `sb-sorting` | De Sorteerhoed, `/sort`, `/supplies` | Leerlingen hebben nog geen afdeling. Gebruik `/sortplayer` of een eigen ceremonie. |
 | `sb-spells` | Het bijhouden en vergrendelen van spreuken. | Iedereen kan alles uitspreken, en lessen leren geen spreuken meer. |
 | `sb-jobs` | Dienst, loon, het vacaturebord, de tools voor bazen. | Banen bestaan nog steeds als data in de kern, dus `player.setJob` werkt gewoon. |
 | `sb-gringotts` | De bankopdrachten en de loketpagina. | De kluissaldi blijven bestaan, alleen het loket ontbreekt. |

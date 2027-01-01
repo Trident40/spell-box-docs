@@ -44,6 +44,29 @@ The server does the sorting; the screen only shows it. Where students choose, `/
 
 `/sort` also works for anyone who is still unsorted for another reason, like a student who was made while the Hat was off.
 
+### The sitting screen
+
+A tick means you have enough of that item. If anything is missing, close the list and return with `/sort` after shopping.
+
+<figure>
+  <img src="/img/sitting-supplies.webp" alt="The supplies list shows one quill and two missing items." loading="lazy">
+  <figcaption>The supplies list shows one quill and two missing items.</figcaption>
+</figure>
+
+In choice mode, select a banner to read the house traits, then confirm. In a quiz, click an answer or press **1–6**. Use **Back** to change an earlier answer before you submit the last one.
+
+<figure>
+  <img src="/img/sitting-choice.webp" alt="A selected house banner and its traits." loading="lazy">
+  <figcaption>A selected house banner and its traits.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/sitting-question.webp" alt="A question with four numbered answers." loading="lazy">
+  <figcaption>A question with four numbered answers.</figcaption>
+</figure>
+
+Use **Tab** and **Enter** to operate the buttons. **Esc** or **Close** leaves the screen. Closing after the verdict keeps the house the server assigned.
+
 ## The Sorting Hat's questions
 
 The questions live in `config/questions.json`, written on first start with eight to get you going. Each one looks like this:

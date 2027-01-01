@@ -12,6 +12,7 @@ Spell-Box è fatto di sedici risorse. Una è il nucleo, le altre quindici gli st
   <a class="card" href="./sb-login"><b>sb-login</b><span>Il cancello del castello: accesso, registrazione e tastierino del PIN.</span></a>
   <a class="card" href="./sb-characters"><b>sb-characters</b><span>La scelta del personaggio e l’editor dello specchio.</span></a>
   <a class="card" href="./sb-school"><b>sb-school</b><span>Lo Smistamento, le lezioni, i punti della casa, gli esami e il diploma.</span></a>
+  <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>Il Cappello Parlante assegna la Casa a sorte, con domande o a scelta. Puoi richiedere il materiale scolastico.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Quali incantesimi conosce ogni personaggio, e il blocco di tutti gli altri.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Servizio, stipendi, la bacheca del lavoro del Ministero e i capi.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>La banca: depositi, prelievi, bonifici, estratti conto.</span></a>
@@ -35,6 +36,7 @@ Tutto tranne `sb-core` è facoltativo, e gli altri sono scritti per cavarsela qu
 | `sb-login` | La pagina di accesso. | Imposta anche `accounts.login` a `false` in `core.json`, altrimenti i giocatori non avranno niente con cui accedere. |
 | `sb-characters` | La scelta del personaggio e l’editor. | Ti serve *qualcosa* per scegliere un personaggio. Scrivine uno tuo su `sb.characters`. |
 | `sb-school` | Tutto ciò che riguarda Hogwarts. | Imposta `characters.startingStage` a `"graduate"` per un server solo per adulti. |
+| `sb-sorting` | Il Cappello Parlante, `/sort`, `/supplies` | Gli studenti arrivano senza Casa. Usa `/sortplayer` o una cerimonia personalizzata. |
 | `sb-spells` | Il tracciamento e il blocco degli incantesimi. | Tutti possono lanciare tutto, e le lezioni smettono di insegnare incantesimi. |
 | `sb-jobs` | Servizio, stipendi, la bacheca dei lavori, gli strumenti per i capi. | I lavori esistono ancora come dati nel nucleo, quindi `player.setJob` funziona ancora. |
 | `sb-gringotts` | Comandi bancari e pagina dello sportello. | I saldi delle camere blindate restano, manca solo lo sportello. |
