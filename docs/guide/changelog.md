@@ -4,6 +4,10 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ## Next release
 
+### New
+
+- **[Two-way mirrors](/modules/sb-mirrors)** let students and graduates exchange names nearby, leave written messages for friends who are away and answer written calls. Use a mirror or type `/mirror`.
+
 ### Changed
 
 **[sb-characters](/modules/sb-characters#waking-up)**

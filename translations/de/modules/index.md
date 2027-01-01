@@ -1,5 +1,5 @@
 ---
-source: 340095309d
+source: 5764874c81
 ---
 
 # Die Module
@@ -19,6 +19,7 @@ Spell-Box besteht aus sechzehn Ressourcen. Eine ist der Kern, die anderen fünfz
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Level 1 bis 100, verdient durch tatsächlich gespielte Zeit, mit einem richtigen Level-up-Moment.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Schilder, Plakate und Live-Tafeln überall in der Welt, vom Team mit einem Geisterumriss platziert.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Schreib überall Briefe und verschick Pakete im Eulenpostamt.</span></a>
+  <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Namen austauschen, Nachrichten hinterlassen und schriftlich miteinander sprechen.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Theken zum Kaufen und Verkaufen: Läden des Ministeriums, Läden, die ein Job betreibt, und Geschäftsräume, die Spieler mit einer Urkunde kaufen.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Halte die linke Alt-Taste, schau jemanden oder etwas an und wähl, was du tun willst. Interaktionen zwischen Spielern inklusive.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Auroren und die Streife: Incarcerous, Durchsuchungen, Zellen, Askaban, Geldstrafen, Haftbefehle und Strafregister.</span></a>
@@ -42,6 +43,7 @@ Alles außer `sb-core` ist optional, und die anderen sind so geschrieben, dass s
 | `sb-leveling` | Level, die XP-Leiste, `/level` und den Level-up-Moment. | Jeder zählt als Level 1, Jobs mit einem höheren `requires.level` sind also unerreichbar. |
 | `sb-billboards` | Tafeln in der Welt und `/billboard`. | Sonst nutzt es nichts. Aufgestellte Tafeln bleiben gespeichert, bis es wieder da ist. |
 | `sb-owlpost` | Briefe und Paketabholung. | Gespeicherte Briefe und Pakete warten, bis das Modul wieder läuft. |
+| `sb-mirrors` | Namen austauschen, Nachrichten hinterlassen und schriftlich miteinander sprechen. | Anrufe enden. Kontakte und Nachrichten bleiben gespeichert. |
 | `sb-shops` | Ladentheken, Kassen, Urkunden und `/shop`. | Sonst braucht es nichts. Läden, Waren und Kassen bleiben gespeichert, bis es wieder da ist. |
 | `sb-3rdeye` | Das Auge und die eingebauten Spieleroptionen (vorstellen, Papiere, Münzen, Gegenstände, Jobangebote, Hauspunkte). | `/give`, `/hire`, `/prefect` und die anderen Befehle erledigen weiterhin dieselben Aufgaben. Ressourcen, die Optionen ans Auge hängen, lassen sie weg, wenn `getThirdEye()` `undefined` ist. |
 | `sb-auror` | Die Strafverfolgung: Fesseln, die Aurorenzentrale, Zellen, Askaban, Geldstrafen, Haftbefehle und Strafregister. | Die Jobs bei den Auroren und der Streife gibt es weiterhin, und sie werden bezahlt, nur verhaften können sie niemanden. Andere Ressourcen prüfen zuerst `getAuror()`. |

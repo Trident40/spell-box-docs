@@ -12,6 +12,8 @@ This takes about ten minutes, and most of that is making a database. There's not
 
 Already running Spell-Box and only need creature pens? See the [standalone download for sb-creatures](/modules/sb-creatures#standalone-download).
 
+For [two-way mirrors](/modules/sb-mirrors), start `sb-mirrors` after `sb-core` and `sb-ui`, before `sb-shops`. Give mirrors to players or add them to a shop catalogue.
+
 Grab the latest `spell-box-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases) (new builds are announced on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6) too). Open it, and copy every `sb-*` folder from its `resources` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
 
 ```
