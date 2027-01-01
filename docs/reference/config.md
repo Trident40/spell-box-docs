@@ -28,6 +28,7 @@ Every config file in Spell-Box, and every field in them.
 | [`spells.json`](#spells-json) | sb-spells | Spell locks, starter spells and the spellbook key |
 | [`menu.json`](#menu-json) | sb-menu | The quick menu's key, hidden entries and your own entries |
 | [`creatures.json`](/modules/sb-creatures#server-settings) | sb-creatures | Pens, care times, the key game's keys and levels, wild creatures |
+| [`potions.json`](/modules/sb-potions#config) | sb-potions | Growing, brewing and foraging times and limits, ranks, and your own plants, recipes and potions |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid |
 | [`gringotts.json`](#gringotts-json) | sb-gringotts | Transfer fee and limits, teller spots |
 | [`jobs.json`](#sb-jobs-jobs-json) | sb-jobs | How often wages are paid, the keys, rounds of work, student chores |

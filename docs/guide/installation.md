@@ -32,6 +32,7 @@ resources/
   sb-housing/
   sb-owlpost/
   sb-creatures/
+  sb-potions/
   sb-3rdeye/
   sb-auror/
   sb-wizengamot/

@@ -18,6 +18,7 @@ A feature with no place simply stays quiet: a shop that isn't placed has no coun
 | | Gringotts teller counters ([sb-gringotts](/modules/sb-gringotts)) |
 | | Owl Post Offices ([sb-owlpost](/modules/sb-owlpost)) |
 | | Creature pens with a living animal ([sb-creatures](/modules/sb-creatures)) |
+| | Herb plots, cauldrons and foraging spots ([sb-potions](/modules/sb-potions)) |
 | | Holding cells and Azkaban ([sb-auror](/modules/sb-auror)) |
 | | Trunks and chests ([sb-inventory](/modules/sb-inventory)), extra wake-up spots ([sb-characters](/modules/sb-characters)), boards and signs ([sb-billboards](/modules/sb-billboards)) |
 
@@ -36,6 +37,9 @@ Stand where the thing should be, facing the way a customer or worker would stand
 | A smuggling drop point | `/crimeplace drop <id> [label]` | `admin.crime` |
 | A Gringotts teller | `/gringotts here`, then paste the line it prints into `counters` in `gringotts.json` | `admin.gringotts` |
 | An Owl Post Office | `/owlpost add <label>` | `admin.owlpost` |
+| A herb plot | `/potionplace plot [small\|medium\|large]` | `admin.potions` |
+| A cauldron | `/potionplace cauldron [name]`, for example `/potionplace cauldron Potions Classroom` | `admin.potions` |
+| A foraging spot | `/potionplace forage <item>`, for example `/potionplace forage horklump_juice` | `admin.potions` |
 | A creature pen | `/creatureplace pen <species>`, for example `/creatureplace pen Puffskein` | `admin.creatures` |
 | A wild ground, where a creature roams to be tamed | `/creatureplace wild <species>`, for example `/creatureplace wild Hippogriff` | `admin.creatures` |
 | A holding cell, Azkaban, the release point | `/aurorplace cell <name> [label]`, `/aurorplace azkaban`, `/aurorplace release` | `admin.auror` |

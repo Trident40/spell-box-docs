@@ -46,6 +46,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.auror` | `/aurorplace`, `/release`, `/clearrecord` | sb-auror |
 | `admin.court` | `/courtplace`: place and remove courtroom points. `/courtdismiss`: strike a case from the court list | sb-wizengamot |
 | `admin.crime` | `/crimeplace`: put down and remove fences, hidden cauldrons, gather spots and drop points | sb-crime |
+| `admin.potions` | `/potionplace`: put down and remove herb plots, cauldrons and foraging spots, and clear anyone's plot | sb-potions |
 | `admin.stmungos` | `/mungoplace`: put down and remove ward beds, hospital wing beds and the way out. `/mend` | sb-stmungos |
 | `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
 | `admin.housing` | `/homeadmin`: put up, move and take down homes, set prices and rents, hand out deeds and evict; walk into any home and work the lock of any home somebody lives in | sb-housing |

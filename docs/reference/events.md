@@ -197,6 +197,18 @@ Fired by [`sb-housing`](/modules/sb-housing). More on the [housing API page](/ap
 | `housing:entered` | `player, homeId` | Someone walked in through "Go inside". |
 | `housing:left` | `player, homeId` | Someone stepped back outside. |
 
+## Potions
+
+Fired by [`sb-potions`](/modules/sb-potions). More on the [potions API page](/api/potions#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `potions:ready` | none | sb-potions has started (or restarted). Define your potions and recipes now. [`onPotions`](/api/potions#adding-your-own) listens for you. |
+| `potions:brewed` | `player, recipe, item, count` | A batch was bottled at a cauldron. |
+| `potions:harvested` | `player, plant, item, count` | A plant was picked. |
+| `potions:drunk` | `player, item, by` | A potion took hold on `player`. `by` is who gave it, or `null` when they drank it themselves. |
+| `potions:cured` | `player, tags, item, by` | The potion treats something (`wounds`, `bones`, `poison`...). This is the one a hospital resource listens for. |
+
 ## Jobs
 
 Fired by [`sb-jobs`](/modules/sb-jobs#rounds-of-work). `round` is a [`JobRoundInfo`](/api/jobs#tasks-active).
