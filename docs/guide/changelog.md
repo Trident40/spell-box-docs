@@ -2,7 +2,13 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
-## Next release
+## 0.2.39
+
+The New Years Update. Eight new optional modules: St Mungo's Healers, homes in Hogsmeade, Herbology and Potions, the Daily Prophet, trials before the Wizengamot, two-way mirrors, Ministry licences, and the Sorting Hat as a resource of its own. Each one is its own folder. Run the ones you want and leave the rest out.
+
+::: warning The new places ship unplaced
+Ward beds, homes, herb plots, cauldrons, foraging spots, the courtroom and newsstands are yours to put down, because every server lays its world out differently. Walk to the spot and run one command (`/mungoplace`, `/homeadmin create`, `/potionplace`, `/courtplace`, `/prophetadmin stand`). [Setting up locations](/guide/setting-up-locations) has the whole list. Ministry licences, two-way mirrors and the Sorting Hat need no placing.
+:::
 
 ### New
 
@@ -49,28 +55,33 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### Fixed
 
 - **The Daily Prophet** tracks writer pay and till withdrawals, refunds failed deliveries to the original account and respects Cancel in newsroom dialogs.
-
 - **Wizengamot** prevents duplicate appeal fees and overlapping hearings in one room, checks attendance at the bench and keeps private drafts inside the current court screen.
-
 - **Potions** protects crops and batches against duplicate collection after interrupted saves, asks before discarding and refreshes first-pick access when the timer ends.
-
 - **Housing** caps mortgage arrears at the unpaid balance, protects deed payments and keeps each former resident’s chest collection window open independently.
-
+- **When a payment's outcome is uncertain**, Homes, Potions, the Wizengamot and the Prophet pause that home or operation and write a reference to the server log, so nothing is paid or handed out twice. The module pages say how to check it. A staff command to clear a paused home follows in 0.2.40.
 - **[Satchel hotbar](/modules/sb-inventory)** keys **5–8** no longer switch spell sets as you use items. Switch sets with **F1–F4** or the wheel. Custom spell-set keys are inactive while the hotbar holds the game’s set keys. Set `blockLoadoutKeys` to `false` in `inventory.json` to keep the previous behaviour.
 - **[Spellbook](/modules/sb-spells)** no longer opens when you press **B** to dismount a broom. The `/spells` command still works while mounted.
 - **Clothes bought at a clothier could get stuck on you** ([sb-inventory](/modules/sb-inventory), [sb-shops](/modules/sb-shops)). After a server restart, a piece from a shop's price list that isn't in `wardrobe.json` wasn't an item again until somebody opened that shop. Anyone already wearing one couldn't take it off or drop it, and was told their satchel was full when it wasn't. Shops now make every piece on their price lists an item as they start, and the satchel knows the game's clothing by itself, so a worn piece can always come off. "Your satchel is full" is only said when it is.
+- **The Healer's Office** ([sb-stmungos](/modules/sb-stmungos)): Cancel really cancels, and the Office copes with being closed and reopened quickly.
+- **The quick menu's Keys list** ([sb-menu](/modules/sb-menu), **F6**) shows every module's real keys.
+- The start-up module list knows every shipped module, and the staff panel names every permission in all 12 languages.
 
 ### Do I need to change my config?
 
-Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+No. Nothing has to be edited and your configs are never overwritten. Every 0.2.38 config loads as it is, each new module writes its own config the first time it starts, and new database tables make themselves.
 
-Want Herbology and Potions? Copy `sb-potions` into your `resources` folder too and start it after `sb-ui`. It's optional. If you already have an apothecary open, run `/shopadmin restock <shop> apothecary` once so the new ingredients show up on its shelves.
+What you do need to do is **add folders**:
 
-`sb-prophet` is new and optional: copy its folder in if you want the Daily Prophet, and it writes its own `config/prophet.json` and adds its own job. Leave it out and nothing changes.
+- **`sb-sorting`, if you want the Hat to keep sorting.** Copy it from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+- **Any of the other new modules you want:** [`sb-stmungos`](/modules/sb-stmungos), [`sb-housing`](/modules/sb-housing), [`sb-potions`](/modules/sb-potions) (start it after `sb-ui`), [`sb-prophet`](/modules/sb-prophet), [`sb-wizengamot`](/modules/sb-wizengamot) (list it after `sb-auror`), [`sb-mirrors`](/modules/sb-mirrors) and [`sb-ministry`](/modules/sb-ministry). All optional. Leave one out and nothing else changes.
 
-sb-housing is a new folder: copy `sb-housing` into `resources` and add it to your server's resource list if you want homes. It writes its own [`config/housing.json`](/reference/config#housing-json) and makes its two tables the first time it starts. Leave it out and nothing else changes.
+Then place your locations (see the box at the top).
 
-Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+Worth a look, only if you want different behaviour:
+
+- Already have an apothecary open? Run `/shopadmin restock <shop> apothecary` once so the new potion ingredients show up on its shelves.
+- The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+- `"when": "arrival"` in `sorting.json` gives you a Sorting in game, and `supplies.required` asks for school supplies first.
 
 ## 0.2.38
 
