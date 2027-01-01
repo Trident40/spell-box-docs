@@ -48,6 +48,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### Fixed
 
+- **Potions** protects crops and batches against duplicate collection after interrupted saves, asks before discarding and refreshes first-pick access when the timer ends.
+
 - **Housing** caps mortgage arrears at the unpaid balance, protects deed payments and keeps each former resident’s chest collection window open independently.
 
 - **[Satchel hotbar](/modules/sb-inventory)** keys **5–8** no longer switch spell sets as you use items. Switch sets with **F1–F4** or the wheel. Custom spell-set keys are inactive while the hotbar holds the game’s set keys. Set `blockLoadoutKeys` to `false` in `inventory.json` to keep the previous behaviour.
