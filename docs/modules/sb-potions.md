@@ -81,7 +81,7 @@ Brewers can sell what they make through any trade or deed shop, same as any othe
 
 ## St Mungo's
 
-With `sb-stmungos` running, every potion that heals goes on the Healers' list of remedies by itself, so a Healer carrying a Wiggenweld or an Essence of Dittany can treat with it. Essence of Dittany, Blood-Replenishing Potion and the Mandrake Restorative Draught can also bring round someone who has fallen (`revive` on the potion's `heal` effect says how much health they stand up with). A remedy you list yourself in `stmungos.json` wins over ours.
+With [`sb-stmungos`](/modules/sb-stmungos) running, every potion that heals goes on the Healers' list of remedies by itself, so a Healer carrying a Wiggenweld or an Essence of Dittany can treat with it. Essence of Dittany, Blood-Replenishing Potion and the Mandrake Restorative Draught can also bring round someone who has fallen (`revive` on the potion's `heal` effect says how much health they stand up with). A remedy you list yourself in `stmungos.json` wins over ours.
 
 ## Config
 

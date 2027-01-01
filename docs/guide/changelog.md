@@ -6,6 +6,10 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### New
 
+- **[sb-stmungos](/modules/sb-stmungos): St Mungo's Healers.** A new optional resource. Go down and you lie gravely wounded while every Healer on duty gets the call and a marker on their map. They bring you round with Rennervate or a potion, patch you up with Episkey, and keep notes on everyone they treat. Nobody comes? You wake in a ward bed, a few Galleons lighter.
+- **The Healer's Office (K).** The wounded, the ward and its beds, patient notes, the hospital stores, and a Staff page where the Healer-in-Charge takes people on, sets grades and dismisses.
+- **Hospital wing for students**, first aid with a phial of dittany when no Healer is on duty, and curse wounds reported to the Auror Office. Nobody gets out of ropes or a cell by fainting.
+- **For developers:** [`getStMungos()`](/api/stmungos) (`remedies.register`, `revive`, `treat`, `admit`, `discharge`, `isWounded`, `exempt`) and the `stmungos:*` events. A potions resource can teach the hospital new remedies in one line.
 - **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
 - **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
 - **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
