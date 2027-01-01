@@ -6,6 +6,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### New
 
+- **[sb-prophet](/modules/sb-prophet): the Daily Prophet.** 📰 A new optional resource. Reporters write stories in a newsroom (bold, italics, crossheads, pulled quotes, photographs by link that move like proper Prophet ones), editors approve them and send editions to press, and everyone buys the paper at a newsstand or has it brought by owl. A new job with five ranks from Cub Reporter to Editor-in-Chief, who hires, promotes and dismisses, sets the cover price and keeps the till. Staff get `/prophetadmin` to place newsstands, withdraw printed stories and bar writers.
+- **For developers:** `getProphet()` (`file`, `latest`, `edition`, `editions`, `open`, `give`, `isStaff`, `powers`, `stands`, `price`) and the `prophet:submitted`, `prophet:published`, `prophet:pulled` and `prophet:bought` events.
 - **[sb-stmungos](/modules/sb-stmungos): St Mungo's Healers.** A new optional resource. Go down and you lie gravely wounded while every Healer on duty gets the call and a marker on their map. They bring you round with Rennervate or a potion, patch you up with Episkey, and keep notes on everyone they treat. Nobody comes? You wake in a ward bed, a few Galleons lighter.
 - **The Healer's Office (K).** The wounded, the ward and its beds, patient notes, the hospital stores, and a Staff page where the Healer-in-Charge takes people on, sets grades and dismisses.
 - **Hospital wing for students**, first aid with a phial of dittany when no Healer is on duty, and curse wounds reported to the Auror Office. Nobody gets out of ropes or a cell by fainting.
@@ -14,6 +16,21 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 - **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
 - **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
 - **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
+- **[sb-potions](/modules/sb-potions): Herbology and Potions.** A new optional resource. Staff put down herb plots, cauldrons and foraging spots with `/potionplace`. Players grow eleven plants (water them, feed them, pick them before they wither), gather the wild ingredients and brew sixteen potions in batches. The potions do something: Wiggenweld heals, Edurus halves the harm, Invisibility hides you, a Sleeping Draught drops you on the floor, Felix Felicis makes your XP count for more. Two ranks to climb, Potions and Herbology, from Novice to Master.
+- **Potions in the shops.** With sb-potions running, the apothecary's price list gains the ingredients and a shelf of potions, and there's a new ready-made shop, Dogweed and Deathcap, for seeds and fertiliser.
+- **For developers:** [`getPotions()`](/api/potions) and `onPotions()` (`treats`, `apply`, `administer`, `definePotion`, `defineRecipe`, `definePlant`, `registerEffect` and more), the events `potions:brewed`, `potions:harvested`, `potions:drunk` and `potions:cured`, and [`addCatalogue`](/api/shops#addcatalogue) on the shops API.
+- **[sb-wizengamot](/modules/sb-wizengamot): trials before the Wizengamot.** A new optional resource that picks up where the Auror Office leaves off. Officers send a case up for trial instead of sentencing on the spot. An Interrogator prosecutes, an advocate defends, both put exhibits before the court, and a presiding member runs the hearing in Courtroom Ten: the plea, objections, binding the accused in the chair, calling for order. The verdict comes from the bench, or from a vote of the members in court, and the sentence is carried out by the Auror Office. Two new whitelist jobs come with it, the Wizengamot (Court Scribe up to Chief Warlock) and the Advocates' Chambers, each with a boss who hires and promotes.
+- **Appeals.** Anyone convicted can appeal once, within a week, for a fee. The Chief Warlock hears it, and an overturned conviction is struck from the record, frees them and pays the fine back.
+- **Setting it up:** copy the `sb-wizengamot` folder in, list it after `sb-auror`, and have staff with `admin.court` place the courtroom with `/courtplace`. The court screen is **U** or `/court`. Settings are in the new [`court.json`](/reference/config#court-json); no other config changes.
+- **For developers:** [`getWizengamot()`](/api/wizengamot) and the `wizengamot:*` events. [`getAuror()`](/api/auror) gains `charges()`, `pardon()`, a `fine` and `as` on `charge()` for trusted callers, and the `auror:pardoned` event.
+- **[sb-housing](/modules/sb-housing): homes in Hogsmeade.** A new optional resource. Staff put a notice on a front door with `/homeadmin create 400g 12g <name>`, and players buy the place outright, take a Gringotts mortgage (a fifth down and eight weekly instalments by default) or rent it by the week.
+  - **Three kinds of home.** One of the game's own doors, locked and unlocked for real. A "Go inside" spot that takes you indoors. Or a private inside in its own virtual world, so a whole street can share one set of rooms.
+  - **Payments come out of the vault on their own**, whether the resident is in play or not. Two missed payments bring warnings by owl, and the third loses the home: tenants are evicted and Gringotts repossesses a mortgaged house. Arrears can be paid at the door or with `/myhome`, and a mortgage can be cleared early.
+  - **Keys, locks and a chest.** Hand keys to friends, take them back or change the locks. Visitors can knock. Each home has a storage chest (with sb-inventory), and whoever loses a home has seven days to collect what was in it.
+  - **Moving on.** Sell back to the Ministry for half of what you paid in, or hand the deed to another character for a price you agree.
+  - **Breaking in.** Aurors on duty can force a locked door, and the resident is told. Alohomora on a home's real door is there too, off by default.
+  - For developers: [`getHousing()`](/api/housing) with `canBuy` to stop a sale, and eight [`housing:*` events](/reference/events#housing).
+- **[Two-way mirrors](/modules/sb-mirrors)** let students and graduates exchange names nearby, leave written messages for friends who are away and answer written calls. Use a mirror or type `/mirror`.
 
 ### Changed
 
@@ -35,6 +52,12 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### Do I need to change my config?
 
 Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+
+Want Herbology and Potions? Copy `sb-potions` into your `resources` folder too and start it after `sb-ui`. It's optional. If you already have an apothecary open, run `/shopadmin restock <shop> apothecary` once so the new ingredients show up on its shelves.
+
+`sb-prophet` is new and optional: copy its folder in if you want the Daily Prophet, and it writes its own `config/prophet.json` and adds its own job. Leave it out and nothing changes.
+
+sb-housing is a new folder: copy `sb-housing` into `resources` and add it to your server's resource list if you want homes. It writes its own [`config/housing.json`](/reference/config#housing-json) and makes its two tables the first time it starts. Leave it out and nothing else changes.
 
 Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 

@@ -44,9 +44,13 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.leveling` | `/givexp`, `/setlevel`, `/levelfx` | sb-leveling |
 | `admin.billboards` | `/billboard`: put up, move, change and take down boards, and manage board models | sb-billboards |
 | `admin.auror` | `/aurorplace`, `/release`, `/clearrecord` | sb-auror |
+| `admin.court` | `/courtplace`: place and remove courtroom points. `/courtdismiss`: strike a case from the court list | sb-wizengamot |
 | `admin.crime` | `/crimeplace`: put down and remove fences, hidden cauldrons, gather spots and drop points | sb-crime |
+| `admin.potions` | `/potionplace`: put down and remove herb plots, cauldrons and foraging spots, and clear anyone's plot | sb-potions |
 | `admin.stmungos` | `/mungoplace`: put down and remove ward beds, hospital wing beds and the way out. `/mend` | sb-stmungos |
 | `admin.shops` | `/shopadmin`: put up, move and take down shops, hand out and take back deeds; run any shop's shelves and staff (never its till) | sb-shops |
+| `admin.housing` | `/homeadmin`: put up, move and take down homes, set prices and rents, hand out deeds and evict; walk into any home and work the lock of any home somebody lives in | sb-housing |
+| `admin.prophet` | `/prophetadmin`: newsstands, withdrawing printed stories, barring writers, the cover price; `/newsroom` with an editor's powers (never the till or the paper's staff) | sb-prophet |
 | `admin.3rdeye` | `/3rdeye list`, `/3rdeye debug` | sb-3rdeye |
 | `admin.gringotts` | `/gringotts here`: prints where you stand as a line for `counters` in `gringotts.json` | sb-gringotts |
 | `admin.lookup` | **Who is this? (staff)** on the 3rd eye: session number, ids, job and purse of the player you're looking at | sb-3rdeye |

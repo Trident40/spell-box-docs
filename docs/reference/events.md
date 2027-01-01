@@ -116,6 +116,19 @@ Fired by [`sb-auror`](/modules/sb-auror).
 | `auror:reported` | `report` | A crime report was opened. `report` is an [`AurorReport`](/api/auror#reports-and-evidence). |
 | `auror:reportClosed` | `report` | A report was closed: charged, gone cold, or closed by an officer. |
 | `auror:seized` | `evidence, officer` | Something was seized in a search and put in the evidence locker. |
+| `auror:pardoned` | `record` | A case was struck from someone's record, by an officer, the court or a resource. `record.pardonedAt` is set. |
+
+## Wizengamot
+
+Fired by [`sb-wizengamot`](/modules/sb-wizengamot). `courtCase` is a [`CourtCase`](/api/wizengamot#cases).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `wizengamot:filed` | `courtCase` | A case went on the court list: a trial, or an appeal. |
+| `wizengamot:session` | `courtCase, what` | A hearing `'opened'`, or was `'adjourned'` without a verdict. |
+| `wizengamot:stage` | `courtCase, stage` | The hearing moved on: `opening`, `plea`, `prosecution`, `defence`, `closing` or `deliberation`. |
+| `wizengamot:plea` | `courtCase, plea` | The accused answered the charges: `'guilty'` or `'not_guilty'`. |
+| `wizengamot:closed` | `courtCase` | A case closed. `courtCase.verdict` says how: `guilty`, `not_guilty`, `dismissed`, `withdrawn`, `upheld` or `overturned`. |
 
 ## Crime
 
@@ -168,6 +181,44 @@ Fired by [`sb-shops`](/modules/sb-shops). More on the [shops API page](/api/shop
 | `shop:purchased` | `player, shopId, lines, total` | A customer paid at the counter. `lines` is `{ item, count, price }[]`; amounts in Knuts. |
 | `shop:sold` | `player, shopId, item, count, total` | A player sold something to a shop's "we buy" list. |
 | `shop:deedChanged` | `shopId, owner, previous` | A deed shop changed hands. Citizen ids, `null` for the Ministry. |
+
+## Housing
+
+Fired by [`sb-housing`](/modules/sb-housing). More on the [housing API page](/api/housing#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `housing:movedIn` | `homeId, citizenId, tenure` | A character bought, mortgaged or rented a home, or was handed its deed. `tenure` is `'owned'`, `'mortgage'` or `'rent'`. |
+| `housing:vacated` | `homeId, citizenId, reason` | A home stands empty again, or changed hands. `reason` is `'sold'`, `'transferred'`, `'ended'`, `'evicted'`, `'repossessed'` or `'staff'`. |
+| `housing:paidOff` | `homeId, citizenId` | The last of a mortgage was paid. |
+| `housing:payment` | `homeId, citizenId, amount, ok` | A rent or mortgage payment came due. `ok` false is a missed one. Knuts. |
+| `housing:keyChanged` | `homeId, citizenId, given` | A key was handed out (`given` true) or taken back. |
+| `housing:locked` | `homeId, locked, by, how` | The front door was locked or unlocked. `by` is `null` for a resource; `how` is `'key'`, `'forced'` (Alohomora or the Ministry) or `'system'`. |
+| `housing:entered` | `player, homeId` | Someone walked in through "Go inside". |
+| `housing:left` | `player, homeId` | Someone stepped back outside. |
+
+## Potions
+
+Fired by [`sb-potions`](/modules/sb-potions). More on the [potions API page](/api/potions#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `potions:ready` | none | sb-potions has started (or restarted). Define your potions and recipes now. [`onPotions`](/api/potions#adding-your-own) listens for you. |
+| `potions:brewed` | `player, recipe, item, count` | A batch was bottled at a cauldron. |
+| `potions:harvested` | `player, plant, item, count` | A plant was picked. |
+| `potions:drunk` | `player, item, by` | A potion took hold on `player`. `by` is who gave it, or `null` when they drank it themselves. |
+| `potions:cured` | `player, tags, item, by` | The potion treats something (`wounds`, `bones`, `poison`...). This is the one a hospital resource listens for. |
+
+## The Daily Prophet
+
+Fired by [`sb-prophet`](/modules/sb-prophet). More on the [Daily Prophet API page](/api/prophet#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `prophet:submitted` | `article` | A reporter handed a story in, or a resource filed one. |
+| `prophet:published` | `edition` | An edition went to press. |
+| `prophet:pulled` | `edition, articleRef, reason` | A printed story was withdrawn. `articleRef` is `null` for a whole edition. |
+| `prophet:bought` | `player, edition, price, standId` | Someone bought a copy. `standId` is `null` for a delivery by owl. Price in Knuts. |
 
 ## Jobs
 

@@ -79,10 +79,18 @@ charge(input: {
   minutes?: number;                  // defaults to what the charges add up to
   cell?: string;                     // a holding cell by name, or the emptiest one
   by?: SpellBoxPlayer;
+  fine?: number;                     // trusted callers: your own fine in Knuts, in place of the charges' total
+  as?: string;                       // trusted callers: the name that signs the file
 }): Promise<{ ok: true; record: AurorCase } | { ok: false; reason: string }>
 ```
 
-Writes the case and carries it out. Fines (for every outcome except a caution) come out of the purse, then the vault. `cell` and `azkaban` need them in play and restrained (when there's an officer), and the place set up with `/aurorplace`. Any open warrants for them are marked served.
+Writes the case and carries it out. Fines (for every outcome except a caution) come out of the purse, then the vault. `cell` and `azkaban` need them in play and restrained (when there's an officer), and the place set up with `/aurorplace`. Any open warrants for them are marked served. `fine` and `as` are only read when there's no `by`: that's how [the Wizengamot](/modules/sb-wizengamot) hands down its own sentence and signs it.
+
+```ts
+pardon(ref: string, by?: SpellBoxPlayer, as?: string): Promise<{ ok: true; record: AurorCase } | { ok: false; reason: string }>
+```
+
+Strikes a case from the record. If that case is what's holding them, they walk free. With `by`, the officer needs the `pardon` power. It fires `auror:pardoned`.
 
 ```ts
 interface AurorCase {
@@ -126,12 +134,12 @@ interface AurorCustody {
 ## Warrants
 
 ```ts
-warrant(input: { citizenId: string; charges: string[]; reason?: string; reward?: number; by?: SpellBoxPlayer }): Promise<{ ok: true; warrant: AurorWarrant } | { ok: false; reason: string }>
+warrant(input: { citizenId: string; charges: string[]; reason?: string; reward?: number; by?: SpellBoxPlayer; as?: string }): Promise<{ ok: true; warrant: AurorWarrant } | { ok: false; reason: string }>
 closeWarrant(ref: string, reason: string, by?): Promise<Result>
 wanted(): Promise<AurorWarrant[]>            // open ones, newest first
 ```
 
-`reward` is in Knuts and only goes on the poster. Paying it out is up to whoever brings them in.
+`reward` is in Knuts and only goes on the poster. `as` is the name on the warrant when there's no `by`. Paying it out is up to whoever brings them in.
 
 ```ts
 interface AurorWarrant {
@@ -184,9 +192,10 @@ interface AurorContraband {
 
 ```ts
 addCharge(id: string, charge: { label: string; fine: number; minutes: number }): boolean
+charges(): { id: string; label: string; fine: number; minutes: number }[]
 ```
 
-Adds a charge officers can pick on a case file. `fine` is in Knuts. A charge the owner already has in `auror.json` under the same id wins, and you get `false`.
+Adds a charge officers can pick on a case file. `fine` is in Knuts. A charge the owner already has in `auror.json` under the same id wins, and you get `false`. `charges()` is the whole charge sheet as it stands, the owner's and the added ones, with `fine` in Knuts.
 
 ## Reports and evidence
 

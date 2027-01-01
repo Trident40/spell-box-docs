@@ -26,6 +26,10 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/menu` | Open the [quick menu](/modules/sb-menu): everything you can open right now, and the keys. **F6** does the same. | sb-menu |
 | `/creature [feed\|groom\|muck\|calm]` | At a [creature pen](/modules/sb-creatures): check its meters, or care for the creature. `calm` is the [key game](/modules/sb-creatures#the-key-game). | sb-creatures |
 | `/creature tame` | Near a wild creature: try to tame it with the key game. | sb-creatures |
+| `/garden` | At a [herb plot](/modules/sb-potions): plant, water, feed and pick. | sb-potions |
+| `/brew` | At a cauldron: start a batch, or bottle one that's done. | sb-potions |
+| `/forage` | Gather what grows wild where you stand. | sb-potions |
+| `/potions` | Your Potions and Herbology ranks, and what you have growing, brewing and at work. | sb-potions |
 | `/give <id> <slot> [count]` | Hand something to another player. In the satchel: right-click, **Give to…**. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
@@ -48,6 +52,10 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/rennervate <id>` | Bring a gravely wounded person round. Healers, or anyone with the right potion when no Healer is on duty. | sb-stmungos |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
+| `/home` | Read the notice on the front door you're standing at: buy, rent, pay, keys, the lock. Holding Left Alt and looking at the door does the same. | sb-housing |
+| `/myhome` | Your [home](/modules/sb-housing) from anywhere: payments, keys and what's owed. Also lists homes you hold a key to. | sb-housing |
+| `/prophet` | Read the Daily Prophet: the front page at a newsstand, or your newest copy anywhere else. | sb-prophet |
+| `/newsroom` | The Daily Prophet's newsroom, for the paper's staff: write, review, send to press. | sb-prophet |
 | `/school [timetable\|cup\|record\|staff]` (or **O**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
 | `/timetable` | The planner's timetable. Without the screen: the time at Hogwarts, your section and your next classes in chat, with the slot that's on now marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
@@ -129,6 +137,16 @@ Aurors and the Magical Law Enforcement Patrol, on duty. What each grade can do i
 | `/search <id>` | Search someone who's tied up. |
 | `/backup` | Call every officer on duty to where you are. |
 
+### The Wizengamot
+
+From [sb-wizengamot](/modules/sb-wizengamot). What each rank can do is on [its page](/modules/sb-wizengamot#who-sits-where).
+
+| Command | Does |
+| --- | --- |
+| `/court` (or **U**) | Open the court screen: the court list, your own cases, judgments. Members, advocates and officers get their own pages. Open to everyone, students included. |
+| `/appeal <case reference> <why>` | Appeal one of your convictions to the Chief Warlock. |
+| `/order` | Presiding member: call the courtroom to order. |
+
 ### Healers
 
 St Mungo's Healers, on duty. What each grade can do is on [sb-stmungos](/modules/sb-stmungos#the-job).
@@ -179,6 +197,8 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/mungoplace bed\|wing <name> [label]\|exit\|remove <name>\|list` | `admin.stmungos` | sb-stmungos |
 | `/mend <id>` | `admin.stmungos` | sb-stmungos |
 | `/clearrecord <id or citizen id>` | `admin.auror` | sb-auror |
+| `/courtplace bench\|dock\|prosecution\|defence\|witness\|gallery\|exit [room] [courtroom name]\|remove <room> [point]\|list` | `admin.court` | sb-wizengamot |
+| `/courtdismiss <case> [reason]` | `admin.court` | sb-wizengamot |
 | `/panel` | `admin.web` | sb-admin |
 | `/kick <id> <reason>` | `admin.kick` | sb-admin |
 | `/warn <id> <reason>` | `admin.warn` | sb-admin |
@@ -219,7 +239,10 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
+| `/potionplace plot [small\|medium\|large]\|cauldron [name]\|forage <item>\|list\|remove <id>` | `admin.potions` | sb-potions |
 | `/shopadmin create\|list\|open\|move\|rename\|type\|supplier\|restock\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
+| `/homeadmin create\|list\|info\|move\|inside\|chest\|door\|price\|rent\|rename\|reach\|setowner\|evict\|collect\|goto\|remove` | `admin.housing` | sb-housing |
+| `/prophetadmin stand\|stands\|movestand\|removestand\|pull\|restore\|ban\|unban\|bans\|price\|till` | `admin.prophet` | sb-prophet |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/gringotts here` | `admin.gringotts` | sb-gringotts |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |
@@ -277,6 +300,7 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **B** | Open the [spellbook](/modules/sb-spells#the-spellbook). Inside, ↑ ↓ change chapter, ← → filter, typing searches. | Controls, or `key` in `spells.json` |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
 | **O** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
+| **U** | Open the [court screen](/modules/sb-wizengamot). Inside, 1 to 5 switch pages and Esc goes back. | Controls, or `key` in `court.json` |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 6 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Y** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
 | **K** | Healers: open the [Healer's Office](/modules/sb-stmungos#the-healer-s-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `stmungos.json` |

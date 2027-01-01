@@ -1,5 +1,5 @@
 ---
-source: 340095309d
+source: 5764874c81
 ---
 
 # Los módulos
@@ -20,6 +20,7 @@ Spell-Box consta de dieciséis recursos. Uno es el núcleo y los otros quince fu
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Niveles del 1 al 100 según el tiempo que de verdad pasas jugando, con un buen momento de subida de nivel.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Carteles, pósteres y tablones en directo en cualquier parte del mundo, colocados por el staff con un contorno fantasma.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Escribe cartas desde cualquier lugar y envía paquetes desde una oficina de correos por lechuza.</span></a>
+  <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Intercambia nombres, deja mensajes y responde llamadas por escrito.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Mostradores para comprar y vender: tiendas del Ministerio, tiendas llevadas por un trabajo y locales que los jugadores compran con una escritura.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Mantén Alt izquierdo, mira a alguien o algo y elige qué hacer. Con interacciones entre jugadores incluidas.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurores y la Patrulla: Incarcerous, registros, celdas, Azkaban, multas, órdenes de busca y antecedentes penales.</span></a>
@@ -44,6 +45,7 @@ Todo excepto `sb-core` es opcional, y los demás están escritos para apañárse
 | `sb-leveling` | Los niveles, la barra de XP, `/level` y el momento de subir de nivel. | Todo el mundo cuenta como nivel 1, así que los trabajos que piden un `requires.level` más alto quedan fuera de alcance. |
 | `sb-billboards` | Los tablones en el mundo y `/billboard`. | Nada más lo usa. Los tablones ya colocados se quedan guardados para cuando vuelva. |
 | `sb-owlpost` | Cartas y recogida de paquetes. | Las cartas y los paquetes guardados esperan hasta que vuelva a arrancar el módulo. |
+| `sb-mirrors` | Intercambia nombres, deja mensajes y responde llamadas por escrito. | Las llamadas terminan. Los contactos y mensajes se conservan. |
 | `sb-shops` | Los mostradores de tienda, las cajas, las escrituras y `/shop`. | Nada más lo necesita. Las tiendas, el género y las cajas se quedan guardados para cuando vuelva. |
 | `sb-3rdeye` | El ojo, y las opciones de jugador incluidas (presentarse, documentos, monedas, objetos, ofertas de trabajo, puntos de casa). | `/give`, `/hire`, `/prefect` y los demás comandos siguen haciendo lo mismo. Los recursos que añaden opciones al ojo se las saltan cuando `getThirdEye()` es `undefined`. |
 | `sb-auror` | El orden público: inmovilizar, la Oficina de Aurores, las celdas, Azkaban, las multas, las órdenes de busca y los antecedentes. | Los trabajos de Auror y de la Patrulla siguen existiendo y cobrando, solo que no pueden arrestar a nadie. Los demás recursos comprueban `getAuror()` primero. |

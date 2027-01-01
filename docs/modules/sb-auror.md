@@ -2,7 +2,7 @@
 
 Law and order for your town. Aurors and the Magical Law Enforcement Patrol can tie people up with Incarcerous, lead them by the arm, search them, take their wand, and then decide what happens in the **Auror Office**: a caution, a fine, a holding cell or a stretch in Azkaban. Everything goes on a criminal record that stays in the database, and wanted posters go up on your sb-billboards boards by themselves.
 
-It needs [sb-core](/modules/sb-core). It gets a lot better with [sb-3rdeye](/modules/sb-3rdeye) (all the hands-on stuff lives there), [sb-inventory](/modules/sb-inventory) (searching and seizing), [sb-gringotts](/modules/sb-gringotts) (fines that dip into the vault) and [sb-billboards](/modules/sb-billboards) (wanted posters).
+It needs [sb-core](/modules/sb-core). It gets a lot better with [sb-3rdeye](/modules/sb-3rdeye) (all the hands-on stuff lives there), [sb-inventory](/modules/sb-inventory) (searching and seizing), [sb-gringotts](/modules/sb-gringotts) (fines that dip into the vault) and [sb-billboards](/modules/sb-billboards) (wanted posters). Add [sb-wizengamot](/modules/sb-wizengamot) and officers can send a case up for trial instead of sentencing on the spot.
 
 ## Who can do what
 

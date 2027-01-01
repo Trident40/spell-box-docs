@@ -37,9 +37,19 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-leveling`](/modules/sb-leveling) | Levels 1 to 100, earned by time actually spent playing. |
 | [`sb-billboards`](/modules/sb-billboards) | Signs, posters, notices and live boards anywhere in the world, put up by staff. |
 | [`sb-shops`](/modules/sb-shops) | Shop counters: Ministry shops, shops run by a job, and premises players buy with a deed and run themselves, with tills, staff and a "we buy" list. |
+| [`sb-housing`](/modules/sb-housing) | Homes in Hogsmeade: buy outright, take a Gringotts mortgage or rent, with a real lock, keys for friends and a storage chest. |
+| [`sb-owlpost`](/modules/sb-owlpost) | Owl post: write letters anywhere and send parcels from an Owl Post Office. |
+| [`sb-mirrors`](/modules/sb-mirrors) | Two-way mirrors: exchange names with someone nearby, leave written messages for friends who are away and answer written calls. |
+| [`sb-creatures`](/modules/sb-creatures) | Creature pens to care for, wild creatures to tame, and the W/A/S/D key game. |
+| [`sb-potions`](/modules/sb-potions) | Herbology and Potions: herb plots, wild ingredients and cauldrons that brew potions which really do something. |
+| [`sb-prophet`](/modules/sb-prophet) | The Daily Prophet: reporters write, editors send editions to press, and everyone reads it from a newsstand or by owl. |
 | [`sb-3rdeye`](/modules/sb-3rdeye) | Hold Left Alt and look at someone or something to see what you can do with it: introduce yourself, show your papers, hand over coin or items, offer a job, give house points. |
 | [`sb-auror`](/modules/sb-auror) | Aurors and the Magical Law Enforcement Patrol: Incarcerous, escorting, searches, wands, holding cells, Azkaban, fines, warrants, criminal records and wanted posters, all from the Auror Office. |
+| [`sb-wizengamot`](/modules/sb-wizengamot) | Trials before the Wizengamot: cases sent up by the Aurors, prosecution and defence, exhibits, hearings in Courtroom Ten, verdicts by the bench or by vote, and appeals. Optional. |
+| [`sb-crime`](/modules/sb-crime) | The wrong side of the Ministry: contraband, back-alley fences, illicit brewing, binding ropes, robbery and smuggling runs. Adults only. |
+| [`sb-stmungos`](/modules/sb-stmungos) | St Mungo's Healers: the gravely wounded wait for a Healer, with ward beds, patient notes and the Healer's Office. |
 | [`sb-admin`](/modules/sb-admin) | The staff menu (F7) and a web panel: bans, warns, reports, spectate, noclip, a live console and staff roles. |
+| [`sb-menu`](/modules/sb-menu) | The quick menu (**F6**): one key that lists everything your character can open, and the keys. |
 
 None of them reach into each other's code. They only talk to `sb-core` through its public API and events, which is exactly the same API your own resources get.
 
