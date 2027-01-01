@@ -93,6 +93,10 @@ Every connection in the pool was in use and a query had to wait. Once in a while
 
 Type `sbmodules` in the server console. It prints the [start-up summary](/modules/sb-core#the-start-up-summary): what started, what failed and why, what's in the folder but not running, and which optional modules you don't have.
 
+## Players can't open a door (the kitchens, for example)
+
+That's the game, not Spell-Box. Nobody joins with a story save, so doors the story unlocks stay locked. Stand at the door, type `/doors`, then `/door unlock <number>`. It needs `admin.doors`, and it's saved. [How it works](/modules/sb-admin#doors).
+
 ## A staff command says I'm not allowed
 
 Type `/id` and check the Spell-Box id matches what's in `permissions.owners`, or that the role you were given actually includes the permission the command wants. The [permissions reference](/reference/permissions) lists which command needs what.
