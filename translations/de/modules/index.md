@@ -1,5 +1,5 @@
 ---
-source: 5764874c81
+source: 4abad7a456
 ---
 
 # Die Module
@@ -21,6 +21,7 @@ Spell-Box besteht aus sechzehn Ressourcen. Eine ist der Kern, die anderen fünfz
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Schilder, Plakate und Live-Tafeln überall in der Welt, vom Team mit einem Geisterumriss platziert.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Schreib überall Briefe und verschick Pakete im Eulenpostamt.</span></a>
   <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Namen austauschen, Nachrichten hinterlassen und schriftlich miteinander sprechen.</span></a>
+  <a class="card" href="./sb-ministry"><b>sb-ministry</b><span>Apparier- und Besenlizenzen sowie Handelserlaubnisse ausstellen und prüfen.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Theken zum Kaufen und Verkaufen: Läden des Ministeriums, Läden, die ein Job betreibt, und Geschäftsräume, die Spieler mit einer Urkunde kaufen.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Halte die linke Alt-Taste, schau jemanden oder etwas an und wähl, was du tun willst. Interaktionen zwischen Spielern inklusive.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Auroren und die Streife: Incarcerous, Durchsuchungen, Zellen, Askaban, Geldstrafen, Haftbefehle und Strafregister.</span></a>
@@ -46,6 +47,7 @@ Alles außer `sb-core` ist optional, und die anderen sind so geschrieben, dass s
 | `sb-billboards` | Tafeln in der Welt und `/billboard`. | Sonst nutzt es nichts. Aufgestellte Tafeln bleiben gespeichert, bis es wieder da ist. |
 | `sb-owlpost` | Briefe und Paketabholung. | Gespeicherte Briefe und Pakete warten, bis das Modul wieder läuft. |
 | `sb-mirrors` | Namen austauschen, Nachrichten hinterlassen und schriftlich miteinander sprechen. | Anrufe enden. Kontakte und Nachrichten bleiben gespeichert. |
+| `sb-ministry` | Apparier- und Besenlizenzen sowie Handelserlaubnisse ausstellen und prüfen. | Die Einträge bleiben gespeichert, das Register ist nicht verfügbar. |
 | `sb-shops` | Ladentheken, Kassen, Urkunden und `/shop`. | Sonst braucht es nichts. Läden, Waren und Kassen bleiben gespeichert, bis es wieder da ist. |
 | `sb-3rdeye` | Das Auge und die eingebauten Spieleroptionen (vorstellen, Papiere, Münzen, Gegenstände, Jobangebote, Hauspunkte). | `/give`, `/hire`, `/prefect` und die anderen Befehle erledigen weiterhin dieselben Aufgaben. Ressourcen, die Optionen ans Auge hängen, lassen sie weg, wenn `getThirdEye()` `undefined` ist. |
 | `sb-auror` | Die Strafverfolgung: Fesseln, die Aurorenzentrale, Zellen, Askaban, Geldstrafen, Haftbefehle und Strafregister. | Die Jobs bei den Auroren und der Streife gibt es weiterhin, und sie werden bezahlt, nur verhaften können sie niemanden. Andere Ressourcen prüfen zuerst `getAuror()`. |
