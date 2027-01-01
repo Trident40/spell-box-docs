@@ -2,6 +2,16 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## Next release
+
+### Fixed
+
+- **Clothes bought at a clothier could get stuck on you** ([sb-inventory](/modules/sb-inventory), [sb-shops](/modules/sb-shops)). After a server restart, a piece from a shop's price list that isn't in `wardrobe.json` wasn't an item again until somebody opened that shop. Anyone already wearing one couldn't take it off or drop it, and was told their satchel was full when it wasn't. Shops now make every piece on their price lists an item as they start, and the satchel knows the game's clothing by itself, so a worn piece can always come off. "Your satchel is full" is only said when it is.
+
+### Do I need to change my config?
+
+No.
+
 ## 0.2.38
 
 The creatures update. Pens were a place to do chores. Now there's a reason to roll your sleeves up.
