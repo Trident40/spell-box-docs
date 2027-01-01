@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box has nineteen resources. One is the core, and the other eighteen sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box has twenty resources. One is the core, and the other nineteen sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -17,6 +17,7 @@ Spell-Box has nineteen resources. One is the core, and the other eighteen sit on
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Write letters anywhere and send parcels from an Owl Post Office.</span></a>
   <a class="card" href="./sb-creatures"><b>sb-creatures</b><span>Creature pens to care for, wild creatures to tame, and the W/A/S/D key game.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Counters to buy and sell at: Ministry shops, shops run by a job, and premises players buy with a deed.</span></a>
+  <a class="card" href="./sb-housing"><b>sb-housing</b><span>Homes in Hogsmeade to buy, mortgage at Gringotts or rent, with a real lock, keys for friends and a storage chest.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurors and the Patrol: Incarcerous, searches, cells, Azkaban, fines, warrants and criminal records.</span></a>
   <a class="card" href="./sb-menu"><b>sb-menu</b><span>The quick menu: one key that lists everything your character can open, and the keys.</span></a>
@@ -30,7 +31,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 
 | Without | You lose | Worth knowing |
 | --- | --- | --- |
-| `sb-ui` | The HUD (health, breath, purse, clock, tracker), toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. `sb-jobs`, `sb-gringotts` and `sb-shops` list it as a dependency and won't start without a resource called `sb-ui`. Replace it with your own UI and keep the same name and export. |
+| `sb-ui` | The HUD (health, breath, purse, clock, tracker), toasts, menus, input and progress bars. | Anything that opens a menu gets `null` back after two minutes. `sb-jobs`, `sb-gringotts`, `sb-shops` and `sb-housing` list it as a dependency and won't start without a resource called `sb-ui`. Replace it with your own UI and keep the same name and export. |
 | `sb-login` | The sign-in page. | Set `accounts.login` to `false` in `core.json` too, or players will have nothing to sign in with. |
 | `sb-characters` | Character select and the creator. | You need *something* to pick a character. Write your own against `sb.characters`. |
 | `sb-school` | Everything Hogwarts. | Set `characters.startingStage` to `"graduate"` for an adults-only server. |
@@ -44,6 +45,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
 | `sb-creatures` | Creature pens and care, wild creatures to tame, the key game. | Animals disappear. Saved pens, wild grounds and care times remain. |
 | `sb-shops` | Shop counters, tills, deeds and `/shop`. | Nothing else needs it. Shops, stock and tills stay saved for when it's back. |
+| `sb-housing` | Homes, their locks, keys and chests, rent and mortgages, `/home` and `/myhome`. | Nothing else needs it. Homes, residents and what's owed stay saved for when it's back, and no payments are taken while it's off. Real doors it was holding locked go back to being the game's own. |
 | `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
 | `sb-auror` | Law enforcement: restraining, the Auror Office, cells, Azkaban, fines, warrants and records. | The Auror and Patrol jobs still exist and get paid, they just can't arrest anyone. Other resources check `getAuror()` first. |
 | `sb-crime` | Contraband, fences, illicit brewing, binding ropes, robbery and smuggling. | Nothing else needs it. Its items stay in satchels as plain items, and the fences and the market stay saved for when it's back. |
@@ -54,11 +56,12 @@ Everything except `sb-core` is optional, and the others are written to cope when
 Every module depends on `sb-core`. Beyond that:
 
 - Anything that opens a menu or a progress bar wants `sb-ui` to draw it.
-- `sb-jobs`, `sb-gringotts`, `sb-shops` and `sb-school` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
+- `sb-jobs`, `sb-gringotts`, `sb-shops`, `sb-housing` and `sb-school` have their own pages in the Spell-Box look and need `sb-ui` running. They start after it on their own.
 - `sb-school` teaches spells through `sb-spells` when it's there, and adds a few staff options to `sb-3rdeye` when that's running.
 - `sb-3rdeye`'s player options lean on `sb-inventory`, `sb-jobs` and `sb-school`, and each one only shows up when the module it needs is running.
 - `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.
 - `sb-shops` stocks shelves from the `sb-inventory` satchel, takes payment from the vault through `sb-gringotts`'s accounts, runs trade shops from `sb-jobs` jobs, and puts its counters on the `sb-3rdeye` eye (`/shop` works without it).
+- `sb-housing` takes payments from the vault, puts its front doors on `sb-3rdeye` (`/home` works without it), keeps each home's chest in `sb-inventory`, sends its letters through `sb-owlpost`, adds a **Home** entry to `sb-menu`, and lets the jobs in `forceEntry.jobs` (`sb-auror`'s Aurors, out of the box) force a locked door. Each only when that module is running.
 - `sb-billboards` fills House Cup boards from `sb-school` when it's there.
 - `sb-auror` puts its options on `sb-3rdeye`, searches through `sb-inventory`, takes fines from the vault through `sb-gringotts`, puts wanted posters on `sb-billboards` boards and writes to the `sb-admin` log, each only when that module is running.
 - `sb-crime` ties people up, flags contraband and files crime reports through `sb-auror`, puts its places on `sb-3rdeye` and writes to the `sb-admin` log. Without `sb-auror` the fences, brewing and smuggling still work, and ropes, robbery and reports wait until it's running.

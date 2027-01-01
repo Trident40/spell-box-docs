@@ -26,6 +26,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getLeveling()`](/api/leveling) | Server | `sb-leveling`, or `undefined` |
 | [`getBillboards()`](/api/billboards) | Server | `sb-billboards`, or `undefined` |
 | [`getShops()`](/api/shops) | Server | `sb-shops`, or `undefined` |
+| [`getHousing()`](/api/housing) | Server | `sb-housing`, or `undefined` |
 | [`getThirdEye()`](/api/thirdeye) | Server | `sb-3rdeye`, or `undefined` |
 | [`getAuror()`](/api/auror) | Server | `sb-auror`, or `undefined` |
 | [`getCrime()`](/api/crime) | Server | `sb-crime`, or `undefined` |

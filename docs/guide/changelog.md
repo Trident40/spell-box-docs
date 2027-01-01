@@ -4,6 +4,16 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ## Next release
 
+### New
+
+- **[sb-housing](/modules/sb-housing): homes in Hogsmeade.** A new optional resource. Staff put a notice on a front door with `/homeadmin create 400g 12g <name>`, and players buy the place outright, take a Gringotts mortgage (a fifth down and eight weekly instalments by default) or rent it by the week.
+  - **Three kinds of home.** One of the game's own doors, locked and unlocked for real. A "Go inside" spot that takes you indoors. Or a private inside in its own virtual world, so a whole street can share one set of rooms.
+  - **Payments come out of the vault on their own**, whether the resident is in play or not. Two missed payments bring warnings by owl, and the third loses the home: tenants are evicted and Gringotts repossesses a mortgaged house. Arrears can be paid at the door or with `/myhome`, and a mortgage can be cleared early.
+  - **Keys, locks and a chest.** Hand keys to friends, take them back or change the locks. Visitors can knock. Each home has a storage chest (with sb-inventory), and whoever loses a home has seven days to collect what was in it.
+  - **Moving on.** Sell back to the Ministry for half of what you paid in, or hand the deed to another character for a price you agree.
+  - **Breaking in.** Aurors on duty can force a locked door, and the resident is told. Alohomora on a home's real door is there too, off by default.
+  - For developers: [`getHousing()`](/api/housing) with `canBuy` to stop a sale, and eight [`housing:*` events](/reference/events#housing).
+
 ### Changed
 
 **[sb-characters](/modules/sb-characters#waking-up)**
@@ -19,6 +29,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### Do I need to change my config?
 
 No. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+
+sb-housing is a new folder: copy `sb-housing` into `resources` and add it to your server's resource list if you want homes. It writes its own [`config/housing.json`](/reference/config#housing-json) and makes its two tables the first time it starts. Leave it out and nothing else changes.
 
 ## 0.2.38
 
