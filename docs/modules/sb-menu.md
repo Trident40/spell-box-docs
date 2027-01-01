@@ -39,14 +39,11 @@ An entry never shows for a resource you don't run: sb-menu checks that the comma
 
 ## The Keys list
 
-On the right is every Spell-Box key this player has: the quick menu, satchel, hotbar, spellbook, 3rd eye, and for the people who have them, the Auror Office, staff menu and noclip.
+Open the quick menu to see the shortcuts available to your character. The list includes the five satchel hotbar slots in order. A dash marks an unbound slot. Staff and job shortcuts appear only when the corresponding role or feature makes them available.
 
-One honest limit. ArcaneMP only tells a resource about its *own* keybinds, so there's no single place to read everybody's. What the list shows is:
+Each module reads its own bindings from Controls when you open the menu. For example, if you move the satchel from **I** to **R**, the next time you open the menu you’ll see **R**. A resource without a live binding report can still supply a default. Set `showKeys: false` to hide the list and the shortcut hints.
 
-- the real, current key for resources that report it (`sb-menu` and `sb-spells` do),
-- and the default key for the rest.
-
-So a satchel key that a player moved still shows as **I** here. The note under the list tells players that. Turn the list off with `showKeys: false` if you'd rather not show it.
+Controls excludes Escape, F9, F12 through F24 and the mouse wheel. If a previously accepted setting uses one of these, the server logs a warning and uses the module’s default or leaves the action unbound. Settings that already failed validation still fail.
 
 ## Making it yours
 
