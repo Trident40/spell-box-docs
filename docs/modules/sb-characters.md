@@ -78,6 +78,8 @@ After picking a character, players choose where they wake up.
 - **Your common room**, for students who have been Sorted.
 - **Any spot you set up**: a Floo Flame by its name, or an exact place. Out of the box that's Hogsmeade for everyone and the Great Hall for students.
 
+The character screen stands players somewhere out in the open world, so waking up means the game has to bring a far-off part of the map in, and that takes as long as the player's PC takes. From the moment they pick a character a "Waking up" screen covers it, and it lifts when the game says they're standing on the spot. If a move doesn't land, the open world is loaded again with them standing there, so nobody is left behind on the character screen scene. The server console says how long each wake-up took and warns about the ones over 20 seconds. `"loadingScreen": false` in `spawns.json` turns the screen off.
+
 The spot each character woke up at last time is already picked, number keys pick a spot straight away, and Backspace or Esc goes back to the characters. If there's only one choice the screen is skipped. Someone held in a cell or Azkaban by [sb-auror](/modules/sb-auror) skips it too, because they go back to their cell. A Floo spot only shows when the player's game can find that Floo Flame on its map.
 
 Players are set down on the floor right under their spot, and the game holds them there until that room has loaded, so a spot high up in the castle (a dormitory, a tower, a common room) works. Someone who logged off on a broom drops to the ground without fall damage.

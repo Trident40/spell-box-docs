@@ -2,6 +2,7 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+<<<<<<< HEAD
 ## 0.2.39
 
 ### New
@@ -21,6 +22,25 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### Do I need to change my config?
 
 Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+=======
+## Next release
+
+### Changed
+
+**[sb-characters](/modules/sb-characters#waking-up)**
+
+- **A "Waking up" screen covers the trip.** After you pick a character and where to wake up, the game has to bring that part of the map in. That used to leave you standing on the character screen scene until it was done. Now a loading screen covers it from the pick until you're standing on the spot.
+- **A move that doesn't land is made again.** If the game can't finish the move across the map, the open world is loaded with you standing on your spot instead of leaving you where you were.
+- The server console says how long each wake-up took, and warns about any over 20 seconds.
+
+### Fixed
+
+- **Clothes bought at a clothier could get stuck on you** ([sb-inventory](/modules/sb-inventory), [sb-shops](/modules/sb-shops)). After a server restart, a piece from a shop's price list that isn't in `wardrobe.json` wasn't an item again until somebody opened that shop. Anyone already wearing one couldn't take it off or drop it, and was told their satchel was full when it wasn't. Shops now make every piece on their price lists an item as they start, and the satchel knows the game's clothing by itself, so a worn piece can always come off. "Your satchel is full" is only said when it is.
+
+### Do I need to change my config?
+
+No. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+>>>>>>> origin/main
 
 ## 0.2.38
 
