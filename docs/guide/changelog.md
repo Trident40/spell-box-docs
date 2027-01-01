@@ -48,6 +48,14 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### Fixed
 
+- **The Daily Prophet** tracks writer pay and till withdrawals, refunds failed deliveries to the original account and respects Cancel in newsroom dialogs.
+
+- **Wizengamot** prevents duplicate appeal fees and overlapping hearings in one room, checks attendance at the bench and keeps private drafts inside the current court screen.
+
+- **Potions** protects crops and batches against duplicate collection after interrupted saves, asks before discarding and refreshes first-pick access when the timer ends.
+
+- **Housing** caps mortgage arrears at the unpaid balance, protects deed payments and keeps each former resident’s chest collection window open independently.
+
 - **[Satchel hotbar](/modules/sb-inventory)** keys **5–8** no longer switch spell sets as you use items. Switch sets with **F1–F4** or the wheel. Custom spell-set keys are inactive while the hotbar holds the game’s set keys. Set `blockLoadoutKeys` to `false` in `inventory.json` to keep the previous behaviour.
 - **[Spellbook](/modules/sb-spells)** no longer opens when you press **B** to dismount a broom. The `/spells` command still works while mounted.
 - **Clothes bought at a clothier could get stuck on you** ([sb-inventory](/modules/sb-inventory), [sb-shops](/modules/sb-shops)). After a server restart, a piece from a shop's price list that isn't in `wardrobe.json` wasn't an item again until somebody opened that shop. Anyone already wearing one couldn't take it off or drop it, and was told their satchel was full when it wasn't. Shops now make every piece on their price lists an item as they start, and the satchel knows the game's clothing by itself, so a worn piece can always come off. "Your satchel is full" is only said when it is.

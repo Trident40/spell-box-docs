@@ -124,6 +124,10 @@ One character can hold `maxHomes` homes at once (1 by default), counting bought,
 
 ## Payments
 
+Mortgage arrears are part of the remaining balance. Paying the final arrears clears the mortgage. The papers show whether either account can cover the payment.
+
+If a wallet operation has an uncertain outcome, the server logs a settlement reference and pauses further transactions for that home. Reconcile the saved settlement in `sb_home_state` with the wallet ledger and the deed before clearing it with the server stopped. Never repeat a payment on the strength of a missing reply.
+
 Payments come out of the **vault**, never the purse, and they're taken whether the resident is in play or not. The server checks once a minute for payments that have come due.
 
 When the vault is short, the payment is missed. What happens next depends on `warnings` (2 by default):
@@ -166,6 +170,8 @@ Where it opens:
 A new resident always starts with an empty chest. Whoever lived there before has `chest.keepDays` days (7 by default) to come back to the front door and pick **Collect what you left here**. That covers everyone who leaves: sold up, ended a tenancy, handed the deed on, evicted or repossessed. After that their things can't be reached any more. Set `keepDays` to `0` and there's no grace at all.
 
 ## Moving out
+
+Check the name and price or gift before confirming a transfer. Editing either cancels confirmation. Each departing resident keeps their own collection window even if someone else moves out before it ends.
 
 **Selling back.** An owner can sell the home back to the Ministry from its page. They get `sellBack` (half, by default) of what they've paid towards it, into the vault. For a home bought outright at 400g that's 200g. On a mortgage it's half of the deposit and instalments paid so far, never more than half the price, and the rest of the debt is gone with the house.
 

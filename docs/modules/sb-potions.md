@@ -32,6 +32,12 @@ Plots come in three sizes. Dittany is happy in a small pot. A Mandrake wants a l
 
 **Drinking.** Use a potion from the satchel. With `sb-3rdeye` you can also look at someone and offer them one. They get asked first.
 
+Digging up a plant or tipping out a batch asks for confirmation. Press Escape to cancel. When first-pick protection ends or a plant withers, the page checks the plot again with the server.
+
+## Interrupted inventory changes
+
+An inventory change first reserves the plot or brew in `sb_potions`. A full satchel leaves the batch available for another try. If the server loses confirmation of a change, it logs a reference and keeps the pending record out of circulation. Check the original plot or brew, character inventory and logged reference together before restoring anything. A pending record alone cannot tell you whether the last inventory action succeeded.
+
 ## What ships
 
 Eleven plants: Dittany, Knotgrass, Mallowsweet, Daisy, Valerian, Shrivelfig, Fluxweed, Asphodel, Hellebore, Chinese Chomping Cabbage and Mandrake.
