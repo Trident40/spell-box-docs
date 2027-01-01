@@ -115,6 +115,7 @@ Nobody is sorted until they're carrying everything on the list.
 - New students are told what they're still missing when they arrive, and again each time they come back unsorted.
 - `/supplies` shows the list with what they're carrying. `/sort` with something missing shows the same list instead of the Hat.
 - The Hat only looks. Nothing is taken from their satchel.
+- List each item once, with the total `count`. The same item on two lines is refused at start.
 - Every `item` has to be an item on your server ([`items.json`](/reference/config#items-json)) and be on sale somewhere they can reach. Quills, parchment and ink are in the shipped stationery catalogue of [`sb-shops`](/modules/sb-shops). The log warns at start about any name it doesn't know.
 
 ::: tip Where do they shop?
@@ -151,7 +152,8 @@ The Hat used to be part of `sb-school`. When you update:
 
 1. Copy the new `sb-sorting` folder into your `resources` folder and list it in your server config after `sb-school`.
 2. Start the server. On its first start `sb-sorting` reads the old `sorting` and `sortingQuiz` settings from `sb-school/config/school.json` and your questions from `sb-school/config/sorting.json`, and writes its own `sorting.json` and `questions.json` from them. The Hat carries on exactly as you had it, and the log says what was taken over. (`"sorting": "staff"` becomes `"mode": "off"`.)
-3. After that only `sb-sorting`'s own two files count. The old lines in `school.json` and the old `sorting.json` can be deleted.
+3. If one of the old files is there but can't be read (broken JSON, say), `sb-sorting` stops and names it instead of starting from the defaults. Fix the file and start again.
+4. After that only `sb-sorting`'s own two files count. The old lines in `school.json` and the old `sorting.json` can be deleted.
 
 If you update without adding `sb-sorting`, nothing breaks, but new students arrive unsorted and `sb-school` says so in the log at every start:
 
