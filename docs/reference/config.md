@@ -307,6 +307,7 @@ Where players can wake up after picking a character. See [Waking up](/modules/sb
   "enabled": true,
   "lastLocation": true,
   "commonRooms": true,
+  "loadingScreen": true,
   "commonRoomSpots": {
     "Gryffindor": { "x": 356266, "y": -450406, "z": -80796, "yaw": 0 },
     "Hufflepuff": { "x": 364171, "y": -449072, "z": -83794, "yaw": 0 },
@@ -327,6 +328,7 @@ Where players can wake up after picking a character. See [Waking up](/modules/sb
 | `enabled` | `true` | Show the "where will you wake up?" step. Off: everyone wakes up where they left off. |
 | `lastLocation` | `true` | Remember where characters were and offer it. |
 | `commonRooms` | `true` | Offer Sorted students their own common room. |
+| `loadingScreen` | `true` | Cover the screen with "Waking up" from the pick until they're standing where they wake up. |
 | `commonRoomSpots` | the game's rooms | Where each house's common room spawn is. |
 | `spots` | Hogsmeade, the Great Hall | Your spots, in the order they show. Add them in game with `/spawnspot add`. |
 | `sampleSeconds` | `10` | How often to note where people are, 2 to 600. |
