@@ -107,7 +107,7 @@ function themeFor(code: string): DefaultTheme.Config {
         items: [
           page('/modules/'),
           ...['sb-core', 'sb-ui', 'sb-login', 'sb-characters', 'sb-school', 'sb-sorting', 'sb-spells', 'sb-jobs', 'sb-gringotts', 'sb-inventory',
-            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-owlpost', 'sb-creatures', 'sb-3rdeye', 'sb-auror', 'sb-wizengamot', 'sb-crime', 'sb-stmungos', 'sb-admin', 'sb-menu'].map(mod),
+            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-housing', 'sb-potions', 'sb-prophet', 'sb-owlpost', 'sb-mirrors', 'sb-creatures', 'sb-3rdeye', 'sb-auror', 'sb-wizengamot', 'sb-crime', 'sb-stmungos', 'sb-admin', 'sb-menu'].map(mod),
         ],
       },
       {
@@ -121,7 +121,7 @@ function themeFor(code: string): DefaultTheme.Config {
         text: t.groups.api,
         items: [
           '/api/', '/api/server', '/api/player', '/api/client', '/api/ui', '/api/school', '/api/spells', '/api/jobs', '/api/gringotts',
-          '/api/leveling', '/api/billboards', '/api/shops', '/api/thirdeye', '/api/auror', '/api/wizengamot', '/api/crime', '/api/stmungos', '/api/admin', '/api/menu', '/api/i18n', '/api/money',
+          '/api/leveling', '/api/billboards', '/api/shops', '/api/housing', '/api/potions', '/api/prophet', '/api/thirdeye', '/api/auror', '/api/wizengamot', '/api/crime', '/api/stmungos', '/api/admin', '/api/menu', '/api/i18n', '/api/money',
           '/api/views-and-focus', '/api/types',
         ].map((l) => page(l)),
       },

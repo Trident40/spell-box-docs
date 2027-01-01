@@ -15,10 +15,10 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 - **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
 - **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
 - **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
+- **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
 - **[sb-potions](/modules/sb-potions): Herbology and Potions.** A new optional resource. Staff put down herb plots, cauldrons and foraging spots with `/potionplace`. Players grow eleven plants (water them, feed them, pick them before they wither), gather the wild ingredients and brew sixteen potions in batches. The potions do something: Wiggenweld heals, Edurus halves the harm, Invisibility hides you, a Sleeping Draught drops you on the floor, Felix Felicis makes your XP count for more. Two ranks to climb, Potions and Herbology, from Novice to Master.
 - **Potions in the shops.** With sb-potions running, the apothecary's price list gains the ingredients and a shelf of potions, and there's a new ready-made shop, Dogweed and Deathcap, for seeds and fertiliser.
 - **For developers:** [`getPotions()`](/api/potions) and `onPotions()` (`treats`, `apply`, `administer`, `definePotion`, `defineRecipe`, `definePlant`, `registerEffect` and more), the events `potions:brewed`, `potions:harvested`, `potions:drunk` and `potions:cured`, and [`addCatalogue`](/api/shops#addcatalogue) on the shops API.
-- **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
 - **[sb-wizengamot](/modules/sb-wizengamot): trials before the Wizengamot.** A new optional resource that picks up where the Auror Office leaves off. Officers send a case up for trial instead of sentencing on the spot. An Interrogator prosecutes, an advocate defends, both put exhibits before the court, and a presiding member runs the hearing in Courtroom Ten: the plea, objections, binding the accused in the chair, calling for order. The verdict comes from the bench, or from a vote of the members in court, and the sentence is carried out by the Auror Office. Two new whitelist jobs come with it, the Wizengamot (Court Scribe up to Chief Warlock) and the Advocates' Chambers, each with a boss who hires and promotes.
 - **Appeals.** Anyone convicted can appeal once, within a week, for a fee. The Chief Warlock hears it, and an overturned conviction is struck from the record, frees them and pays the fine back.
 - **Setting it up:** copy the `sb-wizengamot` folder in, list it after `sb-auror`, and have staff with `admin.court` place the courtroom with `/courtplace`. The court screen is **U** or `/court`. Settings are in the new [`court.json`](/reference/config#court-json); no other config changes.
@@ -57,9 +57,9 @@ Want Herbology and Potions? Copy `sb-potions` into your `resources` folder too a
 
 `sb-prophet` is new and optional: copy its folder in if you want the Daily Prophet, and it writes its own `config/prophet.json` and adds its own job. Leave it out and nothing changes.
 
-Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
-
 sb-housing is a new folder: copy `sb-housing` into `resources` and add it to your server's resource list if you want homes. It writes its own [`config/housing.json`](/reference/config#housing-json) and makes its two tables the first time it starts. Leave it out and nothing else changes.
+
+Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 
 ## 0.2.38
 
