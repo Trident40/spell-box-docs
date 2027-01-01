@@ -104,7 +104,7 @@ Staff put newsstands up where they like with `/prophetadmin stand`. Hold Left Al
 - Anyone can look at the **front page**: the headlines and the opening of each story.
 - **Buying a copy** (5 Knuts by default, from the purse, or the vault when the purse is short) puts The Daily Prophet in your satchel. Use it anywhere to read the whole thing, or type `/prophet`. Arrow keys or `A` / `D` turn the pages.
 - A stand also sells the last few **back issues** (`stands.backIssues`).
-- **Have it brought by owl**: each new edition is delivered by [sb-owlpost](/modules/sb-owlpost) (or straight into the satchel when owl post isn't running) and the cover price comes out of the vault. If the vault can't cover it, that issue is skipped and the reader is told.
+- **Have it brought by owl**: each new edition is delivered by [sb-owlpost](/modules/sb-owlpost) (or straight into the satchel when owl post isn't running) and the cover price comes out of the vault. For readers in play, the purse is the fallback if the vault is short. If neither account can cover the price, that issue is skipped. A failed delivery is refunded to the account used.
 
 <figure>
   <img src="/img/prophet-story.jpg" alt="A story inside the paper" loading="lazy">
@@ -112,6 +112,10 @@ Staff put newsstands up where they like with `/prophetadmin stand`. Hold Left Al
 </figure>
 
 Sales go into the paper's till. The Editor-in-Chief moves it to their vault from the **Front office** page, where they also set the cover price (up to `maxPrice`). Editions already printed keep the price on their cover.
+
+## Interrupted payments
+
+The paper records writer pay, purchases, refunds and till withdrawals with a reference. A writer gets a payment notice only after a confirmed credit. On startup the server checks outstanding operations and retries confirmed debts. If the result of a payment or delivery is unknown, use the logged reference to check the money and delivery records before taking action.
 
 ## Moderation
 

@@ -48,6 +48,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### Fixed
 
+- **The Daily Prophet** tracks writer pay and till withdrawals, refunds failed deliveries to the original account and respects Cancel in newsroom dialogs.
+
 - **Wizengamot** prevents duplicate appeal fees and overlapping hearings in one room, checks attendance at the bench and keeps private drafts inside the current court screen.
 
 - **Potions** protects crops and batches against duplicate collection after interrupted saves, asks before discarding and refreshes first-pick access when the timer ends.
