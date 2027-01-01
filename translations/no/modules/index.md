@@ -1,5 +1,5 @@
 ---
-source: 5764874c81
+source: 4abad7a456
 ---
 
 # Modulene
@@ -21,6 +21,7 @@ Spell-Box er seksten ressurser. Én er kjernen, og de andre femten ligger oppå 
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Skilt, plakater og direktetavler hvor som helst i verden, satt opp av staben med et spøkelsesomriss.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Skriv brev hvor som helst og send pakker fra et uglepostkontor.</span></a>
   <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Utveksle navn, legg igjen meldinger og svar skriftlig.</span></a>
+  <a class="card" href="./sb-ministry"><b>sb-ministry</b><span>Utsted og kontroller lisenser for immivering, sopelime og handel.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Disker å kjøpe og selge ved: Departementets butikker, butikker drevet av en jobb, og lokaler spillere kjøper med et skjøte.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold inne venstre Alt, se på noen eller noe, velg hva du vil gjøre. Samhandling mellom spillere er med.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurorer og Patruljen: Incarcerous, ransakinger, celler, Azkaban, bøter, arrestordrer og rulleblad.</span></a>
@@ -46,6 +47,7 @@ Alt bortsett fra `sb-core` er valgfritt, og de andre er skrevet for å klare seg
 | `sb-billboards` | Tavler i verden og `/billboard`. | Ingenting annet bruker den. Tavler som allerede er satt opp forblir lagret til den er tilbake. |
 | `sb-owlpost` | Brev og henting av pakker. | Lagrede brev og pakker venter til modulen starter igjen. |
 | `sb-mirrors` | Utveksle navn, legg igjen meldinger og svar skriftlig. | Samtaler avsluttes. Kontakter og meldinger beholdes. |
+| `sb-ministry` | Utsted og kontroller lisenser for immivering, sopelime og handel. | Oppføringene beholdes. Registeret er utilgjengelig. |
 | `sb-shops` | Butikkdisker, kasser, skjøter og `/shop`. | Ingenting annet trenger den. Butikker, varer og kasser forblir lagret til den er tilbake. |
 | `sb-3rdeye` | Øyet, og de innebygde spillervalgene (presentere deg, papirer, mynter, gjenstander, jobbtilbud, huspoeng). | `/give`, `/hire`, `/prefect` og de andre kommandoene gjør fortsatt den samme jobben. Ressurser som legger til valg i øyet hopper over dem når `getThirdEye()` er `undefined`. |
 | `sb-auror` | Lovhåndhevelse: pågripelser, Aurorkontoret, celler, Azkaban, bøter, arrestordrer og rulleblad. | Auror- og patruljejobbene finnes fortsatt og får lønn, de kan bare ikke arrestere noen. Andre ressurser sjekker `getAuror()` først. |

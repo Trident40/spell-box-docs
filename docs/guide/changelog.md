@@ -6,6 +6,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### New
 
+- **[Ministry licences](/modules/sb-ministry)** add written Apparition exams, broom licences and trade permits. Clerks issue papers to nearby applicants and officers with records access can check them.
+
 - **[sb-stmungos](/modules/sb-stmungos): St Mungo's Healers.** A new optional resource. Go down and you lie gravely wounded while every Healer on duty gets the call and a marker on their map. They bring you round with Rennervate or a potion, patch you up with Episkey, and keep notes on everyone they treat. Nobody comes? You wake in a ward bed, a few Galleons lighter.
 - **The Healer's Office (K).** The wounded, the ward and its beds, patient notes, the hospital stores, and a Staff page where the Healer-in-Charge takes people on, sets grades and dismisses.
 - **Hospital wing for students**, first aid with a phial of dittany when no Healer is on duty, and curse wounds reported to the Auror Office. Nobody gets out of ropes or a cell by fainting.
