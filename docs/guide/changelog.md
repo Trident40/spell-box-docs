@@ -2,6 +2,20 @@
 
 Every release, newest first. Downloads are on [GitHub Releases](https://github.com/Trident40/spell-box/releases). How to move between versions is in [Updating](/guide/updating).
 
+## Next release
+
+### Changed
+
+**[sb-characters](/modules/sb-characters#waking-up)**
+
+- **A "Waking up" screen covers the trip.** After you pick a character and where to wake up, the game has to bring that part of the map in. That used to leave you standing on the character screen scene until it was done. Now a loading screen covers it from the pick until you're standing on the spot.
+- **A move that doesn't land is made again.** If the game can't finish the move across the map, the open world is loaded with you standing on your spot instead of leaving you where you were.
+- The server console says how long each wake-up took, and warns about any over 20 seconds.
+
+### Do I need to change my config?
+
+No. The loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
+
 ## 0.2.38
 
 The creatures update. Pens were a place to do chores. Now there's a reason to roll your sleeves up.
