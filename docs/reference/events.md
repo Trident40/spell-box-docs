@@ -156,6 +156,17 @@ Fired by [`sb-shops`](/modules/sb-shops). More on the [shops API page](/api/shop
 | `shop:sold` | `player, shopId, item, count, total` | A player sold something to a shop's "we buy" list. |
 | `shop:deedChanged` | `shopId, owner, previous` | A deed shop changed hands. Citizen ids, `null` for the Ministry. |
 
+## The Daily Prophet
+
+Fired by [`sb-prophet`](/modules/sb-prophet). More on the [Daily Prophet API page](/api/prophet#events).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `prophet:submitted` | `article` | A reporter handed a story in, or a resource filed one. |
+| `prophet:published` | `edition` | An edition went to press. |
+| `prophet:pulled` | `edition, articleRef, reason` | A printed story was withdrawn. `articleRef` is `null` for a whole edition. |
+| `prophet:bought` | `player, edition, price, standId` | Someone bought a copy. `standId` is `null` for a delivery by owl. Price in Knuts. |
+
 ## Jobs
 
 Fired by [`sb-jobs`](/modules/sb-jobs#rounds-of-work). `round` is a [`JobRoundInfo`](/api/jobs#tasks-active).

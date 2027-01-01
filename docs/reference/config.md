@@ -39,6 +39,7 @@ Every config file in Spell-Box, and every field in them.
 | [`leveling.json`](#leveling-json) | sb-leveling | The level curve, titles, AFK rules, the level-up, rewards |
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
+| [`prophet.json`](#prophet-json) | sb-prophet | Who can write, review and publish, the cover price, edition and story limits, pictures, writers' pay, newsstands |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 | [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
 | [`crime.json`](#crime-json) | sb-crime | Who can take part, illicit goods, fences and the market, brewing, binding ropes, robbery, smuggling |
@@ -865,6 +866,42 @@ A model looks like this:
 ```
 
 `slot` and `parameter` say where the picture goes on the mesh's material, `size` is in cm at scale 1, `pivotUp` is how far the mesh's own origin sits above its bottom edge, and `faceYaw` is which way its front faces when it isn't turned (`180` fixes one that's back to front). Add `"material"` with a material path for a mesh whose own material has no picture slot.
+
+## sb-prophet
+
+### prophet.json
+
+The full write-up is on the [sb-prophet page](/modules/sb-prophet). Amounts take `"5k"`, `"2s"`, `"1g 3s"` or a bare number of Galleons.
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `job` | `"prophet"` | The job that is the paper's staff. |
+| `defineJob` | `true` | Add the Daily Prophet job when `jobs.json` doesn't have one of that name. A job of yours with the same name always wins. |
+| `grades.write` | `0` | The lowest grade that can write and hand in stories. |
+| `grades.review` | `3` | The lowest grade that can read the desk, edit, approve, send back and spike. |
+| `grades.publish` | `3` | The lowest grade that can put an edition in order and send it to press. |
+| `grades.manage` | `4` | The lowest grade that can set the cover price and withdraw printed stories. The top grade always can, and only the top grade gets the till and the Staff page. |
+| `dutyRequired` | `false` | `true` makes staff go on duty before the newsroom opens. |
+| `price` | `"5k"` | The cover price to start with. The Editor-in-Chief changes it in the Front office. |
+| `maxPrice` | `"1g"` | The most the cover price can be set to. |
+| `edition.minArticles` | `1` | Fewest stories in an edition. |
+| `edition.maxArticles` | `12` | Most stories in an edition. |
+| `edition.cooldownMinutes` | `0` | Minutes the presses rest between editions. |
+| `edition.announce` | `true` | Tell everyone in play when an edition comes out. |
+| `article.headline` | `90` | Longest headline, in characters. |
+| `article.strap` | `160` | Longest line under the headline. |
+| `article.maxChars` | `6000` | Longest story. |
+| `article.maxOpen` | `12` | How many unprinted stories one reporter can have at once. |
+| `pictures.enabled` | `true` | Photographs by link. |
+| `pictures.hosts` | `[]` | Sites pictures may come from (`["i.imgur.com"]`). Empty allows any `https://` link. |
+| `pictures.max` | `3` | Photographs per story. |
+| `pay.perArticle` | `"2g"` | Paid into the writer's vault when their story is printed. |
+| `pay.leadBonus` | `"1g"` | Extra for the front page story. |
+| `stands.reach` | `350` | How close you have to stand to a newsstand, in cm. |
+| `stands.backIssues` | `3` | How many older editions a stand sells besides the newest. |
+| `subscriptions` | `true` | Let readers have each edition brought by owl. |
+| `bannedWords` | `[]` | Words a story can't be handed in with. |
+| `newsroom.key` | `""` | A key that opens the newsroom for staff (say `"f11"`). Empty means no key. `f9`, `f12` and `esc` aren't allowed. |
 
 ## sb-shops
 

@@ -46,6 +46,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/smuggle` | Take a crate from a fence, or hand it over at the drop. | sb-crime |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
+| `/prophet` | Read the Daily Prophet: the front page at a newsstand, or your newest copy anywhere else. | sb-prophet |
+| `/newsroom` | The Daily Prophet's newsroom, for the paper's staff: write, review, send to press. | sb-prophet |
 | `/school [timetable\|cup\|record\|staff]` (or **O**) | The [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, and the staff page for those who have one. | sb-school |
 | `/timetable` | The planner's timetable. Without the screen: the time at Hogwarts, your section and your next classes in chat, with the slot that's on now marked ». | sb-school |
 | `/showrecord <id>` | Hand someone your Hogwarts record. | sb-school |
@@ -206,6 +208,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
 | `/shopadmin create\|list\|open\|move\|rename\|type\|supplier\|restock\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
+| `/prophetadmin stand\|stands\|movestand\|removestand\|pull\|restore\|ban\|unban\|bans\|price\|till` | `admin.prophet` | sb-prophet |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/gringotts here` | `admin.gringotts` | sb-gringotts |
 | `/sbaccount info\|unlock\|reset\|unlink <who>` | `admin.accounts` | sb-core |

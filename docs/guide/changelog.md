@@ -6,6 +6,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### New
 
+- **[sb-prophet](/modules/sb-prophet): the Daily Prophet.** 📰 A new optional resource. Reporters write stories in a newsroom (bold, italics, crossheads, pulled quotes, photographs by link that move like proper Prophet ones), editors approve them and send editions to press, and everyone buys the paper at a newsstand or has it brought by owl. A new job with five ranks from Cub Reporter to Editor-in-Chief, who hires, promotes and dismisses, sets the cover price and keeps the till. Staff get `/prophetadmin` to place newsstands, withdraw printed stories and bar writers.
+- **For developers:** `getProphet()` (`file`, `latest`, `edition`, `editions`, `open`, `give`, `isStaff`, `powers`, `stands`, `price`) and the `prophet:submitted`, `prophet:published`, `prophet:pulled` and `prophet:bought` events.
 - **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
 - **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
 - **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
@@ -31,6 +33,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### Do I need to change my config?
 
 Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+
+`sb-prophet` is new and optional: copy its folder in if you want the Daily Prophet, and it writes its own `config/prophet.json` and adds its own job. Leave it out and nothing changes.
 
 Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 

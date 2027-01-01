@@ -107,7 +107,7 @@ function themeFor(code: string): DefaultTheme.Config {
         items: [
           page('/modules/'),
           ...['sb-core', 'sb-ui', 'sb-login', 'sb-characters', 'sb-school', 'sb-sorting', 'sb-spells', 'sb-jobs', 'sb-gringotts', 'sb-inventory',
-            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-owlpost', 'sb-creatures', 'sb-3rdeye', 'sb-auror', 'sb-crime', 'sb-admin', 'sb-menu'].map(mod),
+            'sb-leveling', 'sb-billboards', 'sb-shops', 'sb-prophet', 'sb-owlpost', 'sb-creatures', 'sb-3rdeye', 'sb-auror', 'sb-crime', 'sb-admin', 'sb-menu'].map(mod),
         ],
       },
       {
@@ -121,7 +121,7 @@ function themeFor(code: string): DefaultTheme.Config {
         text: t.groups.api,
         items: [
           '/api/', '/api/server', '/api/player', '/api/client', '/api/ui', '/api/school', '/api/spells', '/api/jobs', '/api/gringotts',
-          '/api/leveling', '/api/billboards', '/api/shops', '/api/thirdeye', '/api/auror', '/api/crime', '/api/admin', '/api/menu', '/api/i18n', '/api/money',
+          '/api/leveling', '/api/billboards', '/api/shops', '/api/prophet', '/api/thirdeye', '/api/auror', '/api/crime', '/api/admin', '/api/menu', '/api/i18n', '/api/money',
           '/api/views-and-focus', '/api/types',
         ].map((l) => page(l)),
       },
