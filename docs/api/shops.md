@@ -91,6 +91,21 @@ setPrice(id: string, item: string, price: number): boolean
 - `removeStock` takes up to `count` off and says how many it took. They're gone, not handed to anyone. Ministry lines never run out, so it takes nothing from those.
 - `setPrice` with `0` takes a line off sale. It stays in the back room.
 
+## `addCatalogue`
+
+```ts
+addCatalogue(id: string, list: { label: string; items: Record<string, number | string>; template?: { label: string; kind: 'ministry'; type: string } }): number
+```
+
+Adds lines to one of the Ministry's price lists (the `catalogues` in `shops.json`), or starts a new list. It's how another resource gets its items onto shelves without anyone editing a file: [`sb-potions`](/modules/sb-potions#shops) adds its ingredients to the apothecary this way.
+
+- Prices are Knuts, or text like `"2g 8s"`.
+- A line the list already has is left alone, so an owner's price always wins. Items that don't exist are skipped.
+- `template` also adds a ready-made shop to `/shopadmin create`.
+- It answers with how many lines were new.
+
+A Ministry shop that's already open only restocks what was on its list when it opened. `/shopadmin restock <shop> <list>` fills the new lines in.
+
 ## `payTill`
 
 ```ts

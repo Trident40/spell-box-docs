@@ -26,6 +26,10 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/menu` | Open the [quick menu](/modules/sb-menu): everything you can open right now, and the keys. **F6** does the same. | sb-menu |
 | `/creature [feed\|groom\|muck\|calm]` | At a [creature pen](/modules/sb-creatures): check its meters, or care for the creature. `calm` is the [key game](/modules/sb-creatures#the-key-game). | sb-creatures |
 | `/creature tame` | Near a wild creature: try to tame it with the key game. | sb-creatures |
+| `/garden` | At a [herb plot](/modules/sb-potions): plant, water, feed and pick. | sb-potions |
+| `/brew` | At a cauldron: start a batch, or bottle one that's done. | sb-potions |
+| `/forage` | Gather what grows wild where you stand. | sb-potions |
+| `/potions` | Your Potions and Herbology ranks, and what you have growing, brewing and at work. | sb-potions |
 | `/give <id> <slot> [count]` | Hand something to another player. In the satchel: right-click, **Give to…**. | sb-inventory |
 | `/spells` | The spells you know. | sb-spells |
 | `/job` | Your post: duty, wages and the countdown to the next ones, and your workplace's ranks. Opens a page. | sb-jobs |
@@ -205,6 +209,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/setlevel <id> <level>` | `admin.leveling` | sb-leveling |
 | `/levelfx [list \| <number> \| <path>]` | `admin.leveling` | sb-leveling |
 | `/billboard` (also `/billboards`, `/bb`) | `admin.billboards` | sb-billboards |
+| `/potionplace plot [small\|medium\|large]\|cauldron [name]\|forage <item>\|list\|remove <id>` | `admin.potions` | sb-potions |
 | `/shopadmin create\|list\|open\|move\|rename\|type\|supplier\|restock\|price\|reach\|setowner\|evict\|remove` | `admin.shops` | sb-shops |
 | `/3rdeye list`, `/3rdeye debug` | `admin.3rdeye` | sb-3rdeye |
 | `/gringotts here` | `admin.gringotts` | sb-gringotts |

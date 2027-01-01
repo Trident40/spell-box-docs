@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box has twenty resources. One is the core, and the other nineteen sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box has twenty-one resources. One is the core, and the other twenty sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -18,6 +18,7 @@ Spell-Box has twenty resources. One is the core, and the other nineteen sit on t
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Write letters anywhere and send parcels from an Owl Post Office.</span></a>
   <a class="card" href="./sb-creatures"><b>sb-creatures</b><span>Creature pens to care for, wild creatures to tame, and the W/A/S/D key game.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Counters to buy and sell at: Ministry shops, shops run by a job, and premises players buy with a deed.</span></a>
+  <a class="card" href="./sb-potions"><b>sb-potions</b><span>Herbology and Potions: herb plots, wild ingredients and cauldrons that brew potions which really do something.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Hold Left Alt, look at someone or something, pick what to do. Player interactions included.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurors and the Patrol: Incarcerous, searches, cells, Azkaban, fines, warrants and criminal records.</span></a>
   <a class="card" href="./sb-menu"><b>sb-menu</b><span>The quick menu: one key that lists everything your character can open, and the keys.</span></a>
@@ -46,6 +47,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
 | `sb-creatures` | Creature pens and care, wild creatures to tame, the key game. | Animals disappear. Saved pens, wild grounds and care times remain. |
 | `sb-shops` | Shop counters, tills, deeds and `/shop`. | Nothing else needs it. Shops, stock and tills stay saved for when it's back. |
+| `sb-potions` | Herb plots, foraging, cauldrons, and what potions do when you drink them. | Plots, crops and batches stay saved for when it's back. Its items stay in satchels as plain items that do nothing when used. Wiggenweld still heals as long as `sb-shops` is running. |
 | `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
 | `sb-auror` | Law enforcement: restraining, the Auror Office, cells, Azkaban, fines, warrants and records. | The Auror and Patrol jobs still exist and get paid, they just can't arrest anyone. Other resources check `getAuror()` first. |
 | `sb-crime` | Contraband, fences, illicit brewing, binding ropes, robbery and smuggling. | Nothing else needs it. Its items stay in satchels as plain items, and the fences and the market stay saved for when it's back. |
@@ -62,6 +64,7 @@ Every module depends on `sb-core`. Beyond that:
 - `sb-3rdeye`'s player options lean on `sb-inventory`, `sb-jobs` and `sb-school`, and each one only shows up when the module it needs is running.
 - `sb-jobs` pays wages into the vault whether or not `sb-gringotts` is running.
 - `sb-shops` stocks shelves from the `sb-inventory` satchel, takes payment from the vault through `sb-gringotts`'s accounts, runs trade shops from `sb-jobs` jobs, and puts its counters on the `sb-3rdeye` eye (`/shop` works without it).
+- `sb-potions` adds its ingredients, seeds and potions to `sb-shops` price lists, puts its plots and cauldrons on the `sb-3rdeye` eye (`/garden`, `/brew` and `/forage` work without it), pays `sb-leveling` XP and counts Potions and Herbology lessons from `sb-school` towards your rank.
 - `sb-billboards` fills House Cup boards from `sb-school` when it's there.
 - `sb-auror` puts its options on `sb-3rdeye`, searches through `sb-inventory`, takes fines from the vault through `sb-gringotts`, puts wanted posters on `sb-billboards` boards and writes to the `sb-admin` log, each only when that module is running.
 - `sb-crime` ties people up, flags contraband and files crime reports through `sb-auror`, puts its places on `sb-3rdeye` and writes to the `sb-admin` log. Without `sb-auror` the fences, brewing and smuggling still work, and ropes, robbery and reports wait until it's running.

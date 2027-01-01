@@ -9,6 +9,9 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 - **[sb-sorting](/modules/sb-sorting): the Sorting Hat is its own resource.** Run it and the Hat sorts as before. Leave it out and the Sorting is yours: new students arrive unsorted, staff sort them with `/sortplayer`, or your own resource runs a ceremony with `player:needsSorting` and `getSchool().sort(player, house)`.
 - **Sorting in game.** `"when": "arrival"` in `sorting.json` has new students arrive unsorted and sit under the Hat with `/sort`, on a screen of its own: random, the Hat's questions, or their own choice.
 - **School supplies first.** `supplies.required` holds the Sorting until a student carries everything on your list. `/supplies` shows what's missing.
+- **[sb-potions](/modules/sb-potions): Herbology and Potions.** A new optional resource. Staff put down herb plots, cauldrons and foraging spots with `/potionplace`. Players grow eleven plants (water them, feed them, pick them before they wither), gather the wild ingredients and brew sixteen potions in batches. The potions do something: Wiggenweld heals, Edurus halves the harm, Invisibility hides you, a Sleeping Draught drops you on the floor, Felix Felicis makes your XP count for more. Two ranks to climb, Potions and Herbology, from Novice to Master.
+- **Potions in the shops.** With sb-potions running, the apothecary's price list gains the ingredients and a shelf of potions, and there's a new ready-made shop, Dogweed and Deathcap, for seeds and fertiliser.
+- **For developers:** [`getPotions()`](/api/potions) and `onPotions()` (`treats`, `apply`, `administer`, `definePotion`, `defineRecipe`, `definePlant`, `registerEffect` and more), the events `potions:brewed`, `potions:harvested`, `potions:drunk` and `potions:cured`, and [`addCatalogue`](/api/shops#addcatalogue) on the shops API.
 - **For developers:** `getSorting()` (`mode`, `when`, `supplies`, `hasSupplies`, `open`) and the `player:needsSorting` event.
 
 ### Changed
@@ -31,6 +34,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### Do I need to change my config?
 
 Not by hand, but **you do need to add a folder**: copy `sb-sorting` from the release into your `resources` folder and list it after `sb-school`. On its first start it takes over your old sorting setting and questions by itself. If you skip it, new students arrive unsorted and the log tells you why. Details: [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older).
+
+Want Herbology and Potions? Copy `sb-potions` into your `resources` folder too and start it after `sb-ui`. It's optional. If you already have an apothecary open, run `/shopadmin restock <shop> apothecary` once so the new ingredients show up on its shelves.
 
 Nothing else. The new "Waking up" loading screen is on by default. `"loadingScreen": false` in `spawns.json` turns it off.
 
