@@ -1,5 +1,5 @@
 ---
-source: 5764874c81
+source: 4abad7a456
 ---
 
 # Moduły
@@ -21,6 +21,7 @@ Spell-Box to szesnaście zasobów. Jeden to rdzeń, a pozostałe piętnaście op
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Szyldy, plakaty i tablice na żywo w dowolnym miejscu świata, stawiane przez administrację z podglądem konturu.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Pisz listy z dowolnego miejsca i nadawaj paczki w placówce sowiej poczty.</span></a>
   <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Wymieniaj się imionami, zostawiaj wiadomości i rozmawiaj pisemnie.</span></a>
+  <a class="card" href="./sb-ministry"><b>sb-ministry</b><span>Wydawaj i sprawdzaj licencje na teleportację, miotłę oraz handel.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Lady do kupowania i sprzedawania: sklepy Ministerstwa, sklepy prowadzone przez pracę i lokale, które gracze kupują z aktem własności.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Przytrzymaj lewy Alt, spójrz na kogoś lub coś i wybierz, co zrobić. Interakcje między graczami w zestawie.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurorzy i Patrol: Incarcerous, przeszukania, cele, Azkaban, grzywny, nakazy i kartoteki.</span></a>
@@ -46,6 +47,7 @@ Wszystko poza `sb-core` jest opcjonalne, a pozostałe moduły są napisane tak, 
 | `sb-billboards` | Tablice w świecie i `/billboard`. | Nic innego z niego nie korzysta. Postawione tablice zostają zapisane na czas, gdy wróci. |
 | `sb-owlpost` | Listy i odbiór paczek. | Zapisane listy i paczki poczekają na ponowne uruchomienie modułu. |
 | `sb-mirrors` | Wymieniaj się imionami, zostawiaj wiadomości i rozmawiaj pisemnie. | Rozmowy kończą się. Kontakty i wiadomości pozostają zapisane. |
+| `sb-ministry` | Wydawaj i sprawdzaj licencje na teleportację, miotłę oraz handel. | Wpisy pozostają zapisane. Rejestr jest niedostępny. |
 | `sb-shops` | Lady sklepowe, kasy, akty własności i `/shop`. | Nic innego go nie potrzebuje. Sklepy, towar i kasy zostają zapisane na czas, gdy wróci. |
 | `sb-3rdeye` | Oko i wbudowane opcje dla graczy (przedstawienie się, dokumenty, monety, przedmioty, oferty pracy, punkty domu). | `/give`, `/hire`, `/prefect` i inne komendy dalej robią to samo. Zasoby, które dodają opcje do oka, pomijają je, gdy `getThirdEye()` zwraca `undefined`. |
 | `sb-auror` | Egzekwowanie prawa: obezwładnianie, Biuro Aurorów, cele, Azkaban, grzywny, nakazy i kartoteki. | Prace aurora i patrolu dalej istnieją i dostają pensję, tylko nie mogą nikogo aresztować. Inne zasoby najpierw sprawdzają `getAuror()`. |

@@ -1,5 +1,5 @@
 ---
-source: 5764874c81
+source: 4abad7a456
 ---
 
 # I moduli
@@ -21,6 +21,7 @@ Spell-Box è fatto di sedici risorse. Una è il nucleo, le altre quindici gli st
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Insegne, manifesti e bacheche in tempo reale ovunque nel mondo, piazzati dallo staff con una sagoma fantasma.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Scrivi lettere ovunque e spedisci pacchi da un ufficio di posta via gufo.</span></a>
   <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Scambia nomi, lascia messaggi e rispondi per iscritto.</span></a>
+  <a class="card" href="./sb-ministry"><b>sb-ministry</b><span>Rilascia e verifica licenze di Materializzazione, volo su scopa e commercio.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Banconi dove comprare e vendere: negozi del Ministero, negozi gestiti da un lavoro e locali che i giocatori comprano con un atto.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Tieni premuto Alt sinistro, guarda qualcuno o qualcosa, scegli cosa fare. Interazioni tra giocatori incluse.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Auror e la Pattuglia: Incarcerous, perquisizioni, celle, Azkaban, multe, mandati e fedine penali.</span></a>
@@ -46,6 +47,7 @@ Tutto tranne `sb-core` è facoltativo, e gli altri sono scritti per cavarsela qu
 | `sb-billboards` | Le bacheche nel mondo e `/billboard`. | Nient’altro lo usa. Le bacheche già piazzate restano salvate per quando torna. |
 | `sb-owlpost` | Lettere e ritiro dei pacchi. | Le lettere e i pacchi salvati restano in attesa del riavvio del modulo. |
 | `sb-mirrors` | Scambia nomi, lascia messaggi e rispondi per iscritto. | Le chiamate terminano. Contatti e messaggi restano salvati. |
+| `sb-ministry` | Rilascia e verifica licenze di Materializzazione, volo su scopa e commercio. | I dati restano salvati ma il registro non è disponibile. |
 | `sb-shops` | Banconi dei negozi, casse, atti e `/shop`. | Nient’altro ne ha bisogno. Negozi, merce e casse restano salvati per quando torna. |
 | `sb-3rdeye` | L’occhio, e le opzioni incluse per i giocatori (presentarsi, documenti, monete, oggetti, offerte di lavoro, punti della casa). | `/give`, `/hire`, `/prefect` e gli altri comandi fanno ancora le stesse cose. Le risorse che aggiungono opzioni all’occhio le saltano quando `getThirdEye()` è `undefined`. |
 | `sb-auror` | Le forze dell’ordine: immobilizzare, l’Ufficio Auror, celle, Azkaban, multe, mandati e fedine penali. | I lavori di Auror e Pattuglia esistono ancora e vengono pagati, solo che non possono arrestare nessuno. Le altre risorse controllano prima `getAuror()`. |

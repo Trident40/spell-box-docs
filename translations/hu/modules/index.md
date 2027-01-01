@@ -1,5 +1,5 @@
 ---
-source: 5764874c81
+source: 4abad7a456
 ---
 
 # A modulok
@@ -21,6 +21,7 @@ A Spell-Box tizenhat erőforrásból áll. Az egyik a mag, a másik tizenöt err
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Táblák, plakátok és élő táblák bárhol a világban, a stáb helyezi ki őket egy szellemkontúr segítségével.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Bárhol írhatsz levelet, csomagot pedig a bagolypostán adhatsz fel.</span></a>
   <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Cseréljetek nevet, hagyjatok üzenetet és beszélgessetek írásban.</span></a>
+  <a class="card" href="./sb-ministry"><b>sb-ministry</b><span>Hoppanálási, seprű- és kereskedelmi engedélyek kiállítása és ellenőrzése.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Pultok vásárláshoz és eladáshoz: minisztériumi boltok, egy munka által vitt boltok, és üzlethelyiségek, amiket a játékosok adásvételi okirattal vesznek meg.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Tartsd lenyomva a bal Altot, nézz valakire vagy valamire, és válaszd ki, mit teszel. A játékosok közti interakciókkal együtt.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurorok és a Járőrszolgálat: Incarcerous, motozás, fogdák, Azkaban, bírságok, elfogatóparancsok és bűnügyi nyilvántartás.</span></a>
@@ -46,6 +47,7 @@ A `sb-core` kivételével minden opcionális, és a többi úgy van megírva, ho
 | `sb-billboards` | A világban lévő táblákat és a `/billboard` parancsot. | Semmi más nem használja. A már kihelyezett táblák mentve maradnak arra az időre, amikor visszakerül. |
 | `sb-owlpost` | Levelezés és csomagátvétel. | A mentett levelek és csomagok megvárják a modul újraindítását. |
 | `sb-mirrors` | Cseréljetek nevet, hagyjatok üzenetet és beszélgessetek írásban. | A hívások véget érnek. A névjegyek és üzenetek megmaradnak. |
+| `sb-ministry` | Hoppanálási, seprű- és kereskedelmi engedélyek kiállítása és ellenőrzése. | A bejegyzések megmaradnak, a nyilvántartás nem érhető el. |
 | `sb-shops` | A bolti pultokat, kasszákat, okiratokat és a `/shop` parancsot. | Semmi másnak nincs rá szüksége. A boltok, a készlet és a kasszák mentve maradnak arra az időre, amikor visszakerül. |
 | `sb-3rdeye` | A szemet és a beépített játékosopciókat (bemutatkozás, papírok, pénz, tárgyak, állásajánlatok, házpontok). | A `/give`, `/hire`, `/prefect` és a többi parancs ugyanazt a munkát végzi. Azok az erőforrások, amelyek opciókat adnak a szemhez, kihagyják őket, ha a `getThirdEye()` értéke `undefined`. |
 | `sb-auror` | A rendfenntartást: megkötözés, Auror Parancsnokság, fogdák, Azkaban, bírságok, elfogatóparancsok és nyilvántartás. | Az auror és járőr munkák megmaradnak, és fizetést is kapnak, csak senkit nem tudnak letartóztatni. A többi erőforrás előbb ellenőrzi a `getAuror()` hívást. |

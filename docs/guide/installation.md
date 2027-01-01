@@ -14,6 +14,8 @@ Already running Spell-Box and only need creature pens? See the [standalone downl
 
 For [two-way mirrors](/modules/sb-mirrors), start `sb-mirrors` after `sb-core` and `sb-ui`, before `sb-shops`. Give mirrors to players or add them to a shop catalogue.
 
+For [Ministry licences](/modules/sb-ministry), start `sb-ministry` after `sb-core` and `sb-ui`. Keep the existing Ministry job. Officer inspections use the optional `sb-auror`.
+
 Grab the latest `spell-box-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases) (new builds are announced on the [Spell-Box Discord](https://discord.gg/tkCjNeGZY6) too). Open it, and copy every `sb-*` folder from its `resources` folder into your server's `resources` folder, so you end up with `resources/sb-core`, `resources/sb-ui` and so on, sitting next to whatever you already have.
 
 ```
@@ -50,7 +52,7 @@ resources/
 The modules find `sb-core` by name, and it's set to start before everything else. Rename it and nothing can find it. The same goes for `sb-ui`: `sb-jobs`, `sb-gringotts`, `sb-shops` and `sb-housing` start after it, and won't start without it.
 :::
 
-You don't have to run all twenty-six. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
+You don't have to run all twenty-seven. `sb-core` is the only one that's required. See [the modules](/modules/) for what happens when you leave each one out.
 
 The zip also has an `sdk` folder and an `examples` folder. Those are for building your own resources (see [Your first resource](/build/your-first-resource)); the server doesn't need them.
 
