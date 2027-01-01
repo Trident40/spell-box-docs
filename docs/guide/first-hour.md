@@ -4,18 +4,20 @@ You're installed and you're the owner. Here's what I'd do next, roughly in this 
 
 ## Decide how the Sorting works
 
-Open `sb-school/config/school.json`. The `sorting` setting is the big one:
+Open `sb-sorting/config/sorting.json`. `mode` is the big one:
 
 | Value | What happens |
 | --- | --- |
-| `"random"` | The Hat decides when the character is made. This is the default. |
-| `"quiz"` | The Hat asks a few questions in the creator and sorts them by their answers. Nobody knows their house until the Hat calls it. |
-| `"choice"` | Players pick their own house in the creator. |
-| `"staff"` | New students arrive unsorted and a professor sorts them in person with `/sortplayer`. Lovely for a proper ceremony. |
+| `"random"` | The Hat decides. This is the default. |
+| `"quiz"` | The Hat asks a few questions and sorts them by their answers. Nobody knows their house until the Hat calls it. |
+| `"choice"` | Players pick their own house. |
+| `"off"` | New students arrive unsorted and a professor sorts them in person with `/sortplayer`. Lovely for a proper ceremony. |
 
-With `"quiz"`, the questions are yours to rewrite in `sb-school/config/sorting.json`. See [the Sorting Hat's questions](/modules/sb-school#the-sorting-hat-s-questions).
+`when` decides where: `"creation"` is in the character creator, `"arrival"` is in game with `/sort`. And `supplies.required` makes them [buy their school supplies first](/modules/sb-sorting#school-supplies-first).
 
-While you're in there, `allowMatureStudents` lets new characters skip school and start as graduates. It's off by default.
+With `"quiz"`, the questions are yours to rewrite in `sb-sorting/config/questions.json`. See [the Sorting Hat's questions](/modules/sb-sorting#the-sorting-hat-s-questions). Planning a Sorting ceremony of your own? Leave `sb-sorting` out: [here's how](/modules/sb-sorting#your-own-sorting-ceremony).
+
+In `sb-school/config/school.json`, `allowMatureStudents` lets new characters skip school and start as graduates. It's off by default.
 
 Running a server with no school at all? Leave `sb-school` out and set `characters.startingStage` to `"graduate"` in `sb-core/config/core.json`. Everyone starts as an adult.
 

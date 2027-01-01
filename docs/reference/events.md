@@ -44,7 +44,8 @@ Fired by [`sb-school`](/modules/sb-school).
 
 | Event | Arguments | When |
 | --- | --- | --- |
-| `player:sorted` | `player, house` | The Sorting, or a staff re-sort. |
+| `player:sorted` | `player, house` | The Sorting (by `sb-sorting`, staff or your own resource), or a staff re-sort. |
+| `player:needsSorting` | `player` | An unsorted student's character loaded. Fired every time until they have a house. |
 | `player:lessonPassed` | `player, subject, lessonId, practised` | A lesson went on their record. `practised` is true when they just did the game's wand lesson for it. |
 | `player:examRecorded` | `player, kind, subject, grade` | `kind` is `'owl'` or `'newt'`. |
 | `player:yearAdvanced` | `player, year` | Moved up a year. |
