@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box has twenty-one resources. One is the core, and the other twenty sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box has twenty-two resources. One is the core, and the other twenty-one sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -23,6 +23,7 @@ Spell-Box has twenty-one resources. One is the core, and the other twenty sit on
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Aurors and the Patrol: Incarcerous, searches, cells, Azkaban, fines, warrants and criminal records.</span></a>
   <a class="card" href="./sb-menu"><b>sb-menu</b><span>The quick menu: one key that lists everything your character can open, and the keys.</span></a>
   <a class="card" href="./sb-crime"><b>sb-crime</b><span>Contraband, back-alley fences, illicit brewing, binding ropes, robbery and smuggling runs. Adults only.</span></a>
+  <a class="card" href="./sb-stmungos"><b>sb-stmungos</b><span>St Mungo's Healers: the gravely wounded wait for a Healer, with ward beds, patient notes and the Healer's Office.</span></a>
   <a class="card" href="./sb-admin"><b>sb-admin</b><span>The staff menu (F7) and a web panel: bans, warns, reports, spectate, noclip, a live console and staff roles.</span></a>
 </div>
 
@@ -51,6 +52,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-3rdeye` | The eye, and the built-in player options (introduce, papers, coin, items, job offers, house points). | `/give`, `/hire`, `/prefect` and the other commands still do the same jobs. Resources that add eye options skip them when `getThirdEye()` is `undefined`. |
 | `sb-auror` | Law enforcement: restraining, the Auror Office, cells, Azkaban, fines, warrants and records. | The Auror and Patrol jobs still exist and get paid, they just can't arrest anyone. Other resources check `getAuror()` first. |
 | `sb-crime` | Contraband, fences, illicit brewing, binding ropes, robbery and smuggling. | Nothing else needs it. Its items stay in satchels as plain items, and the fences and the market stay saved for when it's back. |
+| `sb-stmungos` | The Healer job's tools: the wounded state, healing, ward beds, patient notes and the hospital stores. | Going down works the game's own way again: you respawn. The Healer job still exists and gets paid, and saved beds and notes wait for when it's back. |
 | `sb-admin` | The staff menu, the web panel, bans, warns, reports and the staff commands on that page. | You'll have to put your Spell-Box id in `permissions.owners` by hand, and roles can only be handed out by editing the database. |
 
 ## Who needs who
@@ -68,6 +70,7 @@ Every module depends on `sb-core`. Beyond that:
 - `sb-billboards` fills House Cup boards from `sb-school` when it's there.
 - `sb-auror` puts its options on `sb-3rdeye`, searches through `sb-inventory`, takes fines from the vault through `sb-gringotts`, puts wanted posters on `sb-billboards` boards and writes to the `sb-admin` log, each only when that module is running.
 - `sb-crime` ties people up, flags contraband and files crime reports through `sb-auror`, puts its places on `sb-3rdeye` and writes to the `sb-admin` log. Without `sb-auror` the fences, brewing and smuggling still work, and ropes, robbery and reports wait until it's running.
+- `sb-stmungos` needs `sb-ui`. It puts its options on `sb-3rdeye`, uses potions from `sb-inventory`, takes ward fees from the vault through `sb-gringotts`, reports curse wounds to `sb-auror` and writes to the `sb-admin` log, each only when that module is running.
 
 None of them import each other's code. Where one uses another, it goes through the public API and checks it's there first, the same way [your resources should](/build/your-first-resource#using-the-other-modules).
 

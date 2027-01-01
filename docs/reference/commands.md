@@ -44,6 +44,8 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/brew` | Use the hidden cauldron you're standing by. | sb-crime |
 | `/gather` | Pick what grows where you're standing. | sb-crime |
 | `/smuggle` | Take a crate from a fence, or hand it over at the drop. | sb-crime |
+| `/ward` (or **E**) | While gravely wounded: be carried to a ward bed, once the wait is over. | sb-stmungos |
+| `/rennervate <id>` | Bring a gravely wounded person round. Healers, or anyone with the right potion when no Healer is on duty. | sb-stmungos |
 | `/shop` | Open the counter of the shop you're standing at. Holding Left Alt and looking at it does the same. | sb-shops |
 | `/myshops` | The shops you work in. Managers and up get the till and staff from anywhere. | sb-shops |
 | `/prophet` | Read the Daily Prophet: the front page at a newsstand, or your newest copy anywhere else. | sb-prophet |
@@ -129,6 +131,16 @@ Aurors and the Magical Law Enforcement Patrol, on duty. What each grade can do i
 | `/search <id>` | Search someone who's tied up. |
 | `/backup` | Call every officer on duty to where you are. |
 
+### Healers
+
+St Mungo's Healers, on duty. What each grade can do is on [sb-stmungos](/modules/sb-stmungos#the-job).
+
+| Command | Does |
+| --- | --- |
+| `/healer` (or **K**) | Open the Healer's Office. The Healer-in-Charge also gets its Staff page. |
+| `/rennervate <id>` | Bring a gravely wounded person round. |
+| `/episkey <id>` | Treat someone's wounds. |
+
 ## Staff
 
 Each needs a permission. Which roles have which is on the [permissions reference](/reference/permissions).
@@ -166,6 +178,8 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/aurorplace cell <name> [label]\|azkaban\|release\|remove <name>\|list` | `admin.auror` | sb-auror |
 | `/release <id>` | `admin.auror` | sb-auror |
 | `/crimeplace fence\|still\|gather\|drop <id> [label or item]\|remove <id>\|list\|market` | `admin.crime` | sb-crime |
+| `/mungoplace bed\|wing <name> [label]\|exit\|remove <name>\|list` | `admin.stmungos` | sb-stmungos |
+| `/mend <id>` | `admin.stmungos` | sb-stmungos |
 | `/clearrecord <id or citizen id>` | `admin.auror` | sb-auror |
 | `/panel` | `admin.web` | sb-admin |
 | `/kick <id> <reason>` | `admin.kick` | sb-admin |
@@ -268,6 +282,8 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **O** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
 | **F5** | Officers: open the [Auror Office](/modules/sb-auror#the-auror-office). Inside, 1 to 6 switch pages and `/` searches. | Controls, or `key` in `auror.json` |
 | **Y** | Hands up, and down again ([sb-crime](/modules/sb-crime#binding-ropes)). | Controls, or `restraint.yieldKey` in `crime.json` |
+| **K** | Healers: open the [Healer's Office](/modules/sb-stmungos#the-healer-s-office). Inside, 1 to 5 switch pages and `/` searches. | Controls, or `key` in `stmungos.json` |
+| **E** | While gravely wounded: ask to be carried to the ward. | |
 | **Space** | While tied up: struggle against the ropes. | |
 | **5 6 7 8 9** | Use what's in hotbar slots 1 to 5. | Controls |
 | **F7** | Staff: open the [staff menu](/modules/sb-admin#the-staff-menu). Inside, 1 to 6 switch tabs and `/` finds a player. Leaves the character creator alone, where F7 is the camera panel. | Controls, or `menuKey` in `admin.json` |
