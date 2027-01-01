@@ -1,5 +1,5 @@
 ---
-source: 340095309d
+source: 5764874c81
 ---
 
 # Modüller
@@ -20,6 +20,7 @@ Spell-Box on altı resource'tan oluşur. Biri çekirdek, diğer on beşi onun ü
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Gerçekten oynanan süreyle kazanılan 1'den 100'e seviyeler, hakkıyla bir seviye atlama anıyla.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Dünyanın her yerinde tabelalar, posterler ve canlı panolar; ekip tarafından hayalet bir taslakla yerleştirilir.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Her yerden mektup yaz, baykuş postanesinden paket gönder.</span></a>
+  <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>İsim paylaşın, ileti bırakın ve yazılı görüşün.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Alıp satabileceğin tezgâhlar: Bakanlık dükkânları, bir mesleğin işlettiği dükkânlar ve oyuncuların tapuyla satın aldığı mekânlar.</span></a>
   <a class="card" href="./sb-3rdeye"><b>sb-3rdeye</b><span>Sol Alt'ı basılı tut, birine ya da bir şeye bak, ne yapacağını seç. Oyuncu etkileşimleri dahil.</span></a>
   <a class="card" href="./sb-auror"><b>sb-auror</b><span>Seherbazlar ve Devriye: Incarcerous, aramalar, nezarethaneler, Azkaban, para cezaları, tutuklama emirleri ve sabıka kayıtları.</span></a>
@@ -44,6 +45,7 @@ Spell-Box on altı resource'tan oluşur. Biri çekirdek, diğer on beşi onun ü
 | `sb-leveling` | Seviyeler, XP çubuğu, `/level` ve seviye atlama anı. | Herkes 1. seviye sayılır, yani daha yüksek bir `requires.level` isteyen mesleklere ulaşılamaz. |
 | `sb-billboards` | Dünyadaki panolar ve `/billboard`. | Başka hiçbir şey kullanmıyor. Zaten asılı panolar, modül geri geldiğinde kullanılmak üzere kayıtlı kalır. |
 | `sb-owlpost` | Mektuplar ve paket teslim alma. | Kayıtlı mektuplar ve paketler modül yeniden başlayana kadar bekler. |
+| `sb-mirrors` | İsim paylaşın, ileti bırakın ve yazılı görüşün. | Görüşmeler sona erer. Kişiler ve iletiler saklanır. |
 | `sb-shops` | Dükkân tezgâhları, kasalar, tapular ve `/shop`. | Başka hiçbir şeyin ona ihtiyacı yok. Dükkânlar, stoklar ve kasalar, modül geri geldiğinde kullanılmak üzere kayıtlı kalır. |
 | `sb-3rdeye` | Üçüncü göz ve yerleşik oyuncu seçenekleri (kendini tanıtma, belgeler, para, eşyalar, iş teklifleri, bina puanları). | `/give`, `/hire`, `/prefect` ve diğer komutlar aynı işleri yapmaya devam eder. Göze seçenek ekleyen resource'lar `getThirdEye()` `undefined` olduğunda bunları atlar. |
 | `sb-auror` | Kolluk: etkisiz hale getirme, Seherbaz Ofisi, nezarethaneler, Azkaban, para cezaları, tutuklama emirleri ve sicil kayıtları. | Seherbaz ve Devriye meslekleri hâlâ var ve maaş alır, sadece kimseyi tutuklayamazlar. Diğer resource'lar önce `getAuror()`'u kontrol eder. |

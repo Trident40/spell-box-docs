@@ -16,6 +16,7 @@ Spell-Box has twenty-two resources. One is the core, and the other twenty-one si
   <a class="card" href="./sb-leveling"><b>sb-leveling</b><span>Levels 1 to 100 from time actually spent playing, with a proper level-up moment.</span></a>
   <a class="card" href="./sb-billboards"><b>sb-billboards</b><span>Signs, posters and live boards anywhere in the world, placed by staff with a ghost outline.</span></a>
   <a class="card" href="./sb-owlpost"><b>sb-owlpost</b><span>Write letters anywhere and send parcels from an Owl Post Office.</span></a>
+  <a class="card" href="./sb-mirrors"><b>sb-mirrors</b><span>Exchange names and take written calls through a two-way mirror.</span></a>
   <a class="card" href="./sb-creatures"><b>sb-creatures</b><span>Creature pens to care for, wild creatures to tame, and the W/A/S/D key game.</span></a>
   <a class="card" href="./sb-shops"><b>sb-shops</b><span>Counters to buy and sell at: Ministry shops, shops run by a job, and premises players buy with a deed.</span></a>
   <a class="card" href="./sb-housing"><b>sb-housing</b><span>Homes in Hogsmeade to buy, mortgage at Gringotts or rent, with a real lock, keys for friends and a storage chest.</span></a>
@@ -49,6 +50,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
+| `sb-mirrors` | Written calls and correspondence. | Calls end. Contacts and stored lines remain. |
 | `sb-creatures` | Creature pens and care, wild creatures to tame, the key game. | Animals disappear. Saved pens, wild grounds and care times remain. |
 | `sb-shops` | Shop counters, tills, deeds and `/shop`. | Nothing else needs it. Shops, stock and tills stay saved for when it's back. |
 | `sb-housing` | Homes, their locks, keys and chests, rent and mortgages, `/home` and `/myhome`. | Nothing else needs it. Homes, residents and what's owed stay saved for when it's back, and no payments are taken while it's off. Real doors it was holding locked go back to being the game's own. |

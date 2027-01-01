@@ -30,6 +30,7 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
   - **Moving on.** Sell back to the Ministry for half of what you paid in, or hand the deed to another character for a price you agree.
   - **Breaking in.** Aurors on duty can force a locked door, and the resident is told. Alohomora on a home's real door is there too, off by default.
   - For developers: [`getHousing()`](/api/housing) with `canBuy` to stop a sale, and eight [`housing:*` events](/reference/events#housing).
+- **[Two-way mirrors](/modules/sb-mirrors)** let students and graduates exchange names nearby, leave written messages for friends who are away and answer written calls. Use a mirror or type `/mirror`.
 
 ### Changed
 
