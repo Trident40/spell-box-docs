@@ -20,6 +20,10 @@ A feature with no place simply stays quiet: a shop that isn't placed has no coun
 | | Creature pens with a living animal ([sb-creatures](/modules/sb-creatures)) |
 | | Herb plots, cauldrons and foraging spots ([sb-potions](/modules/sb-potions)) |
 | | Holding cells and Azkaban ([sb-auror](/modules/sb-auror)) |
+| | Ward beds at St Mungo's and the school hospital wing ([sb-stmungos](/modules/sb-stmungos)) |
+| | Homes ([sb-housing](/modules/sb-housing)) |
+| | The courtroom ([sb-wizengamot](/modules/sb-wizengamot)) |
+| | Daily Prophet newsstands ([sb-prophet](/modules/sb-prophet)) |
 | | Trunks and chests ([sb-inventory](/modules/sb-inventory)), extra wake-up spots ([sb-characters](/modules/sb-characters)), boards and signs ([sb-billboards](/modules/sb-billboards)) |
 
 ## The commands
@@ -43,6 +47,10 @@ Stand where the thing should be, facing the way a customer or worker would stand
 | A creature pen | `/creatureplace pen <species>`, for example `/creatureplace pen Puffskein` | `admin.creatures` |
 | A wild ground, where a creature roams to be tamed | `/creatureplace wild <species>`, for example `/creatureplace wild Hippogriff` | `admin.creatures` |
 | A holding cell, Azkaban, the release point | `/aurorplace cell <name> [label]`, `/aurorplace azkaban`, `/aurorplace release` | `admin.auror` |
+| A ward bed, a hospital wing bed, where patients walk out | `/mungoplace bed <name> [label]`, `/mungoplace wing <name> [label]`, `/mungoplace exit` | `admin.stmungos` |
+| A home, standing at its front door | `/homeadmin create <price> <rent> <name>`, for example `/homeadmin create 400g 12g Honeysuckle Cottage` | `admin.housing` |
+| The courtroom, one spot at a time | `/courtplace bench`, then `dock`, `prosecution`, `defence`, `witness`, `gallery` and `exit` | `admin.court` |
+| A Daily Prophet newsstand | `/prophetadmin stand [name]` | `admin.prophet` |
 | A trunk or chest | Satchel, then **Keeper's tools**, then *Trunks & chests* (or `/stash add ...`) | `admin.stashes` |
 | A wake-up spot | `/spawnspot add <id> <name>` | `admin.spawns` |
 | A classroom you want somewhere else | `/place set <id>` | `school.places` |

@@ -12,7 +12,7 @@ New releases go up on [GitHub Releases](https://github.com/Trident40/spell-box/r
 4. **Keep your `config/` folders.** Don't copy over them.
 5. Start the server.
 
-When a release adds a whole new resource, copy its folder in as well and list it in your server config. The [changelog](/guide/changelog) says when that's needed. The latest one: `sb-sorting` (the Sorting Hat, split out of `sb-school` after 0.2.38). Without it new students arrive unsorted. See [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older). Also new and optional: [`sb-wizengamot`](/modules/sb-wizengamot) (trials before the Wizengamot), which goes after `sb-auror`.
+When a release adds a whole new resource, copy its folder in as well and list it in your server config. The [changelog](/guide/changelog) says when that's needed. The latest one: `sb-sorting` (the Sorting Hat, split out of `sb-school` in 0.2.39). Without it new students arrive unsorted. See [Updating from 0.2.38 or older](/modules/sb-sorting#updating-from-0-2-38-or-older). Also new and optional: [`sb-wizengamot`](/modules/sb-wizengamot) (trials before the Wizengamot), which goes after `sb-auror`.
 
 ## Versions
 
