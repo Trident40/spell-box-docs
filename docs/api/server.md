@@ -680,6 +680,8 @@ every(ms: number, fn: () => void): Unsubscribe
 
 A repeating timer that stops when `sb-core` stops. The shortest interval is 50 ms; anything under that runs every 50 ms and the console tells you once.
 
+It also stops when your own resource stops, and so do your `sb.on` listeners: the SDK takes them back off `sb-core` for you, so restarting one resource on a live server leaves nothing behind. The SDK knows your resource by the folder its `dist/server.js` sits in.
+
 ```ts
 const stop = sb.every(60_000, () => tick());
 ```
