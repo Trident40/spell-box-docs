@@ -41,7 +41,7 @@ Every config file in Spell-Box, and every field in them.
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
 | [`housing.json`](#housing-json) | sb-housing | Payments, mortgages, keys, the chest, forcing doors, homes written in config |
-| [`voicecast.json`](#voicecast-json) | sb-voicecast | The server switch, toggle or hold, the key, the gap between casts, blocked spells |
+| [`voicecast.json`](#voicecast-json) | sb-voicecast | The server switch, who listens, strictness, extra words, toggle or hold, the key, the gap between casts, blocked spells |
 | [`prophet.json`](#prophet-json) | sb-prophet | Who can write, review and publish, the cover price, edition and story limits, pictures, writers' pay, newsstands |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 | [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
@@ -499,15 +499,18 @@ Where things are. Every classroom and common room ships placed from the game's o
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `enabled` | `true` | The server's own switch for [voice casting](/modules/sb-voicecast). Off: every spoken cast is refused. |
-| `mode` | `"toggle"` | `"toggle"`: the key switches listening on and off. `"hold"`: the wand only listens while the key is held. |
+| `engine` | `"spellbox"` | Who listens for [voice casting](/modules/sb-voicecast): `"spellbox"` (the recogniser that ships with the resource) or `"game"` (the game's own speech feature). |
+| `strictness` | `0.7` | How sure it has to be that a spell was said, from 0.4 to 0.95. |
+| `words` | `{}` | More spells to listen for, or more ways to say one: `{ "Stupefy": ["stupefy", "stupify"] }`. See [Teaching it more words](/modules/sb-voicecast#teaching-it-more-words). |
+| `enabled` | `true` | The server's own switch. Off: every spoken cast is refused. |
+| `mode` | `"toggle"` | `"toggle"`: the key switches voice casting on and off, and the wand listens while they talk in voice chat. `"hold"`: the wand listens while the key is held. |
 | `key` | `"f11"` | The default key. Players can move it in Controls. `""` for no key. |
 | `onByDefault` | `false` | Whether a character who has never touched the setting starts with voice casting on. |
 | `cooldownSeconds` | `1.5` | The shortest gap between two spoken casts by one player, from 0.5 to 60. |
 | `blocked` | `[]` | Spells nobody may cast by voice, like `["AvadaKedavra", "Crucio", "Imperius"]`. |
 | `fizzle` | `true` | Play the game's failed cast when a spoken cast is refused. |
 | `hud` | `true` | Show "Wand listening" on the HUD while it's on. |
-| `debug` | `false` | For setting up: each player gets a toast for every word their game hears and what came of it (cast, refused and why, cooling down). Leave it off on a live server. |
+| `debug` | `false` | For setting up: each player gets a toast for everything it hears, which spell it took that for and what came of it. Leave it off on a live server. |
 
 ## sb-menu
 
