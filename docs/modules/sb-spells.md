@@ -40,7 +40,7 @@ This is what makes school *matter*. A first year really can't cast Stupefy until
 
 Spells are named the way the game names them: `Lumos`, `Accio`, `Levioso`, `WingardiumLeviosa`, `Reparo`, `Protego`, `Stupefy`, `Expelliarmus`, `PetrificusTotalus`, `Incendio`, `Evanesco`, and so on. Use the same names in `subjects.json`, in `starterSpells` and in code.
 
-Staff commands don't care about capitals, so `/teachspell 3 accio` teaches the same Accio the Charms lesson does, and nobody ends up knowing a spell twice.
+Staff commands don't care about capitals, so `/teachspell 3 accio` teaches the same Accio the Charms lesson does, and nobody ends up knowing a spell twice. `/teachspell 3 all` teaches every spell the lessons teach (and your starter spells) in one go, without playing the wand lessons.
 
 ## Config
 
@@ -57,7 +57,7 @@ Staff commands don't care about capitals, so `/teachspell 3 accio` teaches the s
 | Command | Who |
 | --- | --- |
 | `/spells` | Anyone: opens the spellbook, and lists the spells you know in chat. |
-| `/teachspell <id> <spell>` | `school.teach` |
+| `/teachspell <id> <spell\|all>` | `school.teach` |
 | `/forgetspell <id> <spell>` | `school.teach` |
 
 ## For developers

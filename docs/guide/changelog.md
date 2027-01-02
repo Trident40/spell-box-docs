@@ -7,7 +7,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 ### New
 
 - **[sb-voicecast](/modules/sb-voicecast): cast by voice.** 🪄 A new optional resource. Switch it on with `/voicecast` or **N**, say "Stupefy" into voice chat and your wand casts it, gesture and all. The hearing is done by the player's own game and no audio leaves their PC. The server still decides: only spells the character has learned, none on your `blocked` list, not while tied up or gravely wounded, and never faster than `cooldownSeconds`. `mode: "hold"` makes the wand listen only while the key is held. It's in the main download and also comes as a [zip of its own](/modules/sb-voicecast#standalone-download).
-- **For developers:** `getVoiceCast()` (`isOn`, `setOn`, `canCast` for rules of your own), the `player:voiceCast` and `player:voiceCastToggled` events, and `getSpells().locked()`.
+- **`/teachspell <id> all`** teaches every spell the lessons teach, plus your starter spells, in one go. Handy for staff characters and for testing.
+- **For developers:** `getVoiceCast()` (`isOn`, `setOn`, `canCast` for rules of your own), the `player:voiceCast` and `player:voiceCastToggled` events, `getSpells().locked()`, and a `quiet` option on `getSpells().grant()` that skips the toast.
 - **Staff can unlock the game's doors.** Players join without a story save, so doors the story would have opened (the Hogwarts kitchens, for one) stay locked for everybody. Stand at the door, type `/doors` for a numbered list of what's near, then `/door unlock 1`. It's unlocked for everyone and stays that way after restarts. `/door lock`, `/door reset` and `/door held` do what they say, and `/door area` handles the few places the game shuts with an area lock. New permission: `admin.doors`. [More](/modules/sb-admin#doors).
 - **Housing** staff can list paused payments and apply or discard a recorded change with `/homeadmin` after checking the ledger.
 

@@ -180,7 +180,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/schoolrole <id> add\|remove <role>` | `school.teach` |
 | `/detention <id> <reason>` | `school.teach` |
 | `/detention clear <id>` | `school.teach` |
-| `/teachspell <id> <spell>` | `school.teach` |
+| `/teachspell <id> <spell\|all>` | `school.teach` |
 | `/forgetspell <id> <spell>` | `school.teach` |
 | `/housecup end` | `school.housecup` |
 | `/place set <id> [radius]`, `/place use <id> <game room>`, `/place clear <id>`, `/place list`, `/place here`, `/place rooms [filter]` | `school.places` |

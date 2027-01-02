@@ -33,7 +33,7 @@ if (!spells?.has(player, 'Alohomora')) return player.notify("The lock doesn't bu
 ## `grant`
 
 ```ts
-grant(player: SpellBoxPlayer, spell: string, options?: { lesson?: boolean }): boolean
+grant(player: SpellBoxPlayer, spell: string, options?: { lesson?: boolean; quiet?: boolean }): boolean
 ```
 
 Teaches a spell, unlocks it, and plays the game's lesson for it when it has one. `false` if they already knew it.
