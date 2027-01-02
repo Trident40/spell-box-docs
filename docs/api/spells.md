@@ -69,6 +69,14 @@ Opens the [spellbook](/modules/sb-spells#the-spellbook) on their screen, the sam
 sb.items.useable('spellbook', (player) => { getSpells()?.open(player); });
 ```
 
+## `locked`
+
+```ts
+locked(): boolean
+```
+
+Whether unlearned spells are locked (`lockSpells` in `spells.json`). `false` means everyone can cast everything, so there's no point checking `has`.
+
 ## Events
 
 | Event | Arguments |
