@@ -507,6 +507,7 @@ Where things are. Every classroom and common room ships placed from the game's o
 | `blocked` | `[]` | Spells nobody may cast by voice, like `["AvadaKedavra", "Crucio", "Imperius"]`. |
 | `fizzle` | `true` | Play the game's failed cast when a spoken cast is refused. |
 | `hud` | `true` | Show "Wand listening" on the HUD while it's on. |
+| `debug` | `false` | For setting up: each player gets a toast for every word their game hears and what came of it (cast, refused and why, cooling down). Leave it off on a live server. |
 
 ## sb-menu
 

@@ -63,7 +63,8 @@ With `"hold"`, the wand only listens while the key is held down, like raising it
   "cooldownSeconds": 1.5,
   "blocked": [],
   "fizzle": true,
-  "hud": true
+  "hud": true,
+  "debug": false
 }
 ```
 
@@ -77,6 +78,7 @@ With `"hold"`, the wand only listens while the key is held down, like raising it
 | `blocked` | `[]` | Spells nobody may cast by voice, by name: `["AvadaKedavra", "Crucio", "Imperius"]`. |
 | `fizzle` | `true` | Play the game's failed cast (a spark and a sputter) when a spoken cast is refused. |
 | `hud` | `true` | Show the HUD line while the wand is listening. |
+| `debug` | `false` | For setting up: each player gets a toast for every word their game hears and what came of it (cast, refused and why, cooling down). Leave it off on a live server. |
 
 ## Commands and keys
 
