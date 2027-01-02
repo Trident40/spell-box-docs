@@ -6,26 +6,60 @@ Everything your staff team needs, in two places: a menu in game (**F7**) and a w
 
 ## The staff menu
 
-Press **F7** or type `/admin`. A panel opens on the left with six tabs:
+Press **F7** or type `/admin`. A panel opens on the left, with its tabs down a rail on the side:
 
 | Tab | What's on it |
 | --- | --- |
 | **Main** | Toggles for noclip, invisible, god mode and session numbers over heads. Heal yourself, teleport to your map marker, copy your position. **Waiting reports** shows the newest three open reports, each with a *Take it* button. |
 | **Players** | Everyone online with their ping and job, a page at a time (`players.pageSize`, 50). The search box also finds people who are offline, by name or Spell-Box id, so you can note, warn or ban them without waiting for them to join. Click one to open their card. |
+| **Give** | Hand anything the server has to anyone in play: items, money, brooms, spells, a job and rank, XP, house points. See [Give](#give). |
 | **Reports** | What players sent with `/report`. Take one so the rest of the team knows you've got it (the player's told someone's on it), then close it with a note (and they're told again). |
 | **History** | Every ban, warn, kick, note and character edit, searchable. There's a filter for bans still in force. A ban has a **Change** button for a new length and an appeal note, and a note can be removed again. |
 | **Log** | What the rest of the staff did, live. It's saved, so it survives a restart. Search it by name, action or any word, and filter by where it came from: game, web panel or console. |
 | **Server** | Announcements, scheduled restarts, game time and weather. |
 
-Keys `1` to `6` switch tabs and `/` jumps to the player search. With a text box focused, **Esc** leaves the box first, and a second press closes the menu. The menu scales up properly on 1440p and 4K screens.
+Keys `1` to `7` switch tabs and `/` jumps to the player search. With a text box focused, **Esc** leaves the box first, and a second press closes the menu. The menu scales up properly on 1440p and 4K screens.
 
-The player card sits next to the menu. Up top are the buttons: message, go to, bring, send back, spectate, freeze and heal, then everything for [editing their character](#editing-a-character), then warn, kick, ban and note. Below that are their details (Spell-Box id, ping, map, character, money, school record, level, spells, IP and position) and their whole history.
+The player card sits next to the menu. At the top is who they are at a glance: student or graduate, house, job, purse, Gringotts and level. Under that come the **Give and take** tiles, then the [dropdowns](#editing-a-character) for job, rank, group, house and year, then the action tiles (message, go to, bring, send back, spectate, freeze, heal), the rest of the character buttons, and warn, kick, ban and note. Below all of that are their details, what's in their satchel, their record and their other characters.
 
 Buttons only show for what your role allows. A moderator doesn't see Ban, for example. Nobody can act on a staff member whose role ranks above their own, and IPs, hardware ids and linked devices are only sent to people with `admin.ban`.
 
 After a **Go to**, a **Return** button appears on Main (or type `/return`). It puts you back where you stood before you left.
 
 Every button answers with what happened ("Banned Ada Pennyfeather for 3 days (B-7KQ2MX).") or why it didn't, in the staff member's own language.
+
+### Give
+
+The **Give** tab is one screen for handing things out. Pick who (you're first in the list), pick what, pick which one, press **Give**. The screen stays put afterwards, so giving ten people the same thing is ten clicks.
+
+| What | Where the list comes from | Permission |
+| --- | --- | --- |
+| **Item** | Every item on the server, from every resource, under its satchel category (food, potions, ingredients, tools, clothing, wands...). Search by name or by item id. | `admin.items` |
+| **Money** | Purse or Gringotts, a few quick amounts or your own (`5g 3s 2k`). | `admin.money` |
+| **Broom** | Every broom and mount the game has. See [Brooms](#brooms). | `admin.items` |
+| **Spell** | The spells your school's lessons teach, or type any other spell name. | `admin.spells` |
+| **Job** | Every job in `jobs.json`, then that job's own ranks. Requirements are skipped. | `admin.jobs` |
+| **XP** | A few quick amounts or your own. Shows when sb-leveling runs. | `admin.level` |
+| **House points** | For students, with an optional reason. Shows when sb-school runs. | `admin.school` |
+
+Only the kinds your role allows show up, and the tab hides itself for a role that can't give anything.
+
+### Dropdowns
+
+Nothing in the staff menu asks you to remember an id. Items, jobs, ranks, groups, houses, years, subjects, spells, brooms and weather are all dropdowns filled from what this server really has, so a job you added to `jobs.json` or an item another resource defined is there without touching sb-admin. Long lists have a search box at the top, and the arrow keys and **Enter** work. Where typing your own makes sense (a spell no lesson teaches, a weather name) the list offers "Use ..." for what you typed.
+
+The dropdowns are drawn by the page itself, so they open in game and in the web panel the same way.
+
+### Brooms
+
+Brooms aren't satchel items: the game keeps them in its own inventory, and that inventory starts empty every time someone connects. So sb-admin writes down which brooms staff gave a character and puts them back each time that character is loaded.
+
+- In the menu: **Give** tab, **Broom**, or the **Broom** tile on a player's card (which can also take one back).
+- In chat: `/givebroom <id> [broom]`, `/takebroom <id> [broom]` and `/brooms` to list them. The broom can be typed by name or by the game's id, and part of the name is enough (`/givebroom 4 ember`). Leave the name off and they get the first broom on the list.
+
+A broom that's given becomes the one they ride. The list also holds the game's other mounts (anything the game files as a mount), under their own heading. Names are made from the game's ids, so they read close to, but not always exactly like, the names in the game's menus.
+
+Only brooms handed out this way are ever taken away again. If another resource of yours gives mounts, sb-admin leaves those alone. Needs ArcaneMP's inventory catalog; on a server without it the Broom tile doesn't show and the commands say so.
 
 ### With a full server
 
@@ -72,6 +106,7 @@ The web panel runs inside sb-admin itself. There's nothing else to install.
 | --- | --- |
 | **Dashboard** | Players online, a 24 hour player chart, the peak, memory, CPU, open reports, bans in force and the latest staff actions. |
 | **Players** | Everyone online, a page at a time. Click one for the same card as in game. Search finds offline accounts too, so you can ban or note someone who isn't on. |
+| **Give** | The same [Give](#give) screen as in game. |
 | **Reports** | The same as in game, with a live badge in the sidebar. |
 | **History** | Every ban, warn, kick, note and character edit. |
 | **Live console** | The server log as it happens, and a box to run console commands in (needs `admin.console`). |
@@ -105,15 +140,14 @@ The live stream now sends `hello` when it connects, `logs` (a batch of console l
 
 ## Editing a character
 
-Open someone's card and the middle of it is all about their character. It works on anyone with a character in play, from the F7 menu or the web panel.
+Open someone's card and most of it is about their character. It works on anyone with a character in play, from the F7 menu or the web panel.
 
-| Group | Buttons | Permission |
+| Part of the card | What's there | Permission |
 | --- | --- | --- |
+| **Give and take** | Tiles for Item, Money, Broom, Spells, Level and House points. Each opens a small form with a Give / Take switch. Taking an item lists only what's in their satchel, with how many; taking a spell lists only the ones they know. | `admin.items`, `admin.money`, `admin.spells`, `admin.level`, `admin.school` |
+| **Change** | Dropdowns that show what they have now: Job and its rank (with an On duty switch), Group and rank (when you've set up gangs), House and Year. Pick something else and it changes there and then. A new job starts at its lowest rank; pick the default job (`unemployed`) to take a job away. | `admin.jobs`, `admin.school` |
 | **Character** | Name & details (first and last name, witch or wizard, birthdate, nationality). Character select saves them and sends them back to their character list. | `admin.character` |
-| **Hogwarts** | Year (1 to 7), House (or unsorted), Graduate / Back to Hogwarts, Exams (set or clear any O.W.L. or N.E.W.T.), House points, School role (prefect, head student, Quidditch captain or one you type) | `admin.school` |
-| **Magic** | Spells (teach one, or take it away), Level (set a level, or give or take XP) | `admin.spells`, `admin.level` |
-| **Work** | Job (any job in `jobs.json`, any grade), Remove job, On/Off duty, Group (shows when you've set up gangs) | `admin.jobs` |
-| **Money & items** | Money (give, take or set an account to an amount), Item (give or take) | `admin.money`, `admin.items` |
+| **Hogwarts** | Graduate / Back to Hogwarts, Exams (set or clear any O.W.L. or N.E.W.T., subject from a dropdown), School role (prefect, head student, Quidditch captain or one you type) | `admin.school` |
 
 These are staff overrides, so the school's and the jobs' rules don't get in the way. You can put a second year into year 6, write down a N.E.W.T. for someone who never sat it, send a graduate back to school or make a first year an Auror. A few things still apply: a job's grade has to exist, names follow the same rules as the character creator, and house points only go to sorted students (they count towards the House Cup).
 
@@ -122,7 +156,7 @@ What each change does underneath:
 - **Year** moves their classes to the new year's subjects and restarts the count of classes towards the next year. For a graduate it only changes the last year on their record.
 - **Graduate** ends their classes and school roles, the same as leaving through sb-school. **Back to Hogwarts** makes them a student again in the year on their record. Their job and money stay as they are.
 - **House** goes through the Sorting, so anything listening for `player:sorted` hears about it. Points they earned stay with their old house.
-- **Remove job** puts them back on the default job (`jobs.default` in core.json, `unemployed` out of the box).
+- Picking the default job (`jobs.default` in core.json, `unemployed` out of the box) takes their job away. `/removejob` does the same from chat.
 - **Setting a level** skips level-up rewards. Giving XP plays the level-up as normal.
 
 The player gets a small note on screen for most changes ("A member of staff moved you to year 4"), in their own language. Spells, house points and XP already tell them on their own.
@@ -204,6 +238,8 @@ Every permission sb-admin uses is on the [permissions page](/reference/permissio
 | `/setmoney <id> purse\|gringotts <amount>` | `admin.money` |
 | `/giveitem <id> <item> [count]` | `admin.items` |
 | `/takeitem <id> <item> [count]` | `admin.items` |
+| `/givebroom <id> [broom]`, `/takebroom <id> [broom]` | `admin.items` |
+| `/brooms` | `admin.items` |
 | `/setyear <id> <1-7>` | `admin.school` |
 | `/sethouse <id> <house or none>` | `admin.school` |
 | `/setstage <id> student\|graduate` | `admin.school` |

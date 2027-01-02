@@ -32,7 +32,7 @@ Every permission the built-in modules check, and which roles have it out of the 
 | `admin.console` | The web panel's live console, and running console commands from it | sb-admin |
 | `admin.roles` | The web panel's Staff roles page: hand roles out and take them away | sb-admin |
 | `admin.money` | `/givemoney`, `/takemoney`, `/setmoney`, and Money on the player card | sb-admin |
-| `admin.items` | `/giveitem`, `/takeitem` (sb-admin), `/gearids`, `/wardrobe` and Wardrobe in the satchel's Keeper's tools (sb-inventory) | sb-admin, sb-inventory |
+| `admin.items` | `/giveitem`, `/takeitem`, `/givebroom`, `/takebroom`, `/brooms` and the Item and Broom tiles of the staff menu (sb-admin), `/gearids`, `/wardrobe` and Wardrobe in the satchel's Keeper's tools (sb-inventory) | sb-admin, sb-inventory |
 | `admin.character` | `/setname`, `/charselect`, and Name & details / Character select on the player card | sb-admin |
 | `admin.school` | `/setyear`, `/sethouse`, `/setstage`, `/setexam`, and the Hogwarts buttons on the player card: year, house, graduate or back to school, O.W.L.s and N.E.W.T.s, house points, school roles | sb-admin |
 | `admin.spells` | Spells on the player card: teach a spell or take one away | sb-admin |

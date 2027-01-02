@@ -222,6 +222,9 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/setmoney <id> purse\|gringotts <amount>` | `admin.money` | sb-admin |
 | `/giveitem <id> <item> [count]` | `admin.items` | sb-admin |
 | `/takeitem <id> <item> [count]` | `admin.items` | sb-admin |
+| `/givebroom <id> [broom]` | `admin.items` | sb-admin |
+| `/takebroom <id> [broom]` | `admin.items` | sb-admin |
+| `/brooms` | `admin.items` | sb-admin |
 | `/setyear <id> <1-7>` | `admin.school` | sb-admin |
 | `/sethouse <id> <house or none>` | `admin.school` | sb-admin |
 | `/setstage <id> student\|graduate` | `admin.school` | sb-admin |
