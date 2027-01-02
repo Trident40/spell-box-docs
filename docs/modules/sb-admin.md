@@ -100,7 +100,7 @@ The web panel runs inside sb-admin itself. There's nothing else to install.
 
 **Logging in:** type `/panel` in game. You get a one-time link in chat (and on your clipboard). Open it in your browser and you're in, no passwords to look after. The very first time, before anyone has a role, type `sbadmin web` in the server console instead. That gives a code with full access.
 
-**Opening it up:** it listens on port **40125**. Open that port on your box (TCP), or put it behind a reverse proxy and set `web.publicUrl` so the links point at the right address.
+**Opening it up:** it listens on port **40125**. Open that port on your box (TCP), or put it behind a reverse proxy and set `web.publicUrl` so the links point at the right address. Stop or restart sb-admin on its own and it lets go of the port first, so the new start can have it.
 
 | Page | What's on it |
 | --- | --- |
