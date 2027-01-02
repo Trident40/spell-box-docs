@@ -41,6 +41,7 @@ Every config file in Spell-Box, and every field in them.
 | [`billboards.json`](#billboards-json) | sb-billboards | Board limits, links and web pages, ranges, board models |
 | [`shops.json`](#shops-json) | sb-shops | The levy, deeds, reach, price limits, price lists, shops written in config |
 | [`housing.json`](#housing-json) | sb-housing | Payments, mortgages, keys, the chest, forcing doors, homes written in config |
+| [`voicecast.json`](#voicecast-json) | sb-voicecast | The server switch, toggle or hold, the key, the gap between casts, blocked spells |
 | [`prophet.json`](#prophet-json) | sb-prophet | Who can write, review and publish, the cover price, edition and story limits, pictures, writers' pay, newsstands |
 | [`3rdeye.json`](#_3rdeye-json) | sb-3rdeye | The eye key, reach, and the built-in player options |
 | [`auror.json`](#auror-json) | sb-auror | Which jobs are law enforcement, powers by grade, ropes, cells, Azkaban, fines, charges, warrants, bounties, investigations |
@@ -491,6 +492,21 @@ Where things are. Every classroom and common room ships placed from the game's o
 | `lockSpells` | `true` | Characters can only cast what they've learned. Off: everyone can cast everything. |
 | `starterSpells` | `[]` | Spells every new character already knows, like `["Lumos"]`. |
 | `key` | `"b"` | The default key for the [spellbook](/modules/sb-spells#the-spellbook). Players can move it in Controls. F9, F12 and Escape can't be used. |
+
+## sb-voicecast
+
+### voicecast.json
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | The server's own switch for [voice casting](/modules/sb-voicecast). Off: every spoken cast is refused. |
+| `mode` | `"toggle"` | `"toggle"`: the key switches listening on and off. `"hold"`: the wand only listens while the key is held. |
+| `key` | `"n"` | The default key. Players can move it in Controls. `""` for no key. |
+| `onByDefault` | `false` | Whether a character who has never touched the setting starts with voice casting on. |
+| `cooldownSeconds` | `1.5` | The shortest gap between two spoken casts by one player, from 0.5 to 60. |
+| `blocked` | `[]` | Spells nobody may cast by voice, like `["AvadaKedavra", "Crucio", "Imperius"]`. |
+| `fizzle` | `true` | Play the game's failed cast when a spoken cast is refused. |
+| `hud` | `true` | Show "Wand listening" on the HUD while it's on. |
 
 ## sb-menu
 

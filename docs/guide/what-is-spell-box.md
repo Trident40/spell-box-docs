@@ -39,6 +39,7 @@ There's a core that holds the important stuff, and everything else is its own re
 | [`sb-shops`](/modules/sb-shops) | Shop counters: Ministry shops, shops run by a job, and premises players buy with a deed and run themselves, with tills, staff and a "we buy" list. |
 | [`sb-housing`](/modules/sb-housing) | Homes in Hogsmeade: buy outright, take a Gringotts mortgage or rent, with a real lock, keys for friends and a storage chest. |
 | [`sb-owlpost`](/modules/sb-owlpost) | Owl post: write letters anywhere and send parcels from an Owl Post Office. |
+| [`sb-voicecast`](/modules/sb-voicecast) | Voice casting: say the incantation into voice chat and your wand casts it. Optional, and every player switches it on for themselves. |
 | [`sb-mirrors`](/modules/sb-mirrors) | Two-way mirrors: exchange names with someone nearby, leave written messages for friends who are away and answer written calls. |
 | [`sb-ministry`](/modules/sb-ministry) | Ministry licences: clerks issue Apparition licences, broom licences and trade permits, and Aurors check them. |
 | [`sb-creatures`](/modules/sb-creatures) | Creature pens to care for, wild creatures to tame, and the W/A/S/D key game. |

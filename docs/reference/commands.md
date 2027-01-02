@@ -23,6 +23,7 @@ Every command in Spell-Box, on one page. Players only ever see the ones they're 
 | `/inventory` | Open your satchel. **I** does the same. | sb-inventory |
 | `/give <id> <slot> [count]` | Hand something to another player. | sb-inventory |
 | `/spells` | Open your [spellbook](/modules/sb-spells#the-spellbook) (and list the spells you know in chat). **B** does the same. | sb-spells |
+| `/voicecast [on\|off]` | Switch [voice casting](/modules/sb-voicecast) on or off for yourself. **N** does the same. | sb-voicecast |
 | `/menu` | Open the [quick menu](/modules/sb-menu): everything you can open right now, and the keys. **F6** does the same. | sb-menu |
 | `/creature [feed\|groom\|muck\|calm]` | At a [creature pen](/modules/sb-creatures): check its meters, or care for the creature. `calm` is the [key game](/modules/sb-creatures#the-key-game). | sb-creatures |
 | `/creature tame` | Near a wild creature: try to tame it with the key game. | sb-creatures |
@@ -300,6 +301,7 @@ Spell-Box keys sit in the game's Controls menu under your server's name, not und
 | **L** | Open and close your [level page](/modules/sb-leveling). | Controls |
 | **F6** | Open the [quick menu](/modules/sb-menu). Inside, arrows move, Enter opens, typing filters, Esc closes. | Controls, or `key` in `menu.json` |
 | **B** | Open the [spellbook](/modules/sb-spells#the-spellbook). Inside, ↑ ↓ change chapter, ← → filter, typing searches. | Controls, or `key` in `spells.json` |
+| **N** | Switch [voice casting](/modules/sb-voicecast) on and off. With `mode` set to `"hold"`, the wand listens while it's held. | Controls, or `key` in `voicecast.json` |
 | **I** | Open the satchel. Inside it, `/` or Ctrl+F jumps to search, and a hotbar key over an item puts it on that slot. | Controls |
 | **O** | Open the [school planner](/modules/sb-school#the-school-planner): timetable, House Cup, your record, the staff page. Inside, 1 to 4 switch pages. | Controls, or `planner.key` in `school.json` |
 | **U** | Open the [court screen](/modules/sb-wizengamot). Inside, 1 to 5 switch pages and Esc goes back. | Controls, or `key` in `court.json` |

@@ -21,6 +21,7 @@ You still import it as `@spellbox/sdk`. It's a dev dependency on purpose. Your b
 | [`getSpellBoxUi()`](/api/ui) | Client | `sb-ui`, or `undefined` |
 | [`getSchool()`](/api/school) | Server | `sb-school`, or `undefined` |
 | [`getSpells()`](/api/spells) | Server | `sb-spells`, or `undefined` |
+| [`getVoiceCast()`](/modules/sb-voicecast#for-your-own-resources) | Server | `sb-voicecast`, or `undefined` |
 | [`getJobs()`](/api/jobs) | Server | `sb-jobs`, or `undefined` |
 | [`getGringotts()`](/api/gringotts) | Server | `sb-gringotts`, or `undefined` |
 | [`getLeveling()`](/api/leveling) | Server | `sb-leveling`, or `undefined` |
@@ -107,6 +108,7 @@ RESOURCES.ui          // 'sb-ui'
 RESOURCES.characters  // 'sb-characters'
 RESOURCES.school      // 'sb-school'
 RESOURCES.spells      // 'sb-spells'
+RESOURCES.voiceCast   // 'sb-voicecast'
 RESOURCES.jobs        // 'sb-jobs'
 RESOURCES.admin       // 'sb-admin'
 RESOURCES.gringotts   // 'sb-gringotts'

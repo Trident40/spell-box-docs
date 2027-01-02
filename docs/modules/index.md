@@ -1,6 +1,6 @@
 # The modules
 
-Spell-Box has twenty-seven resources. One is the core, and the other twenty-six sit on top of it. Run all of them for the full experience, or pick and choose.
+Spell-Box has twenty-eight resources. One is the core, and the other twenty-seven sit on top of it. Run all of them for the full experience, or pick and choose.
 
 <div class="cards">
   <a class="card" href="./sb-core"><b>sb-core</b><span>The heart of it. Accounts, characters, money, the database and the API. Required.</span></a>
@@ -10,6 +10,7 @@ Spell-Box has twenty-seven resources. One is the core, and the other twenty-six 
   <a class="card" href="./sb-school"><b>sb-school</b><span>Classes, house points, exams and graduation.</span></a>
   <a class="card" href="./sb-sorting"><b>sb-sorting</b><span>The Sorting Hat: random, by its questions or by choice, with an optional school supplies list to buy first.</span></a>
   <a class="card" href="./sb-spells"><b>sb-spells</b><span>Which spells each character knows, and locking the rest.</span></a>
+  <a class="card" href="./sb-voicecast"><b>sb-voicecast</b><span>Say the incantation into voice chat and your wand casts it. Each player switches it on for themselves.</span></a>
   <a class="card" href="./sb-jobs"><b>sb-jobs</b><span>Duty, wages, the Ministry job board and bosses.</span></a>
   <a class="card" href="./sb-gringotts"><b>sb-gringotts</b><span>The bank: deposits, withdrawals, transfers, statements.</span></a>
   <a class="card" href="./sb-inventory"><b>sb-inventory</b><span>The satchel: items, clothes, a hotbar, trunks and chests.</span></a>
@@ -51,6 +52,7 @@ Everything except `sb-core` is optional, and the others are written to cope when
 | `sb-leveling` | Levels, the XP bar, `/level` and the level-up moment. | Everyone counts as level 1, so jobs that ask for a higher `requires.level` are out of reach. |
 | `sb-billboards` | Boards in the world and `/billboard`. | Nothing else uses it. Boards already up stay saved for when it's back. |
 | `sb-owlpost` | Letters and parcel collection. | Stored letters and parcels wait until it starts again. |
+| `sb-voicecast` | Casting a spell by saying its incantation, `/voicecast`. | Nothing else uses it. Spells are cast from the spell diamond as usual. |
 | `sb-mirrors` | Written calls and correspondence. | Calls end. Contacts and stored lines remain. |
 | `sb-ministry` | Issue and check Apparition licences, broom licences and trade permits. | Records remain stored. The register and its export are unavailable. |
 | `sb-creatures` | Creature pens and care, wild creatures to tame, the key game. | Animals disappear. Saved pens, wild grounds and care times remain. |

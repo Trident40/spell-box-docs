@@ -63,6 +63,15 @@ Fired by [`sb-spells`](/modules/sb-spells).
 | `player:spellLearned` | `player, spell` | A spell was granted. |
 | `player:spellForgotten` | `player, spell` | A spell was revoked. |
 
+## Voice casting
+
+Fired by [`sb-voicecast`](/modules/sb-voicecast).
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `player:voiceCast` | `player, spell` | They said an incantation and every check passed. `spell` is the name their spellbook uses. |
+| `player:voiceCastToggled` | `player, on` | They switched voice casting on or off for themselves. |
+
 ## Quick menu
 
 Fired by [`sb-menu`](/modules/sb-menu).
