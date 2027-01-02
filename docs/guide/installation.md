@@ -14,7 +14,7 @@ Already running Spell-Box and only need creature pens? See the [standalone downl
 
 For [two-way mirrors](/modules/sb-mirrors), start `sb-mirrors` after `sb-core` and `sb-ui`, before `sb-shops`. Give mirrors to players or add them to a shop catalogue.
 
-For [voice casting](/modules/sb-voicecast), start `sb-voicecast` after `sb-core`, `sb-ui` and `sb-spells`. It needs ArcaneMP 1.21 or newer.
+For [voice casting](/modules/sb-voicecast), start `sb-voicecast` after `sb-core`, `sb-ui` and `sb-spells`.
 
 For [Ministry licences](/modules/sb-ministry), start `sb-ministry` after `sb-core` and `sb-ui`. Keep the existing Ministry job. Officer inspections use the optional `sb-auror`.
 

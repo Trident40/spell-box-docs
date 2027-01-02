@@ -6,10 +6,6 @@ Say the incantation, cast the spell. 🪄 A player says "Stupefy" into voice cha
 
 It's optional, and it's opt-in twice over: you decide whether your server has it, and every player decides whether their own wand listens.
 
-::: warning Needs ArcaneMP 1.21 or newer
-Voice casting is built on the speech feature ArcaneMP added in 1.21, so the server and the player's own game both need that version. On an older game the resource starts and simply never hears anything.
-:::
-
 ## How it works
 
 The hearing is done by the player's own game, on the voice chat microphone. Nothing is recorded and no audio leaves their PC. All their game ever passes on is the name of a spell.
