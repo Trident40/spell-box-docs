@@ -2,7 +2,7 @@
 
 <div class="api-meta"><span class="tag server">Server</span><span class="tag client">Client</span></div>
 
-Say the incantation, cast the spell. 🪄 A player says "Stupefy" into voice chat and their wand does the rest, gesture and all.
+Say the incantation, cast the spell. 🪄 A player says "Expelliarmus" into voice chat and their wand does the rest, gesture and all.
 
 It's optional, and it's opt-in twice over: you decide whether your server has it, and every player decides whether their own wand listens.
 
@@ -44,7 +44,9 @@ The list of words is the game's own, and each one is a spell's incantation. A fe
 | "Imperio" | Imperius |
 | "Wingardium Leviosa" | Wingardium |
 
-Every other spell is said by its name. Spells you've added to your server yourself aren't on the game's list, so they can't be cast by voice.
+Every other spell is said by its name. The game knows 21 spells by voice: Accio, Arresto Momentum, Avada Kedavra, Confringo, Crucio, Depulso, Descendo, Diffindo, Expelliarmus, Expulso, Flipendo, Glacius, Imperius, Incendio, Levioso, Lumos, Oppugno, Protego, Reparo, Revelio and Wingardium.
+
+Anything that isn't on that list can't be cast by voice. That includes Stupefy, and any spell you've added to your server yourself.
 
 ### Toggle or hold
 
@@ -114,7 +116,7 @@ getVoiceCast()?.canCast((player, spell) => {
 | `setOn(player, on)` | Switches it on or off for them, without the toast `/voicecast` shows. |
 | `canCast(check)` | Adds a rule every spoken cast has to pass. `check(player, spell)` returns `false` to refuse with the stock message, or a line of text to refuse and show that instead. Anything else lets it through. It can be `async`. A check that throws refuses the cast. |
 
-`spell` is the name the character's spellbook uses, like `"Stupefy"`.
+`spell` is the name the character's spellbook uses, like `"Expelliarmus"`.
 
 ### Events
 
