@@ -502,6 +502,7 @@ Where things are. Every classroom and common room ships placed from the game's o
 | `engine` | `"spellbox"` | Who listens for [voice casting](/modules/sb-voicecast): `"spellbox"` (the recogniser that ships with the resource) or `"game"` (the game's own speech feature). |
 | `strictness` | `0.7` | How sure it has to be that a spell was said, from 0.4 to 0.95. |
 | `words` | `{}` | More spells to listen for, or more ways to say one: `{ "Stupefy": ["stupefy", "stupify"] }`. See [Teaching it more words](/modules/sb-voicecast#teaching-it-more-words). |
+| `microphone` | `"talking"` | `"talking"`: the microphone is held only while they talk. `"open"`: for as long as voice casting is on. |
 | `enabled` | `true` | The server's own switch. Off: every spoken cast is refused. |
 | `mode` | `"toggle"` | `"toggle"`: the key switches voice casting on and off, and the wand listens while they talk in voice chat. `"hold"`: the wand listens while the key is held. |
 | `key` | `"f11"` | The default key. Players can move it in Controls. `""` for no key. |

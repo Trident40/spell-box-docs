@@ -34,7 +34,9 @@ Start `sb-voicecast` after `sb-core`, `sb-ui` and `sb-spells`. Only `sb-core` is
 - While it's on, the HUD shows **Wand listening**.
 - Hold your push-to-talk key, say the incantation and let go. The spell goes off a moment later. On voice activation you're heard whenever voice chat hears you.
 - You need voice chat switched on and a microphone. If the microphone can't be opened you're told, and the HUD line reads **Wand can't hear you** until it's sorted.
-- The first time you switch it on, the microphone and the speech model take a few seconds to wake up.
+- The first time you switch it on, the game asks whether this server's pages may use your microphone. Press **Allow**. It only asks once per server, and a short note tells you what the prompt is for.
+- While the microphone is in use the game shows its own small **Recording...** notice at the top of the screen. Your wand only takes the microphone while you're talking and lets go straight after, so it shows just for the cast.
+- The speech model takes a few seconds to wake up the first time.
 - The speech model is English. Said with a strong accent, an incantation may take a second try.
 - Nothing is heard while a Spell-Box screen is open (the satchel, a shop counter), so talking to a shopkeeper never sets your wand off.
 
@@ -78,6 +80,7 @@ With `"hold"`, the wand listens while the voice casting key itself is held down,
   "engine": "spellbox",
   "strictness": 0.7,
   "words": {},
+  "microphone": "talking",
   "enabled": true,
   "mode": "toggle",
   "key": "f11",
@@ -95,6 +98,7 @@ With `"hold"`, the wand listens while the voice casting key itself is held down,
 | `engine` | `"spellbox"` | Who does the listening. `"spellbox"` is the recogniser described above. `"game"` hands the job to the game's own speech feature (its 21 words only; `strictness` and `words` don't apply). |
 | `strictness` | `0.7` | How sure it has to be that a spell was said, from 0.4 to 0.95. Lower hears more and mishears more. |
 | `words` | `{}` | More spells to listen for, or more ways to say one. See [Teaching it more words](#teaching-it-more-words). |
+| `microphone` | `"talking"` | `"talking"`: the microphone is taken only while they talk (or hold the key, in hold mode) and let go straight after. `"open"`: it's kept for as long as voice casting is on, which never misses the start of a word but leaves the game's "Recording..." notice up the whole time. |
 | `enabled` | `true` | The server's own switch. Off: every spoken cast is refused and `/voicecast` says so. |
 | `mode` | `"toggle"` | `"toggle"` or `"hold"`. See [Toggle or hold](#toggle-or-hold). |
 | `key` | `"f11"` | The default key. Players can move it in Controls. `""` for no key, which leaves `/voicecast`. |
@@ -160,6 +164,10 @@ sb.on('player:voiceCast', (player, spell) => {
 The full Spell-Box download already includes `sb-voicecast`. If you left it out, pick up `sb-voicecast-x.y.z.zip` from [GitHub Releases](https://github.com/Trident40/spell-box/releases). Choose the release that matches your server. The version in the file name is the oldest Spell-Box version it runs on.
 
 Stop the server and back up your data and config. Copy the `sb-voicecast` folder into `resources`. Keep your existing config if you're updating. Add `sb-voicecast` once to your server's resource list after `sb-core`, `sb-ui` and `sb-spells`. Start the server and check the log. On first start you'll get `sb-voicecast/config/voicecast.json`.
+
+## The game's microphone notices
+
+The Allow prompt and the "Recording..." notice are drawn by the game, not by Spell-Box, and they can't be hidden or restyled from a resource. They're there so a player always knows when a server's page is using their microphone. What `sb-voicecast` does is keep them short: one prompt per server, and the notice only while a spell is being said.
 
 ## Size
 
