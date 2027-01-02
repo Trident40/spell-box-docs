@@ -108,6 +108,20 @@ if (look) {
 By default a look only changes through `appearance.set`. If you'd rather keep changes the game itself reports, set `characters.keepGameLookChanges` to `true` in `core.json`. It's off because a tampered client could otherwise rewrite its own face for good.
 :::
 
+::: tip NPC looks: playing as one of the game's own characters
+A character can be played in the body of a game character (a goblin, a ghost, Professor Fig) instead of the one made in the creator. It's off by default. Turn it on with `characters.npcLooks.enabled` in `core.json`, and list the game character ids you want under `allowed`:
+
+```json
+"characters": {
+  "npcLooks": { "enabled": true, "allowed": ["EleazarFig", "GerboldOllivander"], "creator": [] }
+}
+```
+
+Staff give one from the player card in the staff menu (the **NPC look** dropdown) or with `/npclook <id> <game character>`, and `/npclook <id> none` gives the player their own body back. Ids under `creator` are different: every player can pick those for themselves in the creator, under **Play as**. Leave it empty and nobody sees that choice. `"*"` in `allowed` lets staff give any id the game knows.
+
+The choice is saved with the character and goes back on every time they play. While it's on, the game draws that character whole, in its own clothes, so worn gear and cosmetics don't show on them. Stick to characters with a human build (people, ghosts, goblins, house-elves): they move and cast like a player does.
+:::
+
 ## The lifecycle, and where you can hook in
 
 | Moment | Event | Good for |

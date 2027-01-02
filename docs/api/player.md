@@ -282,6 +282,42 @@ const look = player.appearance.get();
 if (look) player.appearance.set({ ...look, presets: { ...look.presets, hairColour: '#8e6a4e' } });
 ```
 
+## NPC looks
+
+The game character this character is played as, instead of their own body. Off unless the server turns on `characters.npcLooks` in `core.json`. See [NPC looks](/core/characters).
+
+### `player.npcLook.get`
+
+```ts
+npcLook.get(): string | null
+```
+
+The game character id (`'EleazarFig'`), or `null` for their own body. Also `null` when the server no longer offers the one they had.
+
+### `player.npcLook.set`
+
+```ts
+npcLook.set(characterId: string): Result
+```
+
+Puts it on for everyone, saves it with the character and fires `player:npcLookChanged`. Refused when NPC looks are off or the id isn't on the server's list.
+
+```ts
+// A whitelisted job that comes with a body
+sb.on('player:jobChanged', (player, job) => {
+  if (job.name === 'gringotts_goblin') player.npcLook.set('GoblinBanker');
+  else if (player.npcLook.get() === 'GoblinBanker') player.npcLook.clear();
+});
+```
+
+### `player.npcLook.clear`
+
+```ts
+npcLook.clear(): Result
+```
+
+Their own body again.
+
 ## Talking to the player
 
 ### `player.notify`

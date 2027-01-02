@@ -225,6 +225,7 @@ Each needs a permission. Which roles have which is on the [permissions reference
 | `/givebroom <id> [broom]` | `admin.items` | sb-admin |
 | `/takebroom <id> [broom]` | `admin.items` | sb-admin |
 | `/brooms` | `admin.items` | sb-admin |
+| `/npclook <id> <game character or none>` | `admin.character` | sb-admin |
 | `/setyear <id> <1-7>` | `admin.school` | sb-admin |
 | `/sethouse <id> <house or none>` | `admin.school` | sb-admin |
 | `/setstage <id> student\|graduate` | `admin.school` | sb-admin |

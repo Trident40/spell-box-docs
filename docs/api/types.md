@@ -176,6 +176,7 @@ interface NewCharacterInput {           // what a character creator sends
   matureStudent?: boolean;              // skip Hogwarts, if sb-school allows it
   house?: House;                        // for servers where players pick
   appearance?: CharacterLook;
+  npcLook?: string;                     // a game character id from characters.npcLooks.creator
   extra?: Record<string, unknown>;      // anything your creation hooks want to read
 }
 ```

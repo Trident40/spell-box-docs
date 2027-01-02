@@ -240,6 +240,7 @@ Every permission sb-admin uses is on the [permissions page](/reference/permissio
 | `/takeitem <id> <item> [count]` | `admin.items` |
 | `/givebroom <id> [broom]`, `/takebroom <id> [broom]` | `admin.items` |
 | `/brooms` | `admin.items` |
+| `/npclook <id> <game character or none>` | `admin.character` |
 | `/setyear <id> <1-7>` | `admin.school` |
 | `/sethouse <id> <house or none>` | `admin.school` |
 | `/setstage <id> student\|graduate` | `admin.school` |

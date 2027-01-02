@@ -114,6 +114,9 @@ That's only the settings you're most likely to touch. Everything below works too
 | `characters.startingMoney.gringotts` | `0` | What's in their vault. Students carry it all in their purse. |
 | `characters.startingStage` | `"student"` | `student` or `graduate`. Set `graduate` for a server with no school. |
 | `characters.keepGameLookChanges` | `false` | Save face and hair changes the game itself reports. Off, so a tampered client can't rewrite its own face for good. |
+| `characters.npcLooks.enabled` | `false` | Let characters be played in the body of one of the game's own characters. See [NPC looks](/core/characters). |
+| `characters.npcLooks.allowed` | `["EleazarFig", "GerboldOllivander"]` | The game character ids staff can give (player card, `/npclook`) and resources can set. `"*"` allows any id. |
+| `characters.npcLooks.creator` | `[]` | Ids every player may pick for themselves while making a character. Empty: the choice isn't shown. |
 
 #### accounts
 

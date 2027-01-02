@@ -376,6 +376,20 @@ characters.options(): Record<string, unknown>
 
 Settings the character creator should know about. `sb-school` sets `allowMatureStudents` and `sorting` (to `'staff'`). `sb-sorting` sets `sorting` to its own mode, plus `sortingQuiz` when the Hat asks questions in the creator.
 
+## NPC looks
+
+### `sb.npcLooks`
+
+```ts
+npcLooks.enabled: boolean
+npcLooks.list(): { id: string; label: string }[]
+npcLooks.creator(): { id: string; label: string }[]
+npcLooks.isAllowed(characterId: string): boolean
+npcLooks.preview(source: number, characterId: string): boolean
+```
+
+What the server offers under `characters.npcLooks`. `list()` is everything staff and resources can give, `creator()` the ones players may pick for themselves. `preview` shows one of the creator's choices on a player who hasn't picked a character yet (`''` puts their own body back); your own character creator can use it. To dress a character in play, use [`player.npcLook.set`](/api/player#player-npclook-set).
+
 ## Money
 
 ### `sb.money.history`
