@@ -13,6 +13,8 @@ Every release, newest first. Downloads are on [GitHub Releases](https://github.c
 
 ### Fixed
 
+- **The server console no longer fills with `Imported 1 exports from 'sb-3rdeye'` lines.** Modules asked the game for each other's APIs on every timer tick, and the server logs each one. The SDK now asks once and remembers the answer until that module starts or stops. Nothing to change in your configs.
+- **For developers:** `getExport(resource, name)` does the same remembered lookup for your own resources. [More](/api/#getexport).
 - **Shops** checks that goods are returned when a seller's payout fails. It retries payment only for missing goods and logs a reference if staff need to check the balance.
 - **[sb-sorting](/modules/sb-sorting)** no longer replaces an old `school.json` or `sorting.json` it can't read with the shipped defaults on its first start. It stops and names the file, so your own Sorting Hat setting and questions are taken over once the file is fixed. A supplies list that names the same item twice is refused with a clear message: give the item one line with the total count.
 

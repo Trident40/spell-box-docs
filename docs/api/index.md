@@ -96,6 +96,28 @@ getSchool()?.awardPoints(player, 5, 'helped a lost first year');
 
 Call them when you need them, not once at the top of your file. Modules start after the core, so a module that's `undefined` at load may well be there a second later.
 
+Calling them often costs nothing. The SDK asks the game for a module's exports once and keeps the answer until that module starts or stops, so the server console isn't filled with `Imported 1 exports from ...` lines.
+
+## `getExport`
+
+The same remembered lookup, for any resource, yours included:
+
+```ts
+function getExport<T>(resource: string, name: string, fresh?: boolean): T | undefined
+function forgetExports(resource?: string): void
+```
+
+```ts
+import { getExport } from '@spellbox/sdk';
+
+const honeydukes = getExport<HoneydukesApi>('honeydukes', 'honeydukes');
+honeydukes?.restock('chocolate_frog', 12);
+```
+
+It returns `undefined` when the resource isn't running or doesn't export that name. A miss is only trusted for a second, so a resource that publishes its exports a moment after it starts is still picked up. Use it instead of a bare `Imports.get(...)` anywhere that runs on a timer or for every player, because the server writes a debug line for every `Imports.get`.
+
+Pass `true` as the third argument to ask the game again right now, and call `forgetExports('honeydukes')` (or `forgetExports()` for everything) if you ever need to drop what's remembered yourself.
+
 ## `RESOURCES`
 
 The resource names, so you never typo one:

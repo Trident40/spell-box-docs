@@ -127,7 +127,7 @@ Exports.register('honeydukes', {
 });
 ```
 
-Others fetch it with `Imports.get('honeydukes')?.honeydukes`.
+Others fetch it with `getExport('honeydukes', 'honeydukes')` from the SDK, which is `Imports.get('honeydukes')?.honeydukes` with the answer [remembered](/api/#getexport) so the console stays quiet.
 
 ::: warning Build it from plain objects and arrow functions
 ArcaneMP *copies* values between resources. Only an object's own properties go across, so class methods and getters are lost, promises nested inside objects can't be copied at all, and changing a copy doesn't change the original.
