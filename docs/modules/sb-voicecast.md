@@ -27,7 +27,7 @@ Start `sb-voicecast` after `sb-core`, `sb-ui` and `sb-spells`. Only `sb-core` is
 
 ## For players
 
-- `/voicecast` switches it on or off, and so does the **N** key. There's a line for it in the [quick menu](/modules/sb-menu) too. The key can be moved in Controls.
+- `/voicecast` switches it on or off, and so does the **F11** key. There's a line for it in the [quick menu](/modules/sb-menu) too. The key can be moved in Controls.
 - It starts switched off, and each character remembers their own choice.
 - While it's on, the HUD shows **Wand listening**.
 - You need voice chat switched on, a microphone and the game's speech model. If one is missing you're told when you switch it on, and the HUD line reads **Wand can't hear you** until it's sorted.
@@ -58,7 +58,7 @@ With `"hold"`, the wand only listens while the key is held down, like raising it
 {
   "enabled": true,
   "mode": "toggle",
-  "key": "n",
+  "key": "f11",
   "onByDefault": false,
   "cooldownSeconds": 1.5,
   "blocked": [],
@@ -71,7 +71,7 @@ With `"hold"`, the wand only listens while the key is held down, like raising it
 | --- | --- | --- |
 | `enabled` | `true` | The server's own switch. Off: every spoken cast is refused and `/voicecast` says so. |
 | `mode` | `"toggle"` | `"toggle"` or `"hold"`. See [Toggle or hold](#toggle-or-hold). |
-| `key` | `"n"` | The default key. Players can move it in Controls. `""` for no key, which leaves `/voicecast`. |
+| `key` | `"f11"` | The default key. Players can move it in Controls. `""` for no key, which leaves `/voicecast`. |
 | `onByDefault` | `false` | Whether a character who has never touched the setting starts with it on. |
 | `cooldownSeconds` | `1.5` | The shortest gap between two spoken casts by one player, from 0.5 to 60. The game's own spell cooldowns apply on top. |
 | `blocked` | `[]` | Spells nobody may cast by voice, by name: `["AvadaKedavra", "Crucio", "Imperius"]`. |
@@ -87,7 +87,7 @@ With `"hold"`, the wand only listens while the key is held down, like raising it
 
 | Key | Does |
 | --- | --- |
-| **N** | Toggle mode: the same as `/voicecast`. Hold mode: the wand listens while it's held. |
+| **F11** | Toggle mode: the same as `/voicecast`. Hold mode: the wand listens while it's held. |
 
 There are no staff commands and no permissions.
 

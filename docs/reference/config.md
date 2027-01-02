@@ -501,7 +501,7 @@ Where things are. Every classroom and common room ships placed from the game's o
 | --- | --- | --- |
 | `enabled` | `true` | The server's own switch for [voice casting](/modules/sb-voicecast). Off: every spoken cast is refused. |
 | `mode` | `"toggle"` | `"toggle"`: the key switches listening on and off. `"hold"`: the wand only listens while the key is held. |
-| `key` | `"n"` | The default key. Players can move it in Controls. `""` for no key. |
+| `key` | `"f11"` | The default key. Players can move it in Controls. `""` for no key. |
 | `onByDefault` | `false` | Whether a character who has never touched the setting starts with voice casting on. |
 | `cooldownSeconds` | `1.5` | The shortest gap between two spoken casts by one player, from 0.5 to 60. |
 | `blocked` | `[]` | Spells nobody may cast by voice, like `["AvadaKedavra", "Crucio", "Imperius"]`. |
